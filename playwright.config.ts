@@ -2,6 +2,8 @@ import { resolve } from "path";
 
 import { defineConfig, devices } from "@playwright/test";
 
+import { E2E_SERVER_NOW } from "./e2e/clock";
+
 const PORT = Number(process.env.E2E_PORT ?? 3456);
 const CI = Boolean(process.env.CI);
 
@@ -15,8 +17,6 @@ if (CI && updateFlagIndex !== -1 && !process.env.E2E_RENDER_BASELINES) {
     throw new Error("CI never writes visual baselines; render them with update-visual-baselines.");
   }
 }
-
-const SERVER_NOW = "2026-10-28T16:00:00.000Z";
 
 export default defineConfig({
   testDir: "e2e",
@@ -43,7 +43,7 @@ export default defineConfig({
     reuseExistingServer: !CI,
     timeout: 120_000,
     env: {
-      E2E_NOW: process.env.E2E_NOW ?? SERVER_NOW,
+      E2E_NOW: process.env.E2E_NOW ?? E2E_SERVER_NOW,
       NODE_OPTIONS: [
         process.env.NODE_OPTIONS,
         `--require=${JSON.stringify(resolve("e2e/fixed-clock.cjs"))}`,
