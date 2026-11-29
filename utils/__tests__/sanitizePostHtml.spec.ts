@@ -17,7 +17,12 @@ import { proseSegments } from "features/writing/proseHtml";
 import { extractDiagramBlocks } from "utils/diagramBlocks";
 import { addHeadingIds } from "utils/headings";
 import { renderPostHtml } from "utils/posts";
-import { IMAGE_SCHEMES, isAllowedUrl, sanitizePostHtml } from "utils/sanitizePostHtml";
+import {
+  IMAGE_SCHEMES,
+  isAllowedUrl,
+  isLocalMediaPath,
+  sanitizePostHtml,
+} from "utils/sanitizePostHtml";
 
 const html = (markdown: string): string => renderPostHtml(markdown).html.trim();
 
@@ -143,6 +148,20 @@ describe("sanitizePostHtml", () => {
       ).toBe(
         '<img alt="A" /><img alt="B" />' +
           '<img src="https://example.com/c.png" alt="C" /><img src="/d.png" alt="D" />'
+      );
+    });
+
+    it("should keep a click-to-play video served from the site", () => {
+      expect(
+        html(
+          '<figure><video controls muted loop playsinline preload="none" width="800" height="520" ' +
+            'poster="/writing/a-poster.webp" aria-label="Demo"><source src="/writing/a.mp4" type="video/mp4" />' +
+            '<a href="https://example.com/a.gif">Original</a></video><figcaption>Cap</figcaption></figure>\n'
+        )
+      ).toBe(
+        '<figure><video controls muted loop playsinline preload="none" width="800" height="520" ' +
+          'poster="/writing/a-poster.webp" aria-label="Demo"><source src="/writing/a.mp4" type="video/mp4" />' +
+          '<a href="https://example.com/a.gif">Original</a></video><figcaption>Cap</figcaption></figure>'
       );
     });
 
@@ -353,6 +372,40 @@ describe("sanitizePostHtml", () => {
       "1:x",
     ])("should reject %j", (url) => {
       expect(isAllowedUrl(url, LINK)).toBe(false);
+    });
+
+    it("should drop autoplay, event handlers and off-site or unsafe video sources", () => {
+      expect(
+        html(
+          '<video autoplay onplay="x()" preload="auto" src="https://evil.example/a.mp4" ' +
+            'poster="javascript:alert(1)"><source src="//evil.example/b.mp4" type="text/html" />' +
+            '<source src="/writing/../secret.mp4" /></video>\n'
+        )
+      ).toBe("<p><video><source /><source /></video></p>");
+    });
+
+    it.each(["constructor", "toString", "__proto__", "hasOwnProperty"])(
+      "should drop a video attribute named after an Object.prototype member, %j",
+      (name) => {
+        expect(html(`<video ${name}="x" preload="none"><source ${name}="x" /></video>\n`)).toBe(
+          '<p><video preload="none"><source /></video></p>'
+        );
+      }
+    );
+
+    it.each(["/writing/a.mp4", "/a-b_c.webp"])("should accept local media path %j", (path) => {
+      expect(isLocalMediaPath(path)).toBe(true);
+    });
+
+    it.each([
+      "https://example.com/a.mp4",
+      "//evil.example/a.mp4",
+      "/writing/../a.mp4",
+      "javascript:alert(1)",
+      "/a b.mp4",
+      "a.mp4",
+    ])("should reject media path %j", (path) => {
+      expect(isLocalMediaPath(path)).toBe(false);
     });
 
     it("should limit images to https", () => {

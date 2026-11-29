@@ -1,8 +1,12 @@
-import { readdirSync } from "fs";
+import { readdirSync, readFileSync } from "fs";
 import { join } from "path";
 
 import { expect, type Page, test } from "@playwright/test";
+import { load } from "js-yaml";
 
+import { isRoutable, type PublicationFields } from "utils/publication";
+
+import { e2eServerNow } from "./clock";
 import {
   expectBaseline,
   horizontalOverflow,
@@ -13,8 +17,17 @@ import {
   visualBaseline,
 } from "./support";
 
-const SLUGS = readdirSync(join(process.cwd(), "content", "posts"))
-  .filter((file) => file.endsWith(".md"))
+const POSTS_DIR = join(process.cwd(), "content", "posts");
+const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---/;
+
+// The e2e server runs at a pinned instant, so a post dated after it answers 404 there.
+const routableAtServerNow = (file: string): boolean => {
+  const frontmatter = readFileSync(join(POSTS_DIR, file), "utf8").match(FRONTMATTER_RE)?.[1];
+  return isRoutable((load(frontmatter ?? "") ?? {}) as PublicationFields, e2eServerNow());
+};
+
+const SLUGS = readdirSync(POSTS_DIR)
+  .filter((file) => file.endsWith(".md") && routableAtServerNow(file))
   .map((file) => file.replace(/\.md$/, ""))
   .sort();
 

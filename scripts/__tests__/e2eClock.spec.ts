@@ -3,14 +3,15 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 
+import { E2E_SERVER_NOW } from "../../e2e/clock";
+
 const read = (file: string) => readFileSync(join(process.cwd(), file), "utf8");
 
 describe("e2e clock", () => {
   it("should build with the same instant the server runs at", () => {
-    const serverNow = read("playwright.config.ts").match(/const SERVER_NOW = "([^"]+)";/)?.[1];
     const scripts = JSON.parse(read("package.json")).scripts as Record<string, string>;
-    expect(serverNow).toBeTruthy();
-    expect(scripts["build:e2e"]).toContain(`E2E_NOW=${serverNow} `);
+    expect(read("playwright.config.ts")).toContain("process.env.E2E_NOW ?? E2E_SERVER_NOW");
+    expect(scripts["build:e2e"]).toContain(`E2E_NOW=${E2E_SERVER_NOW} `);
     expect(scripts["build:e2e"]).toContain("--require=./e2e/fixed-clock.cjs");
   });
 

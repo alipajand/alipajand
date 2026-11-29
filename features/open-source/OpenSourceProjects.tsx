@@ -16,7 +16,11 @@ import {
 
 const pad = (index: number) => String(index + 1).padStart(2, "0");
 
-export const OpenSourceProjects = () => (
+interface OpenSourceProjectsProps {
+  publishedArticleHrefs: ReadonlySet<string>;
+}
+
+export const OpenSourceProjects = ({ publishedArticleHrefs }: OpenSourceProjectsProps) => (
   <section id={OPEN_SOURCE_PROJECTS_ID} aria-labelledby="projects-title">
     <SectionHead
       title={OPEN_SOURCE_PROJECTS_HEADING}
@@ -43,7 +47,12 @@ export const OpenSourceProjects = () => (
         <p>{OPEN_SOURCE_INSTALL_NOTE}</p>
       </div>
       {OPEN_SOURCE_PROJECTS.map((project, index) => (
-        <OpenSourceProjectEntry key={project.title} project={project} index={index} />
+        <OpenSourceProjectEntry
+          key={project.title}
+          project={project}
+          index={index}
+          publishedArticleHrefs={publishedArticleHrefs}
+        />
       ))}
     </OpenSourceProjectsTracker>
   </section>

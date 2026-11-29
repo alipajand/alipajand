@@ -138,7 +138,8 @@
   margin: 0;
 }
 
-.segment figure img {
+.segment figure img,
+.segment figure video {
   display: block;
   width: 100%;
   height: auto;

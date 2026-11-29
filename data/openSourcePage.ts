@@ -88,6 +88,12 @@ const ARTICLE_UNTRUSTED_PRS: OpenSourceArticle = {
 export const openSourceRepositoryAriaLabel = (projectTitle: string): string =>
   `Open ${projectTitle} repository on GitHub`;
 
+export const openSourcePublishedArticles = (
+  project: OpenSourceProject,
+  publishedArticleHrefs: ReadonlySet<string>
+): OpenSourceArticle[] =>
+  (project.articles ?? []).filter((article) => publishedArticleHrefs.has(article.href));
+
 export const openSourceReleaseHeading = (project: OpenSourceProject): string =>
   project.releaseLabel ?? OPEN_SOURCE_RELEASE_LABEL;
 
@@ -181,6 +187,12 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     ],
     contribution:
       "I work inside a large codebase I don't own: narrow scope, credit kept for adopted work, tests that prove what stays unchanged, and pull-request descriptions that say what I could not verify.",
+    articles: [
+      {
+        title: "career-ops: an AI job search agent that leaves Submit to you",
+        href: "/writing/career-ops-ai-job-search-agent",
+      },
+    ],
     externalReferences: [
       {
         title: "Member of career-ops-hq",

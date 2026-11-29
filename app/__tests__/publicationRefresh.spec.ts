@@ -6,6 +6,7 @@ import path from "path";
 const APP_DIR = path.join(process.cwd(), "app");
 const READS_PUBLICATION = /from "utils\/(posts|clock)"/;
 const REVALIDATE = /^export const revalidate = (\d+);$/m;
+const FORCE_DYNAMIC = /^export const dynamic = "force-dynamic";$/m;
 
 function routeFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -26,6 +27,7 @@ describe("publication refresh", () => {
       "feed.xml/route.ts",
       "llms-full.txt/route.ts",
       "llms.txt/route.ts",
+      "open-source/page.tsx",
       "page.tsx",
       "sitemap.ts",
       "writing/[slug]/opengraph-image.tsx",
@@ -34,9 +36,10 @@ describe("publication refresh", () => {
     ]);
   });
 
-  it.each(surfaces)("%s should re-render hourly", (file) => {
+  it.each(surfaces)("%s should re-render at least hourly", (file) => {
     const source = readFileSync(path.join(APP_DIR, file), "utf8");
 
+    if (FORCE_DYNAMIC.test(source)) return;
     expect(source.match(REVALIDATE)?.[1]).toBe("3600");
   });
 });

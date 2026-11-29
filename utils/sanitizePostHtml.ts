@@ -34,6 +34,29 @@ const withAllowedUrl =
 
 const DIAGRAM_SLOT_VALUE_RE = /^\d+$/;
 
+const LOCAL_MEDIA_PATH_RE = /^\/(?!\/)[A-Za-z0-9._/-]+$/;
+
+export const isLocalMediaPath = (value: string): boolean =>
+  LOCAL_MEDIA_PATH_RE.test(value) && !value.split("/").includes("..");
+
+const VIDEO_PRELOAD_VALUES = ["none", "metadata"];
+const VIDEO_SOURCE_TYPES = ["video/mp4", "video/webm"];
+
+const withLocalMedia =
+  (
+    paths: readonly string[],
+    enums: Readonly<Record<string, readonly string[]>> = {}
+  ): sanitizeHtml.Transformer =>
+  (tagName, attribs) => {
+    const kept: sanitizeHtml.Attributes = {};
+    Object.entries(attribs).forEach(([name, value]) => {
+      if (paths.includes(name) && !isLocalMediaPath(value)) return;
+      if (Object.hasOwn(enums, name) && !enums[name].includes(value)) return;
+      kept[name] = value;
+    });
+    return { tagName, attribs: kept };
+  };
+
 const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   allowedTags: [
     "h1",
@@ -68,6 +91,8 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
     "sup",
     "sub",
     "div",
+    "video",
+    "source",
   ],
   allowedAttributes: {
     a: [
@@ -95,6 +120,19 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
     span: ["class"],
     figure: ["class"],
     div: [DIAGRAM_SLOT_ATTR],
+    video: [
+      "src",
+      "poster",
+      "width",
+      "height",
+      "controls",
+      "muted",
+      "loop",
+      "playsinline",
+      "aria-label",
+      "preload",
+    ],
+    source: ["src", "type"],
   },
   allowedClasses: {
     code: ["hljs", /^language-[a-z0-9+#-]+$/],
@@ -108,6 +146,8 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   transformTags: {
     a: withAllowedUrl("href", LINK_SCHEMES),
     img: withAllowedUrl("src", IMAGE_SCHEMES),
+    video: withLocalMedia(["src", "poster"], { preload: VIDEO_PRELOAD_VALUES }),
+    source: withLocalMedia(["src"], { type: VIDEO_SOURCE_TYPES }),
     div: (tagName, attribs) => {
       const slot = attribs[DIAGRAM_SLOT_ATTR];
       const kept: sanitizeHtml.Attributes = {};
@@ -115,6 +155,7 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
       return { tagName, attribs: kept };
     },
   },
+  selfClosing: [...sanitizeHtml.defaults.selfClosing, "source"],
   disallowedTagsMode: "discard",
   parser: { decodeEntities: false },
 };

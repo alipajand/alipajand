@@ -28,6 +28,14 @@ exports[`heading ids should stay stable for every post so shared section links k
     "further-reading",
     "related-reading",
   ],
+  "career-ops-ai-job-search-agent": [
+    "what-career-ops-is",
+    "what-it-refuses-to-do",
+    "why-it-is-useful",
+    "how-to-use-it-in-a-real-search",
+    "my-role-as-a-member",
+    "what-the-work-reinforces",
+  ],
   "ci-tools-for-untrusted-pull-requests": [
     "1-the-package-name-you-install-is-not-the-project-you-think-it-is",
     "2-values-from-the-pr-must-never-become-options",
