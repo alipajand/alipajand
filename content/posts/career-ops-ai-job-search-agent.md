@@ -59,8 +59,9 @@ The most interesting part of career-ops is its list of things it will not do:
   it says so.
 - **It must not invent experience.** The tailored CV may rephrase your history, but PDF generation blocks numbers,
   employers, education, certifications, awards, and tool names such as Kubernetes or Python 3.11 that none of your
-  sources contain, unless you explicitly skip the check. A reworded job title or a skills phrase of plain words such
-  as Google Cloud only raises a warning, so read those yourself.
+  sources contain, unless you explicitly skip the check. A reworded job title or an unsourced multi-word Title Case
+  phrase such as Google Cloud only raises a warning, and lowercase skills wording is not checked, so read the skills
+  section yourself.
 
 These are product guarantees, not prompt suggestions. They are the same boundary I argue for in AI product work
 generally: [the model can evaluate and draft, and a person decides](/writing/how-i-use-ai-in-my-frontend-engineering-workflow).
