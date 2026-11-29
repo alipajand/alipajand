@@ -19,12 +19,18 @@ I'm a software engineer based in Montreal, Canada, with 9+ years building produc
 
 ## Developer tools
 
-TypeScript CLIs and a GitHub Action I build and maintain as developer-experience engineering: deterministic checks for repositories that use AI coding agents, with no LLM in the loop.
+TypeScript CLIs, a GitHub Action, and MCP and editor integrations I build and maintain as developer-experience engineering: deterministic checks for repositories that use AI coding agents, with no LLM in the loop.
 
 - [**agent-context-doctor**](https://github.com/alipajand/agent-context-doctor): audits `AGENTS.md`, `CLAUDE.md`, Cursor and Copilot rules, and committed Claude Code and MCP settings for contradictions, stale commands, secrets, and risky permissions
 - [**agent-pr-reviewer-lite**](https://github.com/alipajand/agent-pr-reviewer-lite): deterministic pre-screen that flags the files in a pull request that need human review before merge
 - [**agent-readiness-kit**](https://github.com/alipajand/agent-readiness-kit): scores how ready a repository is for AI coding agents across 13 categories and scaffolds the missing files
 - [**agent-readiness-action**](https://github.com/alipajand/agent-readiness-action): GitHub Action that runs agent-readiness-kit and agent-context-doctor on pull requests; its integrations work was [selected for the XERJ Corpus Hub](https://hub.xerj.org/contributors/alipajand) as an attributed reference
+- [**Agent Readiness MCP, skill, and plugins**](https://github.com/alipajand/agent-readiness-action/tree/main/integrations/mcp-package): the same audit engines as a local MCP server (`@alipajand/agent-readiness-mcp`), a portable skill, and Claude Code and Cursor plugins
+
+## Open-source contributions
+
+- [**career-ops**](https://github.com/career-ops-hq/career-ops): member of the career-ops-hq organization; contributions to the web app, job-board providers, and agent docs ([pull requests](https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand))
+- [**Agent Readiness Doctor**](https://github.com/gitbot-hq/Library/tree/main/bots/agent-readiness-doctor): a GitBot Library bot that checks repository instructions against the code and proposes fixes for review
 
 More in the [agent tooling case study](https://alipajand.com/portfolio/agent-tooling) and on [/open-source](https://alipajand.com/open-source).
 

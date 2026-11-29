@@ -23,6 +23,7 @@ import {
   OPEN_SOURCE_PROJECTS,
   OPEN_SOURCE_PROJECTS_HEADING,
   OPEN_SOURCE_PROJECTS_INDEX_ARIA_LABEL,
+  OPEN_SOURCE_RELEASE_LABEL,
   OPEN_SOURCE_SHARED_PRINCIPLES,
   OPEN_SOURCE_SHARED_PRINCIPLES_HEADING,
   OPEN_SOURCE_TECHNOLOGY_BADGES,
@@ -129,13 +130,33 @@ describe("OpenSourcePageContent", () => {
     ).toHaveAttribute("href", "/writing/agent-readiness-doctor");
   });
 
+  it("should show career-ops as an organization membership, not a release", () => {
+    renderPage();
+
+    const careerOps = article("career-ops");
+    expect(within(careerOps).getByText("Role")).toBeInTheDocument();
+    expect(within(careerOps).queryByText(OPEN_SOURCE_RELEASE_LABEL)).not.toBeInTheDocument();
+    expect(
+      within(careerOps).getByText("Organization member · first merge November 23, 2026")
+    ).toBeInTheDocument();
+    expect(
+      within(careerOps).getByRole("link", { name: "View my pull requests to career-ops on GitHub" })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand"
+    );
+  });
+
   it("should list an external reference only on the project it belongs to", () => {
     renderPage();
 
     const withReferences = OPEN_SOURCE_PROJECTS.filter(
       (project) => project.externalReferences?.length
     );
-    expect(withReferences.map((project) => project.title)).toEqual(["agent-readiness-action"]);
+    expect(withReferences.map((project) => project.title)).toEqual([
+      "career-ops",
+      "agent-readiness-action",
+    ]);
 
     const action = article("agent-readiness-action");
     const list = within(action).getByRole("list", { name: OPEN_SOURCE_EXTERNAL_REFERENCES_LABEL });
@@ -171,6 +192,7 @@ describe("OpenSourcePageContent", () => {
       expect(document.getElementById(target)).toBe(article(OPEN_SOURCE_PROJECTS[position].title));
     });
     expect(within(index).getByText("Library")).toBeInTheDocument();
+    expect(within(index).getByText("Member")).toBeInTheDocument();
     expect(screen.getByText(OPEN_SOURCE_INSTALL_NOTE)).toBeInTheDocument();
   });
 
