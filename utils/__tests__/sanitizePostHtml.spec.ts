@@ -384,6 +384,15 @@ describe("sanitizePostHtml", () => {
       ).toBe("<p><video><source /><source /></video></p>");
     });
 
+    it.each(["constructor", "toString", "__proto__", "hasOwnProperty"])(
+      "should drop a video attribute named after an Object.prototype member, %j",
+      (name) => {
+        expect(html(`<video ${name}="x" preload="none"><source ${name}="x" /></video>\n`)).toBe(
+          '<p><video preload="none"><source /></video></p>'
+        );
+      }
+    );
+
     it.each(["/writing/a.mp4", "/a-b_c.webp"])("should accept local media path %j", (path) => {
       expect(isLocalMediaPath(path)).toBe(true);
     });

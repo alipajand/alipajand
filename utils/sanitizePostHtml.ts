@@ -51,7 +51,7 @@ const withLocalMedia =
     const kept: sanitizeHtml.Attributes = {};
     Object.entries(attribs).forEach(([name, value]) => {
       if (paths.includes(name) && !isLocalMediaPath(value)) return;
-      if (enums[name] && !enums[name].includes(value)) return;
+      if (Object.hasOwn(enums, name) && !enums[name].includes(value)) return;
       kept[name] = value;
     });
     return { tagName, attribs: kept };
