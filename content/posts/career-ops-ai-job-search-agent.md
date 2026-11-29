@@ -57,8 +57,9 @@ The most interesting part of career-ops is its list of things it will not do:
 - **It will not phone home.** No telemetry and no project backend.
 - **It will not push you toward weak fits.** Below 4.0 out of 5 it tells you not to apply. You can override it, and
   it says so.
-- **It must not invent experience.** The tailored CV may rephrase your history, but PDF generation blocks numbers and
-  facts that do not appear in your own sources unless you explicitly skip the check.
+- **It must not invent experience.** The tailored CV may rephrase your history, but PDF generation blocks numbers,
+  employers, education, certifications, awards, and tool names that none of your sources contain, unless you
+  explicitly skip the check. Softer changes, such as a reworded job title, only raise a warning.
 
 These are product guarantees, not prompt suggestions. They are the same boundary I argue for in AI product work
 generally: [the model can evaluate and draft, and a person decides](/writing/how-i-use-ai-in-my-frontend-engineering-workflow).
