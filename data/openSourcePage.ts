@@ -187,7 +187,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
         body: "Public member of the GitHub organization that maintains career-ops. My pull requests, merged and open, are listed on GitHub.",
         href: "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand",
         linkLabel: "View my pull requests",
-        linkAriaLabel: "View my career-ops pull requests on GitHub",
+        linkAriaLabel: "View my pull requests to career-ops on GitHub",
       },
     ],
   },
