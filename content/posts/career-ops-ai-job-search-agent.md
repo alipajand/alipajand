@@ -57,7 +57,7 @@ The most interesting part of career-ops is its list of things it will not do:
 - **It will not phone home.** No telemetry and no project backend.
 - **It will not push you toward weak fits.** Below 4.0 out of 5 it tells you not to apply. You can override it, and
   it says so.
-- **It must not invent experience.** The tailored CV may rephrase your history, but PDF generation blocks numbers,
+- **It must not invent experience.** The tailored CV may rephrase your history, but PDF generation can block numbers,
   employers, education, certifications, awards, and tool names such as Kubernetes or Python 3.11 that none of your
   sources contain, unless you explicitly skip the check. Some findings, such as a reworded job title, only raise a
   warning, and lowercase skills wording is not checked, so read the skills section yourself.
