@@ -59,12 +59,14 @@ The most interesting part of career-ops is its list of things it will not do:
   it says so.
 - **It must not invent experience.** The tailored CV may rephrase your history, but PDF generation blocks numbers,
   employers, education, certifications, awards, and tool names such as Kubernetes or Python 3.11 that none of your
-  sources contain, unless you explicitly skip the check. A reworded job title or an unsourced multi-word Title Case
-  phrase such as Google Cloud only raises a warning, and lowercase skills wording is not checked, so read the skills
-  section yourself.
+  sources contain, unless you explicitly skip the check. Some findings, such as a reworded job title, only raise a
+  warning, and lowercase skills wording is not checked, so read the skills section yourself.
 
-These are product guarantees, not prompt suggestions. They are the same boundary I argue for in AI product work
-generally: [the model can evaluate and draft, and a person decides](/writing/how-i-use-ai-in-my-frontend-engineering-workflow).
+Some of these limits live in code: the script that prepares an application never sends anything, and there is no mail
+transport to send with. Others are instructions to the agent. In the live `apply` mode, the agent drives the browser
+and stopping before Submit is part of the mode's prompt, so the project's own disclaimer reminds you that models can
+behave unpredictably and that you should review what it fills. Either way, it is the boundary I argue for in AI product
+work generally: [the model can evaluate and draft, and a person decides](/writing/how-i-use-ai-in-my-frontend-engineering-workflow).
 A job application is a high-stakes, irreversible action with your name on it. An agent that applies on your behalf
 optimizes for volume. One that stops at Submit optimizes for fit.
 
@@ -160,8 +162,9 @@ then nobody can tell. Leaving a field absent is more honest than filling it with
 worker. Navigation while it streams is exactly where interfaces lose work, so the expected behavior should be pinned
 whether or not today's build is broken.
 
-**Human review belongs in the product.** The rule that career-ops never submits lives in code: the script that fills
-an application never sends the form. That makes it something users can rely on, not just a line in the README.
+**Human review belongs in the product.** career-ops enforces the no-submit rule in code where it can, and where the
+rule depends on a model following instructions, it says so and asks you to review the result. Being clear about which
+is which is part of what makes the boundary trustworthy.
 
 If you are in a search, career-ops is worth an evening to set up. If you build AI products, its list of what it
 refuses to do is worth reading on its own. More of my open-source work is on the [open source page](/open-source).
