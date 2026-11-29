@@ -52,7 +52,7 @@ browses the whole pipeline, and an experimental web UI reads the same files.
 
 The most interesting part of career-ops is its list of things it will not do:
 
-- **It will not submit an application.** The apply flow drafts every field and is instructed to stop before Submit.
+- **It is built not to submit an application.** The apply flow drafts every field and is instructed to stop before Submit.
 - **It will not send email.** There is no mail transport in the codebase. Outreach is drafted, not sent.
 - **It will not phone home.** No telemetry and no project backend.
 - **It will not push you toward weak fits.** Below 4.0 out of 5 it tells you not to apply. You can override it, and
