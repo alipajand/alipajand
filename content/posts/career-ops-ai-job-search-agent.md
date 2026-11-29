@@ -12,8 +12,8 @@ tags:
 
 Most AI tools in hiring point one way: they help companies filter candidates. [career-ops](https://github.com/career-ops-hq/career-ops)
 points the other way. It is an open-source job search agent that runs on your machine, scores each role against your CV
-before you spend an evening on it, and drafts the materials for the ones worth applying to. It never submits an
-application. You press Submit.
+before you spend an evening on it, and drafts the materials for the ones worth applying to. It is designed never to
+submit an application: you press Submit.
 
 I am a member of the [career-ops-hq](https://github.com/career-ops-hq) organization and contribute to the project
 through reviewed pull requests. This post covers what the tool does, why its design is worth studying, how I would use
@@ -52,7 +52,7 @@ browses the whole pipeline, and an experimental web UI reads the same files.
 
 The most interesting part of career-ops is its list of things it will not do:
 
-- **It will not submit an application.** The apply flow drafts every field and stops before Submit.
+- **It will not submit an application.** The apply flow drafts every field and is instructed to stop before Submit.
 - **It will not send email.** There is no mail transport in the codebase. Outreach is drafted, not sent.
 - **It will not phone home.** No telemetry and no project backend.
 - **It will not push you toward weak fits.** Below 4.0 out of 5 it tells you not to apply. You can override it, and
