@@ -9,7 +9,7 @@ export interface OpenSourceTool {
 export const OPEN_SOURCE_TOOLS_HEADING = "Tooling & Open Source";
 
 export const OPEN_SOURCE_TOOLS_LEDE =
-  "Repository audits across CLIs, CI, MCP, and editor skills and plugins, alongside my Agent Readiness Doctor contribution to the GitBot Library. The audit engines use deterministic rules; host clients have their own data handling.";
+  "Repository audits across CLIs, CI, MCP, and editor skills and plugins, alongside my Agent Readiness Doctor contribution to the GitBot Library and my work on career-ops as an organization member. The audit engines use deterministic rules; host clients have their own data handling.";
 
 export const OPEN_SOURCE_TOOLS_CTA_LABEL = "Explore all open-source work";
 export const OPEN_SOURCE_TOOLS_CTA_HREF = "/open-source";
@@ -20,6 +20,18 @@ export const openSourceToolRepositoryAriaLabel = (toolName: string): string =>
   `Open ${toolName} repository on GitHub`;
 
 export const OPEN_SOURCE_TOOLS: OpenSourceTool[] = [
+  {
+    name: "career-ops",
+    releasedOn: "2026-11-23",
+    repositoryUrl: "https://github.com/career-ops-hq/career-ops",
+    problem:
+      "Member of career-ops-hq, contributing to the open-source AI job search agent's web app, job-board providers, and agent docs.",
+    capabilities: [
+      "Added department and team fields read from six job-board providers' own payloads",
+      "Pinned the running-worker evaluation flow with a browser regression suite",
+      "Kimi Code CLI support and paste-or-upload job descriptions in review",
+    ],
+  },
   {
     name: "Agent Readiness MCP",
     releasedOn: "2026-10-13",

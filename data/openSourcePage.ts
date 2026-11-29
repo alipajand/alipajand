@@ -16,6 +16,8 @@ export interface OpenSourceProject {
   repositoryUrl: string;
   summary: string;
   version?: string;
+  releaseLabel?: string;
+  indexLabel?: string;
   releasedOn: string;
   format: string;
   install: string;
@@ -34,25 +36,25 @@ export interface OpenSourcePrinciple {
 export const OPEN_SOURCE_META_TITLE =
   "Open Source & Developer Tooling — Ali Pajand · Senior Software Engineer";
 export const OPEN_SOURCE_META_DESCRIPTION =
-  "Open-source CLIs, a GitHub Action, MCP server, skill, plugins, and a GitBot contribution for repository readiness, instruction audits, and pull-request review.";
+  "Open-source CLIs, a GitHub Action, MCP server, skill, and plugins for repository readiness and pull-request review, plus GitBot and career-ops contributions.";
 
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I build open-source tools for repository readiness and code review, and contributed Agent Readiness Doctor to the GitBot Library.";
+  "I build open-source tools for repository readiness and code review, contributed Agent Readiness Doctor to the GitBot Library, and contribute to career-ops as a member of the career-ops-hq organization.";
 export const OPEN_SOURCE_HEADER_INTRO =
-  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance.";
+  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests.";
 
 export const OPEN_SOURCE_PROJECTS_HEADING = "Projects";
 export const OPEN_SOURCE_PROJECTS_LEDE =
-  "Three CLIs, a GitHub Action, an MCP server, a portable skill and plugins, plus a contribution to the GitBot Library. The same readiness and context engines serve CI and editor workflows.";
+  "Three CLIs, a GitHub Action, an MCP server, a portable skill and plugins, a contribution to the GitBot Library, and ongoing work on career-ops. The same readiness and context engines serve CI and editor workflows.";
 
 export const OPEN_SOURCE_RELEASE_LABEL = "Latest release";
 
 export const OPEN_SOURCE_INSTALL_LABEL = "Install";
 
 export const OPEN_SOURCE_INSTALL_NOTE =
-  "Install the three standalone CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record.";
+  "Install the three standalone CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record. career-ops installs with its maintainers' quick-start command; its pull-request status is as of November 29, 2026.";
 export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
@@ -85,6 +87,9 @@ const ARTICLE_UNTRUSTED_PRS: OpenSourceArticle = {
 
 export const openSourceRepositoryAriaLabel = (projectTitle: string): string =>
   `Open ${projectTitle} repository on GitHub`;
+
+export const openSourceReleaseHeading = (project: OpenSourceProject): string =>
+  project.releaseLabel ?? OPEN_SOURCE_RELEASE_LABEL;
 
 export const openSourceReleaseLabel = (project: OpenSourceProject): string =>
   project.version ? `v${project.version} · ${project.releasedOn}` : project.releasedOn;
@@ -154,6 +159,35 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
       {
         title: "Keeping repository instructions useful with Agent Readiness Doctor",
         href: "/writing/agent-readiness-doctor",
+      },
+    ],
+  },
+  {
+    title: "career-ops",
+    repositoryUrl: "https://github.com/career-ops-hq/career-ops",
+    summary:
+      "An open-source AI job search agent that scores roles against a CV, tailors application materials, and leaves Submit to the user. I am a member of the career-ops-hq organization and contribute to its web app, job-board providers, and agent docs.",
+    releaseLabel: "Role",
+    indexLabel: "Member",
+    releasedOn: "Organization member · first merge November 23, 2026",
+    format: "AI job search agent · Next.js web app · MIT license",
+    install: "npx @santifer/career-ops init",
+    testedCapabilitiesLabel: "What I contributed",
+    testedCapabilities: [
+      "Merged #7611: optional department and team fields on Job, read from the dedicated fields six job-board providers already return (Ashby, Lever, Greenhouse, Workable, SmartRecruiters, Recruitee). Nothing is inferred from titles or descriptions, and tests check every existing field is unchanged.",
+      "Merged #7610: a browser regression suite for a reported reload when opening a running worker mid-evaluation. I could not reproduce the report on current main, so the PR pins the expected behavior, records what I checked, and changes no product code.",
+      "Merged #7922: headless worker commands for Hermes Agent and Oh My Pi in the agent instructions, with each CLI's write restrictions next to the permission rule they depend on.",
+      "In review as of November 29: Kimi Code CLI support for the web app (#8041, replacing the approved #7959, which closed when my fork was recreated), and draft PRs #8037 and #8038 to add a job by pasting its description or reading it from a PDF, DOCX, Markdown, or text file.",
+    ],
+    contribution:
+      "I work inside a large codebase I don't own: narrow scope, credit kept for adopted work, tests that prove what stays unchanged, and pull-request descriptions that say what I could not verify.",
+    externalReferences: [
+      {
+        title: "Member of career-ops-hq",
+        body: "Public member of the GitHub organization that maintains career-ops. My pull requests, merged and open, are listed on GitHub.",
+        href: "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my career-ops pull requests on GitHub",
       },
     ],
   },
@@ -268,6 +302,7 @@ export const OPEN_SOURCE_TECHNOLOGY_HEADING = "Technology and scope";
 export const OPEN_SOURCE_TECHNOLOGY_BADGES = [
   "TypeScript",
   "Node.js",
+  "Next.js",
   "CLI design",
   "MCP server",
   "Agent Skills",
@@ -362,6 +397,7 @@ export const OPEN_SOURCE_TOOL_TICKER = [
   "agent-readiness-action",
   "Agent Readiness MCP",
   "Agent Readiness Doctor",
+  "career-ops",
 ] as const;
 
 export const openSourceProjectSlug = (title: string): string =>
@@ -371,7 +407,7 @@ export const openSourceProjectSlug = (title: string): string =>
     .replace(/(^-|-$)/g, "")}`;
 
 export const openSourceIndexVersionLabel = (project: OpenSourceProject): string =>
-  project.version ? `v${project.version}` : OPEN_SOURCE_UNVERSIONED_LABEL;
+  project.version ? `v${project.version}` : (project.indexLabel ?? OPEN_SOURCE_UNVERSIONED_LABEL);
 
 export const openSourceInstallIsSteps = (project: OpenSourceProject): boolean =>
   project.install.includes("→");

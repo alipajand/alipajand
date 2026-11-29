@@ -12,6 +12,7 @@ import {
   OPEN_SOURCE_INSTALL_NOTE,
   OPEN_SOURCE_META_DESCRIPTION,
   OPEN_SOURCE_PROJECTS,
+  openSourceReleaseHeading,
   openSourceReleaseLabel,
 } from "data/openSourcePage";
 import type { Project } from "data/projects";
@@ -185,7 +186,7 @@ export const buildLlmsFullTxt = ({
       `### ${project.title}`,
       "",
       `Repository: ${project.repositoryUrl}`,
-      `Latest release: ${openSourceReleaseLabel(project)}`,
+      `${openSourceReleaseHeading(project)}: ${openSourceReleaseLabel(project)}`,
       `Format: ${project.format}`,
       `Install: ${project.install}`,
       "",

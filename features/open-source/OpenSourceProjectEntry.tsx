@@ -9,13 +9,13 @@ import {
   OPEN_SOURCE_EXTERNAL_REFERENCES_LABEL,
   OPEN_SOURCE_FORMAT_LABEL,
   OPEN_SOURCE_INSTALL_LABEL,
-  OPEN_SOURCE_RELEASE_LABEL,
   OPEN_SOURCE_REPOSITORY_LINK_LABEL,
   type OpenSourceProject,
   openSourceInstallAriaLabel,
   openSourceInstallIsSteps,
   openSourceInstallIsYaml,
   openSourceProjectSlug,
+  openSourceReleaseHeading,
   openSourceRepositoryAriaLabel,
 } from "data/openSourcePage";
 
@@ -45,7 +45,7 @@ export const OpenSourceProjectEntry = ({ project, index }: OpenSourceProjectEntr
           </h3>
           <dl className={styles.meta}>
             <div>
-              <dt className={styles.metaLabel}>{OPEN_SOURCE_RELEASE_LABEL}</dt>
+              <dt className={styles.metaLabel}>{openSourceReleaseHeading(project)}</dt>
               <dd>
                 {project.version ? (
                   <>
