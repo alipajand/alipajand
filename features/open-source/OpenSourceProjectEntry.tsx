@@ -15,6 +15,7 @@ import {
   openSourceInstallIsSteps,
   openSourceInstallIsYaml,
   openSourceProjectSlug,
+  openSourcePublishedArticles,
   openSourceReleaseHeading,
   openSourceRepositoryAriaLabel,
 } from "data/openSourcePage";
@@ -24,14 +25,20 @@ const pad = (index: number) => String(index + 1).padStart(2, "0");
 interface OpenSourceProjectEntryProps {
   project: OpenSourceProject;
   index: number;
+  publishedArticleHrefs: ReadonlySet<string>;
 }
 
-export const OpenSourceProjectEntry = ({ project, index }: OpenSourceProjectEntryProps) => {
+export const OpenSourceProjectEntry = ({
+  project,
+  index,
+  publishedArticleHrefs,
+}: OpenSourceProjectEntryProps) => {
   const slug = openSourceProjectSlug(project.title);
   const titleId = `${slug}-t`;
   const installId = `${slug}-install`;
   const steps = openSourceInstallIsSteps(project);
   const plain = steps || openSourceInstallIsYaml(project);
+  const articles = openSourcePublishedArticles(project, publishedArticleHrefs);
 
   return (
     <article id={slug} className={styles.project} aria-labelledby={titleId} data-project="">
@@ -116,13 +123,13 @@ export const OpenSourceProjectEntry = ({ project, index }: OpenSourceProjectEntr
           <p className={styles.demo}>{project.contribution}</p>
         </div>
 
-        {project.articles?.length ? (
+        {articles.length ? (
           <div className={styles.block}>
             <p className={styles.blockLabel} id={`${slug}-reads`}>
               {OPEN_SOURCE_ARTICLES_LABEL}
             </p>
             <ul className={styles.reads} aria-labelledby={`${slug}-reads`}>
-              {project.articles.map((article) => (
+              {articles.map((article) => (
                 <li key={article.href}>
                   <Link href={article.href}>
                     <span>{article.title}</span>

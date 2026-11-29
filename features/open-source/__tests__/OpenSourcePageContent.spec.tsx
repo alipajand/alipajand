@@ -8,6 +8,7 @@ import {
   OPEN_SOURCE_ACTIVITY_GRAPH_LABEL,
   OPEN_SOURCE_ACTIVITY_HEADING,
   OPEN_SOURCE_ACTIVITY_SNAPSHOT_LEDE,
+  OPEN_SOURCE_ARTICLES_LABEL,
   OPEN_SOURCE_CTA_CONTACT_HREF,
   OPEN_SOURCE_CTA_CONTACT_LABEL,
   OPEN_SOURCE_CTA_PRIMARY_HREF,
@@ -39,6 +40,14 @@ import {
 import { CANONICAL_URL } from "data/site";
 import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
 
+jest.mock("marked", () =>
+  jest.requireActual(
+    jest
+      .requireActual<typeof import("path")>("path")
+      .join(process.cwd(), "node_modules/marked/lib/marked.umd.js")
+  )
+);
+
 beforeEach(() => {
   installMatchMedia(false);
   installObservers();
@@ -49,8 +58,17 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-const renderPage = () =>
-  render(<OpenSourcePageContent activity={OPEN_SOURCE_CONTRIBUTION_SNAPSHOT} />);
+const ALL_ARTICLE_HREFS: ReadonlySet<string> = new Set(
+  OPEN_SOURCE_PROJECTS.flatMap((project) => project.articles ?? []).map((post) => post.href)
+);
+
+const renderPage = (publishedArticleHrefs: ReadonlySet<string> = ALL_ARTICLE_HREFS) =>
+  render(
+    <OpenSourcePageContent
+      activity={OPEN_SOURCE_CONTRIBUTION_SNAPSHOT}
+      publishedArticleHrefs={publishedArticleHrefs}
+    />
+  );
 
 const article = (title: string) =>
   document.getElementById(openSourceProjectSlug(title)) as HTMLElement;
@@ -115,6 +133,25 @@ describe("OpenSourcePageContent", () => {
         );
       });
     });
+  });
+
+  it("should link only related articles that are published", () => {
+    const careerOps = OPEN_SOURCE_PROJECTS.find((project) => project.title === "career-ops");
+    const doctor = OPEN_SOURCE_PROJECTS.find(
+      (project) => project.title === "Agent Readiness Doctor"
+    );
+    const [careerOpsPost] = careerOps?.articles ?? [];
+    const [doctorPost] = doctor?.articles ?? [];
+    renderPage(
+      new Set(Array.from(ALL_ARTICLE_HREFS).filter((href) => href !== careerOpsPost.href))
+    );
+
+    const entry = article("career-ops");
+    expect(within(entry).queryByRole("link", { name: careerOpsPost.title })).toBeNull();
+    expect(within(entry).queryByText(OPEN_SOURCE_ARTICLES_LABEL)).toBeNull();
+    expect(
+      within(article("Agent Readiness Doctor")).getByRole("link", { name: doctorPost.title })
+    ).toHaveAttribute("href", doctorPost.href);
   });
 
   it("should keep the bot listing date without inventing a release version", () => {
@@ -399,4 +436,24 @@ describe("app/open-source/page", () => {
     expect(JSON.stringify(blocks)).toContain(OPEN_SOURCE_PROJECTS[0].repositoryUrl);
     expect(screen.getByRole("main")).toBeInTheDocument();
   });
+  it.each([
+    ["before", "2026-10-28T16:00:00Z", false],
+    ["after", "2026-11-29T12:00:00Z", true],
+  ])(
+    "should link the career-ops article only %s its publication date",
+    async (_when, now, linked) => {
+      delete process.env.GITHUB_TOKEN;
+      jest.useFakeTimers({ now: new Date(now), doNotFake: ["setTimeout", "queueMicrotask"] });
+      try {
+        render((await OpenSourcePage()) as ReactElement);
+      } finally {
+        jest.useRealTimers();
+      }
+
+      const careerOps = OPEN_SOURCE_PROJECTS.find((project) => project.title === "career-ops");
+      const [post] = careerOps?.articles ?? [];
+      const link = within(article("career-ops")).queryByRole("link", { name: post.title });
+      expect(Boolean(link)).toBe(linked);
+    }
+  );
 });

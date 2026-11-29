@@ -11,14 +11,18 @@ import { OPEN_SOURCE_TECHNOLOGY_TICKER, OPEN_SOURCE_TOOL_TICKER } from "data/ope
 
 interface OpenSourcePageContentProps {
   activity: ContributionSnapshot;
+  publishedArticleHrefs: ReadonlySet<string>;
 }
 
-export const OpenSourcePageContent = ({ activity }: OpenSourcePageContentProps) => (
+export const OpenSourcePageContent = ({
+  activity,
+  publishedArticleHrefs,
+}: OpenSourcePageContentProps) => (
   <main id="main-content" tabIndex={-1}>
     <OpenSourceDisplay />
     <OpenSourceHero />
     <Ticker items={OPEN_SOURCE_TECHNOLOGY_TICKER} icon="ring" direction={1} />
-    <OpenSourceProjects />
+    <OpenSourceProjects publishedArticleHrefs={publishedArticleHrefs} />
     <OpenSourcePrinciples />
     <OpenSourceTechnology />
     <OpenSourceActivity snapshot={activity} />
