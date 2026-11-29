@@ -24,7 +24,7 @@ it in a real search, and what I have worked on.
     <source src="/writing/career-ops-demo.mp4" type="video/mp4" />
     <a href="https://github.com/career-ops-hq/career-ops/blob/main/docs/demo.gif">Watch the career-ops demo on GitHub</a>
   </video>
-  <figcaption>The career-ops creator's own search in the terminal dashboard, with the UI in Spanish: listings scored out of 5 and grouped by status, then a full evaluation report for one role. The 15-second clip is converted from the project's <a href="https://github.com/career-ops-hq/career-ops/blob/main/docs/demo.gif">demo GIF</a> (MIT license) and plays only when you start it.</figcaption>
+  <figcaption>The career-ops creator's own search in the terminal dashboard, with the UI in Spanish: listings scored out of 5 and grouped by status, then a full evaluation report for one role. The 15-second clip is converted from the project's <a href="https://github.com/career-ops-hq/career-ops/blob/main/docs/demo.gif">demo GIF</a>, copyright 2026 Santiago Fernández de Valderrama, under the <a href="/writing/career-ops-demo-LICENSE.txt">MIT license</a>, and plays only when you start it.</figcaption>
 </figure>
 
 ## What career-ops is
