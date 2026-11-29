@@ -140,7 +140,7 @@ describe("OpenSourcePageContent", () => {
       within(careerOps).getByText("Organization member · first merge November 23, 2026")
     ).toBeInTheDocument();
     expect(
-      within(careerOps).getByRole("link", { name: "View my career-ops pull requests on GitHub" })
+      within(careerOps).getByRole("link", { name: "View my pull requests to career-ops on GitHub" })
     ).toHaveAttribute(
       "href",
       "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand"
