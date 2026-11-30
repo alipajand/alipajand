@@ -8,6 +8,9 @@
   margin-right: calc(-1 * var(--gutter-r) - var(--stroke-hairline));
   padding-left: var(--gutter-l);
   padding-right: var(--gutter-r);
+  /* The shell is capped at --page-max; paint the band out to the viewport edges. */
+  box-shadow: 0 0 0 100vmax var(--color-bone);
+  clip-path: inset(0 -100vmax);
 }
 
 .inner {

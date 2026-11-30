@@ -9,6 +9,9 @@
 .flow > section {
   margin-inline: 0;
   padding-inline: 0;
+  /* Inside an article the band is a contained card, not a full-bleed band. */
+  box-shadow: none;
+  clip-path: none;
 }
 
 .flow > section > div {

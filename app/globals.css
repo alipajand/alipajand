@@ -41,6 +41,7 @@
   --ease-hairline: cubic-bezier(0.6, 0.05, 0.2, 1);
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --page-max: 1440px;
 
   --tone-fg: var(--color-line);
   --tone-mute: var(--color-mute);
