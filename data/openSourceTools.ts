@@ -29,7 +29,7 @@ export const OPEN_SOURCE_TOOLS: OpenSourceTool[] = [
     capabilities: [
       "Added department and team fields read from six job-board providers' own payloads",
       "Pinned the running-worker evaluation flow with a browser regression suite",
-      "Kimi Code CLI support and paste-or-upload job descriptions in review",
+      "Added Kimi Code CLI support and paste-in job descriptions; file upload in review",
     ],
   },
   {

@@ -184,6 +184,19 @@ describe("OpenSourcePageContent", () => {
     );
   });
 
+  it("should link the Storybook entry to its pull request in review", () => {
+    renderPage();
+
+    const storybook = article("Storybook");
+    expect(within(storybook).getByText("Contributor", { exact: false })).toBeInTheDocument();
+    expect(within(storybook).getByText(/#37842 adds a testTags annotation/)).toBeInTheDocument();
+    expect(
+      within(storybook).getByRole("link", {
+        name: "View pull request 37842 to Storybook on GitHub",
+      })
+    ).toHaveAttribute("href", "https://github.com/storybookjs/storybook/pull/37842");
+  });
+
   it("should list an external reference only on the project it belongs to", () => {
     renderPage();
 
@@ -192,6 +205,7 @@ describe("OpenSourcePageContent", () => {
     );
     expect(withReferences.map((project) => project.title)).toEqual([
       "career-ops",
+      "Storybook",
       "agent-readiness-action",
     ]);
 
