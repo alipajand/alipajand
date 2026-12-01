@@ -229,7 +229,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
         title: "Pull request #37842",
         body: "CSF: Let a project or addon set default tags for story.test() children. Relates to issue #37790; open and awaiting maintainer review.",
         href: "https://github.com/storybookjs/storybook/pull/37842",
-        linkLabel: "View the pull request",
+        linkLabel: "View pull request",
         linkAriaLabel: "View pull request 37842 to Storybook on GitHub",
       },
     ],
