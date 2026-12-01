@@ -36,25 +36,25 @@ export interface OpenSourcePrinciple {
 export const OPEN_SOURCE_META_TITLE =
   "Open Source & Developer Tooling — Ali Pajand · Senior Software Engineer";
 export const OPEN_SOURCE_META_DESCRIPTION =
-  "Open-source CLIs, a GitHub Action, MCP server, skill, and plugins for repository readiness and pull-request review, plus GitBot and career-ops contributions.";
+  "Open-source CLIs, a GitHub Action, MCP server, skill, and plugins for repository readiness and pull-request review, plus GitBot, career-ops, and Storybook contributions.";
 
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I build open-source tools for repository readiness and code review, contributed Agent Readiness Doctor to the GitBot Library, and contribute to career-ops as a member of the career-ops-hq organization.";
+  "I build open-source tools for repository readiness and code review, contributed Agent Readiness Doctor to the GitBot Library, contribute to career-ops as a member of the career-ops-hq organization, and contribute to Storybook.";
 export const OPEN_SOURCE_HEADER_INTRO =
-  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests.";
+  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests. On Storybook, I have a pull request to its CSF test API in review.";
 
 export const OPEN_SOURCE_PROJECTS_HEADING = "Projects";
 export const OPEN_SOURCE_PROJECTS_LEDE =
-  "Three CLIs, a GitHub Action, an MCP server, a portable skill and plugins, a contribution to the GitBot Library, and ongoing work on career-ops. The same readiness and context engines serve CI and editor workflows.";
+  "Three CLIs, a GitHub Action, an MCP server, a portable skill and plugins, a contribution to the GitBot Library, and ongoing work on career-ops and Storybook. The same readiness and context engines serve CI and editor workflows.";
 
 export const OPEN_SOURCE_RELEASE_LABEL = "Latest release";
 
 export const OPEN_SOURCE_INSTALL_LABEL = "Install";
 
 export const OPEN_SOURCE_INSTALL_NOTE =
-  "Install the three standalone CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record. career-ops installs with its maintainers' quick-start command; its pull-request status is as of November 29, 2026.";
+  "Install the three standalone CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record. career-ops and Storybook install with their maintainers' quick-start commands; their pull-request status is as of November 30, 2026.";
 export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
@@ -183,7 +183,9 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
       "Merged #7611: optional department and team fields on Job, read from the dedicated fields six job-board providers already return (Ashby, Lever, Greenhouse, Workable, SmartRecruiters, Recruitee). Nothing is inferred from titles or descriptions, and tests check every existing field is unchanged.",
       "Merged #7610: a browser regression suite for a reported reload when opening a running worker mid-evaluation. I could not reproduce the report on current main, so the PR pins the expected behavior, records what I checked, and changes no product code.",
       "Merged #7922: headless worker commands for Hermes Agent and Oh My Pi in the agent instructions, with each CLI's write restrictions next to the permission rule they depend on.",
-      "In review as of November 29: Kimi Code CLI support for the web app (#8041, replacing the approved #7959, which closed when my fork was recreated), and draft PRs #8037 and #8038 to add a job by pasting its description or reading it from a PDF, DOCX, Markdown, or text file.",
+      "Merged #8041: Kimi Code CLI support for the web app. It replaces the approved #7959, which closed when my fork was recreated, fixes a Windows-only test assertion, and keeps the original contributor's commits and authorship.",
+      "Merged #8037: add a job by pasting its description, archived locally and cited from the pipeline. It builds on an earlier community pull request, whose commit keeps its original author.",
+      "In review as of November 30: #8038, which reads a PDF, DOCX, Markdown, or text job description into the same Paste text box. The upload route only reads and answers, so nothing is archived or evaluated before you have seen the text. I am also working on other open issues in the project.",
     ],
     contribution:
       "I work inside a large codebase I don't own: narrow scope, credit kept for adopted work, tests that prove what stays unchanged, and pull-request descriptions that say what I could not verify.",
@@ -200,6 +202,35 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
         href: "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand",
         linkLabel: "View my pull requests",
         linkAriaLabel: "View my pull requests to career-ops on GitHub",
+      },
+    ],
+  },
+  {
+    title: "Storybook",
+    repositoryUrl: "https://github.com/storybookjs/storybook",
+    summary:
+      "The open-source workshop for building, documenting, and testing UI components in isolation. I contribute to its core, starting with how tags apply to tests written with story.test().",
+    releaseLabel: "Role",
+    indexLabel: "Contributor",
+    releasedOn: "Contributor · first pull request November 30, 2026",
+    format: "UI component workshop · TypeScript monorepo · MIT license",
+    install: "npm create storybook@latest",
+    testedCapabilitiesLabel: "What I contributed",
+    testedCapabilities: [
+      "In review as of November 30: #37842 adds a testTags annotation, set in definePreview or definePreviewAddon, that gives every story.test() child default tags. Today a child inherits all of its story's tags, so a project-wide !snapshot cannot remove an inherited snapshot without tagging every test.",
+      "testTags apply before the built-in test-fn and !autodocs tags, so they cannot change how Storybook tells a test from a story, and a test's own tags still win. Without testTags, every child's tags are unchanged.",
+      "The pull request documents that testTags change runtime tags but not index.json tags, and leaves static-index support as an open question for maintainers instead of changing the public indexer contract on its own.",
+      "I am also working on other open issues in the Storybook repository.",
+    ],
+    contribution:
+      "I propose changes to a widely used framework the way its maintainers can review them: a narrow API, tag precedence spelled out and tested, docs in the same pull request, and limits stated instead of worked around.",
+    externalReferences: [
+      {
+        title: "Pull request #37842",
+        body: "CSF: Let a project or addon set default tags for story.test() children. Relates to issue #37790; open and awaiting maintainer review.",
+        href: "https://github.com/storybookjs/storybook/pull/37842",
+        linkLabel: "View the pull request",
+        linkAriaLabel: "View pull request 37842 to Storybook on GitHub",
       },
     ],
   },
@@ -410,6 +441,7 @@ export const OPEN_SOURCE_TOOL_TICKER = [
   "Agent Readiness MCP",
   "Agent Readiness Doctor",
   "career-ops",
+  "Storybook",
 ] as const;
 
 export const openSourceProjectSlug = (title: string): string =>

@@ -1,6 +1,7 @@
 ---
 title: "career-ops: an AI job search agent that leaves Submit to you"
 date: "2026-11-29"
+updated: "2026-11-30"
 excerpt: "What career-ops is, why its human-in-the-loop design matters, how to use it in a real search, and the work I do on it as a member of the career-ops-hq organization."
 seoTitle: "career-ops: an open-source AI job search agent — Ali Pajand"
 seoDescription: "An introduction to career-ops, the open-source AI job search agent: what it does, what it refuses to do, how to use it day to day, and my contributions as an organization member."
@@ -138,18 +139,22 @@ Merged so far:
   I tested, and changes no product code.
 - [**#7922**](https://github.com/career-ops-hq/career-ops/pull/7922) documents headless worker commands for two more
   agent CLIs, with each one's write restrictions next to the permission rule they depend on.
-
-In review as of November 29, 2026:
-
 - [**#8041**](https://github.com/career-ops-hq/career-ops/pull/8041) adds Kimi Code CLI support to the web UI. It
   replaces an approved pull request that closed when my fork was recreated, fixes a Windows-only test assertion, and
   keeps the original contributor's commits and authorship.
-- [**#8037**](https://github.com/career-ops-hq/career-ops/pull/8037) and
-  [**#8038**](https://github.com/career-ops-hq/career-ops/pull/8038), both drafts, let you add a job by pasting its
-  description, or by reading a PDF, DOCX, Markdown, or text file into that same box. The upload route only reads and
-  answers: the text reaches the archive, tracker, or an evaluation only after you have seen it. The first builds on
-  [an earlier community pull request](https://github.com/career-ops-hq/career-ops/pull/3770), whose commit keeps its
-  original author.
+- [**#8037**](https://github.com/career-ops-hq/career-ops/pull/8037) lets you add a job by pasting its description.
+  The text is archived locally and cited from the pipeline, so an evaluation reads the saved copy and never fetches
+  it. It builds on [an earlier community pull request](https://github.com/career-ops-hq/career-ops/pull/3770), whose
+  commit keeps its original author.
+
+In review as of November 30, 2026:
+
+- [**#8038**](https://github.com/career-ops-hq/career-ops/pull/8038) reads a PDF, DOCX, Markdown, or text file into
+  that same Paste text box. The upload route only reads and answers: the text reaches the archive, tracker, or an
+  evaluation only after you have seen it. It treats every upload as hostile, and carries the same contributor's file
+  reader as its own commit.
+
+I am also working on other open issues in the project.
 
 ## What the work reinforces
 
@@ -167,4 +172,6 @@ rule depends on a model following instructions, it says so and asks you to revie
 is which is part of what makes the boundary trustworthy.
 
 If you are in a search, career-ops is worth an evening to set up. If you build AI products, its list of what it
-refuses to do is worth reading on its own. More of my open-source work is on the [open source page](/open-source).
+refuses to do is worth reading on its own. More of my open-source work, including a
+[Storybook pull request](https://github.com/storybookjs/storybook/pull/37842) in review, is on the
+[open source page](/open-source).
