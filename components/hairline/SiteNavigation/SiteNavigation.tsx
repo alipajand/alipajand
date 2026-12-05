@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { Chev } from "components/hairline/Icons/Icons";
 import { useSiteMenu } from "components/hairline/SiteNavigation/useSiteMenu";
 import styles from "components/hairline/SiteNavigation/SiteNavigation.module.css";
+import { ThemeSwitch } from "components/hairline/ThemeSwitch/ThemeSwitch";
 import { LINKS } from "data/links";
 import {
   NAV_ARIA_PRIMARY,
@@ -118,6 +119,10 @@ export const SiteNavigation = () => {
           </li>
         ))}
       </ul>
+
+      <div className={styles.theme}>
+        <ThemeSwitch />
+      </div>
 
       <ScrollProgress pathname={pathname} />
     </header>

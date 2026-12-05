@@ -9,6 +9,7 @@ const TABLET_LANDSCAPE = { width: 1024, height: 768 };
 const DESKTOP = { width: 1440, height: 900 };
 
 const touchContext = (viewport: { width: number; height: number }) => ({
+  colorScheme: "dark" as const,
   viewport,
   isMobile: viewport.width < 768,
   hasTouch: viewport.width < 1280,

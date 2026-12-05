@@ -222,6 +222,7 @@ test.describe("motion control", () => {
 
   test("defers to reduced motion and follows live changes to it", async ({ browser }) => {
     const context = await browser.newContext({
+      colorScheme: "dark",
       reducedMotion: "reduce",
       viewport: { width: 1440, height: 900 },
     });
@@ -295,6 +296,7 @@ test.describe("automatic motion loop", () => {
 
   test("reduced motion keeps every idle loop still, with no pause stored", async ({ browser }) => {
     const context = await browser.newContext({
+      colorScheme: "dark",
       reducedMotion: "reduce",
       viewport: { width: 1440, height: 900 },
     });

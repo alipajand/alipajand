@@ -10,7 +10,7 @@ for (const { timezoneId, at } of [
   { timezoneId: "Pacific/Auckland", at: "2026-12-31T11:30:00Z" },
 ]) {
   test(`keeps NOW_UPDATED's year after New Year in ${timezoneId}`, async ({ browser }) => {
-    const context = await browser.newContext({ timezoneId });
+    const context = await browser.newContext({ colorScheme: "dark", timezoneId });
     const page = await context.newPage();
     await page.clock.install({ time: new Date(at) });
     await page.goto("/now");
@@ -23,7 +23,7 @@ for (const { timezoneId, at } of [
 }
 
 test("shows the Updated line and the same dateModified without JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+  const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/now");
   const line = page.locator("[data-now-updated]");

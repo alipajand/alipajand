@@ -89,7 +89,7 @@ for (const { name, path } of PAGES) {
     });
 
     test("leaves scroll-driven motion at rest under reduced motion", async ({ browser }) => {
-      const context = await browser.newContext({ reducedMotion: "reduce" });
+      const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce" });
       const page = await context.newPage();
       await page.goto(path);
       await settle(page);
@@ -107,7 +107,7 @@ for (const { name, path } of PAGES) {
     test("keeps content, navigation and the contact route usable without JavaScript", async ({
       browser,
     }) => {
-      const context = await browser.newContext({ javaScriptEnabled: false });
+      const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
       const page = await context.newPage();
       await page.goto(path);
       await expect(page.locator("h1")).toBeVisible();
@@ -120,6 +120,7 @@ for (const { name, path } of PAGES) {
 
     test("shows the primary links on a phone without JavaScript", async ({ browser }) => {
       const context = await browser.newContext({
+        colorScheme: "dark",
         javaScriptEnabled: false,
         viewport: { width: 390, height: 844 },
       });
@@ -188,7 +189,11 @@ test.describe("site menu", () => {
         ["chromium", browser],
         ["webkit", webkit],
       ] as const) {
-        const context = await engine.newContext({ baseURL, viewport: { width: 390, height: 844 } });
+        const context = await engine.newContext({
+          colorScheme: "dark",
+          baseURL,
+          viewport: { width: 390, height: 844 },
+        });
         const page = await context.newPage();
         await page.goto("/portfolio");
         await settle(page);
@@ -362,7 +367,7 @@ test.describe("contact form", () => {
   });
 
   test("keeps the fields out of the URL when submitted without JavaScript", async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false });
+    const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
     const page = await context.newPage();
     const urls: string[] = [];
     const posts: Array<{ url: string; status: number }> = [];

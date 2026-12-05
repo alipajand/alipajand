@@ -122,7 +122,7 @@ for (const { name, path, status } of ROUTES) {
     });
 
     test("leaves scroll-driven motion at rest under reduced motion", async ({ browser }) => {
-      const context = await browser.newContext({ reducedMotion: "reduce" });
+      const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce" });
       const page = await context.newPage();
       await page.goto(path);
       await settle(page);
@@ -140,7 +140,7 @@ for (const { name, path, status } of ROUTES) {
     });
 
     test("keeps its content readable without JavaScript", async ({ browser }) => {
-      const context = await browser.newContext({ javaScriptEnabled: false });
+      const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
       const page = await context.newPage();
       await page.goto(path);
       await expect(page.locator("h1")).toBeVisible();

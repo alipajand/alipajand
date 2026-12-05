@@ -45,6 +45,7 @@ const test = base.extend<
     await provide(async (name, options) => {
       const target = name === "webkit" ? await webkit() : browser;
       const context = await target.newContext({
+        colorScheme: "dark",
         baseURL,
         locale: "en-US",
         timezoneId: "UTC",

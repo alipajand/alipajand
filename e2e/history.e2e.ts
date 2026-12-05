@@ -48,7 +48,7 @@ for (const viewport of [
         baseURL,
       }) => {
         const target = engine === "webkit" ? await playwright.webkit.launch() : browser;
-        const context = await target.newContext({ baseURL, viewport });
+        const context = await target.newContext({ colorScheme: "dark", baseURL, viewport });
         try {
           const page = await context.newPage();
           await page.goto(path);
@@ -113,6 +113,7 @@ const sceneTest = test.extend<{ openPage: OpenPage }, { webkit: () => Promise<Br
     await provide(async (name, options) => {
       const target = name === "webkit" ? await webkit() : browser;
       const context = await target.newContext({
+        colorScheme: "dark",
         baseURL,
         locale: "en-US",
         timezoneId: "UTC",

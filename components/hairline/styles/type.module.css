@@ -1,7 +1,7 @@
 .mono {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -21,8 +21,8 @@
   composes: display;
   min-width: 0;
   max-width: 100%;
-  font-size: clamp(34px, 5.4vw, 88px);
-  line-height: 0.9;
+  font-size: var(--text-page-head);
+  line-height: var(--leading-display);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -30,7 +30,7 @@
 .cardTitle {
   composes: display;
   font-stretch: 118%;
-  font-size: clamp(20px, 2vw, 30px);
+  font-size: var(--text-card);
   line-height: 1;
 }
 

@@ -61,15 +61,15 @@
 .segment pre {
   overflow-x: auto;
   padding: 16px 18px;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: var(--text-code);
+  line-height: var(--leading-code);
   background: var(--color-ink-2);
   border: var(--stroke-hairline) solid var(--tone-rule);
 }
 
 .segment pre code {
   font-family: var(--font-mono);
-  color: #cfcfc8;
+  color: var(--color-code);
 }
 
 .segment

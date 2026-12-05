@@ -4,16 +4,8 @@ import { useRef } from "react";
 
 import styles from "features/home/HomeHero.module.css";
 import { HOME_STRATA_LAYERS } from "data/homepage";
-import {
-  clamp,
-  fitCanvas,
-  INK,
-  LINE,
-  LINE_RGB,
-  MUTE_INK,
-  MUTE_RGB,
-  tokenFontFamily,
-} from "utils/motion/canvas";
+import { clamp, fitCanvas, tokenFontFamily } from "utils/motion/canvas";
+import { canvasPalette } from "utils/theme/palette";
 import { createEasedPointer } from "utils/motion/easedPointer";
 import { useMotion } from "utils/motion/useMotion";
 
@@ -23,7 +15,14 @@ const pad = (index: number) => String(index + 1).padStart(2, "0");
 export const StrataCanvas = () => {
   const ref = useRef<HTMLDivElement>(null);
 
-  useMotion(ref, ({ element, reducedMotion }) => {
+  useMotion(ref, ({ element, reducedMotion, theme }) => {
+    const {
+      ink: INK,
+      line: LINE,
+      lineRgb: LINE_RGB,
+      muteInk: MUTE_INK,
+      muteRgb: MUTE_RGB,
+    } = canvasPalette(theme);
     const canvasEl = element.querySelector("canvas");
     const readoutEl = element.querySelector<HTMLElement>("[data-readout]");
     const hero = element.parentElement;

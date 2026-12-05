@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/*
+ * Pajand Hairline tokens. Documented in docs/design/system/project/README.md and mirrored in
+ * docs/design/system/project/tokens.json, utils/theme/palette.ts and utils/motion/tokens.ts
+ * (Jest checks the mirrors against this file).
+ *
+ * Colour tokens are roles, not hues: ink is the ground, line is the text, bone is the one
+ * contrasting band. Each is light-dark(light, dark); `color-scheme` on the root picks the side.
+ * Dark is the reference look. The light theme inverts the roles, so a bone band stays the
+ * contrasting surface and the lit state stays an inversion in both themes.
+ */
+
 @font-face {
   font-family: "Archivo Fallback";
   src: local("Arial");
@@ -10,43 +21,161 @@
 }
 
 @theme static {
-  --color-ink: #0f0f0e;
-  --color-ink-2: #1b1b19;
-  --color-line: #ecece6;
-  --color-bone: #d8d8d3;
-  --color-bone-2: #c9c9c3;
-  --color-mute: #a3a39c;
-  --color-mute-ink: #4b4b46;
-  --color-rule: #5b5b56;
-  --color-placeholder: #6f6f69;
+  --color-ink: light-dark(#f3f3ee, #0f0f0e);
+  --color-ink-2: light-dark(#e6e6e0, #1b1b19);
+  --color-line: light-dark(#141413, #ecece6);
+  --color-bone: light-dark(#262624, #d8d8d3);
+  --color-bone-2: light-dark(#3b3b38, #c9c9c3);
+  --color-mute: light-dark(#4f4f4a, #a3a39c);
+  --color-mute-ink: light-dark(#a9a9a2, #4b4b46);
+  --color-rule: light-dark(#8e8e88, #5b5b56);
+  --color-placeholder: light-dark(#74746d, #6f6f69);
+  --color-code: light-dark(#2b2b28, #cfcfc8);
+  --color-band-dim: light-dark(#8f8f89, #5d5d58);
+  --color-media: light-dark(#dcdcd6, #151515);
+  --color-backdrop: light-dark(rgb(243 243 238 / 88%), rgb(15 15 14 / 86%));
 
   --font-display: var(--font-archivo), "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --breakpoint-narrow: 420px;
+  --breakpoint-menu: 520px;
   --breakpoint-stack: 760px;
   --breakpoint-split: 960px;
+  --breakpoint-nav: 1180px;
 }
 
 :root {
+  /* Spacing: a 6px base step, used for gaps and padding. */
   --space-1: 6px;
   --space-2: 12px;
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 34px;
+
+  /* Type scale. Fluid sizes clamp between the phone and the 1440px desktop size. */
+  --text-display: 11.6cqi;
+  --text-page-head: clamp(34px, 5.4vw, 88px);
+  --text-section: clamp(28px, 3vw, 50px);
+  --text-card: clamp(20px, 2vw, 30px);
+  --text-lead: clamp(19px, 1.6vw, 23px);
+  --text-article: 18px;
+  --text-body: 17px;
+  --text-caption: 15px;
+  --text-label: 12px;
+  --text-code: 14px;
+  --leading-display: 0.9;
+  --leading-body: 1.55;
+  --leading-code: 1.6;
+  --tracking-label: 0.08em;
+  --tracking-chip: 0.04em;
+
+  /* Shape, strokes and focus. The system is square; chips are the only radius. */
   --radius-pill: 99px;
   --stroke-hairline: 1px;
   --stroke-progress: 2px;
-  --ease-hairline: cubic-bezier(0.6, 0.05, 0.2, 1);
+  --focus-width: var(--stroke-progress);
+  --focus-offset: 3px;
+  --color-focus: var(--color-line);
+
+  /* Layout. */
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
   --page-max: 1440px;
+  --grid-columns: 12;
+
+  /* Elevation is a surface step and a hairline, never a shadow. */
+  --surface-0: var(--color-ink);
+  --surface-1: var(--color-ink-2);
+  --z-raised: 1;
+  --z-sticky: 5;
+  --z-skip: 20;
+  --z-overlay: 50;
+
+  /*
+   * Chart palette. Categorical greys each reach 3:1 against the ground in both themes and are
+   * always paired with a dash pattern and a marker (utils/theme/palette.ts), so colour never
+   * carries a series alone. The sequential ramp runs from the ground to the text colour.
+   */
+  --chart-cat-1: light-dark(#141413, #ecece6);
+  --chart-cat-2: light-dark(#3d3d39, #c4c4bd);
+  --chart-cat-3: light-dark(#5c5c57, #9e9e97);
+  --chart-cat-4: light-dark(#787872, #7d7d77);
+  --chart-seq-1: light-dark(#dadad3, #2b2b28);
+  --chart-seq-2: light-dark(#bdbdb6, #454541);
+  --chart-seq-3: light-dark(#9c9c96, #62625d);
+  --chart-seq-4: light-dark(#7c7c76, #81817b);
+  --chart-seq-5: light-dark(#5c5c57, #a3a39c);
+  --chart-seq-6: light-dark(#3a3a36, #c7c7c0);
+  --chart-seq-7: light-dark(#141413, #ecece6);
+  --chart-grid: var(--color-rule);
+  --chart-axis: var(--color-mute);
+
+  /* Motion. utils/motion/tokens.ts mirrors these for JavaScript. */
+  --duration-instant: 100ms;
+  --duration-micro: 150ms;
+  --duration-component: 250ms;
+  --duration-layout: 400ms;
+  --duration-editorial: 600ms;
+  --duration-viz: 900ms;
+  --ease-hairline: cubic-bezier(0.6, 0.05, 0.2, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --motion-shift: 12px;
+  --stagger-step: 60ms;
 
   --tone-fg: var(--color-line);
+  --tone-bg: var(--color-ink);
   --tone-mute: var(--color-mute);
   --tone-rule: var(--color-rule);
+  color-scheme: light dark;
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* Browsers without light-dark() keep the reference dark palette. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --color-ink: #0f0f0e;
+    --color-ink-2: #1b1b19;
+    --color-line: #ecece6;
+    --color-bone: #d8d8d3;
+    --color-bone-2: #c9c9c3;
+    --color-mute: #a3a39c;
+    --color-mute-ink: #4b4b46;
+    --color-rule: #5b5b56;
+    --color-placeholder: #6f6f69;
+    --color-code: #cfcfc8;
+    --color-band-dim: #5d5d58;
+    --color-media: #151515;
+    --color-backdrop: rgb(15 15 14 / 86%);
+    --chart-cat-1: #ecece6;
+    --chart-cat-2: #c4c4bd;
+    --chart-cat-3: #9e9e97;
+    --chart-cat-4: #7d7d77;
+    --chart-seq-1: #2b2b28;
+    --chart-seq-2: #454541;
+    --chart-seq-3: #62625d;
+    --chart-seq-4: #81817b;
+    --chart-seq-5: #a3a39c;
+    --chart-seq-6: #c7c7c0;
+    --chart-seq-7: #ecece6;
+    color-scheme: dark;
+  }
 }
 
 html {
@@ -69,8 +198,8 @@ a {
 }
 
 :focus-visible {
-  outline: var(--stroke-progress) solid var(--color-line);
-  outline-offset: 3px;
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
 }
 
 main[tabindex="-1"]:focus {

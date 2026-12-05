@@ -12,7 +12,8 @@ import {
   type WritingListPost,
 } from "features/writing/writingModel";
 import { formatShortDate } from "utils/date";
-import { clamp, fitCanvas, LINE, LINE_RGB, tokenFontFamily } from "utils/motion/canvas";
+import { clamp, fitCanvas, tokenFontFamily } from "utils/motion/canvas";
+import { canvasPalette } from "utils/theme/palette";
 import { useMotion } from "utils/motion/useMotion";
 
 type TimelinePost = Pick<WritingListPost, "slug" | "title" | "date" | "tags">;
@@ -22,8 +23,6 @@ interface WritingTimelineProps {
   lanes: readonly TopicLane[];
   range: TimelineRange;
 }
-
-const MUTE = "rgba(163,163,156,1)";
 
 const shortMonthDay = (date: string) => formatShortDate(date).replace(/,\s*\d{4}$/, "");
 
@@ -37,7 +36,9 @@ export const WritingTimeline = ({ posts, lanes, range }: WritingTimelineProps) =
   const ref = useRef<HTMLDivElement>(null);
   const last = posts.length - 1;
 
-  useMotion(ref, ({ element: box, reducedMotion, idleMotion }) => {
+  useMotion(ref, ({ element: box, reducedMotion, idleMotion, theme }) => {
+    const { line: LINE, lineRgb: LINE_RGB, muteRgb } = canvasPalette(theme);
+    const MUTE = `rgb(${muteRgb})`;
     const canvas = box.querySelector("canvas");
     const readDate = box.querySelector<HTMLElement>("[data-read-date]");
     const readTitle = box.querySelector<HTMLElement>("[data-read-title]");

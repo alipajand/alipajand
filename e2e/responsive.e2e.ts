@@ -15,6 +15,7 @@ const viewportName = (viewport: { width: number; height: number }) =>
   `${viewport.width}x${viewport.height}`;
 
 const contextFor = (viewport: AuditViewport) => ({
+  colorScheme: "dark" as const,
   viewport: { width: viewport.width, height: viewport.height },
   isMobile: viewport.kind === "mobile",
   hasTouch: viewport.kind !== "desktop",

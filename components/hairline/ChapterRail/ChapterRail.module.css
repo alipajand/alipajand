@@ -1,7 +1,7 @@
 .rail {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: var(--z-sticky);
   background: var(--color-ink);
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
 }

@@ -1,0 +1,32 @@
+.switch {
+  display: flex;
+  flex: 1 1 auto;
+  align-self: stretch;
+}
+
+.switch > div {
+  flex: 1;
+  border: 0;
+}
+
+.switch label[data-value] {
+  flex: 1;
+  min-height: 0;
+  padding-block: 0;
+  padding-inline: 12px;
+}
+
+/* Before hydration no radio is checked yet: the head script's attribute marks the choice. */
+:global(:root[data-theme-preference="light"]) .switch:not(:has(:checked)) [data-value="light"],
+:global(:root[data-theme-preference="dark"]) .switch:not(:has(:checked)) [data-value="dark"],
+:global(:root[data-theme-preference="system"]) .switch:not(:has(:checked)) [data-value="system"] {
+  background: var(--tone-fg);
+  color: var(--tone-bg);
+}
+
+/* The switch needs JavaScript to apply a choice; without it the system theme applies. */
+@media (scripting: none) {
+  .switch {
+    display: none;
+  }
+}

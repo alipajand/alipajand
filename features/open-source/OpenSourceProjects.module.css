@@ -206,7 +206,7 @@
 .summary {
   margin: 0;
   max-width: 46ch;
-  font-size: clamp(19px, 1.6vw, 23px);
+  font-size: var(--text-lead);
   font-weight: 500;
   line-height: 1.35;
   text-wrap: pretty;

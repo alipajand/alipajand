@@ -4,15 +4,8 @@ import { useRef } from "react";
 
 import styles from "features/portfolio/PortfolioHero.module.css";
 import { PORTFOLIO_HERO_LAYERS, type PortfolioHeroLayerKind } from "data/portfolioIndex";
-import {
-  clamp,
-  fitCanvas,
-  INK,
-  INK_2,
-  LINE_RGB,
-  MUTE_RGB,
-  tokenFontFamily,
-} from "utils/motion/canvas";
+import { clamp, fitCanvas, tokenFontFamily } from "utils/motion/canvas";
+import { canvasPalette } from "utils/theme/palette";
 import { createEasedPointer } from "utils/motion/easedPointer";
 import { useMotion } from "utils/motion/useMotion";
 
@@ -36,7 +29,8 @@ const CORNERS: readonly Point[] = [
 export const PlatesField = () => {
   const ref = useRef<HTMLCanvasElement>(null);
 
-  useMotion(ref, ({ element: canvas, reducedMotion }) => {
+  useMotion(ref, ({ element: canvas, reducedMotion, theme }) => {
+    const { ink: INK, ink2: INK_2, lineRgb: LINE_RGB, muteRgb: MUTE_RGB } = canvasPalette(theme);
     const hero = canvas.parentElement;
     const copy = hero?.querySelector<HTMLElement>("[data-hero-copy]");
     if (!hero || !copy) return;
