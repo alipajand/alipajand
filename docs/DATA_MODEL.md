@@ -5,30 +5,31 @@ data; there is no separate `types/` directory.
 
 ## Content files
 
-| File                                                         | Holds                                                                                  | Used by                                   |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `data/site.ts`                                               | Name, canonical URL, tagline, meta descriptions, keywords, schema ids                  | Layout, metadata, JSON-LD, footer, llms   |
-| `data/homepage.ts`                                           | Hero copy, selected-work cards, strata layers                                          | `features/home`                           |
-| `data/about.ts`, `data/hiringFit.ts`, `data/selectedWork.ts` | Homepage sections                                                                      | `features/home`                           |
-| `data/projects.ts`                                           | `Project` records: case-study sections, figures, decisions, links; portfolio page copy | Portfolio routes, llms, JSON-LD           |
-| `data/projectsPublication.ts`                                | Claims withheld from public surfaces, and per-project public overrides                 | `utils/projects.ts` (`toPublicProject`)   |
-| `data/projectsDisplay.ts`, `data/projectsUi.ts`              | Case-study display names and UI labels                                                 | `features/portfolio`                      |
-| `data/portfolioIndex.ts`, `data/portfolioFit.ts`             | Portfolio index copy                                                                   | `features/portfolio`                      |
-| `data/openSourcePage.ts`, `data/openSourceTools.ts`          | Open-source page copy and tool list                                                    | `features/open-source`, `features/home`   |
-| `data/contributionSources.ts`                                | Allowlisted public repositories: upstream ones I contribute to, and ones I maintain    | Snapshot validator, refresh script        |
-| `data/contributionsSnapshot.json`                            | GitHub facts (status, dates, latest releases), written by `pnpm data:open-source`      | `utils/contributions.ts`                  |
-| `data/contributions.ts`                                      | Hand-written problem, summary and verification per contribution; never status          | `features/open-source`, llms              |
-| `data/writing.ts`                                            | Writing labels and index copy                                                          | Writing routes, home writing section      |
-| `data/diagrams.ts`                                           | Labels for the MCP workflow diagram and the architecture diagrams                      | `features/writing`, `components/hairline` |
-| `data/projectArchitecture.ts`                                | Architecture diagram specs (components, connections, boundaries, steps) per case study | `data/projects.ts`                        |
-| `data/now.ts`                                                | `/now` sections and the hand-set `NOW_UPDATED` date                                    | `/now`, sitemap                           |
-| `data/engineeringPrinciples.ts`                              | Principles and their evidence links                                                    | `/engineering-principles`                 |
-| `data/contact.ts`, `data/contactForm.ts`                     | Contact section copy, form labels and error messages                                   | `components/Contact`                      |
-| `data/links.ts`                                              | Public profile links (GitHub, LinkedIn, email, booking)                                | Navigation, footer, contact, JSON-LD      |
-| `data/nav.ts`, `data/footer.ts`, `data/pageChrome.ts`        | Site shell labels                                                                      | `components/hairline`                     |
-| `data/breadcrumbs.ts`                                        | Breadcrumb trails per route                                                            | Breadcrumb components and BreadcrumbList  |
-| `data/notFound.ts`                                           | 404 copy                                                                               | `app/not-found.tsx`, `features/not-found` |
-| `data/profileImage.ts`                                       | Profile image variants                                                                 | `/images/profile-*.png`, Person JSON-LD   |
+| File                                                  | Holds                                                                                  | Used by                                   |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `data/site.ts`                                        | Name, canonical URL, tagline, meta descriptions, keywords, schema ids                  | Layout, metadata, JSON-LD, footer, llms   |
+| `data/homepage.ts`                                    | Hero copy, section order, selected-work entries, strata layers, open-source lines      | `features/home`, `utils/homepage.ts`      |
+| `data/about.ts`, `data/hiringFit.ts`                  | "How I work" and capability areas                                                      | `/resume`, llms                           |
+| `data/selectedWork.ts`                                | Link from the homepage's selected work to the portfolio                                | `features/home`                           |
+| `data/projects.ts`                                    | `Project` records: case-study sections, figures, decisions, links; portfolio page copy | Portfolio routes, llms, JSON-LD           |
+| `data/projectsPublication.ts`                         | Claims withheld from public surfaces, and per-project public overrides                 | `utils/projects.ts` (`toPublicProject`)   |
+| `data/projectsDisplay.ts`, `data/projectsUi.ts`       | Case-study display names and UI labels                                                 | `features/portfolio`                      |
+| `data/portfolioIndex.ts`, `data/portfolioFit.ts`      | Portfolio index copy                                                                   | `features/portfolio`                      |
+| `data/openSourcePage.ts`                              | Open-source page copy, maintained and upstream projects                                | `features/open-source`, `features/home`   |
+| `data/contributionSources.ts`                         | Allowlisted public repositories: upstream ones I contribute to, and ones I maintain    | Snapshot validator, refresh script        |
+| `data/contributionsSnapshot.json`                     | GitHub facts (status, dates, latest releases), written by `pnpm data:open-source`      | `utils/contributions.ts`                  |
+| `data/contributions.ts`                               | Hand-written problem, summary and verification per contribution; never status          | `features/open-source`, llms              |
+| `data/writing.ts`                                     | Writing labels and index copy                                                          | Writing routes, home writing section      |
+| `data/diagrams.ts`                                    | Labels for the MCP workflow diagram and the architecture diagrams                      | `features/writing`, `components/hairline` |
+| `data/projectArchitecture.ts`                         | Architecture diagram specs (components, connections, boundaries, steps) per case study | `data/projects.ts`                        |
+| `data/now.ts`                                         | `/now` sections and the hand-set `NOW_UPDATED` date                                    | `/now`, sitemap                           |
+| `data/engineeringPrinciples.ts`                       | Principles and their evidence links                                                    | `/engineering-principles`                 |
+| `data/contact.ts`, `data/contactForm.ts`              | Contact section copy, form labels and error messages                                   | `components/Contact`                      |
+| `data/links.ts`                                       | Public profile links (GitHub, LinkedIn, email, booking)                                | Navigation, footer, contact, JSON-LD      |
+| `data/nav.ts`, `data/footer.ts`, `data/pageChrome.ts` | Site shell labels                                                                      | `components/hairline`                     |
+| `data/breadcrumbs.ts`                                 | Breadcrumb trails per route                                                            | Breadcrumb components and BreadcrumbList  |
+| `data/notFound.ts`                                    | 404 copy                                                                               | `app/not-found.tsx`, `features/not-found` |
+| `data/profileImage.ts`                                | Profile image variants                                                                 | `/images/profile-*.png`, Person JSON-LD   |
 
 ## Writing posts
 

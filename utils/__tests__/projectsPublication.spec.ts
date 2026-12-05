@@ -6,7 +6,6 @@ import { GET as getLlmsTxt } from "../../app/llms.txt/route";
 import { generateMetadata, generateStaticParams } from "../../app/portfolio/[slug]/page";
 import { PROJECTS, type Project } from "data/projects";
 import { SUPPRESSED_CLAIMS } from "data/projectsPublication";
-import { HERO_PROOF_ROW } from "data/site";
 import {
   getDedicatedCaseStudyProjects,
   getOrderedProjects,
@@ -38,14 +37,13 @@ describe("published project data", () => {
       else if (value && typeof value === "object") Object.values(value).forEach(collect);
     };
     collect(raw("emplifi"));
-    collect(HERO_PROOF_ROW);
     const withFigure = lines.filter((line) => /80%/.test(line));
     expect(withFigure.length).toBeGreaterThan(0);
-    for (const line of withFigure.filter((line) => line !== "Approximately 80%")) {
+    for (const line of withFigure) {
       expect(line).toMatch(/re-render/);
       expect(line).toMatch(/chart-update paint/);
       expect(line).toMatch(/lower-powered/);
-      expect(line).toMatch(/about 80%|Approximately 80%|measured/);
+      expect(line).toMatch(/about 80%|measured/);
     }
     for (const project of PROJECTS.filter((project) => project.id !== "emplifi")) {
       expect(JSON.stringify(project)).not.toMatch(/(^|[^\d.])80%/);

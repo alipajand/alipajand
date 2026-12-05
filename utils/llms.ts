@@ -5,7 +5,7 @@ import {
   ENGINEERING_PRINCIPLES_META_DESCRIPTION,
   ENGINEERING_PRINCIPLES_SECTIONS,
 } from "data/engineeringPrinciples";
-import { HOMEPAGE_HERO_BODY, HOMEPAGE_HERO_TITLE } from "data/homepage";
+import { HOMEPAGE_HERO_FOCUS, HOMEPAGE_HERO_INTRO } from "data/homepage";
 import { LINKS } from "data/links";
 import { NOW_META_DESCRIPTION, NOW_SECTIONS, NOW_UPDATED } from "data/now";
 import {
@@ -93,7 +93,7 @@ export const buildLlmsTxt = ({
     "",
     "## Pages",
     "",
-    `- [Home](${CANONICAL_URL}/): ${HOMEPAGE_HERO_TITLE}`,
+    `- [Home](${CANONICAL_URL}/): ${HOMEPAGE_HERO_FOCUS.join(", ")}.`,
     `- [Portfolio](${CANONICAL_URL}/portfolio): ${PORTFOLIO_META_DESCRIPTION}`,
     `- [Résumé](${CANONICAL_URL}${RESUME_PATH}): ${RESUME_META_DESCRIPTION} PDF: ${CANONICAL_URL}${RESUME_PDF_PATH}`,
     `- [Open source](${CANONICAL_URL}/open-source): ${OPEN_SOURCE_META_DESCRIPTION}`,
@@ -283,9 +283,9 @@ export const buildLlmsFullTxt = ({
     "",
     "## Summary",
     "",
-    HOMEPAGE_HERO_TITLE,
+    `${HOMEPAGE_HERO_FOCUS.join(". ")}.`,
     "",
-    HOMEPAGE_HERO_BODY,
+    HOMEPAGE_HERO_INTRO,
     "",
     "## How I work",
     "",
