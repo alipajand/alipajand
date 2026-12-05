@@ -172,6 +172,7 @@ const finishTransitions = (page: Page) =>
         .filter(
           (animation) =>
             animation.playState === "running" &&
+            animation.timeline instanceof DocumentTimeline &&
             animation.effect?.getTiming().iterations !== Infinity
         )
         .map((animation) => animation.finished.catch(() => undefined))

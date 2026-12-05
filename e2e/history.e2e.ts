@@ -64,9 +64,9 @@ for (const viewport of [
           await page.waitForURL((url) => url.pathname === "/writing");
           await page.goBack();
           await page.waitForURL(`**${path}`);
+          await expect(page.locator("#main-content")).toBeFocused();
           await settle(page);
           expect(Math.abs((await scrollY(page)) - before)).toBeLessThan(40);
-          await expect(page.locator("#main-content")).toBeFocused();
         } finally {
           await context.close();
           if (target !== browser) await target.close();

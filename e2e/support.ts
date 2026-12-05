@@ -89,6 +89,7 @@ export interface AuditRoute {
     | "home"
     | "portfolio"
     | "case-study"
+    | "presentation"
     | "writing"
     | "article"
     | "open-source"
@@ -121,6 +122,11 @@ export const AUDIT_ROUTES: readonly AuditRoute[] = [
     name: `case-${slug}`,
     path: `/portfolio/${slug}`,
     family: "case-study" as const,
+  })),
+  ...CASE_STUDY_SLUGS.map((slug) => ({
+    name: `presentation-${slug}`,
+    path: `/portfolio/${slug}/presentation`,
+    family: "presentation" as const,
   })),
   { name: "writing", path: "/writing", family: "writing" },
   ...AUDIT_ARTICLE_SLUGS.map((slug) => ({
