@@ -327,6 +327,12 @@
 }
 
 @media (max-width: 520px) and (scripting: none) {
+  .nav {
+    grid-template-areas:
+      "name cta"
+      "links links";
+  }
+
   .links {
     display: flex;
     padding-block: 2px;
