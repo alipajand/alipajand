@@ -34,7 +34,21 @@ export interface PlaygroundLab {
 }
 
 /** Only labs that exist. A new lab adds its entry here when its route ships. */
-export const PLAYGROUND_LABS: readonly PlaygroundLab[] = [];
+export const PLAYGROUND_LABS: readonly PlaygroundLab[] = [
+  {
+    slug: "design-system",
+    href: "/playground/design-system",
+    title: "Design system",
+    summary:
+      "The site's components and tokens, documented from typed metadata, with live controls and usage code that is type-checked against the real components.",
+    covers: [
+      "Workbench: props, theme, direction, width and motion",
+      "Foundations: colour contrast in both themes, type, spacing, motion",
+      "Accessibility lab: focus, names, errors, live regions, RTL",
+      "Compositions: settings form, filtering, table, dialog, toasts, dashboard",
+    ],
+  },
+];
 
 export const LAB_CONTROLS_LABEL = "Controls";
 export const LAB_OUTPUT_LABEL = "Output";
