@@ -27,10 +27,3 @@ export const tokenFontFamily = (token: "--font-sans" | "--font-mono", fallback: 
   const value = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
   return value || fallback;
 };
-
-export const LINE_RGB = "236,236,230";
-export const INK = "#0f0f0e";
-export const INK_2 = "#1b1b19";
-export const LINE = "#ecece6";
-export const MUTE_RGB = "163,163,156";
-export const MUTE_INK = "#4b4b46";

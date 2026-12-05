@@ -1,17 +1,15 @@
 import { render, screen, within } from "@testing-library/react";
 
-import { HomeCapabilities } from "features/home/HomeCapabilities";
 import { HomeHero } from "features/home/HomeHero";
-import { HomeSelectedWork } from "features/home/HomeSelectedWork";
-import { HIRING_FIT_CARDS } from "data/hiringFit";
 import {
-  HOMEPAGE_CASE_STUDIES_HEADING,
-  HOMEPAGE_HERO_BODY,
-  HOMEPAGE_HERO_EYEBROW,
-  HOMEPAGE_HERO_TITLE,
+  HOME_STRATA_CAPTION,
+  HOME_STRATA_LAYERS,
+  HOMEPAGE_HERO_FOCUS,
+  HOMEPAGE_HERO_INTRO,
   HOMEPAGE_PROOF_ARIA_LABEL,
 } from "data/homepage";
 import { HERO_PROFILE_LINKS_ARIA_LABEL } from "data/links";
+import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
 
 jest.mock("next/link", () => {
   return function MockLink({
@@ -27,24 +25,42 @@ jest.mock("next/link", () => {
   };
 });
 
-jest.mock("features/home/StrataCanvas", () => ({ StrataCanvas: () => null }));
+beforeEach(() => {
+  installMatchMedia(false);
+  installObservers();
+  jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
+});
 
 describe("HomeHero", () => {
-  it("states the role, the heading, and the description", () => {
+  it("leads with the role as the only h1, read as one phrase despite the word masks", () => {
     render(<HomeHero />);
 
-    expect(screen.getByText(HOMEPAGE_HERO_EYEBROW)).toHaveTextContent("Senior Software Engineer");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HOMEPAGE_HERO_TITLE);
-    expect(screen.getByText(HOMEPAGE_HERO_BODY)).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveAccessibleName("Senior Software Engineer");
+    expect(heading).not.toHaveTextContent(/Senior Product Engineer/);
+    expect(screen.getByText(HOMEPAGE_HERO_FOCUS.join(", "))).toBeInTheDocument();
+    expect(screen.getByText(HOMEPAGE_HERO_INTRO)).toBeInTheDocument();
   });
 
-  it("points the calls to action at the portfolio and the contact section", () => {
+  it("keeps the full-stack and AI work in the introduction", () => {
+    expect(HOMEPAGE_HERO_INTRO).toMatch(/Node\.js\/Fastify/);
+    expect(HOMEPAGE_HERO_INTRO).toMatch(/PostgreSQL/);
+    expect(HOMEPAGE_HERO_INTRO).toMatch(/background jobs/);
+    expect(HOMEPAGE_HERO_INTRO).toMatch(/AI workflows/);
+  });
+
+  it("points the calls to action at the portfolio, the résumé and the contact section", () => {
     render(<HomeHero />);
 
     expect(screen.getByRole("link", { name: "View engineering work" })).toHaveAttribute(
       "href",
       "/portfolio"
     );
+    expect(screen.getByRole("link", { name: "Résumé and PDF" })).toHaveAttribute("href", "/resume");
     expect(screen.getByRole("link", { name: "Contact me" })).toHaveAttribute("href", "/#contact");
   });
 
@@ -52,71 +68,42 @@ describe("HomeHero", () => {
     render(<HomeHero />);
 
     const profileLinks = screen.getByRole("list", { name: HERO_PROFILE_LINKS_ARIA_LABEL });
-    const links = within(profileLinks).getAllByRole("link");
-    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+    expect(
+      within(profileLinks)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+    ).toEqual([
       "https://github.com/alipajand",
       "https://linkedin.com/in/alipajand",
       "mailto:alipajand@gmail.com",
     ]);
-    expect(links[0]).toHaveAttribute("target", "_blank");
-    expect(links[0]).toHaveAttribute("rel", "noopener noreferrer");
-    expect(links[2]).not.toHaveAttribute("target");
   });
 
-  it("shows the four proof points, with the 80% figure scoped to Emplifi rendering", () => {
+  it("shows four proof points without a percentage", () => {
     render(<HomeHero />);
 
     const proof = screen.getByLabelText(HOMEPAGE_PROOF_ARIA_LABEL);
-    const terms = within(proof)
-      .getAllByRole("term")
-      .map((term) => term.textContent);
-    expect(terms).toEqual([
+    expect(
+      within(proof)
+        .getAllByRole("term")
+        .map((term) => term.textContent)
+    ).toEqual([
       "9+ years",
       "Four product surfaces",
-      "Approximately 80%",
+      "Open-source maintainer",
       "End-to-end ownership",
     ]);
-    expect(within(proof).getByText(/Emplifi rendering/)).toHaveTextContent(
-      /re-renders.*chart-update paint.*lower-powered/
-    );
+    expect(proof).not.toHaveTextContent(/%/);
   });
-});
 
-describe("HomeSelectedWork", () => {
-  it("shows LedgerGuard, AlwaysGeeky Games, and Emplifi in order", () => {
-    render(<HomeSelectedWork />);
+  it("renders every strata layer and the case studies behind it as HTML", () => {
+    render(<HomeHero />);
 
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      HOMEPAGE_CASE_STUDIES_HEADING
-    );
-    expect(
-      screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
-    ).toEqual([
-      "LedgerGuardIndependent Full-Stack Product",
-      "AlwaysGeeky GamesShared Frontend Architecture",
-      "EmplifiEnterprise Analytics & Performance",
-    ]);
-    expect(screen.getByRole("link", { name: /^LedgerGuard/ })).toHaveAttribute(
-      "href",
-      "/portfolio/ledgerguard"
-    );
-  });
-});
-
-describe("HomeCapabilities", () => {
-  it("shows four capability areas, each with its depth", () => {
-    render(<HomeCapabilities />);
-
-    expect(
-      screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
-    ).toEqual([
-      "Frontend Engineering",
-      "Full-Stack Product Development",
-      "Engineering Quality",
-      "Technical Leadership",
-    ]);
-    for (const card of HIRING_FIT_CARDS) {
-      expect(screen.getByText(card.depth)).toBeInTheDocument();
-    }
+    const figure = screen.getByRole("figure", { name: HOME_STRATA_CAPTION });
+    const layers = within(figure).getAllByRole("listitem");
+    expect(layers).toHaveLength(HOME_STRATA_LAYERS.length);
+    expect(layers[0]).toHaveAttribute("data-active");
+    expect(layers[0]).toHaveTextContent(/Interface.*React · Next\.js · TypeScript.*LedgerGuard/);
+    expect(layers[5]).toHaveTextContent(/Tooling.*ci-kit/);
   });
 });

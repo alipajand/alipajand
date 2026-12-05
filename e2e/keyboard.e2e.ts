@@ -9,7 +9,7 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { settle } from "./support";
+import { loadIslands, settle } from "./support";
 
 type BrowserName = "chromium" | "webkit";
 const BROWSERS: readonly BrowserName[] = ["chromium", "webkit"];
@@ -31,6 +31,7 @@ const test = base.extend<
     await provide(async (name, options) => {
       const target = name === "webkit" ? await webkit() : browser;
       const context = await target.newContext({
+        colorScheme: "dark",
         baseURL,
         locale: "en-US",
         timezoneId: "UTC",
@@ -55,6 +56,7 @@ const ROUTES = [
   "/portfolio/alwaysgeeky",
   "/portfolio/emplifi",
   "/portfolio/controltech",
+  "/portfolio/ci-kit",
   "/portfolio/agent-tooling",
   "/portfolio/mapbylaw",
   "/writing",
@@ -62,6 +64,7 @@ const ROUTES = [
   "/open-source",
   "/engineering-principles",
   "/now",
+  "/resume",
   "/this-page-does-not-exist",
 ];
 
@@ -85,6 +88,24 @@ const markTabbables = (page: Page) =>
         element.checkVisibility({ visibilityProperty: true }) &&
         (element.tagName !== "SUMMARY" || element.parentElement?.tagName === "DETAILS")
     );
+    // A radio group is one tab stop: Tab lands on the checked radio (or the first one when none
+    // is checked) and the arrow keys move within the group.
+    const radioStop = (radio: HTMLInputElement) => {
+      const group = elements.filter(
+        (element): element is HTMLInputElement =>
+          element instanceof HTMLInputElement &&
+          element.type === "radio" &&
+          element.name === radio.name &&
+          element.form === radio.form
+      );
+      return group.find((element) => element.checked) ?? group[0];
+    };
+    const stops = elements.filter(
+      (element) =>
+        !(element instanceof HTMLInputElement && element.type === "radio" && element.name) ||
+        radioStop(element) === element
+    );
+    elements.splice(0, elements.length, ...stops);
     elements.forEach((element, index) => element.setAttribute("data-kb", String(index)));
     return {
       count: elements.length,
@@ -153,6 +174,7 @@ const finishTransitions = (page: Page) =>
         .filter(
           (animation) =>
             animation.playState === "running" &&
+            animation.timeline instanceof DocumentTimeline &&
             animation.effect?.getTiming().iterations !== Infinity
         )
         .map((animation) => animation.finished.catch(() => undefined))
@@ -220,6 +242,7 @@ const walk = async (
 ): Promise<WalkResult> => {
   await page.goto(path);
   await settle(page);
+  await loadIslands(page);
   const { count, positive } = await markTabbables(page);
   await page.evaluate(() => {
     (document.activeElement as HTMLElement | null)?.blur();
@@ -266,7 +289,9 @@ for (const browserName of BROWSERS) {
     for (const width of [320, 768, 1024]) {
       for (const path of ROUTES) {
         test(`Tab reaches every control on ${path} at ${width}px`, async ({ openPage }) => {
-          test.setTimeout(120_000);
+          // /open-source has a link and a summary for every pull request and issue, so a full walk
+          // takes about a minute alone and can pass two under a parallel run.
+          test.setTimeout(path === "/open-source" ? 240_000 : 120_000);
           const page = await openPage(browserName, { viewport: viewportFor(width) });
           expect(await walk(page, browserName, path, width)).toEqual(CLEAN_WALK);
         });

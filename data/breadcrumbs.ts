@@ -2,6 +2,8 @@ export const BREADCRUMB_HOME_LABEL = "Home";
 
 export const BREADCRUMB_PORTFOLIO_LABEL = "Portfolio";
 
+export const BREADCRUMB_PRESENTATION_LABEL = "Presentation";
+
 export const BREADCRUMB_WRITING_LABEL = "Writing";
 
 export const BREADCRUMB_ENGINEERING_PRINCIPLES_LABEL = "Engineering Principles";
@@ -9,6 +11,8 @@ export const BREADCRUMB_ENGINEERING_PRINCIPLES_LABEL = "Engineering Principles";
 export const BREADCRUMB_NOW_LABEL = "Now";
 
 export const BREADCRUMB_OPEN_SOURCE_LABEL = "Open source";
+
+export const BREADCRUMB_RESUME_LABEL = "Résumé";
 
 export type BreadcrumbNavItem = {
   label: string;
@@ -24,6 +28,16 @@ export const portfolioCaseStudyBreadcrumbs = (projectName: string): BreadcrumbNa
   { label: BREADCRUMB_HOME_LABEL, href: "/" },
   { label: BREADCRUMB_PORTFOLIO_LABEL, href: "/portfolio" },
   { label: projectName },
+];
+
+export const portfolioPresentationBreadcrumbs = (
+  projectName: string,
+  slug: string
+): BreadcrumbNavItem[] => [
+  { label: BREADCRUMB_HOME_LABEL, href: "/" },
+  { label: BREADCRUMB_PORTFOLIO_LABEL, href: "/portfolio" },
+  { label: projectName, href: `/portfolio/${slug}` },
+  { label: BREADCRUMB_PRESENTATION_LABEL },
 ];
 
 export const writingIndexBreadcrumbs = (): BreadcrumbNavItem[] => [
@@ -50,4 +64,9 @@ export const nowBreadcrumbs = (): BreadcrumbNavItem[] => [
 export const openSourceBreadcrumbs = (): BreadcrumbNavItem[] => [
   { label: BREADCRUMB_HOME_LABEL, href: "/" },
   { label: BREADCRUMB_OPEN_SOURCE_LABEL },
+];
+
+export const resumeBreadcrumbs = (): BreadcrumbNavItem[] => [
+  { label: BREADCRUMB_HOME_LABEL, href: "/" },
+  { label: BREADCRUMB_RESUME_LABEL },
 ];

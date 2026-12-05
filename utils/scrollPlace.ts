@@ -2,6 +2,14 @@ export const SCROLL_PLACE_STORAGE_KEY = "scroll-place";
 
 export const SCROLL_PLACE_LIMIT = 50;
 
+/**
+ * Dispatched on window once a Back or Forward to another page has rendered (RouteChangeFocus).
+ * Route view transitions commit the new page a frame or two after the history entry changes, so
+ * the browser's own restoration runs against the old, shorter page and clamps. The script holds
+ * the stored offset and applies it on this event instead.
+ */
+export const SCROLL_PLACE_RESTORE_EVENT = "scroll-place:restore";
+
 export const SCROLL_PLACE_SCRIPT = `(function () {
   var nav = window.navigation;
   if (!nav || !nav.currentEntry) return;
@@ -39,7 +47,20 @@ export const SCROLL_PLACE_SCRIPT = `(function () {
   );
   nav.addEventListener("navigate", function (event) {
     record();
-    if (event.destination && !event.destination.sameDocument) leaving = true;
+    var destination = event.destination;
+    if (destination && !destination.sameDocument) leaving = true;
+    else if (destination && event.navigationType === "traverse") {
+      var to = new URL(destination.url, location.href);
+      var place = read()[destination.key];
+      if (to.pathname !== location.pathname && typeof place === "number") owed = place;
+    }
+  });
+  window.addEventListener(${JSON.stringify(SCROLL_PLACE_RESTORE_EVENT)}, function () {
+    if (owed !== undefined && Math.abs(window.scrollY - owed) >= 1) {
+      window.scrollTo({ top: owed, left: 0, behavior: "instant" });
+    }
+    release();
+    record();
   });
   window.addEventListener("pageswap", function () {
     leaving = true;

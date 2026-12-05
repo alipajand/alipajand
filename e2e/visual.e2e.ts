@@ -23,6 +23,7 @@ for (const { name, path } of PAGES) {
     visualBaseline(`${name}-nojs-1440x900`),
     async ({ browser }) => {
       const context = await browser.newContext({
+        colorScheme: "dark",
         javaScriptEnabled: false,
         viewport: { width: 1440, height: 900 },
         reducedMotion: "reduce",

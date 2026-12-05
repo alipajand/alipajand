@@ -17,8 +17,8 @@
   border: var(--stroke-hairline) solid var(--tone-rule);
   text-decoration: none;
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .links a:hover,

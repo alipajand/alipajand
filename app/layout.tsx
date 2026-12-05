@@ -18,6 +18,7 @@ import { RouteChangeFocus } from "components/RouteChangeFocus/RouteChangeFocus";
 import { FEED_PATH } from "utils/feed";
 import { LLMS_TXT_PATH } from "utils/llms";
 import { SCROLL_PLACE_SCRIPT } from "utils/scrollPlace";
+import { THEME_COLOR, THEME_SCRIPT } from "utils/theme/themeConfig";
 
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_URL),
@@ -81,8 +82,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f0f0e",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
+  ],
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -91,8 +95,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
-    <html lang="en" className={`${archivo.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${archivo.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: SCROLL_PLACE_SCRIPT }} />
         <link
           rel="alternate"

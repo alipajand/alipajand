@@ -51,6 +51,19 @@ export const settle = async (page: Page): Promise<void> => {
   );
 };
 
+/**
+ * Brings each lazily loaded island into view and waits for its interactive version, then
+ * returns to the top, so a walk over the page sees the controls a visitor would.
+ */
+export const loadIslands = async (page: Page): Promise<void> => {
+  for (const island of await page.locator("[data-simulator]").all()) {
+    await island.scrollIntoViewIfNeeded();
+    await expect(island).toHaveAttribute("data-simulator", /^(interactive|failed)$/);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await settle(page);
+};
+
 export const scrollThrough = async (page: Page): Promise<void> => {
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const step = await page.evaluate(() => window.innerHeight * 0.8);
@@ -89,11 +102,13 @@ export interface AuditRoute {
     | "home"
     | "portfolio"
     | "case-study"
+    | "presentation"
     | "writing"
     | "article"
     | "open-source"
     | "engineering-principles"
     | "now"
+    | "resume"
     | "not-found";
 }
 
@@ -103,6 +118,7 @@ export const CASE_STUDY_SLUGS = [
   "alwaysgeeky",
   "emplifi",
   "controltech",
+  "ci-kit",
   "agent-tooling",
   "mapbylaw",
 ] as const;
@@ -122,6 +138,11 @@ export const AUDIT_ROUTES: readonly AuditRoute[] = [
     path: `/portfolio/${slug}`,
     family: "case-study" as const,
   })),
+  ...CASE_STUDY_SLUGS.map((slug) => ({
+    name: `presentation-${slug}`,
+    path: `/portfolio/${slug}/presentation`,
+    family: "presentation" as const,
+  })),
   { name: "writing", path: "/writing", family: "writing" },
   ...AUDIT_ARTICLE_SLUGS.map((slug) => ({
     name: `post-${slug}`,
@@ -135,6 +156,7 @@ export const AUDIT_ROUTES: readonly AuditRoute[] = [
     family: "engineering-principles",
   },
   { name: "now", path: "/now", family: "now" },
+  { name: "resume", path: "/resume", family: "resume" },
   { name: "not-found", path: "/this-page-does-not-exist", status: 404, family: "not-found" },
 ];
 

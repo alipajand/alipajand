@@ -105,7 +105,11 @@ for (const route of FAMILY_ROUTES) {
     }
 
     test("stays at rest and says motion is off under reduced motion", async ({ browser }) => {
-      const context = await browser.newContext({ reducedMotion: "reduce", viewport: PHONE });
+      const context = await browser.newContext({
+        colorScheme: "dark",
+        reducedMotion: "reduce",
+        viewport: PHONE,
+      });
       const page = await context.newPage();
       await countFrames(page);
       await page.goto(route.path);
@@ -136,6 +140,7 @@ for (const route of FAMILY_ROUTES) {
       browser,
     }) => {
       const context = await browser.newContext({
+        colorScheme: "dark",
         viewport: size,
         isMobile: size === PHONE,
         hasTouch: size === PHONE,
@@ -231,6 +236,7 @@ test.describe("scroll recordings", () => {
             ? { width: 960, height: 600 }
             : { width: size.width, height: size.height };
         const context = await browser.newContext({
+          colorScheme: "dark",
           viewport: size,
           isMobile: size === PHONE,
           hasTouch: size === PHONE,

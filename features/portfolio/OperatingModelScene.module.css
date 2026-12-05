@@ -95,9 +95,9 @@
   padding: 14px 16px;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
   transition:
-    background-color 0.35s,
-    box-shadow 0.35s,
-    color 0.35s;
+    background-color var(--duration-layout),
+    box-shadow var(--duration-layout),
+    color var(--duration-layout);
 }
 
 .steps:has(.step:not([data-on])) .step[data-on] {
@@ -119,7 +119,7 @@
 
 .stepLabel {
   composes: mono from "../../components/hairline/styles/type.module.css";
-  transition: color 0.35s;
+  transition: color var(--duration-layout);
 }
 
 .step strong {

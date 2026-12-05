@@ -1,0 +1,94 @@
+/*
+ * Reveal primitives. Content is always rendered visible; every effect below is an enhancement
+ * that only applies when the visitor has not asked for reduced motion, and the scroll-linked
+ * ones only where CSS scroll-driven animations exist. Nothing waits for JavaScript, a timer or
+ * hydration to become readable, and nothing hijacks scrolling: the scroll position drives the
+ * animation, never the other way round.
+ */
+
+.reveal {
+  --reveal-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page entrance: runs once on load, a short rise and fade, staggered by index. */
+  .enter {
+    animation:
+      reveal-fade var(--duration-editorial) var(--ease-enter) both,
+      reveal-rise var(--duration-editorial) var(--ease-enter) both;
+    animation-delay: calc(min(var(--reveal-index), 8) * var(--stagger-step));
+  }
+
+  @supports (animation-timeline: view()) {
+    .rise,
+    .heading,
+    .image {
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-fill-mode: both;
+      animation-timing-function: var(--ease-enter);
+      animation-range: entry calc(min(var(--reveal-index), 8) * 4%) entry 90%;
+    }
+
+    /* Staggered reveal: a list's items rise in as they enter, offset by their index. */
+    .rise {
+      animation-name: reveal-fade, reveal-rise;
+    }
+
+    /* Section heading: the text wipes up from its baseline. */
+    .heading {
+      animation-name: reveal-wipe, reveal-rise;
+    }
+
+    /* Image: the frame opens from a slight inset while the picture settles from 104%. */
+    .image {
+      overflow: clip;
+      animation-name: reveal-open;
+    }
+
+    .image :is(img, picture, canvas, video) {
+      animation: reveal-settle linear both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    translate: 0 var(--motion-shift);
+  }
+}
+
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 -0.2em 0);
+  }
+}
+
+@keyframes reveal-open {
+  from {
+    clip-path: inset(6% 4% 6% 4%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes reveal-settle {
+  from {
+    scale: 1.04;
+  }
+}

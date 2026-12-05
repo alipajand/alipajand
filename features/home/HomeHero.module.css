@@ -22,18 +22,51 @@
   color: var(--tone-mute);
 }
 
-.lede {
+.role {
   margin: 0;
-  max-width: 26ch;
-  font-size: clamp(23px, 2.3vw, 34px);
-  font-weight: 500;
-  line-height: 1.16;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(30px, 3.5vw, 54px);
+  line-height: 0.95;
+  text-transform: uppercase;
   text-wrap: balance;
+}
+
+.focus {
+  margin: 0;
+  font-size: var(--text-lead);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* A clipped box per word, so the reveal is a mask rather than a fade. */
+.mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .word {
+    animation: hero-word-rise var(--duration-editorial) var(--ease-enter) both;
+    animation-delay: calc(var(--word) * var(--stagger-step));
+  }
+}
+
+@keyframes hero-word-rise {
+  from {
+    translate: 0 110%;
+  }
 }
 
 .body {
   margin: 0;
-  max-width: 58ch;
+  max-width: 60ch;
   color: var(--tone-mute);
   font-size: 16px;
   line-height: 1.6;
@@ -57,14 +90,17 @@
   text-transform: uppercase;
   text-decoration: none;
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
+}
+
+.ctas a + a {
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
 }
 
 .ctas a:first-child {
   background: var(--color-line);
   color: var(--color-ink);
-  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
 }
 
 .ctas a:first-child:hover {
@@ -76,33 +112,9 @@
   outline-offset: -4px;
 }
 
-.ctas a:last-child:hover {
+.ctas a:not(:first-child):hover {
   background: var(--color-line);
   color: var(--color-ink);
-}
-
-.strata {
-  position: relative;
-  min-height: 540px;
-  overflow: hidden;
-}
-
-.strata canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.readout {
-  composes: mono from "../../components/hairline/styles/type.module.css";
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  padding: 6px 10px;
-  background: var(--color-ink);
-  border: var(--stroke-hairline) solid var(--tone-rule);
-  font-variant-numeric: tabular-nums;
 }
 
 .proof {
@@ -144,6 +156,24 @@
 }
 
 @media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copy {
+    border-right: 0;
+    border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+  }
+
+  .ctas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ctas a + a {
+    border-top: 0;
+    border-left: var(--stroke-hairline) solid var(--tone-rule);
+  }
+
   .proof {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -158,24 +188,17 @@
 }
 
 @media (max-width: 760px) {
-  .hero {
+  .copy {
+    padding: 22px 16px;
+  }
+
+  .ctas {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .copy {
-    padding: 22px 16px;
-    border-right: 0;
-    border-bottom: var(--stroke-hairline) solid var(--tone-rule);
-  }
-
-  .strata {
-    min-height: 440px;
-  }
-
-  .readout {
-    top: auto;
-    bottom: 12px;
-    right: 12px;
+  .ctas a + a {
+    border-left: 0;
+    border-top: var(--stroke-hairline) solid var(--tone-rule);
   }
 
   .proof > div {

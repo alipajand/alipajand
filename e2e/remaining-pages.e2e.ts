@@ -122,7 +122,7 @@ for (const { name, path, status } of ROUTES) {
     });
 
     test("leaves scroll-driven motion at rest under reduced motion", async ({ browser }) => {
-      const context = await browser.newContext({ reducedMotion: "reduce" });
+      const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce" });
       const page = await context.newPage();
       await page.goto(path);
       await settle(page);
@@ -140,7 +140,7 @@ for (const { name, path, status } of ROUTES) {
     });
 
     test("keeps its content readable without JavaScript", async ({ browser }) => {
-      const context = await browser.newContext({ javaScriptEnabled: false });
+      const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
       const page = await context.newPage();
       await page.goto(path);
       await expect(page.locator("h1")).toBeVisible();
@@ -276,7 +276,7 @@ test.describe("not-found header navigation", () => {
 });
 
 test.describe("open-source keyboard", () => {
-  test("reaches the project index, install commands and copy buttons from the keyboard", async ({
+  test("reaches the project index, install commands, copy buttons and timeline from the keyboard", async ({
     page,
     context,
   }) => {
@@ -299,9 +299,10 @@ test.describe("open-source keyboard", () => {
       page.getByRole("status").filter({ hasText: "Agent Readiness MCP install command" })
     ).toHaveCount(1);
 
-    const graph = page.getByRole("region", { name: "Contribution calendar, scrollable" });
-    await graph.focus();
-    await expect(graph).toBeFocused();
+    const timelineLink = page.locator("#upstream").getByRole("link", { name: /#102902/ });
+    await timelineLink.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#c-next-js-102902$/);
   });
 });
 

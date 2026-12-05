@@ -1,0 +1,127 @@
+.principles {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 28px 24px;
+  container-type: inline-size;
+  border-right: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.eyebrow {
+  composes: mono from "../../components/hairline/styles/type.module.css";
+  color: var(--tone-mute);
+}
+
+.title {
+  composes: display from "../../components/hairline/styles/type.module.css";
+  /* Sized to the column so "Engineering" never breaks mid-word. */
+  font-size: clamp(28px, 10.5cqi, 80px);
+  line-height: 0.9;
+}
+
+.lede {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.action {
+  composes: mono from "../../components/hairline/styles/type.module.css";
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  margin-top: auto;
+  text-decoration: none;
+}
+
+.action:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  border-right: var(--stroke-hairline) solid var(--tone-rule);
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.cell:nth-child(2n) {
+  border-right: 0;
+}
+
+.cell a {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: 20px 24px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    background var(--duration-micro) var(--ease-standard),
+    color var(--duration-micro) var(--ease-standard);
+}
+
+.cell a:hover {
+  background: var(--color-ink);
+  color: var(--color-line);
+}
+
+.cell a:focus-visible {
+  outline-color: var(--color-ink);
+  outline-offset: -4px;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--tone-mute);
+}
+
+.cell a:hover .index {
+  color: var(--color-mute);
+}
+
+@media (max-width: 960px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    padding: 22px 16px;
+    border-right: 0;
+    border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+  }
+
+  .cell a {
+    padding: 18px 16px;
+  }
+}

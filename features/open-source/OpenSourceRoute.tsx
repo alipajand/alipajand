@@ -12,15 +12,8 @@ import {
   type OpenSourceRouteNodeKey,
   openSourceRouteReadout,
 } from "data/openSourcePage";
-import {
-  clamp,
-  fitCanvas,
-  INK,
-  LINE,
-  LINE_RGB,
-  MUTE_RGB,
-  tokenFontFamily,
-} from "utils/motion/canvas";
+import { clamp, fitCanvas, tokenFontFamily } from "utils/motion/canvas";
+import { canvasPalette } from "utils/theme/palette";
 import { createEasedPointer, type EasedPointer } from "utils/motion/easedPointer";
 import { useMotion } from "utils/motion/useMotion";
 
@@ -77,7 +70,8 @@ const bezier = (a: PlacedNode, b: PlacedNode, t: number): [number, number] => {
 export const OpenSourceRoute = () => {
   const ref = useRef<HTMLDivElement>(null);
 
-  useMotion(ref, ({ element, reducedMotion, idleMotion }) => {
+  useMotion(ref, ({ element, reducedMotion, idleMotion, theme }) => {
+    const { ink: INK, line: LINE, lineRgb: LINE_RGB, muteRgb: MUTE_RGB } = canvasPalette(theme);
     const canvasEl = element.querySelector("canvas");
     const readoutEl = element.querySelector<HTMLElement>("[data-readout]");
     const heroEl = element.closest("section");

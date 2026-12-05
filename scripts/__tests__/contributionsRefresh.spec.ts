@@ -1,0 +1,396 @@
+/** @jest-environment node */
+
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+import {
+  MAINTAINED_REPOSITORIES,
+  OPEN_SOURCE_LOGIN,
+  UPSTREAM_REPOSITORIES,
+} from "data/contributionSources";
+import { parseContributionSnapshot } from "utils/contributionSnapshot";
+
+import {
+  type FetchLike,
+  GitHubRequestError,
+  nextPageUrl,
+  RefusedRepositoryError,
+  rateLimitWaitMs,
+  refreshContributionSnapshot,
+  resolveToken,
+  serializeSnapshot,
+  upstreamQuery,
+} from "../contributionsRefresh";
+
+const API = "https://api.github.com";
+const NOW = new Date("2026-12-05T18:00:00Z");
+
+const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", ...headers },
+  });
+
+const repositoryBody = (name: string, visibility = "public") => ({
+  full_name: name,
+  html_url: `https://github.com/${name}`,
+  private: visibility !== "public",
+  visibility,
+});
+
+const searchItem = (repository: string, number: number, extra: Record<string, unknown> = {}) => ({
+  number,
+  title: `Change ${number}`,
+  html_url: `https://github.com/${repository}/pull/${number}`,
+  repository_url: `${API}/repos/${repository}`,
+  state: "closed",
+  state_reason: null,
+  draft: false,
+  created_at: "2026-11-20T10:00:00Z",
+  updated_at: "2026-11-21T10:00:00Z",
+  closed_at: "2026-11-21T09:00:00Z",
+  user: { login: OPEN_SOURCE_LOGIN },
+  pull_request: { merged_at: "2026-11-21T09:00:00Z" },
+  ...extra,
+});
+
+const PAGE_TWO = `${API}/search/issues?page=2`;
+
+const issueItem = searchItem("career-ops-hq/career-ops", 3, {
+  html_url: "https://github.com/career-ops-hq/career-ops/issues/3",
+  state: "open",
+  state_reason: null,
+  created_at: "2026-11-22T10:00:00Z",
+  updated_at: "2026-11-22T11:00:00Z",
+  closed_at: null,
+  pull_request: undefined,
+});
+delete (issueItem as Record<string, unknown>).pull_request;
+
+type Handler = (url: string) => Response | Promise<Response>;
+
+/** A fake GitHub: answers every allowlisted repository and a two-page search. */
+const fakeGitHub = (overrides: Record<string, Handler> = {}) => {
+  const calls: string[] = [];
+  const fetch: FetchLike = async (url) => {
+    calls.push(url);
+    for (const [prefix, handler] of Object.entries(overrides)) {
+      if (url.startsWith(prefix)) return handler(url);
+    }
+    if (url.endsWith("/releases/latest")) {
+      const name = url.slice(`${API}/repos/`.length, -"/releases/latest".length);
+      if (name === "alipajand/agent-readiness-kit") return json({ message: "Not Found" }, 404);
+      return json({
+        tag_name: "v1.0.0",
+        html_url: `https://github.com/${name}/releases/tag/v1.0.0`,
+        published_at: "2026-09-24T17:32:53Z",
+        draft: false,
+        prerelease: false,
+      });
+    }
+    if (url.startsWith(`${API}/repos/`)) {
+      return json(repositoryBody(url.slice(`${API}/repos/`.length)));
+    }
+    if (url === PAGE_TWO) {
+      return json({ total_count: 3, incomplete_results: false, items: [issueItem] });
+    }
+    if (url.startsWith(`${API}/search/issues`)) {
+      const query = new URL(url).searchParams.get("q") ?? "";
+      if (query.includes("-user:")) {
+        return json({
+          total_count: 2,
+          incomplete_results: false,
+          items: [
+            searchItem("vercel/ai", 1),
+            searchItem("someone/else", 7, {
+              html_url: "https://github.com/someone/else/pull/7",
+            }),
+          ],
+        });
+      }
+      return json(
+        {
+          total_count: 3,
+          incomplete_results: false,
+          items: [searchItem("vercel/ai", 1), searchItem("vercel/next.js", 2)],
+        },
+        200,
+        { link: `<${PAGE_TWO}>; rel="next", <${PAGE_TWO}>; rel="last"` }
+      );
+    }
+    throw new Error(`unexpected request ${url}`);
+  };
+  return { fetch, calls };
+};
+
+const OLD_SNAPSHOT = '{ "old": true }\n';
+
+describe("refreshContributionSnapshot", () => {
+  let dir: string;
+  let path: string;
+
+  beforeEach(async () => {
+    dir = await mkdtemp(join(tmpdir(), "contributions-"));
+    path = join(dir, "snapshot.json");
+    await writeFile(path, OLD_SNAPSHOT);
+  });
+
+  afterEach(async () => {
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  const run = (fetch: FetchLike, sleep = jest.fn().mockResolvedValue(undefined)) =>
+    refreshContributionSnapshot(path, {
+      token: "test-token",
+      fetch,
+      sleep,
+      now: () => NOW,
+      maxAttempts: 3,
+    });
+
+  it("should follow pagination, validate and write a dated snapshot", async () => {
+    const github = fakeGitHub();
+
+    const result = await run(github.fetch);
+
+    const written = JSON.parse(await readFile(path, "utf8"));
+    expect(parseContributionSnapshot(written)).toEqual(result.snapshot);
+    expect(written.fetchedAt).toBe(NOW.toISOString());
+    expect(written.contributions.map((item: { number: number }) => item.number)).toEqual([1, 2, 3]);
+    expect(written.contributions[2]).toMatchObject({
+      kind: "issue",
+      status: "open",
+      url: "https://github.com/career-ops-hq/career-ops/issues/3",
+    });
+    expect(written.repositories).toHaveLength(
+      UPSTREAM_REPOSITORIES.length + MAINTAINED_REPOSITORIES.length
+    );
+    expect(
+      written.repositories.find(
+        (entry: { nameWithOwner: string }) =>
+          entry.nameWithOwner === "alipajand/agent-readiness-kit"
+      ).latestRelease
+    ).toBeNull();
+    expect(github.calls).toContain(PAGE_TWO);
+    expect(result.unlisted).toEqual(["someone/else#7 (pr, merged): Change 7"]);
+    expect(result.changed).toBe(true);
+    expect(await readFile(path, "utf8")).toBe(serializeSnapshot(result.snapshot));
+  });
+
+  it("should send the token only in the Authorization header and search public allowlisted repositories", async () => {
+    const inits: RequestInit[] = [];
+    const github = fakeGitHub();
+    await run((url, init) => {
+      inits.push(init);
+      return github.fetch(url, init);
+    });
+
+    const search = github.calls.find((url) => url.includes("/search/issues?"));
+    expect(new URL(search ?? "").searchParams.get("q")).toBe(
+      upstreamQuery(OPEN_SOURCE_LOGIN, UPSTREAM_REPOSITORIES)
+    );
+    expect(upstreamQuery("me", ["a/b", "c/d"])).toBe("author:me is:public repo:a/b repo:c/d");
+    expect(github.calls.every((url) => !url.includes("test-token"))).toBe(true);
+    expect((inits[0].headers as Record<string, string>).Authorization).toBe("Bearer test-token");
+    expect(await readFile(path, "utf8")).not.toContain("test-token");
+  });
+
+  it("should wait for the rate-limit reset on a 403 and then retry", async () => {
+    let limited = true;
+    const reset = Math.floor(NOW.getTime() / 1000) + 30;
+    const github = fakeGitHub({
+      [`${API}/repos/vercel/next.js`]: () => {
+        if (!limited) return json(repositoryBody("vercel/next.js"));
+        limited = false;
+        return json({ message: "API rate limit exceeded" }, 403, {
+          "x-ratelimit-remaining": "0",
+          "x-ratelimit-reset": String(reset),
+        });
+      },
+    });
+    const sleep = jest.fn().mockResolvedValue(undefined);
+
+    await run(github.fetch, sleep);
+
+    expect(sleep).toHaveBeenCalledWith(31_000);
+    expect(github.calls.filter((url) => url === `${API}/repos/vercel/next.js`)).toHaveLength(2);
+  });
+
+  it("should honour Retry-After on a secondary rate limit", async () => {
+    let limited = true;
+    const github = fakeGitHub({
+      [`${API}/repos/vercel/ai`]: () => {
+        if (!limited) return json(repositoryBody("vercel/ai"));
+        limited = false;
+        return json({ message: "secondary rate limit" }, 429, { "retry-after": "7" });
+      },
+    });
+    const sleep = jest.fn().mockResolvedValue(undefined);
+
+    await run(github.fetch, sleep);
+
+    expect(sleep).toHaveBeenCalledWith(7000);
+  });
+
+  it("should give up, and keep the old snapshot, when the rate limit outlasts the limit", async () => {
+    const github = fakeGitHub({
+      [`${API}/repos/vercel/next.js`]: () =>
+        json({ message: "API rate limit exceeded" }, 403, {
+          "x-ratelimit-remaining": "0",
+          "x-ratelimit-reset": String(Math.floor(NOW.getTime() / 1000) + 3600),
+        }),
+    });
+    const sleep = jest.fn().mockResolvedValue(undefined);
+
+    await expect(run(github.fetch, sleep)).rejects.toThrow(/rate limited .* longer than/);
+    expect(sleep).not.toHaveBeenCalled();
+    expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+  });
+
+  it("should retry a 5xx answer and a network error with backoff", async () => {
+    const failures = [
+      () => json({ message: "Bad gateway" }, 502),
+      () => Promise.reject(new TypeError("fetch failed")),
+    ];
+    const github = fakeGitHub({
+      [`${API}/repos/storybookjs/storybook`]: () =>
+        failures.length
+          ? (failures.shift() as Handler)("")
+          : json(repositoryBody("storybookjs/storybook")),
+    });
+    const sleep = jest.fn().mockResolvedValue(undefined);
+
+    await run(github.fetch, sleep);
+
+    expect(sleep.mock.calls.map(([ms]) => ms)).toEqual([1000, 2000]);
+  });
+
+  it("should fail after the last 5xx attempt and leave the old snapshot intact", async () => {
+    const github = fakeGitHub({ [`${API}/search/issues`]: () => json({}, 503) });
+
+    await expect(run(github.fetch)).rejects.toThrow(GitHubRequestError);
+    expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+  });
+
+  it("should fail at once on a 403 that is not a rate limit", async () => {
+    const github = fakeGitHub({
+      [`${API}/repos/vercel/next.js`]: () => json({ message: "Resource not accessible" }, 403),
+    });
+    const sleep = jest.fn().mockResolvedValue(undefined);
+
+    await expect(run(github.fetch, sleep)).rejects.toThrow("GitHub answered 403");
+    expect(sleep).not.toHaveBeenCalled();
+  });
+
+  it.each(["private", "internal"])(
+    "should refuse a %s repository and write nothing",
+    async (visibility) => {
+      const github = fakeGitHub({
+        [`${API}/repos/career-ops-hq/career-ops`]: () =>
+          json(repositoryBody("career-ops-hq/career-ops", visibility)),
+      });
+
+      await expect(run(github.fetch)).rejects.toThrow(RefusedRepositoryError);
+      expect(github.calls.some((url) => url.includes("/search/"))).toBe(false);
+      expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+    }
+  );
+
+  it("should refuse a renamed repository", async () => {
+    const github = fakeGitHub({
+      [`${API}/repos/vercel/ai`]: () => json(repositoryBody("vercel/ai-sdk")),
+    });
+
+    await expect(run(github.fetch)).rejects.toThrow(/now calls it vercel\/ai-sdk/);
+  });
+
+  it("should refuse a search hit outside the allowlist", async () => {
+    const github = fakeGitHub({
+      [`${API}/search/issues?q=author`]: (url) =>
+        new URL(url).searchParams.get("q")?.includes("-user:")
+          ? json({ total_count: 0, incomplete_results: false, items: [] })
+          : json({
+              total_count: 1,
+              incomplete_results: false,
+              items: [
+                searchItem("private-org/secret", 9, {
+                  html_url: "https://github.com/private-org/secret/pull/9",
+                }),
+              ],
+            }),
+    });
+
+    await expect(run(github.fetch)).rejects.toThrow(
+      /private-org\/secret, which is not allowlisted/
+    );
+    expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+  });
+
+  it.each([
+    ["incomplete results", { total_count: 1, incomplete_results: true, items: [] }, /incomplete/],
+    [
+      "a malformed item",
+      { total_count: 1, incomplete_results: false, items: [{ number: "1" }] },
+      /unexpected search item/,
+    ],
+    ["a malformed page", { items: "nope" }, /unexpected search response/],
+  ])("should refuse %s and keep the old snapshot", async (_case, body, message) => {
+    const github = fakeGitHub({ [`${API}/search/issues?q=author`]: () => json(body) });
+
+    await expect(run(github.fetch)).rejects.toThrow(message);
+    expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+  });
+
+  it("should refuse a snapshot the validator rejects", async () => {
+    const github = fakeGitHub({
+      [`${API}/search/issues?q=author`]: (url) =>
+        new URL(url).searchParams.get("q")?.includes("-user:")
+          ? json({ total_count: 0, incomplete_results: false, items: [] })
+          : json({
+              total_count: 1,
+              incomplete_results: false,
+              items: [searchItem("vercel/ai", 1, { created_at: "2027-01-01T00:00:00Z" })],
+            }),
+    });
+
+    await expect(run(github.fetch)).rejects.toThrow(/fetchedAt/);
+    expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+  });
+
+  it("should report no change when only the date differs", async () => {
+    await run(fakeGitHub().fetch);
+    const second = await refreshContributionSnapshot(path, {
+      token: "test-token",
+      fetch: fakeGitHub().fetch,
+      now: () => new Date("2026-12-06T00:00:00Z"),
+    });
+
+    expect(second.changed).toBe(false);
+  });
+});
+
+describe("refresh helpers", () => {
+  it("should read the next page from a Link header", () => {
+    expect(nextPageUrl('<https://a/?page=2>; rel="next", <https://a/?page=5>; rel="last"')).toBe(
+      "https://a/?page=2"
+    );
+    expect(nextPageUrl('<https://a/?page=1>; rel="prev"')).toBeNull();
+    expect(nextPageUrl(null)).toBeNull();
+  });
+
+  it("should only treat rate-limit answers as waits", () => {
+    expect(rateLimitWaitMs(json({}, 404), NOW, 1)).toBeNull();
+    expect(rateLimitWaitMs(json({}, 403), NOW, 1)).toBeNull();
+    expect(rateLimitWaitMs(json({}, 429), NOW, 2)).toBe(2000);
+    expect(rateLimitWaitMs(json({}, 403, { "retry-after": "0" }), NOW, 1)).toBe(0);
+  });
+
+  it("should take the token from the environment, then from gh, and never invent one", () => {
+    const gh = jest.fn().mockReturnValue("gho_from_cli\n");
+    expect(resolveToken({ GITHUB_TOKEN: " env-token " }, gh)).toBe("env-token");
+    expect(gh).not.toHaveBeenCalled();
+    expect(resolveToken({}, gh)).toBe("gho_from_cli");
+    expect(() => resolveToken({ GITHUB_TOKEN: "" }, () => null)).toThrow(/no GitHub token/);
+  });
+});

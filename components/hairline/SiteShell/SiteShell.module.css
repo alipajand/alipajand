@@ -3,7 +3,7 @@
   position: absolute;
   top: 8px;
   left: var(--gutter-l);
-  z-index: 20;
+  z-index: var(--z-skip);
   padding: 10px 14px;
   background: var(--color-line);
   color: var(--color-ink);

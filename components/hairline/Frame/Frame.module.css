@@ -10,3 +10,14 @@
   border-right: var(--stroke-hairline) solid var(--color-rule);
   container-type: inline-size;
 }
+
+@media print {
+  :global(:root:has(main[data-print-document])) .frame {
+    padding-inline: 0;
+  }
+
+  :global(:root:has(main[data-print-document])) .shell {
+    max-width: none;
+    border-inline: 0;
+  }
+}

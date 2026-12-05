@@ -303,3 +303,74 @@ describe("portfolio index", () => {
     expect(screen.getAllByRole("link")).toHaveLength(getDedicatedCaseStudyProjects().length);
   });
 });
+
+describe("case study evidence", () => {
+  it("labels the Emplifi figure as reported and names its source", () => {
+    renderCase("emplifi");
+    const outcome = screen.getByRole("region", { name: "Outcome" });
+    const item = within(outcome)
+      .getByText(/about 80%/)
+      .closest("li")!;
+    expect(item).toHaveTextContent("Reported");
+    expect(item).toHaveTextContent(/no public report of the measurement/);
+  });
+
+  it("lists the alternatives considered under each decision that has them", () => {
+    renderCase("ledgerguard");
+    const decisions = screen.getByRole("region", { name: "Technical decisions" });
+    expect(within(decisions).getAllByText("Alternatives considered")).toHaveLength(3);
+    expect(within(decisions).getByText(/Confirm values automatically/)).toBeVisible();
+  });
+
+  it("shows public code as a focusable, named region with its tagged source", () => {
+    renderCase("agent-tooling");
+    const code = screen.getByRole("region", { name: /^Code: / });
+    expect(code).toHaveAttribute("tabindex", "0");
+    expect(code).toHaveTextContent("function assertSafeRef");
+    expect(
+      screen.getByRole("link", { name: /agent-pr-reviewer-lite v1\.0\.0, src\/git\.ts/ })
+    ).toHaveAttribute("href", expect.stringContaining("/blob/v1.0.0/src/git.ts"));
+  });
+
+  it("draws the architecture diagrams with a text version", () => {
+    renderCase("tallyfolio");
+    const architecture = screen.getByRole("region", { name: "System design" });
+    expect(within(architecture).getAllByRole("figure")).toHaveLength(2);
+    expect(
+      within(architecture).getAllByText("Text version: components and connections")
+    ).toHaveLength(2);
+  });
+});
+
+describe("ci-kit case study", () => {
+  it("renders the simulation, advisories, release evidence and roadmap as sections", () => {
+    renderCase("ci-kit");
+    const simulation = screen.getByRole("region", { name: "Planner simulation" });
+    expect(within(simulation).getAllByText("Simulated").length).toBeGreaterThan(0);
+    expect(within(simulation).getByRole("checkbox", { name: /format-date\.ts/ })).toBeChecked();
+
+    const advisories = screen.getByRole("region", { name: "Security advisories" });
+    expect(within(advisories).getAllByRole("link", { name: /^Read GHSA-/ })).toHaveLength(3);
+    expect(
+      within(advisories).getByRole("link", { name: "Read GHSA-6w26-j475-gv7x on GitHub" })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/alipajand/ci-kit/security/advisories/GHSA-6w26-j475-gv7x"
+    );
+    expect(within(advisories).getByText(/What a passing CI result proves/)).toBeInTheDocument();
+
+    const release = screen.getByRole("region", { name: "Release engineering" });
+    for (const link of within(release).getAllByRole("link")) {
+      expect(link).toHaveAttribute(
+        "href",
+        expect.stringMatching(/ci-kit\/(releases\/tag|blob)\/v1\.7\.0/)
+      );
+    }
+
+    const roadmap = screen.getByRole("region", { name: "Released and planned" });
+    expect(within(roadmap).getByRole("list", { name: "In 1.7.0" })).toBeInTheDocument();
+    expect(within(roadmap).getByRole("list", { name: "Planned, not released" })).toHaveTextContent(
+      /npm package/
+    );
+  });
+});

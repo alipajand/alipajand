@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { scrollToHashElement } from "utils/hashScroll";
+import { SCROLL_PLACE_RESTORE_EVENT } from "utils/scrollPlace";
 import { scrollToTop } from "utils/scrollToTop";
 
 export const RouteChangeFocus = () => {
@@ -37,6 +38,7 @@ export const RouteChangeFocus = () => {
     const handleRouteScroll = () => {
       const main = document.getElementById("main-content");
       if (isTraversal) {
+        window.dispatchEvent(new Event(SCROLL_PLACE_RESTORE_EVENT));
         main?.focus({ preventScroll: true });
         return;
       }

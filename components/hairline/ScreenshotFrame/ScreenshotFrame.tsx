@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, useRef } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 
+import { Badge } from "components/hairline/Badge/Badge";
+import { Dialog } from "components/hairline/Dialog/Dialog";
 import styles from "components/hairline/ScreenshotFrame/ScreenshotFrame.module.css";
 import { clamp } from "utils/motion/canvas";
 import { createEasedPointer, type EasedPointer } from "utils/motion/easedPointer";
@@ -52,8 +54,8 @@ export const ScreenshotFrame = ({
   closeLabel = "Close",
 }: ScreenshotFrameProps) => {
   const windowRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
+  const [enlarged, setEnlarged] = useState(false);
   const title = trimStop(captionLead);
 
   useMotion(
@@ -115,12 +117,6 @@ export const ScreenshotFrame = ({
     { enabled: tilt }
   );
 
-  const open = () => {
-    const root = document.documentElement;
-    root.style.setProperty("--scroll-lock-gap", `${window.innerWidth - root.clientWidth}px`);
-    dialogRef.current?.showModal();
-  };
-  const close = () => dialogRef.current?.close();
   const cropStyle = trimTop
     ? ({
         aspectRatio: `${width} / ${height - trimTop}`,
@@ -145,7 +141,7 @@ export const ScreenshotFrame = ({
           className={styles.open}
           aria-label={`${enlargeLabel}: ${title}`}
           aria-haspopup="dialog"
-          onClick={open}
+          onClick={() => setEnlarged(true)}
         >
           <span className={trimTop ? styles.crop : undefined} style={cropStyle}>
             <Image
@@ -167,25 +163,18 @@ export const ScreenshotFrame = ({
         {provenance ? (
           <>
             {" "}
-            <span className={styles.provenance}>{provenance}</span>
+            <Badge className={styles.provenance}>{provenance}</Badge>
           </>
         ) : null}
       </figcaption>
-      <dialog
-        ref={dialogRef}
-        className={styles.dialog}
-        aria-label={title}
-        onClose={() => openerRef.current?.focus()}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) close();
-        }}
+      <Dialog
+        open={enlarged}
+        onClose={() => setEnlarged(false)}
+        title={title}
+        closeLabel={closeLabel}
+        returnFocusRef={openerRef}
+        size="wide"
       >
-        <div className={styles.dialogBar}>
-          <span>{title}</span>
-          <button type="button" onClick={close}>
-            {closeLabel}
-          </button>
-        </div>
         <div className={styles.dialogImage} tabIndex={0}>
           <Image
             src={src}
@@ -196,7 +185,7 @@ export const ScreenshotFrame = ({
             loading="lazy"
           />
         </div>
-      </dialog>
+      </Dialog>
     </figure>
   );
 };

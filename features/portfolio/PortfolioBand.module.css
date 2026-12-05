@@ -74,7 +74,7 @@
 }
 
 .stackInner span:nth-child(even) {
-  color: #5d5d58;
+  color: var(--color-band-dim);
 }
 
 .stackInner span:nth-child(odd) {

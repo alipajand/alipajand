@@ -4,7 +4,8 @@ import { type CSSProperties, useRef } from "react";
 
 import styles from "features/now/NowWeekRuler.module.css";
 import { NOW_RULER_LABEL, NOW_RULER_STEP } from "data/now";
-import { clamp, fitCanvas, LINE_RGB, tokenFontFamily } from "utils/motion/canvas";
+import { clamp, fitCanvas, tokenFontFamily } from "utils/motion/canvas";
+import { canvasPalette } from "utils/theme/palette";
 import { useMotion } from "utils/motion/useMotion";
 import { WEEKS_IN_RULER } from "utils/week";
 
@@ -61,7 +62,8 @@ const StaticRuler = ({ week }: { week: number }) => (
 export const NowWeekRuler = () => {
   const ref = useRef<HTMLDivElement>(null);
 
-  useMotion(ref, ({ element, reducedMotion }) => {
+  useMotion(ref, ({ element, reducedMotion, theme }) => {
+    const { lineRgb: LINE_RGB } = canvasPalette(theme);
     const canvasEl = element.querySelector("canvas");
     const labelEl = element.querySelector<HTMLElement>("[data-label]");
     if (!canvasEl || !labelEl) return;

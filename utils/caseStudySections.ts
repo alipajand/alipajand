@@ -1,24 +1,42 @@
 import type {
   CaseStudySectionKey,
   Project,
+  ProjectAdvisory,
+  ProjectArchitecture,
+  ProjectCodeExcerpt,
+  ProjectConsideration,
   ProjectDecision,
   ProjectEngineeringArea,
   ProjectFigure,
   ProjectLink,
+  ProjectOutcome,
+  ProjectReleaseEvidence,
+  ProjectRoadmap,
+  ProjectSimulation,
   ReviewSample,
 } from "data/projects";
 import {
+  PROJECT_CASE_STUDY_SECTION_ADVISORIES,
+  PROJECT_CASE_STUDY_SECTION_ARCHITECTURE,
+  PROJECT_CASE_STUDY_SECTION_CONSTRAINTS,
   PROJECT_CASE_STUDY_SECTION_CONTEXT,
   PROJECT_CASE_STUDY_SECTION_ENGINEERING,
   PROJECT_CASE_STUDY_SECTION_EVIDENCE,
   PROJECT_CASE_STUDY_SECTION_IMPROVE,
+  PROJECT_CASE_STUDY_SECTION_LESSONS,
   PROJECT_CASE_STUDY_SECTION_OUTCOME,
   PROJECT_CASE_STUDY_SECTION_PROBLEM,
+  PROJECT_CASE_STUDY_SECTION_RELEASE,
+  PROJECT_CASE_STUDY_SECTION_ROADMAP,
+  PROJECT_CASE_STUDY_SECTION_SIMULATION,
   PROJECT_CASE_STUDY_SECTION_TECHNICAL_DECISIONS,
+  PROJECT_CASE_STUDY_SECTION_TECHNICAL_EVIDENCE,
+  PROJECT_CASE_STUDY_SECTION_TESTING,
   PROJECT_CASE_STUDY_SECTION_UX_DECISIONS,
   PROJECT_CASE_STUDY_SECTION_WHAT_I_BUILT,
   PROJECT_MY_ROLE_HEADING,
   PROJECT_SECTION_RELATED_HEADING,
+  projectConsiderationsTitle,
 } from "data/projectsUi";
 import type { CompareDiagramSpec, FlowDiagramSpec, LayersDiagramSpec } from "utils/diagramBlocks";
 
@@ -28,8 +46,15 @@ export type CaseSectionBody =
   | { kind: "engineering"; areas: ProjectEngineeringArea[] }
   | { kind: "decisions"; decisions: ProjectDecision[] }
   | { kind: "evidence"; figures: ProjectFigure[]; sample?: ReviewSample }
-  | { kind: "outcome"; items: string[] }
-  | { kind: "related"; links: ProjectLink[] };
+  | { kind: "architecture"; architecture: ProjectArchitecture }
+  | { kind: "considerations"; items: ProjectConsideration[] }
+  | { kind: "technical-evidence"; code: ProjectCodeExcerpt[]; sources: ProjectLink[] }
+  | { kind: "outcome"; items: ProjectOutcome[] }
+  | { kind: "related"; links: ProjectLink[] }
+  | { kind: "simulation"; simulation: ProjectSimulation }
+  | { kind: "advisories"; advisories: ProjectAdvisory[] }
+  | { kind: "release"; items: ProjectReleaseEvidence[] }
+  | { kind: "roadmap"; roadmap: ProjectRoadmap };
 
 export interface CaseSectionModel {
   id: string;
@@ -51,10 +76,20 @@ export const legacySectionId = (projectId: string, id: string): string =>
 
 export const legacyTitleId = (projectId: string): string => `${projectId}-heading`;
 
-export const buildCaseSections = (project: Project): CaseSectionModel[] => {
+const rows = (items: readonly string[] | undefined): CaseSectionBody | null =>
+  items?.length ? { kind: "items", items: [...items], layout: "rows" } : null;
+
+/**
+ * `related` is resolved by the route, which can read published posts and the contribution
+ * snapshot; without it the section falls back to the project's own links.
+ */
+export const buildCaseSections = (
+  project: Project,
+  related: readonly ProjectLink[] = [...project.relatedLinks, ...project.liveLinks]
+): CaseSectionModel[] => {
   const cs = project.caseStudy;
   const evidence = cs.interfaceEvidence ?? [];
-  const related = [...project.relatedLinks, ...project.liveLinks];
+  const considerations = cs.considerations ?? [];
 
   const candidates: Array<{ id: string; title: string; body: CaseSectionBody | null }> = [
     {
@@ -71,6 +106,23 @@ export const buildCaseSections = (project: Project): CaseSectionModel[] => {
       id: "role",
       title: PROJECT_MY_ROLE_HEADING,
       body: cs.myRole.length ? { kind: "items", items: cs.myRole, layout: "rows" } : null,
+    },
+    {
+      id: "constraints",
+      title: PROJECT_CASE_STUDY_SECTION_CONSTRAINTS,
+      body: rows(cs.constraints),
+    },
+    {
+      id: "architecture",
+      title: PROJECT_CASE_STUDY_SECTION_ARCHITECTURE,
+      body: cs.architecture?.diagrams.length
+        ? { kind: "architecture", architecture: cs.architecture }
+        : null,
+    },
+    {
+      id: "simulation",
+      title: PROJECT_CASE_STUDY_SECTION_SIMULATION,
+      body: cs.simulation ? { kind: "simulation", simulation: cs.simulation } : null,
     },
     {
       id: "built",
@@ -97,6 +149,26 @@ export const buildCaseSections = (project: Project): CaseSectionModel[] => {
       body: cs.uxDecisions.length ? { kind: "items", items: cs.uxDecisions, layout: "rows" } : null,
     },
     {
+      id: "considerations",
+      title: projectConsiderationsTitle(considerations.map(({ area }) => area)),
+      body: considerations.length ? { kind: "considerations", items: considerations } : null,
+    },
+    {
+      id: "advisories",
+      title: PROJECT_CASE_STUDY_SECTION_ADVISORIES,
+      body: cs.advisories?.length ? { kind: "advisories", advisories: cs.advisories } : null,
+    },
+    {
+      id: "testing",
+      title: PROJECT_CASE_STUDY_SECTION_TESTING,
+      body: rows(cs.testingStrategy),
+    },
+    {
+      id: "release",
+      title: PROJECT_CASE_STUDY_SECTION_RELEASE,
+      body: cs.releaseEvidence?.length ? { kind: "release", items: cs.releaseEvidence } : null,
+    },
+    {
       id: "evidence",
       title: PROJECT_CASE_STUDY_SECTION_EVIDENCE,
       body:
@@ -105,21 +177,37 @@ export const buildCaseSections = (project: Project): CaseSectionModel[] => {
           : null,
     },
     {
+      id: "technical-evidence",
+      title: PROJECT_CASE_STUDY_SECTION_TECHNICAL_EVIDENCE,
+      body:
+        cs.codeEvidence?.length || cs.sources?.length
+          ? { kind: "technical-evidence", code: cs.codeEvidence ?? [], sources: cs.sources ?? [] }
+          : null,
+    },
+    {
       id: "outcome",
       title: PROJECT_CASE_STUDY_SECTION_OUTCOME,
       body: cs.outcome.length ? { kind: "outcome", items: cs.outcome } : null,
     },
     {
+      id: "roadmap",
+      title: PROJECT_CASE_STUDY_SECTION_ROADMAP,
+      body: cs.roadmap ? { kind: "roadmap", roadmap: cs.roadmap } : null,
+    },
+    {
+      id: "lessons",
+      title: PROJECT_CASE_STUDY_SECTION_LESSONS,
+      body: rows(cs.lessons),
+    },
+    {
       id: "improve",
       title: PROJECT_CASE_STUDY_SECTION_IMPROVE,
-      body: cs.nextImprovements.length
-        ? { kind: "items", items: cs.nextImprovements, layout: "rows" }
-        : null,
+      body: rows(cs.nextImprovements),
     },
     {
       id: "related",
       title: PROJECT_SECTION_RELATED_HEADING,
-      body: related.length ? { kind: "related", links: related } : null,
+      body: related.length ? { kind: "related", links: [...related] } : null,
     },
   ];
 

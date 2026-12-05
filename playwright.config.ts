@@ -34,6 +34,9 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     ...devices["Desktop Chrome"],
+    // The site follows the system theme and Playwright emulates a light system by default.
+    // Suites pin the reference dark theme; e2e/theme.e2e.ts covers light and system.
+    colorScheme: "dark",
     locale: "en-US",
     timezoneId: "UTC",
   },

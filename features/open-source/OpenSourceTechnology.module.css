@@ -17,8 +17,8 @@
   font-weight: 500;
   line-height: 1.25;
   transition:
-    background 0.4s,
-    color 0.4s;
+    background var(--duration-layout),
+    color var(--duration-layout);
 }
 
 .badges li:nth-child(4n) {
@@ -32,7 +32,7 @@
 .badgeNumber {
   composes: mono from "../../components/hairline/styles/type.module.css";
   color: var(--tone-mute);
-  transition: color 0.4s;
+  transition: color var(--duration-layout);
 }
 
 .badges li[data-on] {

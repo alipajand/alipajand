@@ -11,3 +11,5 @@ export const CONTACT_AVAILABILITY =
 export const CONTACT_NOW_LEAD = "See";
 export const CONTACT_NOW_LINK_LABEL = "what I'm working on now";
 export const CONTACT_NOW_HREF = "/now";
+
+export const CONTACT_LINKS_ARIA_LABEL = "Email, booking, and profiles";

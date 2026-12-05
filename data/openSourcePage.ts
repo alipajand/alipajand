@@ -1,3 +1,5 @@
+import type { UpstreamRepository } from "data/contributionSources";
+
 export interface OpenSourceArticle {
   title: string;
   href: string;
@@ -24,6 +26,28 @@ export interface OpenSourceProject {
   testedCapabilitiesLabel: string;
   testedCapabilities: string[];
   contribution: string;
+  /** For structured data; set only where the repository's language is known. */
+  programmingLanguage?: string;
+  /** The project's case study on this site, when it has one. */
+  caseStudyHref?: string;
+  articles?: OpenSourceArticle[];
+  externalReferences?: OpenSourceExternalReference[];
+}
+
+/**
+ * A project maintained by others that I contribute to. Its pull requests and issues, with their
+ * GitHub status, are listed from data/contributionsSnapshot.json and data/contributions.ts.
+ */
+export interface OpenSourceUpstreamProject {
+  title: string;
+  repository: UpstreamRepository;
+  summary: string;
+  /** My role and when it started, e.g. "Contributor · first pull request December 5, 2026". */
+  role: string;
+  format: string;
+  contribution: string;
+  /** Context that belongs to no single pull request. */
+  notes?: readonly string[];
   articles?: OpenSourceArticle[];
   externalReferences?: OpenSourceExternalReference[];
 }
@@ -43,23 +67,28 @@ export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
   "I build open-source tools for CI, repository readiness, and code review, contributed Agent Readiness Doctor to the GitBot Library, and contribute to career-ops as an organization member and to Storybook, Next.js, and the Vercel AI SDK.";
 export const OPEN_SOURCE_HEADER_INTRO =
-  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests. ci-kit plans CI jobs from what a change affects and runs everything when it cannot decide. On Storybook, Next.js, and the Vercel AI SDK, I have pull requests in review on Storybook's test API and Vite builder, the Next.js Adapter API, and AI SDK subagent streaming.";
+  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests. ci-kit plans CI jobs from what a change affects and runs everything when it cannot decide. On Storybook, Next.js, and the Vercel AI SDK, my pull requests cover Storybook's test API and Vite builder, the Next.js Adapter API, and AI SDK subagent streaming.";
 
 export const OPEN_SOURCE_PROJECTS_HEADING = "Projects";
 export const OPEN_SOURCE_PROJECTS_LEDE =
-  "ci-kit, three audit CLIs, a GitHub Action, an MCP server, a portable skill and plugins, a contribution to the GitBot Library, and ongoing work on career-ops, Storybook, Next.js, and the Vercel AI SDK. The same readiness and context engines serve CI and editor workflows.";
+  "ci-kit, three audit CLIs, a GitHub Action, an MCP server, a portable skill and plugins, and a contribution to the GitBot Library. The same readiness and context engines serve CI and editor workflows.";
 
 export const OPEN_SOURCE_RELEASE_LABEL = "Latest release";
 
 export const OPEN_SOURCE_INSTALL_LABEL = "Install";
 
 export const OPEN_SOURCE_INSTALL_NOTE =
-  "Install the three audit CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. ci-kit runs from GitHub too; pin its actions to a release commit SHA, since its npm package is not yet published. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record. career-ops, Storybook, Next.js, and the Vercel AI SDK install with their maintainers' quick-start commands. career-ops pull-request status is as of November 30, 2026; Storybook, Next.js, and Vercel AI SDK status is as of December 5, 2026.";
+  "Install the three audit CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. ci-kit runs from GitHub too; pin its actions to a release commit SHA, since its npm package is not yet published. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record.";
 export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
 
 export const OPEN_SOURCE_REPOSITORY_LINK_LABEL = "Repository";
+
+export const OPEN_SOURCE_CASE_STUDY_LINK_LABEL = "Case study";
+
+export const openSourceCaseStudyAriaLabel = (projectTitle: string): string =>
+  `Read the ${projectTitle} case study`;
 
 export const OPEN_SOURCE_ARTICLES_LABEL = "Related writing";
 
@@ -89,7 +118,7 @@ export const openSourceRepositoryAriaLabel = (projectTitle: string): string =>
   `Open ${projectTitle} repository on GitHub`;
 
 export const openSourcePublishedArticles = (
-  project: OpenSourceProject,
+  project: Pick<OpenSourceProject, "articles">,
   publishedArticleHrefs: ReadonlySet<string>
 ): OpenSourceArticle[] =>
   (project.articles ?? []).filter((article) => publishedArticleHrefs.has(article.href));
@@ -106,10 +135,10 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/ci-kit",
     summary:
       "Change-aware CI for GitHub Actions. It plans which jobs a pull request needs, then checks that every job ran as planned, so one required check, CI result, cannot pass a job that was skipped by mistake.",
-    version: "1.6.0",
-    releasedOn: "December 1, 2026 · first release November 20, 2026",
+    version: "1.7.0",
+    releasedOn: "December 5, 2026 · first release November 20, 2026",
     format: "Six GitHub Actions and a CLI · Node.js 22+ · no runtime dependencies · MIT license",
-    install: "npx --yes --allow-git=all github:alipajand/ci-kit#v1.6.0 lint",
+    install: "npx --yes --allow-git=all github:alipajand/ci-kit#v1.7.0 lint",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Skipping unaffected jobs makes CI faster, but GitHub counts a skipped required job as passing. ci-kit plans jobs from the workspaces and components a change affects, then fails CI result unless every job the plan needed succeeded.",
@@ -120,6 +149,8 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     ],
     contribution:
       "I treat a required check as a security boundary: when CI cannot decide, it runs more, and each guarantee's limits are written down instead of implied.",
+    programmingLanguage: "JavaScript",
+    caseStudyHref: "/portfolio/ci-kit",
     articles: [ARTICLE_UNTRUSTED_PRS],
   },
   {
@@ -190,129 +221,6 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     ],
   },
   {
-    title: "career-ops",
-    repositoryUrl: "https://github.com/career-ops-hq/career-ops",
-    summary:
-      "An open-source AI job search agent that scores roles against a CV, tailors application materials, and leaves Submit to the user. I am a member of the career-ops-hq organization and contribute to its web app, job-board providers, and agent docs.",
-    releaseLabel: "Role",
-    indexLabel: "Member",
-    releasedOn: "Organization member · first merge November 23, 2026",
-    format: "AI job search agent · Next.js web app · MIT license",
-    install: "npx @santifer/career-ops init",
-    testedCapabilitiesLabel: "What I contributed",
-    testedCapabilities: [
-      "Merged #7611: optional department and team fields on Job, read from the dedicated fields six job-board providers already return (Ashby, Lever, Greenhouse, Workable, SmartRecruiters, Recruitee). Nothing is inferred from titles or descriptions, and tests check every existing field is unchanged.",
-      "Merged #7610: a browser regression suite for a reported reload when opening a running worker mid-evaluation. I could not reproduce the report on current main, so the PR pins the expected behavior, records what I checked, and changes no product code.",
-      "Merged #7922: headless worker commands for Hermes Agent and Oh My Pi in the agent instructions, with each CLI's write restrictions next to the permission rule they depend on.",
-      "Merged #8041: Kimi Code CLI support for the web app. It replaces the approved #7959, which closed when my fork was recreated, fixes a Windows-only test assertion, and keeps the original contributor's commits and authorship.",
-      "Merged #8037: add a job by pasting its description, archived locally and cited from the pipeline. It builds on an earlier community pull request, whose commit keeps its original author.",
-      "In review as of November 30: #8038, which reads a PDF, DOCX, Markdown, or text job description into the same Paste text box. The upload route only reads and answers, so nothing is archived or evaluated before you have seen the text. I am also working on other open issues in the project.",
-    ],
-    contribution:
-      "I work inside a large codebase I don't own: narrow scope, credit kept for adopted work, tests that prove what stays unchanged, and pull-request descriptions that say what I could not verify.",
-    articles: [
-      {
-        title: "career-ops: an AI job search agent that leaves Submit to you",
-        href: "/writing/career-ops-ai-job-search-agent",
-      },
-    ],
-    externalReferences: [
-      {
-        title: "Member of career-ops-hq",
-        body: "Public member of the GitHub organization that maintains career-ops. My pull requests, merged and open, are listed on GitHub.",
-        href: "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand",
-        linkLabel: "View my pull requests",
-        linkAriaLabel: "View my pull requests to career-ops on GitHub",
-      },
-    ],
-  },
-  {
-    title: "Storybook",
-    repositoryUrl: "https://github.com/storybookjs/storybook",
-    summary:
-      "The open-source workshop for building, documenting, and testing UI components in isolation. I contribute to its core and its Vite builder, starting with how tags apply to tests written with story.test().",
-    releaseLabel: "Role",
-    indexLabel: "Contributor",
-    releasedOn: "Contributor · first pull request November 30, 2026",
-    format: "UI component workshop · TypeScript monorepo · MIT license",
-    install: "npm create storybook@latest",
-    testedCapabilitiesLabel: "What I contributed",
-    testedCapabilities: [
-      "In review as of December 5: #37842 adds a testTags annotation, set in definePreview or definePreviewAddon, that gives every story.test() child default tags. Today a child inherits all of its story's tags, so a project-wide !snapshot cannot remove an inherited snapshot without tagging every test.",
-      "testTags apply before the built-in test-fn and !autodocs tags, so they cannot change how Storybook tells a test from a story, and a test's own tags still win. Without testTags, every child's tags are unchanged.",
-      "The pull request documents that testTags change runtime tags but not index.json tags, and leaves static-index support as an open question for maintainers instead of changing the public indexer contract on its own.",
-      "In review as of December 5: #38048 fixes Builder Vite dropping a definePreview() configuration that .storybook/preview re-exports from a shared package (#38034). The generated code now uses the loaded preview's composed annotations; the direct CSF 4 path is unchanged, and new tests fail on unchanged next for both re-export forms.",
-      "I am also working on other open issues in the Storybook repository.",
-    ],
-    contribution:
-      "I propose changes to a widely used framework the way its maintainers can review them: a narrow API, tag precedence spelled out and tested, docs in the same pull request, and limits stated instead of worked around.",
-    externalReferences: [
-      {
-        title: "My Storybook pull requests",
-        body: "Every pull request I have opened on storybookjs/storybook, with its current status on GitHub.",
-        href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand",
-        linkLabel: "View my pull requests",
-        linkAriaLabel: "View my pull requests to Storybook on GitHub",
-      },
-    ],
-  },
-  {
-    title: "Next.js",
-    repositoryUrl: "https://github.com/vercel/next.js",
-    summary:
-      "The React framework. I contribute fixes to its Adapter API, the contract deployment platforms use to run Next.js applications.",
-    releaseLabel: "Role",
-    indexLabel: "Contributor",
-    releasedOn: "Contributor · first pull request December 5, 2026",
-    format: "React framework · TypeScript monorepo · MIT license",
-    install: "npx create-next-app@latest",
-    testedCapabilitiesLabel: "What I contributed",
-    testedCapabilities: [
-      "In review as of December 5: #102902 calls onCacheEntryV2 when Cache Components is disabled (#102722). The docs tell adapters to migrate to it from the deprecated onCacheEntry, but an adapter that provided only onCacheEntryV2 received no cache entry notifications in apps without Cache Components.",
-      "Adapters that provide both callbacks keep today's precedence, so only adapters that had already migrated see a change, and exactly one callback runs per invocation.",
-      "New production tests fail on unchanged canary and pass with the fix under both Turbopack and webpack, 28 of 32 before and 32 of 32 after. The pull request lists what they do not cover: RSC requests, minimal mode, and callbacks that take over the response.",
-    ],
-    contribution:
-      "I fix framework behavior at the contract level: match the documented API, leave existing callers' behavior alone, and show the bug on unchanged code before fixing it.",
-    externalReferences: [
-      {
-        title: "My Next.js pull requests",
-        body: "Every pull request I have opened on vercel/next.js, with its current status on GitHub.",
-        href: "https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand",
-        linkLabel: "View my pull requests",
-        linkAriaLabel: "View my pull requests to Next.js on GitHub",
-      },
-    ],
-  },
-  {
-    title: "Vercel AI SDK",
-    repositoryUrl: "https://github.com/vercel/ai",
-    summary:
-      "Vercel's open-source TypeScript toolkit for building AI applications and agents. I contribute to its streaming and agent internals, starting with how subagent tool output streams to the UI.",
-    releaseLabel: "Role",
-    indexLabel: "Contributor",
-    releasedOn: "Contributor · first pull request December 5, 2026",
-    format: "TypeScript AI toolkit · monorepo · Apache 2.0 license",
-    install: "npm install ai",
-    testedCapabilitiesLabel: "What I contributed",
-    testedCapabilities: [
-      "In review as of December 5: #25862 reproduces a reported out-of-memory crash (#25838) in the documented subagent pattern, where every streamed chunk resends the whole accumulated message, so the payload grows quadratically with the subagent's output.",
-      "The pull request traces the cause through the streaming pipeline, from readUIMessageStream to the SSE serializer, and changes no production code, leaving the choice of fix to maintainers.",
-      "Adds six regression tests for behavior any fix must keep: final message integrity, replace semantics, parallel subagents, the replay copy, errors, and cancellation. I checked them against deliberate breakages, and left payload size unasserted so CI does not lock in one fix before maintainers choose.",
-    ],
-    contribution:
-      "When the right fix is a design decision for maintainers, I make the problem measurable and the constraints testable instead of pushing my preferred patch.",
-    externalReferences: [
-      {
-        title: "My Vercel AI SDK pull requests",
-        body: "Every pull request I have opened on vercel/ai, with its current status on GitHub.",
-        href: "https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand",
-        linkLabel: "View my pull requests",
-        linkAriaLabel: "View my pull requests to the Vercel AI SDK on GitHub",
-      },
-    ],
-  },
-  {
     title: "agent-context-doctor",
     repositoryUrl: "https://github.com/alipajand/agent-context-doctor",
     summary:
@@ -330,6 +238,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     ],
     contribution:
       "I treat agent instructions and agent settings as code: reviewed, linted, and gated in CI like anything else that changes behavior.",
+    programmingLanguage: "TypeScript",
     articles: [ARTICLE_INSTRUCTION_FILES, ARTICLE_UNTRUSTED_PRS],
   },
   {
@@ -350,6 +259,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     ],
     contribution:
       "It is deliberately not an AI reviewer: fixed, readable rules, conservative by design, and identical output for identical input.",
+    programmingLanguage: "TypeScript",
     articles: [ARTICLE_REVIEW_TRIAGE, ARTICLE_UNTRUSTED_PRS],
   },
   {
@@ -369,6 +279,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     ],
     contribution:
       "I treat developer experience as a product problem: the score explains itself, and the fix is one command away.",
+    programmingLanguage: "TypeScript",
     articles: [ARTICLE_UNTRUSTED_PRS],
   },
   {
@@ -400,6 +311,105 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     ],
   },
 ];
+
+export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
+  {
+    title: "Next.js",
+    repository: "vercel/next.js",
+    summary:
+      "The React framework. I contribute fixes to its Adapter API, the contract deployment platforms use to run Next.js applications.",
+    role: "Contributor · first pull request December 5, 2026",
+    format: "React framework · TypeScript monorepo · MIT license",
+    contribution:
+      "I fix framework behavior at the contract level: match the documented API, leave existing callers' behavior alone, and show the bug on unchanged code before fixing it.",
+    externalReferences: [
+      {
+        title: "My Next.js pull requests",
+        body: "Every pull request I have opened on vercel/next.js, with its current status on GitHub.",
+        href: "https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Next.js on GitHub",
+      },
+    ],
+  },
+  {
+    title: "Storybook",
+    repository: "storybookjs/storybook",
+    summary:
+      "The open-source workshop for building, documenting, and testing UI components in isolation. I contribute to its core and its Vite builder, starting with how tags apply to tests written with story.test().",
+    role: "Contributor · first pull request November 30, 2026",
+    format: "UI component workshop · TypeScript monorepo · MIT license",
+    contribution:
+      "I propose changes to a widely used framework the way its maintainers can review them: a narrow API, tag precedence spelled out and tested, docs in the same pull request, and limits stated instead of worked around.",
+    notes: ["I am also working on other open issues in the Storybook repository."],
+    externalReferences: [
+      {
+        title: "My Storybook pull requests",
+        body: "Every pull request I have opened on storybookjs/storybook, with its current status on GitHub.",
+        href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Storybook on GitHub",
+      },
+    ],
+  },
+  {
+    title: "Vercel AI SDK",
+    repository: "vercel/ai",
+    summary:
+      "Vercel's open-source TypeScript toolkit for building AI applications and agents. I contribute to its streaming and agent internals, starting with how subagent tool output streams to the UI.",
+    role: "Contributor · first pull request December 5, 2026",
+    format: "TypeScript AI toolkit · monorepo · Apache 2.0 license",
+    contribution:
+      "When the right fix is a design decision for maintainers, I make the problem measurable and the constraints testable instead of pushing my preferred patch.",
+    externalReferences: [
+      {
+        title: "My Vercel AI SDK pull requests",
+        body: "Every pull request I have opened on vercel/ai, with its current status on GitHub.",
+        href: "https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to the Vercel AI SDK on GitHub",
+      },
+    ],
+  },
+  {
+    title: "career-ops",
+    repository: "career-ops-hq/career-ops",
+    summary:
+      "An open-source AI job search agent that scores roles against a CV, tailors application materials, and leaves Submit to the user. I am a member of the career-ops-hq organization and contribute to its web app, job-board providers, and agent docs.",
+    role: "Organization member · first merge November 23, 2026",
+    format: "AI job search agent · Next.js web app · MIT license",
+    contribution:
+      "I work inside a large codebase I don't own: narrow scope, credit kept for adopted work, tests that prove what stays unchanged, and pull-request descriptions that say what I could not verify.",
+    notes: ["I am also working on other open issues in the project."],
+    articles: [
+      {
+        title: "career-ops: an AI job search agent that leaves Submit to you",
+        href: "/writing/career-ops-ai-job-search-agent",
+      },
+    ],
+    externalReferences: [
+      {
+        title: "Member of career-ops-hq",
+        body: "Public member of the GitHub organization that maintains career-ops. My pull requests, merged and open, are listed on GitHub.",
+        href: "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to career-ops on GitHub",
+      },
+    ],
+  },
+];
+
+/** Short names for the repositories in the contribution list and its filter. */
+export const OPEN_SOURCE_REPOSITORY_LABELS: Record<UpstreamRepository, string> = {
+  "vercel/next.js": "Next.js",
+  "vercel/ai": "Vercel AI SDK",
+  "storybookjs/storybook": "Storybook",
+  "career-ops-hq/career-ops": "career-ops",
+  "gitbot-hq/Library": "GitBot Library",
+};
+
+export const openSourceUpstreamRepositoryUrl = (project: OpenSourceUpstreamProject): string =>
+  `https://github.com/${project.repository}`;
 
 export const OPEN_SOURCE_SHARED_PRINCIPLES_HEADING = "Working principles";
 
@@ -436,7 +446,85 @@ export const OPEN_SOURCE_TECHNOLOGY_BADGES = [
   "Developer experience",
 ] as const;
 
-export const OPEN_SOURCE_ACTIVITY_HEADING = "Contribution activity";
+export const OPEN_SOURCE_ACTIVITY_HEADING = "Activity by month";
+export const OPEN_SOURCE_ACTIVITY_ID = "activity";
+export const OPEN_SOURCE_ACTIVITY_LEDE =
+  "Pull requests and issues I opened each month on the projects above, by their status on GitHub. It counts items, not their size or quality, and leaves out my own repositories.";
+export const OPEN_SOURCE_ACTIVITY_SERIES_LABELS = {
+  merged: "Merged",
+  open: "Open",
+  closed: "Closed",
+} as const;
+export const OPEN_SOURCE_ACTIVITY_TABLE_SUMMARY = "Show the numbers";
+export const OPEN_SOURCE_ACTIVITY_TABLE_REGION_LABEL = "Contributions by month, scrollable";
+export const OPEN_SOURCE_ACTIVITY_TABLE_HEADERS = {
+  month: "Month opened",
+  merged: "Merged",
+  open: "Open",
+  closed: "Closed",
+  total: "Total",
+} as const;
+export const OPEN_SOURCE_ACTIVITY_EVIDENCE_SOURCE =
+  "Counted from the committed GitHub snapshot in data/contributionsSnapshot.json.";
+export const openSourceActivityCaption = (first: string, last: string, asOf: string): string =>
+  `Pull requests and issues opened per month, ${first} to ${last}, by status on GitHub as of ${asOf}`;
+export const openSourceActivityRowLabel = (
+  month: string,
+  counts: { merged: number; open: number; closed: number }
+): string => `${month}: ${counts.merged} merged, ${counts.open} open, ${counts.closed} closed`;
+
+export const OPEN_SOURCE_UPSTREAM_ID = "upstream";
+export const OPEN_SOURCE_UPSTREAM_HEADING = "Upstream projects";
+export const OPEN_SOURCE_UPSTREAM_LEDE =
+  "Projects maintained by others, where I contribute through reviewed pull requests and issues. Status comes from GitHub; the timeline below has each one's technical summary.";
+export const OPEN_SOURCE_UPSTREAM_ROLE_LABEL = "Role";
+export const openSourceUpstreamListLabel = (projectTitle: string): string =>
+  `My ${projectTitle} pull requests and issues`;
+
+export const OPEN_SOURCE_TIMELINE_ID = "contributions";
+export const OPEN_SOURCE_TIMELINE_HEADING = "Pull requests and issues";
+export const OPEN_SOURCE_TIMELINE_LEDE =
+  "Every public pull request and issue I have opened on these projects, newest first. GitHub supplies the title, status and dates; the technical summaries are mine, written from each pull request.";
+export const openSourceFreshnessLabel = (date: string): string =>
+  `Status from GitHub as of ${date}`;
+
+export const OPEN_SOURCE_FILTERS_LABEL = "Filter contributions";
+export const OPEN_SOURCE_FILTER_SEARCH_LABEL = "Search";
+export const OPEN_SOURCE_FILTER_SEARCH_PLACEHOLDER = "Title, number or topic";
+export const OPEN_SOURCE_FILTER_REPOSITORY_LABEL = "Repository";
+export const OPEN_SOURCE_FILTER_REPOSITORY_ALL = "All repositories";
+export const OPEN_SOURCE_FILTER_TYPE_LABEL = "Contribution type";
+export const OPEN_SOURCE_FILTER_TYPE_ALL = "All types";
+export const OPEN_SOURCE_FILTER_STATUS_LABEL = "Status";
+export const OPEN_SOURCE_FILTER_STATUS_ALL = "All";
+export const OPEN_SOURCE_FILTER_CLEAR_LABEL = "Clear filters";
+export const OPEN_SOURCE_FILTER_EMPTY = "No contributions match these filters.";
+export const openSourceResultCount = (shown: number, total: number): string =>
+  shown === total
+    ? `${total} ${total === 1 ? "contribution" : "contributions"}`
+    : `${shown} of ${total} contributions`;
+
+export const OPEN_SOURCE_CONTRIBUTION_SUMMARY_LABEL = "Technical summary";
+export const OPEN_SOURCE_CONTRIBUTION_FIELDS = {
+  problem: "Problem",
+  summary: "What it does",
+  evidence: "Verification",
+  domain: "Domain",
+} as const;
+export const OPEN_SOURCE_KIND_LABELS = { pr: "Pull request", issue: "Issue" } as const;
+export const OPEN_SOURCE_STATUS_LABELS = {
+  open: "Open",
+  draft: "Draft",
+  merged: "Merged",
+  closed: "Closed",
+  closedUnmerged: "Closed, not merged",
+} as const;
+export const OPEN_SOURCE_DATE_LABELS = {
+  opened: "Opened",
+  merged: "merged",
+  closed: "closed",
+} as const;
+export const OPEN_SOURCE_GITHUB_LINK_SUFFIX = " on GitHub";
 
 export const OPEN_SOURCE_CTA_HEADING = "Explore the repositories";
 export const OPEN_SOURCE_CTA_BODY =
@@ -486,20 +574,6 @@ export const OPEN_SOURCE_TECHNOLOGY_TICKER = [
 ] as const;
 
 export const OPEN_SOURCE_SHARED_PRINCIPLES_NOTE = "[ Shared across every tool ]";
-
-export const OPEN_SOURCE_ACTIVITY_SNAPSHOT_LEDE =
-  "A dated snapshot of the GitHub contribution calendar on github.com/alipajand, kept up to date. GitHub counts private contributions there too, so it shows when I was active, not how much open-source work shipped.";
-export const OPEN_SOURCE_ACTIVITY_STAT_LABELS = {
-  total: "Last year",
-  totalUnit: "contributions",
-  active: "Active days",
-  streak: "Longest streak",
-  busiest: "Busiest day",
-} as const;
-export const OPEN_SOURCE_ACTIVITY_GITHUB_LABEL = "View on GitHub";
-export const OPEN_SOURCE_ACTIVITY_GITHUB_HREF = "https://github.com/alipajand";
-export const OPEN_SOURCE_ACTIVITY_LEGEND = { less: "Less", more: "More" } as const;
-export const OPEN_SOURCE_ACTIVITY_GRAPH_LABEL = "Contribution calendar, scrollable";
 
 export const OPEN_SOURCE_CTA_EYEBROW = "[ Source ]";
 export const OPEN_SOURCE_CTA_LINKS_LABEL = "Next";
@@ -598,15 +672,3 @@ export const openSourceRouteReadout = (active: number): string => {
   const surface = OPEN_SOURCE_ROUTE_NODES[OPEN_SOURCE_ROUTE_SURFACES[active]];
   return `${pad2(active + 1)} / ${pad2(OPEN_SOURCE_ROUTE_SURFACES.length)} · ${surface.full ?? surface.label}`;
 };
-
-export const openSourceActivitySnapshotLabel = (day: string): string => `[ Snapshot · ${day} ]`;
-export const openSourceActivityDaysLabel = (days: number): string => `of ${days}`;
-export const openSourceActivityStreakUnit = (days: number): string => (days === 1 ? "day" : "days");
-export const openSourceActivitySummary = (total: string, first: string, last: string): string =>
-  `${total} on GitHub between ${first} and ${last}`;
-export const openSourceActivityTableCaption = (first: string, last: string): string =>
-  `Contributions per month, ${first} to ${last}`;
-export const OPEN_SOURCE_ACTIVITY_TABLE_HEADERS = {
-  month: "Month",
-  total: "Contributions",
-} as const;

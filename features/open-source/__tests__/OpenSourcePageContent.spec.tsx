@@ -3,12 +3,13 @@ import type { ReactElement } from "react";
 
 import OpenSourcePage, { metadata } from "../../../app/open-source/page";
 import { OpenSourcePageContent } from "features/open-source/OpenSourcePageContent";
-import { OPEN_SOURCE_CONTRIBUTION_SNAPSHOT } from "data/openSourceActivity";
+import { CURATED_CONTRIBUTIONS } from "data/contributions";
 import {
-  OPEN_SOURCE_ACTIVITY_GRAPH_LABEL,
   OPEN_SOURCE_ACTIVITY_HEADING,
-  OPEN_SOURCE_ACTIVITY_SNAPSHOT_LEDE,
+  OPEN_SOURCE_ACTIVITY_LEDE,
+  OPEN_SOURCE_ACTIVITY_TABLE_SUMMARY,
   OPEN_SOURCE_ARTICLES_LABEL,
+  OPEN_SOURCE_CONTRIBUTION_SUMMARY_LABEL,
   OPEN_SOURCE_CTA_CONTACT_HREF,
   OPEN_SOURCE_CTA_CONTACT_LABEL,
   OPEN_SOURCE_CTA_PRIMARY_HREF,
@@ -29,15 +30,22 @@ import {
   OPEN_SOURCE_SHARED_PRINCIPLES_HEADING,
   OPEN_SOURCE_TECHNOLOGY_BADGES,
   OPEN_SOURCE_TECHNOLOGY_HEADING,
+  OPEN_SOURCE_TIMELINE_HEADING,
+  OPEN_SOURCE_UPSTREAM_HEADING,
+  OPEN_SOURCE_UPSTREAM_PROJECTS,
   openSourceCopiedAnnouncement,
   openSourceCopyAriaLabel,
   openSourceInstallAriaLabel,
   openSourceProjectSlug,
+  openSourceCaseStudyAriaLabel,
   openSourceRepositoryAriaLabel,
   openSourceRouteReadout,
   openSourceSelectedAnnouncement,
+  openSourceUpstreamListLabel,
 } from "data/openSourcePage";
 import { CANONICAL_URL } from "data/site";
+import type { ContributionSnapshot } from "utils/contributionSnapshot";
+import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
 
 jest.mock("marked", () =>
@@ -59,16 +67,20 @@ afterEach(() => {
 });
 
 const ALL_ARTICLE_HREFS: ReadonlySet<string> = new Set(
-  OPEN_SOURCE_PROJECTS.flatMap((project) => project.articles ?? []).map((post) => post.href)
+  [...OPEN_SOURCE_PROJECTS, ...OPEN_SOURCE_UPSTREAM_PROJECTS]
+    .flatMap((project) => project.articles ?? [])
+    .map((post) => post.href)
 );
 
-const renderPage = (publishedArticleHrefs: ReadonlySet<string> = ALL_ARTICLE_HREFS) =>
+const renderPage = (
+  publishedArticleHrefs: ReadonlySet<string> = ALL_ARTICLE_HREFS,
+  snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSHOT
+) =>
   render(
-    <OpenSourcePageContent
-      activity={OPEN_SOURCE_CONTRIBUTION_SNAPSHOT}
-      publishedArticleHrefs={publishedArticleHrefs}
-    />
+    <OpenSourcePageContent snapshot={snapshot} publishedArticleHrefs={publishedArticleHrefs} />
   );
+
+const VIEWS = buildContributionViews(CONTRIBUTION_SNAPSHOT);
 
 const article = (title: string) =>
   document.getElementById(openSourceProjectSlug(title)) as HTMLElement;
@@ -136,7 +148,9 @@ describe("OpenSourcePageContent", () => {
   });
 
   it("should link only related articles that are published", () => {
-    const careerOps = OPEN_SOURCE_PROJECTS.find((project) => project.title === "career-ops");
+    const careerOps = OPEN_SOURCE_UPSTREAM_PROJECTS.find(
+      (project) => project.title === "career-ops"
+    );
     const doctor = OPEN_SOURCE_PROJECTS.find(
       (project) => project.title === "Agent Readiness Doctor"
     );
@@ -187,31 +201,36 @@ describe("OpenSourcePageContent", () => {
   it.each([
     {
       title: "Storybook",
-      pullRequest: /#38048 fixes Builder Vite/,
+      number: 38048,
       linkName: "View my pull requests to Storybook on GitHub",
       href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand",
     },
     {
       title: "Next.js",
-      pullRequest: /#102902 calls onCacheEntryV2/,
+      number: 102902,
       linkName: "View my pull requests to Next.js on GitHub",
       href: "https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand",
     },
     {
       title: "Vercel AI SDK",
-      pullRequest: /#25862 reproduces a reported out-of-memory crash/,
+      number: 25862,
       linkName: "View my pull requests to the Vercel AI SDK on GitHub",
       href: "https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand",
     },
   ])(
-    "should link the $title entry to all of my pull requests there",
-    ({ title, pullRequest, linkName, href }) => {
+    "should list the $title pull requests with their GitHub status and link to all of them",
+    ({ title, number, linkName, href }) => {
       renderPage();
 
       const entry = article(title);
       expect(within(entry).getByText("Role")).toBeInTheDocument();
       expect(within(entry).getByText(/^Contributor · first pull request/)).toBeInTheDocument();
-      expect(within(entry).getByText(pullRequest)).toBeInTheDocument();
+      const list = within(entry).getByRole("list", { name: openSourceUpstreamListLabel(title) });
+      const view = VIEWS.find((item) => item.number === number);
+      const link = within(list).getByRole("link", { name: new RegExp(`#${number}`) });
+      expect(link).toHaveAttribute("href", `#${view?.anchor}`);
+      expect(document.getElementById(view?.anchor ?? "")).not.toBeNull();
+      expect(link.closest("li")).toHaveTextContent(view?.statusLabel ?? "");
       expect(within(entry).getByRole("link", { name: linkName })).toHaveAttribute("href", href);
     }
   );
@@ -221,27 +240,31 @@ describe("OpenSourcePageContent", () => {
 
     const ciKit = article("ci-kit");
     expect(within(ciKit).getByText(OPEN_SOURCE_RELEASE_LABEL)).toBeInTheDocument();
-    expect(within(ciKit).getByText("v1.6.0")).toBeInTheDocument();
+    expect(within(ciKit).getByText("v1.7.0")).toBeInTheDocument();
     expect(
-      within(ciKit).getByText(/December 1, 2026 · first release November 20, 2026$/)
+      within(ciKit).getByText(/December 5, 2026 · first release November 20, 2026$/)
     ).toBeInTheDocument();
+    expect(within(ciKit).getByText(/^Six GitHub Actions and a CLI/)).toBeInTheDocument();
     expect(
       within(ciKit).getByRole("link", { name: openSourceRepositoryAriaLabel("ci-kit") })
     ).toHaveAttribute("href", "https://github.com/alipajand/ci-kit");
+    expect(
+      within(ciKit).getByRole("link", { name: openSourceCaseStudyAriaLabel("ci-kit") })
+    ).toHaveAttribute("href", "/portfolio/ci-kit");
   });
 
   it("should list an external reference only on the project it belongs to", () => {
     renderPage();
 
-    const withReferences = OPEN_SOURCE_PROJECTS.filter(
+    const withReferences = [...OPEN_SOURCE_PROJECTS, ...OPEN_SOURCE_UPSTREAM_PROJECTS].filter(
       (project) => project.externalReferences?.length
     );
     expect(withReferences.map((project) => project.title)).toEqual([
-      "career-ops",
-      "Storybook",
-      "Next.js",
-      "Vercel AI SDK",
       "agent-readiness-action",
+      "Next.js",
+      "Storybook",
+      "Vercel AI SDK",
+      "career-ops",
     ]);
 
     const action = article("agent-readiness-action");
@@ -278,7 +301,6 @@ describe("OpenSourcePageContent", () => {
       expect(document.getElementById(target)).toBe(article(OPEN_SOURCE_PROJECTS[position].title));
     });
     expect(within(index).getByText("Library")).toBeInTheDocument();
-    expect(within(index).getByText("Member")).toBeInTheDocument();
     expect(screen.getByText(OPEN_SOURCE_INSTALL_NOTE)).toBeInTheDocument();
   });
 
@@ -290,8 +312,10 @@ describe("OpenSourcePageContent", () => {
     ).toEqual([
       OPEN_SOURCE_PROJECTS_HEADING,
       OPEN_SOURCE_SHARED_PRINCIPLES_HEADING,
-      OPEN_SOURCE_TECHNOLOGY_HEADING,
+      OPEN_SOURCE_UPSTREAM_HEADING,
       OPEN_SOURCE_ACTIVITY_HEADING,
+      OPEN_SOURCE_TIMELINE_HEADING,
+      OPEN_SOURCE_TECHNOLOGY_HEADING,
       "Explore the repositories",
     ]);
   });
@@ -315,57 +339,69 @@ describe("OpenSourcePageContent", () => {
     );
   });
 
-  it("should render the contribution snapshot with a text alternative", () => {
-    renderPage();
-
-    expect(screen.getByText("16,511")).toBeInTheDocument();
-    const graph = screen.getByRole("region", { name: OPEN_SOURCE_ACTIVITY_GRAPH_LABEL });
-    expect(graph).toHaveAttribute("tabindex", "0");
-    expect(within(graph).getByRole("img")).toHaveAccessibleName(
-      "16,511 contributions on GitHub between Oct 26, 2025 and Oct 27, 2026"
-    );
-    expect(graph.querySelectorAll("rect")).toHaveLength(
-      OPEN_SOURCE_CONTRIBUTION_SNAPSHOT.counts.length
-    );
-    const table = screen.getByRole("table", {
-      name: "Contributions per month, Oct 26, 2025 to Oct 27, 2026",
-    });
-    expect(table).not.toHaveAttribute("class");
-    expect(table.parentElement?.className).toMatch(/srOnly/);
-    expect(
-      within(table)
-        .getAllByRole("columnheader")
-        .map((th) => th.textContent)
-    ).toEqual(["Month", "Contributions"]);
-    expect(within(table).getByRole("rowheader", { name: "October 2026" })).toBeInTheDocument();
-    const total = within(table)
-      .getAllByRole("cell")
-      .reduce((sum, cell) => sum + Number(cell.textContent?.replace(/,/g, "")), 0);
-    expect(total).toBe(OPEN_SOURCE_CONTRIBUTION_SNAPSHOT.total);
-    expect(screen.getByText("[ Snapshot · Oct 27, 2026 ]")).toBeInTheDocument();
-  });
-
-  it("should call the snapshot contributions and say it includes private ones", () => {
+  it("should chart activity from the snapshot only, with the numbers in a table", () => {
     renderPage();
 
     const section = screen.getByRole("region", { name: OPEN_SOURCE_ACTIVITY_HEADING });
-    expect(within(section).getByText(OPEN_SOURCE_ACTIVITY_SNAPSHOT_LEDE)).toBeInTheDocument();
-    expect(OPEN_SOURCE_ACTIVITY_SNAPSHOT_LEDE).toMatch(/private contributions/);
-    expect(OPEN_SOURCE_ACTIVITY_SNAPSHOT_LEDE).not.toMatch(/when this page was built/);
+    expect(within(section).getByText(OPEN_SOURCE_ACTIVITY_LEDE)).toBeInTheDocument();
+    expect(within(section).getByText("Measured")).toBeInTheDocument();
+    const figure = within(section).getByRole("figure");
+    expect(figure).toHaveAccessibleName(/^Pull requests and issues opened per month/);
+    expect(within(section).getByText(OPEN_SOURCE_ACTIVITY_TABLE_SUMMARY)).toBeInTheDocument();
+    const table = within(section).getByRole("table");
+    const totals = within(table)
+      .getAllByRole("row")
+      .slice(1)
+      .map((row) =>
+        within(row)
+          .getAllByRole("cell")
+          .map((cell) => Number(cell.textContent))
+      );
+    const [merged, open, closed, total] = [0, 1, 2, 3].map((column) =>
+      totals.reduce((sum, row) => sum + row[column], 0)
+    );
+    const count = (status: string) =>
+      CONTRIBUTION_SNAPSHOT.contributions.filter((item) => item.status === status).length;
+    expect({ merged, open, closed, total }).toEqual({
+      merged: count("merged"),
+      open: count("open"),
+      closed: count("closed"),
+      total: CONTRIBUTION_SNAPSHOT.contributions.length,
+    });
     expect(section.textContent).not.toMatch(/\bcommits?\b/i);
   });
 
-  it("should name the day under the pointer in the readout", () => {
+  it("should list every snapshot contribution in the timeline with its status, link and summary", () => {
     renderPage();
 
-    const graph = screen.getByRole("region", { name: OPEN_SOURCE_ACTIVITY_GRAPH_LABEL });
-    const last = graph.querySelector(
-      `rect[data-i="${OPEN_SOURCE_CONTRIBUTION_SNAPSHOT.counts.length - 1}"]`
+    const timeline = screen.getByRole("region", { name: OPEN_SOURCE_TIMELINE_HEADING });
+    const entries = timeline.querySelectorAll("[data-contribution]");
+    expect(entries).toHaveLength(CONTRIBUTION_SNAPSHOT.contributions.length);
+    VIEWS.forEach((view) => {
+      const entry = document.getElementById(view.anchor) as HTMLElement;
+      expect(entry).toHaveAttribute("data-status", view.status);
+      const heading = within(entry).getByRole("heading", { level: 4 });
+      expect(within(heading).getByRole("link")).toHaveAttribute("href", view.url);
+      expect(entry).toHaveTextContent(view.statusLabel);
+      expect(entry).toHaveTextContent(view.dateLine);
+    });
+    const summaries = within(timeline).getAllByText(OPEN_SOURCE_CONTRIBUTION_SUMMARY_LABEL);
+    expect(summaries).toHaveLength(CURATED_CONTRIBUTIONS.length);
+    expect(summaries[0].closest("details")).not.toHaveAttribute("open");
+    expect(within(timeline).getByText(/^Status from GitHub as of /)).toHaveAttribute(
+      "datetime",
+      CONTRIBUTION_SNAPSHOT.fetchedAt
     );
-    fireEvent.pointerOver(last as Element);
-    expect(screen.getByText("Oct 27, 2026 · 42 contributions")).toBeInTheDocument();
-    fireEvent.pointerLeave(graph);
-    expect(screen.getByText("[ Snapshot · Oct 27, 2026 ]")).toBeInTheDocument();
+  });
+
+  it("should never call an open or closed pull request merged", () => {
+    renderPage();
+
+    VIEWS.filter((view) => view.status !== "merged").forEach((view) => {
+      const entry = document.getElementById(view.anchor) as HTMLElement;
+      expect(entry.querySelector("[data-status]")?.textContent).not.toBe("Merged");
+      expect(entry).not.toHaveTextContent(/· merged /);
+    });
   });
 
   it("should close with the repository, writing and contact links", () => {
@@ -473,9 +509,8 @@ describe("app/open-source/page", () => {
     );
   });
 
-  it("should render the collection and breadcrumb structured data with the page", async () => {
-    delete process.env.GITHUB_TOKEN;
-    const { container } = render((await OpenSourcePage()) as ReactElement);
+  it("should render the collection and breadcrumb structured data with the page", () => {
+    const { container } = render(OpenSourcePage() as ReactElement);
 
     const blocks = Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(
       (script) => JSON.parse(script.textContent ?? "{}")
@@ -485,24 +520,65 @@ describe("app/open-source/page", () => {
     expect(JSON.stringify(blocks)).toContain(OPEN_SOURCE_PROJECTS[0].repositoryUrl);
     expect(screen.getByRole("main")).toBeInTheDocument();
   });
+
+  it("should claim authorship only of my own projects and mention upstream ones separately", () => {
+    const { container } = render(OpenSourcePage() as ReactElement);
+    const collection = Array.from(container.querySelectorAll('script[type="application/ld+json"]'))
+      .map((script) => JSON.parse(script.textContent ?? "{}"))
+      .find((block) => block["@type"] === "CollectionPage");
+
+    const authored = collection.mainEntity.itemListElement.map(
+      (entry: { item: Record<string, unknown> }) => entry.item
+    );
+    expect(collection.mainEntity.numberOfItems).toBe(OPEN_SOURCE_PROJECTS.length);
+    expect(authored.map((item: { codeRepository: string }) => item.codeRepository)).toEqual(
+      OPEN_SOURCE_PROJECTS.map((project) => project.repositoryUrl)
+    );
+    const upstreamRoots = OPEN_SOURCE_UPSTREAM_PROJECTS.map(
+      (project) => `https://github.com/${project.repository}`
+    );
+    authored.forEach((item: { codeRepository: string; author: unknown }) => {
+      expect(upstreamRoots).not.toContain(item.codeRepository);
+      expect(item.author).toBeDefined();
+    });
+    expect(JSON.stringify(authored)).not.toMatch(/vercel|storybookjs|career-ops-hq/);
+    const named = (name: string) => authored.find((item: { name: string }) => item.name === name);
+    expect(named("ci-kit")).toMatchObject({
+      programmingLanguage: "JavaScript",
+      softwareVersion: "1.7.0",
+    });
+    expect(named("Agent Readiness skill and plugins")).not.toHaveProperty("programmingLanguage");
+
+    expect(collection.mentions).toEqual(
+      OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) =>
+        expect.objectContaining({
+          "@type": "SoftwareSourceCode",
+          name: project.title,
+          codeRepository: `https://github.com/${project.repository}`,
+        })
+      )
+    );
+    collection.mentions.forEach((mention: Record<string, unknown>) => {
+      expect(mention).not.toHaveProperty("author");
+    });
+  });
+
   it.each([
     ["before", "2026-10-28T16:00:00Z", false],
     ["after", "2026-11-29T12:00:00Z", true],
-  ])(
-    "should link the career-ops article only %s its publication date",
-    async (_when, now, linked) => {
-      delete process.env.GITHUB_TOKEN;
-      jest.useFakeTimers({ now: new Date(now), doNotFake: ["setTimeout", "queueMicrotask"] });
-      try {
-        render((await OpenSourcePage()) as ReactElement);
-      } finally {
-        jest.useRealTimers();
-      }
-
-      const careerOps = OPEN_SOURCE_PROJECTS.find((project) => project.title === "career-ops");
-      const [post] = careerOps?.articles ?? [];
-      const link = within(article("career-ops")).queryByRole("link", { name: post.title });
-      expect(Boolean(link)).toBe(linked);
+  ])("should link the career-ops article only %s its publication date", (_when, now, linked) => {
+    jest.useFakeTimers({ now: new Date(now), doNotFake: ["setTimeout", "queueMicrotask"] });
+    try {
+      render(OpenSourcePage() as ReactElement);
+    } finally {
+      jest.useRealTimers();
     }
-  );
+
+    const careerOps = OPEN_SOURCE_UPSTREAM_PROJECTS.find(
+      (project) => project.title === "career-ops"
+    );
+    const [post] = careerOps?.articles ?? [];
+    const link = within(article("career-ops")).queryByRole("link", { name: post.title });
+    expect(Boolean(link)).toBe(linked);
+  });
 });

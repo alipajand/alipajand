@@ -5,18 +5,24 @@ import {
   ENGINEERING_PRINCIPLES_META_DESCRIPTION,
   ENGINEERING_PRINCIPLES_SECTIONS,
 } from "data/engineeringPrinciples";
-import { HOMEPAGE_HERO_BODY, HOMEPAGE_HERO_TITLE } from "data/homepage";
+import { HOMEPAGE_HERO_FOCUS, HOMEPAGE_HERO_INTRO } from "data/homepage";
 import { LINKS } from "data/links";
 import { NOW_META_DESCRIPTION, NOW_SECTIONS, NOW_UPDATED } from "data/now";
 import {
   OPEN_SOURCE_INSTALL_NOTE,
   OPEN_SOURCE_META_DESCRIPTION,
   OPEN_SOURCE_PROJECTS,
+  OPEN_SOURCE_UPSTREAM_HEADING,
+  OPEN_SOURCE_UPSTREAM_PROJECTS,
+  openSourceFreshnessLabel,
   openSourceReleaseHeading,
   openSourceReleaseLabel,
+  openSourceUpstreamRepositoryUrl,
 } from "data/openSourcePage";
-import type { Project } from "data/projects";
+import { EVIDENCE_LABELS } from "data/evidence";
+import type { Project, ProjectOutcome } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_PROFILE_DETAILS } from "data/projects";
+import { RESUME_META_DESCRIPTION, RESUME_PATH, RESUME_PDF_PATH } from "data/resume";
 import {
   CANONICAL_URL,
   KEYWORDS,
@@ -25,6 +31,11 @@ import {
   SITE_NAME,
 } from "data/site";
 import { WRITING_INDEX_DESCRIPTION } from "data/writing";
+import {
+  buildContributionViews,
+  CONTRIBUTION_SNAPSHOT,
+  formatSnapshotTime,
+} from "utils/contributions";
 import type { PostSummary } from "utils/posts";
 
 export const LLMS_TXT_PATH = "/llms.txt";
@@ -32,6 +43,11 @@ export const LLMS_FULL_TXT_PATH = "/llms-full.txt";
 
 const bulletList = (items: readonly string[]): string =>
   items.map((item) => `- ${item}`).join("\n");
+
+const outcomeLine = (outcome: ProjectOutcome): string =>
+  typeof outcome === "string"
+    ? outcome
+    : `${outcome.text} (${EVIDENCE_LABELS[outcome.evidence.kind]}: ${outcome.evidence.source})`;
 
 const caseStudyUrl = (project: Project): string => `${CANONICAL_URL}/portfolio/${project.slug}`;
 
@@ -52,9 +68,15 @@ export const buildLlmsTxt = ({
     )
     .join("\n");
 
-  const openSource = OPEN_SOURCE_PROJECTS.map(
-    (project) => `- [${project.title}](${project.repositoryUrl}): ${project.summary}`
-  ).join("\n");
+  const openSource = [
+    ...OPEN_SOURCE_PROJECTS.map(
+      (project) => `- [${project.title}](${project.repositoryUrl}): ${project.summary}`
+    ),
+    ...OPEN_SOURCE_UPSTREAM_PROJECTS.map(
+      (project) =>
+        `- [${project.title}](${openSourceUpstreamRepositoryUrl(project)}): ${project.summary}`
+    ),
+  ].join("\n");
 
   const writing = posts
     .map((post) => `- [${post.title}](${postUrl(post)}): ${post.seoDescription ?? post.excerpt}`)
@@ -71,8 +93,9 @@ export const buildLlmsTxt = ({
     "",
     "## Pages",
     "",
-    `- [Home](${CANONICAL_URL}/): ${HOMEPAGE_HERO_TITLE}`,
+    `- [Home](${CANONICAL_URL}/): ${HOMEPAGE_HERO_FOCUS.join(", ")}.`,
     `- [Portfolio](${CANONICAL_URL}/portfolio): ${PORTFOLIO_META_DESCRIPTION}`,
+    `- [Résumé](${CANONICAL_URL}${RESUME_PATH}): ${RESUME_META_DESCRIPTION} PDF: ${CANONICAL_URL}${RESUME_PDF_PATH}`,
     `- [Open source](${CANONICAL_URL}/open-source): ${OPEN_SOURCE_META_DESCRIPTION}`,
     `- [Engineering principles](${CANONICAL_URL}/engineering-principles): ${ENGINEERING_PRINCIPLES_META_DESCRIPTION}`,
     `- [Writing](${CANONICAL_URL}/writing): ${WRITING_INDEX_DESCRIPTION}`,
@@ -162,7 +185,7 @@ const caseStudySection = (project: Project): string => {
     "",
     "#### Outcome",
     "",
-    bulletList(caseStudy.outcome),
+    bulletList(caseStudy.outcome.map(outcomeLine)),
     "",
     "#### Next improvements",
     "",
@@ -195,6 +218,32 @@ export const buildLlmsFullTxt = ({
       bulletList(project.testedCapabilities),
       "",
       project.contribution,
+    ].join("\n")
+  ).join("\n\n");
+
+  const contributions = buildContributionViews(CONTRIBUTION_SNAPSHOT);
+  const upstream = OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) =>
+    [
+      `### ${project.title}`,
+      "",
+      `Repository: ${openSourceUpstreamRepositoryUrl(project)}`,
+      `Role: ${project.role}`,
+      `Format: ${project.format}`,
+      "",
+      project.summary,
+      "",
+      project.contribution,
+      "",
+      bulletList(
+        contributions
+          .filter((contribution) => contribution.repository === project.repository)
+          .map(
+            (contribution) =>
+              `${contribution.kindLabel} #${contribution.number} (${contribution.statusLabel}; ${contribution.dateLine}): ${contribution.title}. ${contribution.url}${
+                contribution.curated ? `\n  ${contribution.curated.summary}` : ""
+              }`
+          )
+      ),
     ].join("\n")
   ).join("\n\n");
 
@@ -234,9 +283,9 @@ export const buildLlmsFullTxt = ({
     "",
     "## Summary",
     "",
-    HOMEPAGE_HERO_TITLE,
+    `${HOMEPAGE_HERO_FOCUS.join(". ")}.`,
     "",
-    HOMEPAGE_HERO_BODY,
+    HOMEPAGE_HERO_INTRO,
     "",
     "## How I work",
     "",
@@ -267,6 +316,12 @@ export const buildLlmsFullTxt = ({
     OPEN_SOURCE_INSTALL_NOTE,
     "",
     openSource,
+    "",
+    `## ${OPEN_SOURCE_UPSTREAM_HEADING}`,
+    "",
+    `${openSourceFreshnessLabel(formatSnapshotTime(CONTRIBUTION_SNAPSHOT.fetchedAt))}.`,
+    "",
+    upstream,
     "",
     "## Engineering principles",
     "",

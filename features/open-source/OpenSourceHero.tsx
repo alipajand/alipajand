@@ -13,6 +13,7 @@ import {
   OPEN_SOURCE_HERO_PROJECTS_CTA_LABEL,
   OPEN_SOURCE_PROJECTS,
   OPEN_SOURCE_PROJECTS_ID,
+  OPEN_SOURCE_UPSTREAM_PROJECTS,
   OPEN_SOURCE_TITLE_ID,
   openSourceProjectCountLabel,
 } from "data/openSourcePage";
@@ -22,7 +23,11 @@ export const OpenSourceHero = () => (
     <div className={styles.copy}>
       <p className={styles.eyebrow}>
         <span>[ {OPEN_SOURCE_HEADER_OVERLINE} ]</span>
-        <span>{openSourceProjectCountLabel(OPEN_SOURCE_PROJECTS.length)}</span>
+        <span>
+          {openSourceProjectCountLabel(
+            OPEN_SOURCE_PROJECTS.length + OPEN_SOURCE_UPSTREAM_PROJECTS.length
+          )}
+        </span>
       </p>
       <h1 id={OPEN_SOURCE_TITLE_ID} className={styles.title}>
         {OPEN_SOURCE_HEADER_HEADING}

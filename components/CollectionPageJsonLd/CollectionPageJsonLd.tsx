@@ -9,12 +9,23 @@ export interface CollectionPageJsonLdItem {
   properties?: Record<string, unknown>;
 }
 
+/** Something the page discusses but the person did not author, e.g. an upstream project. */
+export interface CollectionPageJsonLdMention {
+  url: string;
+  name: string;
+  type: string;
+  properties?: Record<string, unknown>;
+}
+
 interface CollectionPageJsonLdProps {
   url: string;
   id?: string;
   name: string;
   description: string;
+  /** The person's own work: each item is marked as authored by them. */
   items: CollectionPageJsonLdItem[];
+  /** Work by others that the page mentions. No author is claimed for these. */
+  mentions?: CollectionPageJsonLdMention[];
 }
 
 export const CollectionPageJsonLd = ({
@@ -23,6 +34,7 @@ export const CollectionPageJsonLd = ({
   name,
   description,
   items,
+  mentions = [],
 }: CollectionPageJsonLdProps) => {
   const schema = {
     "@context": "https://schema.org",
@@ -53,6 +65,17 @@ export const CollectionPageJsonLd = ({
         },
       })),
     },
+    ...(mentions.length > 0
+      ? {
+          mentions: mentions.map((mention) => ({
+            "@type": mention.type,
+            "@id": mention.url,
+            url: mention.url,
+            name: mention.name,
+            ...mention.properties,
+          })),
+        }
+      : {}),
   };
 
   return (

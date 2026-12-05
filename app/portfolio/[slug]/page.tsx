@@ -7,6 +7,10 @@ import { portfolioCaseStudyBreadcrumbs } from "data/breadcrumbs";
 import { CANONICAL_URL } from "data/site";
 import { buildPortfolioCaseStudyMetadata } from "utils/metadata";
 import { toBreadcrumbJsonLdItems } from "utils/breadcrumbs";
+import { resolveRelatedLinks } from "utils/caseStudyRelated";
+import { currentTime } from "utils/clock";
+import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
+import { getPublishedPosts } from "utils/posts";
 import {
   getDedicatedCaseStudySlugs,
   getNextDedicatedCaseStudyProject,
@@ -15,6 +19,8 @@ import {
 import type { Metadata } from "next";
 
 export const dynamicParams = false;
+
+export const revalidate = 3600;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -38,6 +44,11 @@ export default async function PortfolioCaseStudyPage({ params }: PageProps) {
 
   const nextProject = getNextDedicatedCaseStudyProject(slug);
   const caseStudyUrl = `${CANONICAL_URL}/portfolio/${project.slug}`;
+  const related = resolveRelatedLinks(
+    project,
+    getPublishedPosts(currentTime()),
+    buildContributionViews(CONTRIBUTION_SNAPSHOT)
+  );
 
   return (
     <>
@@ -45,7 +56,7 @@ export default async function PortfolioCaseStudyPage({ params }: PageProps) {
       <BreadcrumbJsonLd
         items={toBreadcrumbJsonLdItems(portfolioCaseStudyBreadcrumbs(project.name), caseStudyUrl)}
       />
-      <ProjectCaseStudyPageContent project={project} nextProject={nextProject} />
+      <ProjectCaseStudyPageContent project={project} nextProject={nextProject} related={related} />
     </>
   );
 }

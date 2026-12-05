@@ -15,3 +15,13 @@ export const PAGE_NEXT_LINKS = [
   { eyebrow: "[ Notes ]", title: "Writing", href: "/writing" },
   { eyebrow: "[ Contact ]", title: "Get in touch", href: "/#contact" },
 ] as const;
+
+export const THEME_SWITCH_LEGEND = "Theme";
+export const THEME_OPTION_LABELS = {
+  light: "Light",
+  dark: "Dark",
+  system: "System",
+} as const;
+
+export const DIALOG_CLOSE_LABEL = "Close";
+export const BUTTON_LOADING_LABEL = "Working";

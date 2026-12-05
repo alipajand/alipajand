@@ -30,6 +30,7 @@ const test = base.extend<
     await provide(async (name, options) => {
       const target = name === "webkit" ? await webkit() : browser;
       const context = await target.newContext({
+        colorScheme: "dark",
         baseURL,
         locale: "en-US",
         timezoneId: "UTC",
@@ -92,6 +93,7 @@ const finishTransitions = (page: Page) =>
         .filter(
           (animation) =>
             animation.playState === "running" &&
+            animation.timeline instanceof DocumentTimeline &&
             animation.effect?.getTiming().iterations !== Infinity
         )
         .map((animation) => animation.finished.catch(() => undefined))

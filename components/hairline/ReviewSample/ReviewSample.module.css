@@ -81,8 +81,8 @@
   padding: 10px 16px;
   cursor: pointer;
   transition:
-    background 0.2s,
-    color 0.2s;
+    background var(--duration-micro),
+    color var(--duration-micro);
 }
 
 .row:hover {

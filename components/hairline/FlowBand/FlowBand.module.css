@@ -43,8 +43,8 @@
   padding: 16px 20px;
   border-bottom: var(--stroke-hairline) solid var(--color-ink);
   transition:
-    background 0.4s,
-    color 0.4s;
+    background var(--duration-layout),
+    color var(--duration-layout);
 }
 
 .flow li:last-child {

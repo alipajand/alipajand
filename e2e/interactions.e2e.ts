@@ -9,6 +9,7 @@ const TABLET_LANDSCAPE = { width: 1024, height: 768 };
 const DESKTOP = { width: 1440, height: 900 };
 
 const touchContext = (viewport: { width: number; height: number }) => ({
+  colorScheme: "dark" as const,
   viewport,
   isMobile: viewport.width < 768,
   hasTouch: viewport.width < 1280,
@@ -263,12 +264,13 @@ const auditSticky = (page: Page) =>
     for (const element of stickies) {
       const parent = element.parentElement!;
       const room = parent.getBoundingClientRect().height - element.getBoundingClientRect().height;
-      if (room < 240) {
+      const parentTop = parent.getBoundingClientRect().top + window.scrollY;
+      const lastScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (room < 240 || parentTop + room / 2 > lastScroll) {
         results.push({ element: describe(element), applies: false });
         continue;
       }
       const offset = parseFloat(getComputedStyle(element).top) || 0;
-      const parentTop = parent.getBoundingClientRect().top + window.scrollY;
       window.scrollTo(0, parentTop + room / 2);
       await sleep();
       const box = element.getBoundingClientRect();
@@ -294,6 +296,7 @@ const auditSticky = (page: Page) =>
 const STICKY_ROUTES = AUDIT_ROUTES.filter((route) =>
   [
     "case-ledgerguard",
+    "presentation-ledgerguard",
     "post-agent-instructions-are-code",
     "post-agent-readiness-doctor",
     "engineering-principles",

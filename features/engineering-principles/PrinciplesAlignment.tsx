@@ -4,7 +4,8 @@ import { useRef } from "react";
 
 import styles from "features/engineering-principles/EngineeringPrinciplesHero.module.css";
 import { engineeringPrinciplesSettledLabel } from "data/engineeringPrinciples";
-import { clamp, fitCanvas, INK, LINE, LINE_RGB, tokenFontFamily } from "utils/motion/canvas";
+import { clamp, fitCanvas, tokenFontFamily } from "utils/motion/canvas";
+import { canvasPalette } from "utils/theme/palette";
 import { useMotion } from "utils/motion/useMotion";
 
 interface PrinciplesAlignmentProps {
@@ -17,7 +18,8 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 export const PrinciplesAlignment = ({ titles }: PrinciplesAlignmentProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
-  useMotion(ref, ({ element, reducedMotion, idleMotion }) => {
+  useMotion(ref, ({ element, reducedMotion, idleMotion, theme }) => {
+    const { ink: INK, line: LINE, lineRgb: LINE_RGB } = canvasPalette(theme);
     const canvasEl = element.querySelector("canvas");
     const readoutEl = element.querySelector<HTMLElement>("[data-readout]");
     const hero = element.parentElement;

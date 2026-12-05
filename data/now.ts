@@ -4,9 +4,10 @@ import { weekOfCalendarDate } from "utils/week";
 export const NOW_PAGE_TITLE = "Now";
 
 export const NOW_META_DESCRIPTION =
-  "Current focus: what’s shipping, what’s under study, tooling experiments, writing, and the stack in use.";
+  "Current work: what has shipped, pull requests in review and recently merged, writing, and the stack in use.";
 
-export const NOW_LEDE = "Snapshot of active work and interests, updated when priorities shift.";
+export const NOW_LEDE =
+  "Snapshot of active work, updated when priorities shift. Pull request status is GitHub's on the date above.";
 
 export interface NowSection {
   id: string;
@@ -17,34 +18,40 @@ export interface NowSection {
 
 export const NOW_SECTIONS: NowSection[] = [
   {
-    id: "building",
-    title: "Building",
+    id: "shipped",
+    title: "Shipped",
     items: [
-      "LedgerGuard-style separation: deterministic domain APIs vs probabilistic workers; renewal read models that surface drift instead of implying certainty.",
-      "Design-system patterns for multi-app repos: shared primitives, typed boundaries, CI that guards a11y and visual regressions.",
+      "ci-kit v1.7.0, released December 5, 2026: change-aware CI for GitHub Actions that plans jobs from what a pull request affects and runs everything when it can't decide.",
+      "LedgerGuard, live at ledgerguard.io: AI-extracted contract values stay suggestions until a person confirms them against the source.",
     ],
+    footer: { href: "/portfolio/ci-kit", label: "ci-kit case study" },
   },
   {
-    id: "thinking-about",
-    title: "Thinking About",
+    id: "in-review",
+    title: "In Review",
     items: [
-      "Truth precedence when extraction, synthesis, and persisted rows disagree, with explicit repair paths instead of silent merges.",
-      "Trust boundaries for AI-assisted flows: traceability, reviewer workflows, and when to refuse automation.",
+      "Next.js #102902: call onCacheEntryV2 when Cache Components is disabled.",
+      "Vercel AI SDK #25862: reproduce quadratic subagent streaming payload growth.",
+      "Storybook #37842 and #38048: default tags for story.test() children, and a definePreview re-exported from a shared module.",
+      "career-ops #8468: pass --add-dir for the code root from the assistant to the planner, CV ingest and explore workers.",
     ],
+    footer: { href: "/open-source#contributions", label: "Every pull request" },
   },
   {
-    id: "exploring",
-    title: "Exploring",
+    id: "merged",
+    title: "Merged Recently",
     items: [
-      "MCP servers that wrap lint, types, and tests so editor feedback matches CI expectations.",
-      "Queue semantics for idempotent workers: retries, partial failure, and internal callbacks that cannot bypass domain rules.",
+      "career-ops #8465 and #8478, merged December 5, 2026: sourced CV claims no longer blocked by unrelated delegated work; commute time per posting, with a Pipeline filter.",
+      "career-ops #8037, #8038 and #8041, merged November 30 and December 1, 2026: add a job by pasting its description, read PDF, DOCX, MD or TXT job descriptions, and Kimi Code CLI support.",
     ],
+    footer: { href: "/open-source#upstream", label: "Upstream projects" },
   },
   {
     id: "writing",
     title: "Writing",
     items: [
-      "Architecture and DX notes, including case studies, MCP workflow, and multi-tenant product engineering.",
+      "Latest: career-ops: an AI job search agent that leaves Submit to you (November 29, 2026).",
+      "Before that: how to prepare integrations for the Anthropic and Cursor directories (October 28, 2026).",
     ],
     footer: { href: "/writing", label: "Writing archive" },
   },
@@ -57,7 +64,7 @@ export const NOW_SECTIONS: NowSection[] = [
   },
 ];
 
-export const NOW_UPDATED = "2026-05-08";
+export const NOW_UPDATED = "2026-12-05";
 
 export const NOW_YEAR = Number(NOW_UPDATED.slice(0, 4));
 

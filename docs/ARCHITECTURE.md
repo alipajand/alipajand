@@ -10,7 +10,7 @@ The server-side surface is two API routes: the contact form and the Resend inbou
 
 ```
 app/                     App Router tree: pages, API routes, metadata routes, feeds
-  layout.tsx             Root layout: fonts, site shell, analytics, structured data
+  layout.tsx             Root layout: fonts, pre-paint theme script, site shell, structured data
   page.tsx               Homepage
   portfolio/             /portfolio and /portfolio/[slug], each with its own Open Graph image
   open-source/           /open-source
@@ -26,7 +26,8 @@ features/                Page-level sections, one folder per route
 
 components/              Shared UI
   hairline/              The site's component kit: shell, navigation, footer, bands, diagrams,
-                         screenshot frame, motion toggle, tickers
+                         screenshot frame, motion toggle, tickers, theme switch, and the shared
+                         primitives (Button, Badge, Dialog, Disclosure, Reveal, RouteTransition)
   Contact/               Contact section and form (react-hook-form)
   *JsonLd/, StructuredData/, HomeStructuredData/   JSON-LD script tags
   RouteChangeFocus/, SkipLink/, NotFoundMainFocus/ Focus management
@@ -39,7 +40,9 @@ utils/                   Pure helpers and hooks
   metadata.ts            Per-route Next.js Metadata builders
   projects.ts            Case-study ordering and the public-claim filter
   llms.ts, feed.ts       Builders for /llms.txt, /llms-full.txt and /feed.xml
-  motion/                Shared scroll scheduler, useMotion lifecycle, reduced-motion and pause
+  motion/                Shared scroll scheduler, useMotion lifecycle, reduced-motion and pause,
+                         motion tokens, tween and chart interpolation helpers
+  theme/                 Light/dark/system store, the pre-paint script and the JS palette
 
 e2e/                     Playwright specs (run against a production build)
 public/                  Static assets: case-study screenshots, post images
@@ -64,9 +67,37 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
 - Motion islands share one scroll listener and one animation-frame loop
   (`utils/motion/scrollScheduler.ts`). They pause off screen and in hidden tabs, respect
   `prefers-reduced-motion`, and stop idle animation when the visitor pauses motion.
+- Themes: an inline script in `<head>` (`utils/theme/themeConfig.ts`) sets `data-theme` before the
+  body is parsed, so the first paint uses the stored or system theme. Colour tokens are CSS
+  `light-dark()` pairs; the client store (`utils/theme/theme.ts`) only handles switching.
+- Route transitions: `components/hairline/RouteTransition` wraps page content in React's
+  `<ViewTransition>`, so App Router navigations cross-fade where the View Transitions API exists.
+  Keyframes and the reduced-motion switch are in `app/globals.css`.
+- Architecture diagrams (`components/hairline/ArchitectureDiagram`) are drawn from a data spec
+  laid out by `utils/architectureDiagram.ts`: SVG edges, HTML component boxes and a text version
+  that is always in the page, all rendered on the server. The figure is a client component so the
+  spec crosses to the browser once, as props, rather than as a second rendered copy. After
+  hydration it adds roving keyboard focus, a details panel, a step-through mode and the flow
+  animation, which runs only on screen, in a visible tab and without reduced motion.
+- The ci-kit case study's planner simulation (`features/ci-kit`) is server-rendered in full for its
+  default change, with disabled controls, so the page reads the same without JavaScript. A small
+  client island (`CiPlannerIsland`) imports the interactive simulator only when the section comes
+  within 400px of the viewport, or on focus or pointer entry, so other case studies ship none of
+  its code. The planning rules are pure functions in `utils/ciPlanner.ts`, over the synthetic
+  repository in `data/ciKitSimulation.ts`; the graph reuses the architecture diagram's drawing
+  (`ArchitectureDrawing`) with an `impact` edge kind.
+- The homepage composes existing data rather than restating it: selected work comes from
+  `data/projects.ts` plus the per-row framing in `data/homepage.ts`, open-source status from the
+  contribution snapshot, principles from `data/engineeringPrinciples.ts`. `HOME_SECTIONS` sets the
+  section order and the numbered section index (`ChapterRail`), so a new section is one id, one
+  label and one entry in `HomePageContent`. The hero's strata figure is server-rendered HTML (the
+  layers and the case studies behind each); the canvas behind it only draws the lines and the
+  probe, and lights the layer the probe reaches.
 - Case studies and articles are generated at build time with `generateStaticParams`. Post HTML is
   sanitised against an allowlist during the build (`utils/sanitizePostHtml.ts`).
-- Every page and feed is static except `/open-source`, which renders per request. One function
+- Every page and feed is static. `/open-source` shows GitHub status from a committed snapshot
+  (`data/contributionsSnapshot.json`), refreshed with `pnpm data:open-source`; nothing calls
+  GitHub at build or request time. One function
   (`utils/publication.ts`) decides which posts are published each time a route renders. The routes
   that list or serve posts re-render hourly (ISR), each one independently, so a scheduled post
   reaches each surface separately: no surface sees it before the first request an hour or more
@@ -75,13 +106,13 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
 
 ## Environment variables
 
-| Variable                | Purpose                                                                            | Required                                       |
-| ----------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `RESEND_API_KEY`        | Resend key for the contact form and inbound forwarding                             | Yes, or both routes answer 503                 |
-| `RESEND_WEBHOOK_SECRET` | Verifies Resend webhook signatures                                                 | For inbound forwarding                         |
-| `CONTACT_EMAIL`         | Inbox for contact messages and forwarded mail (has a built-in default)             | No                                             |
-| `RESEND_FROM`           | Sender address on a verified domain; falls back to `onboarding@resend.dev`         | No                                             |
-| `GITHUB_TOKEN`          | Reads the live contribution calendar on `/open-source` (classic, `read:user` only) | No; the committed snapshot is shown without it |
+| Variable                | Purpose                                                                     | Required                       |
+| ----------------------- | --------------------------------------------------------------------------- | ------------------------------ |
+| `RESEND_API_KEY`        | Resend key for the contact form and inbound forwarding                      | Yes, or both routes answer 503 |
+| `RESEND_WEBHOOK_SECRET` | Verifies Resend webhook signatures                                          | For inbound forwarding         |
+| `CONTACT_EMAIL`         | Inbox for contact messages and forwarded mail (has a built-in default)      | No                             |
+| `RESEND_FROM`           | Sender address on a verified domain; falls back to `onboarding@resend.dev`  | No                             |
+| `GITHUB_TOKEN`          | Local only: read by `pnpm data:open-source` (falls back to `gh auth token`) | No; the site never reads it    |
 
 `.env.example` documents each one. Never commit real values. All of them are read on the server
 only; none is prefixed with `NEXT_PUBLIC_`.

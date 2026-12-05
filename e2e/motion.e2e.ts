@@ -222,6 +222,7 @@ test.describe("motion control", () => {
 
   test("defers to reduced motion and follows live changes to it", async ({ browser }) => {
     const context = await browser.newContext({
+      colorScheme: "dark",
       reducedMotion: "reduce",
       viewport: { width: 1440, height: 900 },
     });
@@ -295,6 +296,7 @@ test.describe("automatic motion loop", () => {
 
   test("reduced motion keeps every idle loop still, with no pause stored", async ({ browser }) => {
     const context = await browser.newContext({
+      colorScheme: "dark",
       reducedMotion: "reduce",
       viewport: { width: 1440, height: 900 },
     });
@@ -505,5 +507,94 @@ test.describe("navigation lifecycle", () => {
     expect(await snapshot(page)).toEqual(home);
     await page.waitForTimeout(1000);
     expect((await framesDuring(page, 1000)).requested).toBe(0);
+  });
+});
+
+test.describe("motion system", () => {
+  const countViewTransitions = (page: Page) =>
+    page.addInitScript(() => {
+      const state = { started: 0, finished: 0 };
+      (window as unknown as { __vt: typeof state }).__vt = state;
+      const start = document.startViewTransition?.bind(document);
+      if (!start) return;
+      document.startViewTransition = ((update: never) => {
+        state.started += 1;
+        const transition = start(update);
+        transition.finished.then(() => (state.finished += 1)).catch(() => {});
+        return transition;
+      }) as typeof document.startViewTransition;
+    });
+
+  const transitions = (page: Page) =>
+    page.evaluate(
+      () => (window as unknown as { __vt: { started: number; finished: number } }).__vt
+    );
+
+  test("client navigation cross-fades with a view transition that finishes", async ({ page }) => {
+    await countViewTransitions(page);
+    await page.goto("/");
+    await settle(page);
+    await page
+      .getByRole("navigation", { name: /primary/i })
+      .getByRole("link", { name: "Portfolio" })
+      .click();
+    await page.waitForURL((url) => url.pathname === "/portfolio");
+    await expect.poll(async () => (await transitions(page)).finished).toBeGreaterThan(0);
+    expect((await transitions(page)).started).toBeGreaterThan(0);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("reduced motion runs no animation for route changes or the dialog", async ({
+    browser,
+    baseURL,
+  }) => {
+    const context = await browser.newContext({
+      baseURL,
+      colorScheme: "dark",
+      reducedMotion: "reduce",
+    });
+    const page = await context.newPage();
+    await page.goto("/portfolio/ledgerguard");
+    await settle(page);
+
+    const opener = page.locator("button[aria-haspopup='dialog']").first();
+    await opener.scrollIntoViewIfNeeded();
+    await opener.click();
+    const dialog = page.locator("dialog[open]");
+    await expect(dialog).toBeVisible();
+    const styles = await dialog.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const backdrop = getComputedStyle(node, "::backdrop");
+      return {
+        animations: document.getAnimations().length,
+        transition: style.transitionDuration,
+        backdrop: backdrop.transitionDuration,
+      };
+    });
+    expect(styles.animations).toBe(0);
+    expect(styles.transition.split(",").every((value) => parseFloat(value) === 0)).toBe(true);
+    expect(styles.backdrop.split(",").every((value) => parseFloat(value) === 0)).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+
+    const pseudo = await page.evaluate(() =>
+      Array.from(document.styleSheets)
+        .flatMap((sheet) => {
+          try {
+            return Array.from(sheet.cssRules);
+          } catch {
+            return [];
+          }
+        })
+        .some(
+          (rule) =>
+            rule instanceof CSSMediaRule &&
+            rule.conditionText.includes("reduce") &&
+            rule.cssText.includes("::view-transition-new(*)")
+        )
+    );
+    expect(pseudo).toBe(true);
+    await context.close();
   });
 });

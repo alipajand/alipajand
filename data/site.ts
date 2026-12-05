@@ -42,9 +42,8 @@ export const HERO_PROOF_ROW = [
   { value: "9+ years", label: "production web engineering" },
   { value: "Four product surfaces", label: "shared React/TypeScript design system" },
   {
-    value: "Approximately 80%",
-    label:
-      "measured Emplifi rendering improvement: fewer unnecessary re-renders and less chart-update paint work in mobile webviews on lower-powered devices",
+    value: "Open-source maintainer",
+    label: "ci-kit, plus pull requests to Next.js, Storybook, the Vercel AI SDK and career-ops",
   },
   {
     value: "End-to-end ownership",

@@ -8,7 +8,11 @@ const WIDTHS = [
 ] as const;
 
 const rulerBox = async (browser: Browser, javaScriptEnabled: boolean, width: number) => {
-  const context = await browser.newContext({ javaScriptEnabled, viewport: { width, height: 900 } });
+  const context = await browser.newContext({
+    colorScheme: "dark",
+    javaScriptEnabled,
+    viewport: { width, height: 900 },
+  });
   const page = await context.newPage();
   await page.goto("/now");
   if (javaScriptEnabled) await settle(page);
@@ -21,6 +25,7 @@ for (const { width, height, canvasHeight } of WIDTHS) {
   test.describe(`now week ruler at ${width}px`, () => {
     test("shows the 52 steps and the cursor without JavaScript", async ({ browser }) => {
       const context = await browser.newContext({
+        colorScheme: "dark",
         javaScriptEnabled: false,
         viewport: { width, height },
       });

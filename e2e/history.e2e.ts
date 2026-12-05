@@ -48,7 +48,7 @@ for (const viewport of [
         baseURL,
       }) => {
         const target = engine === "webkit" ? await playwright.webkit.launch() : browser;
-        const context = await target.newContext({ baseURL, viewport });
+        const context = await target.newContext({ colorScheme: "dark", baseURL, viewport });
         try {
           const page = await context.newPage();
           await page.goto(path);
@@ -64,9 +64,9 @@ for (const viewport of [
           await page.waitForURL((url) => url.pathname === "/writing");
           await page.goBack();
           await page.waitForURL(`**${path}`);
+          await expect(page.locator("#main-content")).toBeFocused();
           await settle(page);
           expect(Math.abs((await scrollY(page)) - before)).toBeLessThan(40);
-          await expect(page.locator("#main-content")).toBeFocused();
         } finally {
           await context.close();
           if (target !== browser) await target.close();
@@ -113,6 +113,7 @@ const sceneTest = test.extend<{ openPage: OpenPage }, { webkit: () => Promise<Br
     await provide(async (name, options) => {
       const target = name === "webkit" ? await webkit() : browser;
       const context = await target.newContext({
+        colorScheme: "dark",
         baseURL,
         locale: "en-US",
         timezoneId: "UTC",

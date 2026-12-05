@@ -13,6 +13,12 @@ describe("SiteFooter", () => {
     expect(within(footer).getByText("alipajand.com · 2026")).toBeInTheDocument();
   });
 
+  it("should link the résumé", () => {
+    render(<SiteFooter year={2026} />);
+    const footer = screen.getByRole("contentinfo", { name: FOOTER_ARIA_LABEL });
+    expect(within(footer).getByRole("link", { name: "Résumé" })).toHaveAttribute("href", "/resume");
+  });
+
   it("should not repeat the direct channels", () => {
     render(<SiteFooter year={2026} />);
     const footer = screen.getByRole("contentinfo", { name: FOOTER_ARIA_LABEL });

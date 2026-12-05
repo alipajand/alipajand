@@ -5,6 +5,7 @@ export interface DecisionCardLabels {
   why: string;
   tradeOff: string;
   result: string;
+  alternatives?: string;
 }
 
 interface DecisionCardProps {
@@ -13,6 +14,7 @@ interface DecisionCardProps {
   why: string;
   tradeOff: string;
   result: string;
+  alternatives?: readonly string[];
   labels: DecisionCardLabels;
 }
 
@@ -24,6 +26,7 @@ export const DecisionCard = ({
   why,
   tradeOff,
   result,
+  alternatives,
   labels,
 }: DecisionCardProps) => (
   <article className={styles.card}>
@@ -46,6 +49,18 @@ export const DecisionCard = ({
         <dt>{labels.result}</dt>
         <dd>{result}</dd>
       </div>
+      {alternatives?.length && labels.alternatives ? (
+        <div className={styles.alternatives}>
+          <dt>{labels.alternatives}</dt>
+          <dd>
+            <ul>
+              {alternatives.map((alternative) => (
+                <li key={alternative}>{alternative}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ) : null}
     </dl>
   </article>
 );

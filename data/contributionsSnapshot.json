@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "login": "alipajand",
+  "fetchedAt": "2026-12-05T18:08:33.705Z",
+  "source": "GitHub REST API: /search/issues (public, allowlisted repositories), /repos, /releases/latest",
+  "repositories": [
+    {
+      "nameWithOwner": "vercel/next.js",
+      "url": "https://github.com/vercel/next.js",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
+    {
+      "nameWithOwner": "vercel/ai",
+      "url": "https://github.com/vercel/ai",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
+    {
+      "nameWithOwner": "storybookjs/storybook",
+      "url": "https://github.com/storybookjs/storybook",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
+    {
+      "nameWithOwner": "career-ops-hq/career-ops",
+      "url": "https://github.com/career-ops-hq/career-ops",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
+    {
+      "nameWithOwner": "gitbot-hq/Library",
+      "url": "https://github.com/gitbot-hq/Library",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
+    {
+      "nameWithOwner": "alipajand/ci-kit",
+      "url": "https://github.com/alipajand/ci-kit",
+      "role": "maintained",
+      "visibility": "public",
+      "latestRelease": {
+        "tag": "v1.7.0",
+        "publishedAt": "2026-12-05T15:56:46Z",
+        "url": "https://github.com/alipajand/ci-kit/releases/tag/v1.7.0"
+      }
+    },
+    {
+      "nameWithOwner": "alipajand/agent-readiness-action",
+      "url": "https://github.com/alipajand/agent-readiness-action",
+      "role": "maintained",
+      "visibility": "public",
+      "latestRelease": {
+        "tag": "v1.2.0",
+        "publishedAt": "2026-10-12T22:41:01Z",
+        "url": "https://github.com/alipajand/agent-readiness-action/releases/tag/v1.2.0"
+      }
+    },
+    {
+      "nameWithOwner": "alipajand/agent-context-doctor",
+      "url": "https://github.com/alipajand/agent-context-doctor",
+      "role": "maintained",
+      "visibility": "public",
+      "latestRelease": {
+        "tag": "v1.0.0",
+        "publishedAt": "2026-09-24T17:32:53Z",
+        "url": "https://github.com/alipajand/agent-context-doctor/releases/tag/v1.0.0"
+      }
+    },
+    {
+      "nameWithOwner": "alipajand/agent-pr-reviewer-lite",
+      "url": "https://github.com/alipajand/agent-pr-reviewer-lite",
+      "role": "maintained",
+      "visibility": "public",
+      "latestRelease": {
+        "tag": "v1.0.0",
+        "publishedAt": "2026-09-24T17:32:54Z",
+        "url": "https://github.com/alipajand/agent-pr-reviewer-lite/releases/tag/v1.0.0"
+      }
+    },
+    {
+      "nameWithOwner": "alipajand/agent-readiness-kit",
+      "url": "https://github.com/alipajand/agent-readiness-kit",
+      "role": "maintained",
+      "visibility": "public",
+      "latestRelease": {
+        "tag": "v1.0.0",
+        "publishedAt": "2026-09-24T17:32:53Z",
+        "url": "https://github.com/alipajand/agent-readiness-kit/releases/tag/v1.0.0"
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "repository": "gitbot-hq/Library",
+      "number": 99,
+      "kind": "pr",
+      "title": "Add Agent Readiness Doctor bot",
+      "url": "https://github.com/gitbot-hq/Library/pull/99",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-10-09T19:50:40Z",
+      "updatedAt": "2026-10-12T12:16:58Z",
+      "closedAt": "2026-10-12T12:16:58Z",
+      "mergedAt": "2026-10-12T12:16:58Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 7610,
+      "kind": "pr",
+      "title": "test(web): pin that opening a running worker keeps its evaluation alive (#7564)",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/7610",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-11-22T22:27:53Z",
+      "updatedAt": "2026-11-23T09:04:27Z",
+      "closedAt": "2026-11-23T09:01:11Z",
+      "mergedAt": "2026-11-23T09:01:11Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 7611,
+      "kind": "pr",
+      "title": "feat(providers): add Job.department and Job.team from the source's own fields",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/7611",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-11-22T22:52:37Z",
+      "updatedAt": "2026-11-23T09:17:56Z",
+      "closedAt": "2026-11-23T09:16:58Z",
+      "mergedAt": "2026-11-23T09:16:58Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 7922,
+      "kind": "pr",
+      "title": "docs(headless): add Oh My Pi and Hermes Agent headless commands",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/7922",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-11-27T22:10:48Z",
+      "updatedAt": "2026-11-28T09:06:04Z",
+      "closedAt": "2026-11-28T09:02:20Z",
+      "mergedAt": "2026-11-28T09:02:20Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 7923,
+      "kind": "issue",
+      "title": "bug(web/hermes): docs say Hermes evaluation is blocked, but the web gate allows it since #3629",
+      "url": "https://github.com/career-ops-hq/career-ops/issues/7923",
+      "status": "closed",
+      "draft": false,
+      "stateReason": "completed",
+      "createdAt": "2026-11-27T22:57:35Z",
+      "updatedAt": "2026-11-29T08:19:54Z",
+      "closedAt": "2026-11-29T08:19:53Z",
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 7959,
+      "kind": "pr",
+      "title": "feat(web): add Kimi Code CLI support (adopts #2633)",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/7959",
+      "status": "closed",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-11-28T16:26:34Z",
+      "updatedAt": "2026-11-29T18:41:25Z",
+      "closedAt": "2026-11-29T16:28:55Z",
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8037,
+      "kind": "pr",
+      "title": "feat(web): add a job by pasting its description (#7854, part 1 of 2)",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8037",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-11-29T17:03:26Z",
+      "updatedAt": "2026-11-30T16:17:49Z",
+      "closedAt": "2026-11-30T16:13:40Z",
+      "mergedAt": "2026-11-30T16:13:40Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8038,
+      "kind": "pr",
+      "title": "feat(web): read a PDF, DOCX, MD or TXT job description into Paste text (#7854, part 2 of 2)",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8038",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-11-29T17:27:15Z",
+      "updatedAt": "2026-12-01T10:21:56Z",
+      "closedAt": "2026-12-01T10:17:21Z",
+      "mergedAt": "2026-12-01T10:17:21Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8041,
+      "kind": "pr",
+      "title": "feat(web): add Kimi Code CLI support (replaces #7959)",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8041",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-11-29T18:29:27Z",
+      "updatedAt": "2026-11-30T17:34:08Z",
+      "closedAt": "2026-11-30T17:29:14Z",
+      "mergedAt": "2026-11-30T17:29:14Z"
+    },
+    {
+      "repository": "storybookjs/storybook",
+      "number": 37842,
+      "kind": "pr",
+      "title": "CSF: Let a project or addon set default tags for story.test() children",
+      "url": "https://github.com/storybookjs/storybook/pull/37842",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-11-30T01:49:47Z",
+      "updatedAt": "2026-12-01T14:03:39Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8465,
+      "kind": "pr",
+      "title": "fix(cv): stop unrelated delegated work from blocking sourced claims",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8465",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-04T21:24:38Z",
+      "updatedAt": "2026-12-05T09:21:35Z",
+      "closedAt": "2026-12-05T09:20:56Z",
+      "mergedAt": "2026-12-05T09:20:56Z"
+    },
+    {
+      "repository": "storybookjs/storybook",
+      "number": 38048,
+      "kind": "pr",
+      "title": "Builder Vite: Keep a definePreview re-exported from a shared module",
+      "url": "https://github.com/storybookjs/storybook/pull/38048",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-04T23:14:24Z",
+      "updatedAt": "2026-12-04T23:48:05Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8468,
+      "kind": "pr",
+      "title": "feat(web): pass --add-dir for the code root from the assistant, apply planner, cv ingest and explore workers",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8468",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-04T23:58:01Z",
+      "updatedAt": "2026-12-05T01:13:44Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8478,
+      "kind": "pr",
+      "title": "feat(web): show commute time per posting and filter Pipeline by it",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8478",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-05T01:11:11Z",
+      "updatedAt": "2026-12-05T09:24:28Z",
+      "closedAt": "2026-12-05T09:20:56Z",
+      "mergedAt": "2026-12-05T09:20:56Z"
+    },
+    {
+      "repository": "vercel/next.js",
+      "number": 102902,
+      "kind": "pr",
+      "title": "Call onCacheEntryV2 when Cache Components is disabled",
+      "url": "https://github.com/vercel/next.js/pull/102902",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-05T13:07:30Z",
+      "updatedAt": "2026-12-05T13:26:24Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "vercel/ai",
+      "number": 25862,
+      "kind": "pr",
+      "title": "test(ai): reproduce quadratic subagent streaming payload growth",
+      "url": "https://github.com/vercel/ai/pull/25862",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-05T13:32:28Z",
+      "updatedAt": "2026-12-05T15:02:35Z",
+      "closedAt": null,
+      "mergedAt": null
+    }
+  ]
+}

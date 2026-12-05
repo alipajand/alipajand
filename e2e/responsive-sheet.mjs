@@ -184,6 +184,7 @@ const DESIGN_PAIRS = [
     "alwaysgeeky",
     "emplifi",
     "controltech",
+    "ci-kit",
     "agent-tooling",
     "mapbylaw",
   ].map((slug) => [`case-${slug}.html`, `/portfolio/${slug}`]),

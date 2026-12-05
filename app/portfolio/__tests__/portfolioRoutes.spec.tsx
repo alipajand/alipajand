@@ -9,6 +9,10 @@ import { CANONICAL_URL } from "data/site";
 import { getDedicatedCaseStudySlugs, getProjectBySlug } from "utils/projects";
 import { buildPortfolioCaseStudyMetadata } from "utils/metadata";
 
+jest.mock("marked", () => ({
+  marked: { parse: (content: string) => `<p>${content}</p>`, use: jest.fn() },
+}));
+
 describe("portfolio case-study routes", () => {
   it("should include every eligible project in static params", async () => {
     const params = await generateStaticParams();
