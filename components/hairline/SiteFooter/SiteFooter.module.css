@@ -1,7 +1,7 @@
 .foot {
   composes: mono from "../styles/type.module.css";
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) auto auto minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto auto auto minmax(0, 1fr);
   margin-bottom: 16px;
   border-bottom: var(--stroke-hairline) solid var(--color-rule);
 }
@@ -27,6 +27,21 @@
 .link:hover {
   background: var(--color-line);
   color: var(--color-ink);
+}
+
+/* Below 1320px six cells in one row wrap the location onto two lines, so they become two rows of three. */
+@media (max-width: 1320px) {
+  .foot {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .foot > :nth-child(3n) {
+    border-right: 0;
+  }
+
+  .foot > :nth-child(-n + 3) {
+    border-bottom: var(--stroke-hairline) solid var(--color-rule);
+  }
 }
 
 @media (max-width: 760px) {

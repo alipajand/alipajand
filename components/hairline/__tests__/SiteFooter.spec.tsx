@@ -19,6 +19,15 @@ describe("SiteFooter", () => {
     expect(within(footer).getByRole("link", { name: "Résumé" })).toHaveAttribute("href", "/resume");
   });
 
+  it("should link the playground", () => {
+    render(<SiteFooter year={2026} />);
+    const footer = screen.getByRole("contentinfo", { name: FOOTER_ARIA_LABEL });
+    expect(within(footer).getByRole("link", { name: "Playground" })).toHaveAttribute(
+      "href",
+      "/playground"
+    );
+  });
+
   it("should not repeat the direct channels", () => {
     render(<SiteFooter year={2026} />);
     const footer = screen.getByRole("contentinfo", { name: FOOTER_ARIA_LABEL });
