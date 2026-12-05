@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf .next",
+    "data:open-source": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/refresh-contributions.ts",
     "prepare": "husky"
   },
   "dependencies": {
