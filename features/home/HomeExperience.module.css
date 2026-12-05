@@ -22,12 +22,6 @@
   line-height: 0.95;
 }
 
-.degree {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
 .meta {
   margin: 10px 0 0;
   font-family: var(--font-mono);

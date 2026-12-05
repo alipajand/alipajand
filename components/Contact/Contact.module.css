@@ -5,8 +5,8 @@
 }
 
 .lead {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 18px;
   padding: 30px 24px;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
@@ -27,6 +27,16 @@
   margin: 0;
   max-width: 52ch;
   color: var(--color-mute);
+}
+
+.body a {
+  color: var(--color-line);
+  text-underline-offset: 4px;
+}
+
+.links {
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .formColumn {

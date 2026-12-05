@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 
 import { Contact } from "components/Contact/Contact";
-import { CONTACT_SECTION_BODY } from "data/contact";
+import { CONTACT_LINKS_ARIA_LABEL, CONTACT_SECTION_BODY } from "data/contact";
 import { CONTACT_FIELD_MESSAGE_HINT } from "data/contactForm";
 import { CONTACT_FORM_LEDE } from "data/site";
 
@@ -20,11 +20,19 @@ describe("Contact", () => {
       expect(screen.getByRole("heading", { name: /open to new work/i })).toBeInTheDocument();
     });
 
-    it("should leave direct links to the Let's talk section that follows it", () => {
+    it("should hold the direct links beside the form, so the page needs one contact block", () => {
       render(<Contact />);
 
-      expect(screen.queryByRole("link", { name: /email/i })).not.toBeInTheDocument();
-      expect(screen.queryByRole("link", { name: /book a call/i })).not.toBeInTheDocument();
+      const links = within(screen.getByRole("list", { name: CONTACT_LINKS_ARIA_LABEL }));
+      expect(links.getByRole("link", { name: /email/i })).toHaveAttribute(
+        "href",
+        "mailto:alipajand@gmail.com"
+      );
+      expect(links.getByRole("link", { name: /book a call/i })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /what i'm working on now/i })).toHaveAttribute(
+        "href",
+        "/now"
+      );
     });
 
     it("should render reasons list and form jump CTA", () => {
