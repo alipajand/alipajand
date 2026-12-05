@@ -1,0 +1,641 @@
+/*
+ * The ci-kit planner simulation. States never rely on colour: each has a mark shape and a word,
+ * and graph components add a border pattern. The palette is the kit's greys.
+ */
+
+.section {
+  display: grid;
+  gap: 18px;
+}
+
+.lead {
+  max-width: 62ch;
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 14px;
+  color: var(--color-mute);
+}
+
+.differences {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.planner {
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+}
+
+.notice {
+  margin: 0;
+  padding-left: 12px;
+  border-left: var(--stroke-progress) solid var(--color-line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Shown only without JavaScript; with it, the island replaces the static rendering. */
+.noScript {
+  display: none;
+}
+
+@media (scripting: none) {
+  .noScript {
+    display: block;
+  }
+}
+
+.blockLabel {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.files {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.files > legend {
+  padding: 0;
+}
+
+.filesHint {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--color-mute);
+}
+
+.fileGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 0;
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
+  border-left: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.fileGroup {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 0;
+  border-right: var(--stroke-hairline) solid var(--tone-rule);
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.fileGroup > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.04em;
+  color: var(--color-mute);
+}
+
+.fileGroup > legend + * {
+  clear: both;
+}
+
+.file {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 2px 10px;
+  align-items: start;
+  min-height: 24px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.file input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--color-line);
+  cursor: inherit;
+}
+
+.file input:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.file input:disabled {
+  cursor: not-allowed;
+}
+
+.filePath {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.fileOwner {
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--color-mute);
+}
+
+.fileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Graph states. Specificity beats the diagram's own lit and dimmed rules. */
+.graph [data-plan-state][data-kind] {
+  align-content: center;
+}
+
+.graph [data-plan-state="changed"][data-kind] {
+  border-color: var(--color-line);
+  background: var(--color-line);
+  color: var(--color-ink);
+}
+
+.graph [data-plan-state="affected"][data-kind] {
+  border-width: calc(var(--u) * 3);
+  border-style: solid;
+  border-color: var(--color-line);
+}
+
+.graph [data-plan-state="fallback"][data-kind] {
+  border-width: calc(var(--u) * 2);
+  border-style: dashed;
+  border-color: var(--color-line);
+  color: var(--color-line);
+}
+
+.graph [data-plan-state="unaffected"][data-kind] {
+  border-style: dotted;
+}
+
+.graph [data-plan-state][data-selected] {
+  outline: calc(var(--u) * 2) solid var(--color-line);
+  outline-offset: calc(var(--u) * 4);
+}
+
+.graph [data-plan-state][data-kind]:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.nodeState {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 10);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* One shape per state, shared by the graph, the job lists and the legend. */
+.mark {
+  flex: none;
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  border: var(--stroke-hairline) solid currentColor;
+}
+
+.mark[data-state="changed"] {
+  background: currentColor;
+}
+
+.mark[data-state="affected"],
+.mark[data-state="required"],
+.mark[data-state="pass"] {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.mark[data-state="unaffected"],
+.mark[data-state="skipped"] {
+  border-radius: 50%;
+  border-style: dashed;
+  background: transparent;
+}
+
+.mark[data-state="fallback"],
+.mark[data-state="fail"] {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* A change travelling along an edge: drawn by --progress, which the island tweens. */
+.pulse {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--progress, 0));
+}
+
+.stateLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.stateLegend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepText {
+  min-height: 3em;
+  max-width: 70ch;
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: var(--stroke-progress) solid var(--color-line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px 32px;
+}
+
+.resultBlock {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.resultHeading {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+}
+
+.mode {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 2px 10px;
+}
+
+.list .mark {
+  margin-top: 0.4em;
+  font-size: 15px;
+}
+
+.itemName {
+  font-weight: 600;
+}
+
+.itemState {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.itemReason {
+  grid-column: 2;
+  color: var(--color-mute);
+}
+
+.verify {
+  display: grid;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.verifyLead {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  font-size: 14px;
+}
+
+.select,
+.number {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: var(--stroke-hairline) solid var(--color-line);
+  border-radius: 0;
+  background: var(--surface-1);
+  color: var(--color-line);
+  font: inherit;
+}
+
+.select:focus-visible,
+.number:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.select:disabled,
+.number:disabled {
+  border-color: var(--color-rule);
+  color: var(--color-mute);
+}
+
+.gates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 0;
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
+  border-left: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.gate {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px 16px;
+  border-right: var(--stroke-hairline) solid var(--tone-rule);
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.gateLabel {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-mute);
+}
+
+.gateVerdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gateVerdict[data-passed="false"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.gateText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.log {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: var(--surface-1);
+  color: var(--color-code);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.cost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.costValue {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison {
+  display: grid;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.comparisonHeading {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.table caption {
+  padding-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--color-mute);
+}
+
+.table th,
+.table td {
+  padding: 10px 12px 10px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.strategyDetail {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  color: var(--color-mute);
+}
+
+.numeric {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.parameters {
+  display: grid;
+  gap: 12px;
+}
+
+.parameterLead {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-mute);
+}
+
+.parameterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.parameter {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.parameter .number {
+  width: 8ch;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.parameterInput {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-mute);
+}
+
+.number[aria-invalid="true"] {
+  border-width: 2px;
+  border-style: dashed;
+}
+
+.invalid {
+  font-size: 13px;
+}
+
+@media (forced-colors: active) {
+  .mark {
+    border-color: CanvasText;
+  }
+
+  .mark[data-state="changed"],
+  .mark[data-state="affected"],
+  .mark[data-state="required"],
+  .mark[data-state="pass"],
+  .mark[data-state="fallback"],
+  .mark[data-state="fail"] {
+    background: CanvasText;
+  }
+
+  .pulse {
+    stroke: CanvasText;
+  }
+}
+
+@media print {
+  .fileActions,
+  .controls {
+    display: none;
+  }
+}

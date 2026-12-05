@@ -1,15 +1,9 @@
 "use client";
 
-import {
-  type CSSProperties,
-  type KeyboardEvent,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type KeyboardEvent, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "components/hairline/ArchitectureDiagram/ArchitectureDiagram.module.css";
+import { ArchitectureDrawing } from "components/hairline/ArchitectureDiagram/ArchitectureDrawing";
 import { Button } from "components/hairline/Button/Button";
 import { VisuallyHidden } from "components/hairline/VisuallyHidden/VisuallyHidden";
 import {
@@ -39,10 +33,8 @@ import {
 import {
   ARROW_DIRECTIONS,
   type ArchitectureDiagramSpec,
-  type Box,
   connectionsOf,
   groupsOf,
-  type Highlight,
   highlightForNode,
   highlightForStep,
   layoutArchitectureDiagram,
@@ -59,20 +51,6 @@ const useHydrated = () =>
     () => true,
     () => false
   );
-
-const percent = (value: number, total: number) => `${+((value / total) * 100).toFixed(2)}%`;
-
-const placement = (box: Box, width: number, height: number): CSSProperties => ({
-  left: percent(box.x, width),
-  top: percent(box.y, height),
-  width: percent(box.width, width),
-  height: percent(box.height, height),
-});
-
-const litState = (highlight: Highlight | null, set: "nodes" | "edges", key: string) => {
-  if (!highlight) return undefined;
-  return highlight[set].has(key) ? "on" : "off";
-};
 
 /**
  * The interactive part of an architecture diagram. Server-rendered as a static drawing (edges and
@@ -107,8 +85,6 @@ export const ArchitectureCanvas = ({ spec }: { spec: ArchitectureDiagramSpec }) 
     step !== null ? highlightForStep(spec, step) : focusId ? highlightForNode(spec, focusId) : null;
 
   const ids = {
-    arrow: (state: string) => `${spec.id}-arrow-${state}`,
-    node: (id: string) => `${spec.id}-node-${id}`,
     panel: `${spec.id}-panel`,
     panelTitle: `${spec.id}-panel-title`,
     contains: `${spec.id}-panel-contains`,
@@ -166,7 +142,6 @@ export const ArchitectureCanvas = ({ spec }: { spec: ArchitectureDiagramSpec }) 
   };
 
   const expandedNode = expanded ? spec.nodes.find((node) => node.id === expanded) : undefined;
-  const style = { "--w": layout.width, aspectRatio: `${layout.width} / ${layout.height}` };
 
   return (
     <div
@@ -180,138 +155,25 @@ export const ArchitectureCanvas = ({ spec }: { spec: ArchitectureDiagramSpec }) 
         role="group"
         aria-label={ARCHITECTURE_CANVAS_LABEL(spec.title)}
       >
-        <div className={styles.canvas} style={style as CSSProperties}>
-          <svg
-            className={styles.svg}
-            viewBox={`0 0 ${layout.width} ${layout.height}`}
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <defs>
-              {["base", "on", "off"].map((state) => (
-                <marker
-                  key={state}
-                  id={ids.arrow(state)}
-                  className={styles.arrow}
-                  data-state={state}
-                  viewBox="0 0 10 10"
-                  refX="9"
-                  refY="5"
-                  markerWidth="9"
-                  markerHeight="9"
-                  markerUnits="userSpaceOnUse"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M0 0 L10 5 L0 10 z" />
-                </marker>
-              ))}
-            </defs>
-            {layout.groups.map(({ group, box }) => (
-              <rect
-                key={group.id}
-                className={styles.group}
-                data-kind={group.kind}
-                x={box.x}
-                y={box.y}
-                width={box.width}
-                height={box.height}
-              />
-            ))}
-            {layout.edges.map(({ edge, key, path }) => {
-              const lit = litState(highlight, "edges", key);
-              const marker = `url(#${ids.arrow(lit ?? "base")})`;
-              return (
-                <g key={key} data-lit={lit}>
-                  <path
-                    className={styles.edge}
-                    data-kind={edge.kind}
-                    d={path}
-                    markerEnd={marker}
-                    markerStart={edge.bidirectional ? marker : undefined}
-                  />
-                  {edge.flow ? <path className={styles.flow} d={path} /> : null}
-                </g>
-              );
-            })}
-          </svg>
-          {layout.groups.map(({ group, box }) => (
-            <span
-              key={group.id}
-              className={styles.groupLabel}
-              data-kind={group.kind}
-              style={{
-                left: percent(box.x, layout.width),
-                top: percent(box.y, layout.height),
-                maxWidth: percent(box.width, layout.width),
-              }}
-              aria-hidden="true"
-            >
-              {group.label}
-            </span>
-          ))}
-          {layout.edges.map(({ edge, key, label, labelFits, labelAlign }) =>
-            edge.label ? (
-              <span
-                key={key}
-                className={styles.edgeLabel}
-                data-lit={litState(highlight, "edges", key)}
-                data-fits={labelFits || undefined}
-                data-align={labelAlign}
-                style={{
-                  left: percent(label.x, layout.width),
-                  top: percent(label.y, layout.height),
-                }}
-                aria-hidden="true"
-              >
-                {edge.label}
-              </span>
-            ) : null
-          )}
-          {layout.nodes.map(({ node, box }) => {
-            const isExpanded = expanded === node.id;
-            const content = (
-              <>
-                <span className={styles.kind}>
-                  {ARCHITECTURE_NODE_KIND_LABELS[node.kind]}
-                  <VisuallyHidden>: </VisuallyHidden>
-                </span>
-                <span className={styles.label}>{node.label}</span>
-                {node.children?.length ? (
-                  <span className={styles.count} aria-hidden="true">
-                    +{node.children.length}
-                  </span>
-                ) : null}
-              </>
-            );
-            const common = {
-              id: ids.node(node.id),
-              className: styles.node,
-              "data-kind": node.kind,
-              "data-lit": litState(highlight, "nodes", node.id),
-              "data-expanded": isExpanded || undefined,
-              style: placement(box, layout.width, layout.height),
-            };
-            if (!hydrated) {
-              return (
-                <span key={node.id} {...common}>
-                  {content}
-                </span>
-              );
-            }
-            return (
+        <ArchitectureDrawing
+          idPrefix={spec.id}
+          layout={layout}
+          highlight={highlight}
+          expanded={expanded}
+          renderNode={(node, attributes, content) =>
+            hydrated ? (
               <button
                 key={node.id}
-                {...common}
+                {...attributes}
                 ref={(element) => {
                   if (element) nodeRefs.current.set(node.id, element);
                   else nodeRefs.current.delete(node.id);
                 }}
                 type="button"
                 tabIndex={active === node.id ? 0 : -1}
-                aria-expanded={isExpanded}
-                aria-controls={isExpanded ? ids.panel : undefined}
-                onClick={() => (isExpanded ? close(false) : open(node.id))}
+                aria-expanded={expanded === node.id}
+                aria-controls={expanded === node.id ? ids.panel : undefined}
+                onClick={() => (expanded === node.id ? close(false) : open(node.id))}
                 onKeyDown={(event) => onNodeKeyDown(event, node.id)}
                 onFocus={() => {
                   setActive(node.id);
@@ -323,9 +185,13 @@ export const ArchitectureCanvas = ({ spec }: { spec: ArchitectureDiagramSpec }) 
               >
                 {content}
               </button>
-            );
-          })}
-        </div>
+            ) : (
+              <span key={node.id} {...attributes}>
+                {content}
+              </span>
+            )
+          }
+        />
       </div>
 
       <div className={styles.toolbar}>
