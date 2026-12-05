@@ -516,6 +516,49 @@ describe("app/open-source/page", () => {
     expect(JSON.stringify(blocks)).toContain(OPEN_SOURCE_PROJECTS[0].repositoryUrl);
     expect(screen.getByRole("main")).toBeInTheDocument();
   });
+
+  it("should claim authorship only of my own projects and mention upstream ones separately", () => {
+    const { container } = render(OpenSourcePage() as ReactElement);
+    const collection = Array.from(container.querySelectorAll('script[type="application/ld+json"]'))
+      .map((script) => JSON.parse(script.textContent ?? "{}"))
+      .find((block) => block["@type"] === "CollectionPage");
+
+    const authored = collection.mainEntity.itemListElement.map(
+      (entry: { item: Record<string, unknown> }) => entry.item
+    );
+    expect(collection.mainEntity.numberOfItems).toBe(OPEN_SOURCE_PROJECTS.length);
+    expect(authored.map((item: { codeRepository: string }) => item.codeRepository)).toEqual(
+      OPEN_SOURCE_PROJECTS.map((project) => project.repositoryUrl)
+    );
+    const upstreamRoots = OPEN_SOURCE_UPSTREAM_PROJECTS.map(
+      (project) => `https://github.com/${project.repository}`
+    );
+    authored.forEach((item: { codeRepository: string; author: unknown }) => {
+      expect(upstreamRoots).not.toContain(item.codeRepository);
+      expect(item.author).toBeDefined();
+    });
+    expect(JSON.stringify(authored)).not.toMatch(/vercel|storybookjs|career-ops-hq/);
+    const named = (name: string) => authored.find((item: { name: string }) => item.name === name);
+    expect(named("ci-kit")).toMatchObject({
+      programmingLanguage: "JavaScript",
+      softwareVersion: "1.7.0",
+    });
+    expect(named("Agent Readiness skill and plugins")).not.toHaveProperty("programmingLanguage");
+
+    expect(collection.mentions).toEqual(
+      OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) =>
+        expect.objectContaining({
+          "@type": "SoftwareSourceCode",
+          name: project.title,
+          codeRepository: `https://github.com/${project.repository}`,
+        })
+      )
+    );
+    collection.mentions.forEach((mention: Record<string, unknown>) => {
+      expect(mention).not.toHaveProperty("author");
+    });
+  });
+
   it.each([
     ["before", "2026-10-28T16:00:00Z", false],
     ["after", "2026-11-29T12:00:00Z", true],
