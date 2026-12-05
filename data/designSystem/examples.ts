@@ -48,3 +48,22 @@ export const EXAMPLE_SERVICE_COLUMNS = [
   { key: "builds", header: "Builds", align: "end", sortable: true },
   { key: "updated", header: "Updated", align: "end", sortable: true },
 ] as const;
+
+export interface ExampleDeploy {
+  id: string;
+  service: string;
+  environment: "production" | "staging" | "preview";
+  duration: number;
+  status: "passed" | "failed";
+}
+
+const ENVIRONMENTS = ["production", "staging", "preview"] as const;
+
+/** 24 made-up deploys, generated the same way on every render so server and client agree. */
+export const EXAMPLE_DEPLOYS: readonly ExampleDeploy[] = Array.from({ length: 24 }, (_, index) => ({
+  id: `deploy-${String(index + 1).padStart(2, "0")}`,
+  service: EXAMPLE_SERVICES[index % EXAMPLE_SERVICES.length].name,
+  environment: ENVIRONMENTS[index % ENVIRONMENTS.length],
+  duration: 40 + ((index * 37) % 180),
+  status: index % 7 === 3 ? "failed" : "passed",
+}));

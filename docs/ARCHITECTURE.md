@@ -17,17 +17,20 @@ app/                     App Router tree: pages, API routes, metadata routes, fe
   writing/               /writing, /writing/[slug] and its Open Graph image
   now/                   /now
   engineering-principles/
+  playground/            /playground and one folder per lab
   api/contact/           POST: sends the contact message through Resend
   api/webhooks/resend/   POST: verifies and forwards inbound mail
   feed.xml/ llms.txt/ llms-full.txt/ images/   generated text and image routes
 
 features/                Page-level sections, one folder per route
-  home/ portfolio/ open-source/ writing/ now/ engineering-principles/ not-found/
+  home/ portfolio/ open-source/ writing/ now/ engineering-principles/ not-found/ playground/
 
 components/              Shared UI
   hairline/              The site's component kit: shell, navigation, footer, bands, diagrams,
                          screenshot frame, motion toggle, tickers, theme switch, and the shared
                          primitives (Button, Badge, Dialog, Disclosure, Reveal, RouteTransition)
+  lab/                   The playground's lab shell: header, section navigation, Experiment frame,
+                         and LazyIsland for code that loads only when a visitor gets near it
   Contact/               Contact section and form (react-hook-form)
   *JsonLd/, StructuredData/, HomeStructuredData/   JSON-LD script tags
   RouteChangeFocus/, SkipLink/, NotFoundMainFocus/ Focus management
@@ -42,7 +45,9 @@ utils/                   Pure helpers and hooks
   llms.ts, feed.ts       Builders for /llms.txt, /llms-full.txt and /feed.xml
   motion/                Shared scroll scheduler, useMotion lifecycle, reduced-motion and pause,
                          motion tokens, tween and chart interpolation helpers
-  theme/                 Light/dark/system store, the pre-paint script and the JS palette
+  theme/                 Light/dark/system store, the pre-paint script, the JS palette and the
+                         documented token scales
+  designSystem/          Control generation and usage-code generation for the design-system lab
 
 e2e/                     Playwright specs (run against a production build)
 public/                  Static assets: case-study screenshots, post images
@@ -81,11 +86,17 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   animation, which runs only on screen, in a visible tab and without reduced motion.
 - The ci-kit case study's planner simulation (`features/ci-kit`) is server-rendered in full for its
   default change, with disabled controls, so the page reads the same without JavaScript. A small
-  client island (`CiPlannerIsland`) imports the interactive simulator only when the section comes
-  within 400px of the viewport, or on focus or pointer entry, so other case studies ship none of
-  its code. The planning rules are pure functions in `utils/ciPlanner.ts`, over the synthetic
+  client island (`CiPlannerIsland`, on `components/lab/LazyIsland`) imports the interactive
+  simulator only when the section comes within 400px of the viewport, or on focus or pointer
+  entry, so other case studies ship none of its code. The planning rules are pure functions in `utils/ciPlanner.ts`, over the synthetic
   repository in `data/ciKitSimulation.ts`; the graph reuses the architecture diagram's drawing
   (`ArchitectureDrawing`) with an `impact` edge kind.
+- The playground labs (`/playground/*`) use the same pattern. A lab page is server-rendered:
+  explanations, reference tables and each experiment's frame are in the HTML. Interactive parts
+  are `LazyIsland`s; the design-system lab's examples share one chunk, so the first one near the
+  viewport loads it for all. Component docs live in `data/designSystem/components.ts`, typed
+  against each component's props; the workbench generates controls and usage code from them
+  (`utils/designSystem`), and Jest compiles the generated code against the real components.
 - The homepage composes existing data rather than restating it: selected work comes from
   `data/projects.ts` plus the per-row framing in `data/homepage.ts`, open-source status from the
   contribution snapshot, principles from `data/engineeringPrinciples.ts`. `HOME_SECTIONS` sets the
