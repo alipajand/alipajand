@@ -184,17 +184,50 @@ describe("OpenSourcePageContent", () => {
     );
   });
 
-  it("should link the Storybook entry to its pull request in review", () => {
+  it.each([
+    {
+      title: "Storybook",
+      pullRequest: /#38048 fixes Builder Vite/,
+      linkName: "View my pull requests to Storybook on GitHub",
+      href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand",
+    },
+    {
+      title: "Next.js",
+      pullRequest: /#102902 calls onCacheEntryV2/,
+      linkName: "View my pull requests to Next.js on GitHub",
+      href: "https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand",
+    },
+    {
+      title: "Vercel AI SDK",
+      pullRequest: /#25862 reproduces a reported out-of-memory crash/,
+      linkName: "View my pull requests to the Vercel AI SDK on GitHub",
+      href: "https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand",
+    },
+  ])(
+    "should link the $title entry to all of my pull requests there",
+    ({ title, pullRequest, linkName, href }) => {
+      renderPage();
+
+      const entry = article(title);
+      expect(within(entry).getByText("Role")).toBeInTheDocument();
+      expect(within(entry).getByText(/^Contributor · first pull request/)).toBeInTheDocument();
+      expect(within(entry).getByText(pullRequest)).toBeInTheDocument();
+      expect(within(entry).getByRole("link", { name: linkName })).toHaveAttribute("href", href);
+    }
+  );
+
+  it("should show ci-kit as a versioned release of my own", () => {
     renderPage();
 
-    const storybook = article("Storybook");
-    expect(within(storybook).getByText("Contributor", { exact: false })).toBeInTheDocument();
-    expect(within(storybook).getByText(/#37842 adds a testTags annotation/)).toBeInTheDocument();
+    const ciKit = article("ci-kit");
+    expect(within(ciKit).getByText(OPEN_SOURCE_RELEASE_LABEL)).toBeInTheDocument();
+    expect(within(ciKit).getByText("v1.6.0")).toBeInTheDocument();
     expect(
-      within(storybook).getByRole("link", {
-        name: "View pull request 37842 to Storybook on GitHub",
-      })
-    ).toHaveAttribute("href", "https://github.com/storybookjs/storybook/pull/37842");
+      within(ciKit).getByText(/December 1, 2026 · first release November 20, 2026$/)
+    ).toBeInTheDocument();
+    expect(
+      within(ciKit).getByRole("link", { name: openSourceRepositoryAriaLabel("ci-kit") })
+    ).toHaveAttribute("href", "https://github.com/alipajand/ci-kit");
   });
 
   it("should list an external reference only on the project it belongs to", () => {
@@ -206,6 +239,8 @@ describe("OpenSourcePageContent", () => {
     expect(withReferences.map((project) => project.title)).toEqual([
       "career-ops",
       "Storybook",
+      "Next.js",
+      "Vercel AI SDK",
       "agent-readiness-action",
     ]);
 
