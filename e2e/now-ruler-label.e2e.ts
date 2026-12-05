@@ -4,7 +4,7 @@ import { horizontalOverflow, settle } from "./support";
 
 const WIDTHS = [1440, 390, 320] as const;
 
-const LABEL = "As of May 8, 2026";
+const LABEL = "As of December 5, 2026";
 
 const CLOCKS = ["2026-01-01T12:00:00Z", "2026-10-27T12:00:00Z", "2026-12-31T12:00:00Z"] as const;
 
