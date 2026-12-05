@@ -289,7 +289,7 @@ test.describe("open-source keyboard", () => {
       .first();
     await firstIndexLink.focus();
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/#p-agent-readiness-mcp$/);
+    await expect(page).toHaveURL(/#p-ci-kit$/);
 
     const copy = page.getByRole("button", { name: "Copy the Agent Readiness MCP install command" });
     await copy.focus();

@@ -36,25 +36,25 @@ export interface OpenSourcePrinciple {
 export const OPEN_SOURCE_META_TITLE =
   "Open Source & Developer Tooling — Ali Pajand · Senior Software Engineer";
 export const OPEN_SOURCE_META_DESCRIPTION =
-  "Open-source CLIs, a GitHub Action, MCP server, skill, and plugins for repository readiness and pull-request review, plus GitBot, career-ops, and Storybook contributions.";
+  "Open-source CLIs, GitHub Actions, an MCP server, a skill, and plugins for change-aware CI, repository readiness, and pull-request review, plus GitBot, career-ops, Storybook, Next.js, and Vercel AI SDK contributions.";
 
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I build open-source tools for repository readiness and code review, contributed Agent Readiness Doctor to the GitBot Library, contribute to career-ops as a member of the career-ops-hq organization, and contribute to Storybook.";
+  "I build open-source tools for CI, repository readiness, and code review, contributed Agent Readiness Doctor to the GitBot Library, and contribute to career-ops as an organization member and to Storybook, Next.js, and the Vercel AI SDK.";
 export const OPEN_SOURCE_HEADER_INTRO =
-  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests. On Storybook, I have a pull request to its CSF test API in review.";
+  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests. ci-kit plans CI jobs from what a change affects and runs everything when it cannot decide. On Storybook, Next.js, and the Vercel AI SDK, I have pull requests in review on Storybook's test API and Vite builder, the Next.js Adapter API, and AI SDK subagent streaming.";
 
 export const OPEN_SOURCE_PROJECTS_HEADING = "Projects";
 export const OPEN_SOURCE_PROJECTS_LEDE =
-  "Three CLIs, a GitHub Action, an MCP server, a portable skill and plugins, a contribution to the GitBot Library, and ongoing work on career-ops and Storybook. The same readiness and context engines serve CI and editor workflows.";
+  "ci-kit, three audit CLIs, a GitHub Action, an MCP server, a portable skill and plugins, a contribution to the GitBot Library, and ongoing work on career-ops, Storybook, Next.js, and the Vercel AI SDK. The same readiness and context engines serve CI and editor workflows.";
 
 export const OPEN_SOURCE_RELEASE_LABEL = "Latest release";
 
 export const OPEN_SOURCE_INSTALL_LABEL = "Install";
 
 export const OPEN_SOURCE_INSTALL_NOTE =
-  "Install the three standalone CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record. career-ops and Storybook install with their maintainers' quick-start commands; their pull-request status is as of November 30, 2026.";
+  "Install the three audit CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. ci-kit runs from GitHub too; pin its actions to a release commit SHA, since its npm package is not yet published. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record. career-ops, Storybook, Next.js, and the Vercel AI SDK install with their maintainers' quick-start commands. career-ops pull-request status is as of November 30, 2026; Storybook, Next.js, and Vercel AI SDK status is as of December 5, 2026.";
 export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
@@ -101,6 +101,27 @@ export const openSourceReleaseLabel = (project: OpenSourceProject): string =>
   project.version ? `v${project.version} · ${project.releasedOn}` : project.releasedOn;
 
 export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
+  {
+    title: "ci-kit",
+    repositoryUrl: "https://github.com/alipajand/ci-kit",
+    summary:
+      "Change-aware CI for GitHub Actions. It plans which jobs a pull request needs, then checks that every job ran as planned, so one required check, CI result, cannot pass a job that was skipped by mistake.",
+    version: "1.6.0",
+    releasedOn: "December 1, 2026 · first release November 20, 2026",
+    format: "Six GitHub Actions and a CLI · Node.js 22+ · no runtime dependencies · MIT license",
+    install: "npx --yes --allow-git=all github:alipajand/ci-kit#v1.6.0 lint",
+    testedCapabilitiesLabel: "Why it matters",
+    testedCapabilities: [
+      "Skipping unaffected jobs makes CI faster, but GitHub counts a skipped required job as passing. ci-kit plans jobs from the workspaces and components a change affects, then fails CI result unless every job the plan needed succeeded.",
+      "It fails closed: a broken config, a failed plan, or an unreadable manifest runs every job, never fewer. With config-source: base, a pull request is planned and judged by its base branch's config, not its own copy.",
+      "Follows one dependency graph across Node.js, Python, Go, Rust, JVM, .NET, Ruby, Docker, and Terraform manifests, with merge-queue planning and draft profiles for cheap feedback before review.",
+      "ci-kit lint checks workflows against a written rule set. An optional protected verifier judges each run from the default branch through the API; the README states it is not independently trusted until it is set up as documented.",
+      "Releases ship with signed tags, a reproducible tarball, an SBOM, and build provenance. I published three high-severity advisories against my own releases with their fixes, including removing a CI optimization that could not prove what it had verified.",
+    ],
+    contribution:
+      "I treat a required check as a security boundary: when CI cannot decide, it runs more, and each guarantee's limits are written down instead of implied.",
+    articles: [ARTICLE_UNTRUSTED_PRS],
+  },
   {
     title: "Agent Readiness MCP",
     repositoryUrl:
@@ -209,7 +230,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     title: "Storybook",
     repositoryUrl: "https://github.com/storybookjs/storybook",
     summary:
-      "The open-source workshop for building, documenting, and testing UI components in isolation. I contribute to its core, starting with how tags apply to tests written with story.test().",
+      "The open-source workshop for building, documenting, and testing UI components in isolation. I contribute to its core and its Vite builder, starting with how tags apply to tests written with story.test().",
     releaseLabel: "Role",
     indexLabel: "Contributor",
     releasedOn: "Contributor · first pull request November 30, 2026",
@@ -217,20 +238,77 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     install: "npm create storybook@latest",
     testedCapabilitiesLabel: "What I contributed",
     testedCapabilities: [
-      "In review as of November 30: #37842 adds a testTags annotation, set in definePreview or definePreviewAddon, that gives every story.test() child default tags. Today a child inherits all of its story's tags, so a project-wide !snapshot cannot remove an inherited snapshot without tagging every test.",
+      "In review as of December 5: #37842 adds a testTags annotation, set in definePreview or definePreviewAddon, that gives every story.test() child default tags. Today a child inherits all of its story's tags, so a project-wide !snapshot cannot remove an inherited snapshot without tagging every test.",
       "testTags apply before the built-in test-fn and !autodocs tags, so they cannot change how Storybook tells a test from a story, and a test's own tags still win. Without testTags, every child's tags are unchanged.",
       "The pull request documents that testTags change runtime tags but not index.json tags, and leaves static-index support as an open question for maintainers instead of changing the public indexer contract on its own.",
+      "In review as of December 5: #38048 fixes Builder Vite dropping a definePreview() configuration that .storybook/preview re-exports from a shared package (#38034). The generated code now uses the loaded preview's composed annotations; the direct CSF 4 path is unchanged, and new tests fail on unchanged next for both re-export forms.",
       "I am also working on other open issues in the Storybook repository.",
     ],
     contribution:
       "I propose changes to a widely used framework the way its maintainers can review them: a narrow API, tag precedence spelled out and tested, docs in the same pull request, and limits stated instead of worked around.",
     externalReferences: [
       {
-        title: "Pull request #37842",
-        body: "CSF: Let a project or addon set default tags for story.test() children. Relates to issue #37790; open and awaiting maintainer review.",
-        href: "https://github.com/storybookjs/storybook/pull/37842",
-        linkLabel: "View pull request",
-        linkAriaLabel: "View pull request 37842 to Storybook on GitHub",
+        title: "My Storybook pull requests",
+        body: "Every pull request I have opened on storybookjs/storybook, with its current status on GitHub.",
+        href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Storybook on GitHub",
+      },
+    ],
+  },
+  {
+    title: "Next.js",
+    repositoryUrl: "https://github.com/vercel/next.js",
+    summary:
+      "The React framework. I contribute fixes to its Adapter API, the contract deployment platforms use to run Next.js applications.",
+    releaseLabel: "Role",
+    indexLabel: "Contributor",
+    releasedOn: "Contributor · first pull request December 5, 2026",
+    format: "React framework · TypeScript monorepo · MIT license",
+    install: "npx create-next-app@latest",
+    testedCapabilitiesLabel: "What I contributed",
+    testedCapabilities: [
+      "In review as of December 5: #102902 calls onCacheEntryV2 when Cache Components is disabled (#102722). The docs tell adapters to migrate to it from the deprecated onCacheEntry, but an adapter that provided only onCacheEntryV2 received no cache entry notifications in apps without Cache Components.",
+      "Adapters that provide both callbacks keep today's precedence, so only adapters that had already migrated see a change, and exactly one callback runs per invocation.",
+      "New production tests fail on unchanged canary and pass with the fix under both Turbopack and webpack, 28 of 32 before and 32 of 32 after. The pull request lists what they do not cover: RSC requests, minimal mode, and callbacks that take over the response.",
+    ],
+    contribution:
+      "I fix framework behavior at the contract level: match the documented API, leave existing callers' behavior alone, and show the bug on unchanged code before fixing it.",
+    externalReferences: [
+      {
+        title: "My Next.js pull requests",
+        body: "Every pull request I have opened on vercel/next.js, with its current status on GitHub.",
+        href: "https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Next.js on GitHub",
+      },
+    ],
+  },
+  {
+    title: "Vercel AI SDK",
+    repositoryUrl: "https://github.com/vercel/ai",
+    summary:
+      "Vercel's open-source TypeScript toolkit for building AI applications and agents. I contribute to its streaming and agent internals, starting with how subagent tool output streams to the UI.",
+    releaseLabel: "Role",
+    indexLabel: "Contributor",
+    releasedOn: "Contributor · first pull request December 5, 2026",
+    format: "TypeScript AI toolkit · monorepo · Apache 2.0 license",
+    install: "npm install ai",
+    testedCapabilitiesLabel: "What I contributed",
+    testedCapabilities: [
+      "In review as of December 5: #25862 reproduces a reported out-of-memory crash (#25838) in the documented subagent pattern, where every streamed chunk resends the whole accumulated message, so the payload grows quadratically with the subagent's output.",
+      "The pull request traces the cause through the streaming pipeline, from readUIMessageStream to the SSE serializer, and changes no production code, leaving the choice of fix to maintainers.",
+      "Adds six regression tests for behavior any fix must keep: final message integrity, replace semantics, parallel subagents, the replay copy, errors, and cancellation. I checked them against deliberate breakages, and left payload size unasserted so CI does not lock in one fix before maintainers choose.",
+    ],
+    contribution:
+      "When the right fix is a design decision for maintainers, I make the problem measurable and the constraints testable instead of pushing my preferred patch.",
+    externalReferences: [
+      {
+        title: "My Vercel AI SDK pull requests",
+        body: "Every pull request I have opened on vercel/ai, with its current status on GitHub.",
+        href: "https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to the Vercel AI SDK on GitHub",
       },
     ],
   },
@@ -434,6 +512,7 @@ export const OPEN_SOURCE_TITLE_ID = "page-title";
 export const OPEN_SOURCE_PROJECTS_ID = "projects";
 
 export const OPEN_SOURCE_TOOL_TICKER = [
+  "ci-kit",
   "agent-context-doctor",
   "agent-pr-reviewer-lite",
   "agent-readiness-kit",
@@ -442,6 +521,8 @@ export const OPEN_SOURCE_TOOL_TICKER = [
   "Agent Readiness Doctor",
   "career-ops",
   "Storybook",
+  "Next.js",
+  "Vercel AI SDK",
 ] as const;
 
 export const openSourceProjectSlug = (title: string): string =>

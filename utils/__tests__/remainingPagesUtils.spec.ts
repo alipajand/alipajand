@@ -70,7 +70,7 @@ describe("open-source display helpers", () => {
   it("should give every project a unique anchor", () => {
     const slugs = OPEN_SOURCE_PROJECTS.map((project) => openSourceProjectSlug(project.title));
     expect(new Set(slugs).size).toBe(slugs.length);
-    expect(slugs[0]).toBe("p-agent-readiness-mcp");
+    expect(slugs[0]).toBe("p-ci-kit");
   });
 
   it("should name the lit surface in the diagram readout", () => {
