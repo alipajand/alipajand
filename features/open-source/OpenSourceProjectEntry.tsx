@@ -110,7 +110,8 @@ export const OpenSourceProjectEntry = ({
           </p>
           <ul className={styles.why} aria-labelledby={`${slug}-why`}>
             {project.testedCapabilities.map((item, itemIndex) => (
-              <li key={item}>
+              // An index key: the list is static, and a text key repeats every bullet in the RSC payload.
+              <li key={itemIndex}>
                 <span aria-hidden="true">{pad(itemIndex)}</span>
                 <span>{item}</span>
               </li>

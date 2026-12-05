@@ -122,12 +122,6 @@ const REGIONS: RegionCase[] = [
     region: "[data-prose] [data-table]",
   },
   { name: "install command", path: "/open-source", width: 390, region: "main pre[role='region']" },
-  {
-    name: "contribution calendar",
-    path: "/open-source",
-    width: 390,
-    region: "main [role='region'][aria-label^='Contribution calendar']",
-  },
 ];
 
 interface ContainerCase {

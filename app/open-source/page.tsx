@@ -13,15 +13,19 @@ import { CANONICAL_URL } from "data/site";
 import { buildOpenSourceMetadata } from "utils/metadata";
 import { toBreadcrumbJsonLdItems } from "utils/breadcrumbs";
 import { currentTime } from "utils/clock";
-import { getContributionSnapshot } from "utils/githubContributions";
+import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { getPublishedPosts } from "utils/posts";
 
 export const metadata: Metadata = buildOpenSourceMetadata();
 
-export const dynamic = "force-dynamic";
+/**
+ * Static, like the rest of the site. GitHub status comes from the committed snapshot
+ * (`pnpm data:open-source`); the hourly revalidation only moves article links past their
+ * publication dates, as on the writing index.
+ */
+export const revalidate = 3600;
 
-export default async function OpenSourcePage() {
-  const activity = await getContributionSnapshot();
+export default function OpenSourcePage() {
   const pageUrl = `${CANONICAL_URL}/open-source`;
   const publishedArticleHrefs = new Set(
     getPublishedPosts(currentTime()).map((post) => `/writing/${post.slug}`)
@@ -47,7 +51,10 @@ export default async function OpenSourcePage() {
         }))}
       />
       <BreadcrumbJsonLd items={toBreadcrumbJsonLdItems(openSourceBreadcrumbs(), pageUrl)} />
-      <OpenSourcePageContent activity={activity} publishedArticleHrefs={publishedArticleHrefs} />
+      <OpenSourcePageContent
+        snapshot={CONTRIBUTION_SNAPSHOT}
+        publishedArticleHrefs={publishedArticleHrefs}
+      />
     </>
   );
 }

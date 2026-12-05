@@ -12,8 +12,12 @@ import {
   OPEN_SOURCE_INSTALL_NOTE,
   OPEN_SOURCE_META_DESCRIPTION,
   OPEN_SOURCE_PROJECTS,
+  OPEN_SOURCE_UPSTREAM_HEADING,
+  OPEN_SOURCE_UPSTREAM_PROJECTS,
+  openSourceFreshnessLabel,
   openSourceReleaseHeading,
   openSourceReleaseLabel,
+  openSourceUpstreamRepositoryUrl,
 } from "data/openSourcePage";
 import type { Project } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_PROFILE_DETAILS } from "data/projects";
@@ -25,6 +29,11 @@ import {
   SITE_NAME,
 } from "data/site";
 import { WRITING_INDEX_DESCRIPTION } from "data/writing";
+import {
+  buildContributionViews,
+  CONTRIBUTION_SNAPSHOT,
+  formatSnapshotTime,
+} from "utils/contributions";
 import type { PostSummary } from "utils/posts";
 
 export const LLMS_TXT_PATH = "/llms.txt";
@@ -52,9 +61,15 @@ export const buildLlmsTxt = ({
     )
     .join("\n");
 
-  const openSource = OPEN_SOURCE_PROJECTS.map(
-    (project) => `- [${project.title}](${project.repositoryUrl}): ${project.summary}`
-  ).join("\n");
+  const openSource = [
+    ...OPEN_SOURCE_PROJECTS.map(
+      (project) => `- [${project.title}](${project.repositoryUrl}): ${project.summary}`
+    ),
+    ...OPEN_SOURCE_UPSTREAM_PROJECTS.map(
+      (project) =>
+        `- [${project.title}](${openSourceUpstreamRepositoryUrl(project)}): ${project.summary}`
+    ),
+  ].join("\n");
 
   const writing = posts
     .map((post) => `- [${post.title}](${postUrl(post)}): ${post.seoDescription ?? post.excerpt}`)
@@ -198,6 +213,32 @@ export const buildLlmsFullTxt = ({
     ].join("\n")
   ).join("\n\n");
 
+  const contributions = buildContributionViews(CONTRIBUTION_SNAPSHOT);
+  const upstream = OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) =>
+    [
+      `### ${project.title}`,
+      "",
+      `Repository: ${openSourceUpstreamRepositoryUrl(project)}`,
+      `Role: ${project.role}`,
+      `Format: ${project.format}`,
+      "",
+      project.summary,
+      "",
+      project.contribution,
+      "",
+      bulletList(
+        contributions
+          .filter((contribution) => contribution.repository === project.repository)
+          .map(
+            (contribution) =>
+              `${contribution.kindLabel} #${contribution.number} (${contribution.statusLabel}; ${contribution.dateLine}): ${contribution.title}. ${contribution.url}${
+                contribution.curated ? `\n  ${contribution.curated.summary}` : ""
+              }`
+          )
+      ),
+    ].join("\n")
+  ).join("\n\n");
+
   const principles = ENGINEERING_PRINCIPLES_SECTIONS.map((section) =>
     [`### ${section.title}`, "", section.paragraphs.join("\n\n")].join("\n")
   ).join("\n\n");
@@ -267,6 +308,12 @@ export const buildLlmsFullTxt = ({
     OPEN_SOURCE_INSTALL_NOTE,
     "",
     openSource,
+    "",
+    `## ${OPEN_SOURCE_UPSTREAM_HEADING}`,
+    "",
+    `${openSourceFreshnessLabel(formatSnapshotTime(CONTRIBUTION_SNAPSHOT.fetchedAt))}.`,
+    "",
+    upstream,
     "",
     "## Engineering principles",
     "",

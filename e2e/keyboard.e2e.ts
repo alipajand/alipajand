@@ -285,7 +285,9 @@ for (const browserName of BROWSERS) {
     for (const width of [320, 768, 1024]) {
       for (const path of ROUTES) {
         test(`Tab reaches every control on ${path} at ${width}px`, async ({ openPage }) => {
-          test.setTimeout(120_000);
+          // /open-source has a link and a summary for every pull request and issue, so a full walk
+          // takes about a minute alone and can pass two under a parallel run.
+          test.setTimeout(path === "/open-source" ? 240_000 : 120_000);
           const page = await openPage(browserName, { viewport: viewportFor(width) });
           expect(await walk(page, browserName, path, width)).toEqual(CLEAN_WALK);
         });
