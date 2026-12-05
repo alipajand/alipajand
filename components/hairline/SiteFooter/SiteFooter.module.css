@@ -1,7 +1,7 @@
 .foot {
   composes: mono from "../styles/type.module.css";
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) auto minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto auto minmax(0, 1fr);
   margin-bottom: 16px;
   border-bottom: var(--stroke-hairline) solid var(--color-rule);
 }
@@ -15,6 +15,18 @@
 .foot > :last-child {
   border-right: 0;
   text-align: right;
+}
+
+.link {
+  text-decoration: none;
+  transition:
+    background var(--duration-micro),
+    color var(--duration-micro);
+}
+
+.link:hover {
+  background: var(--color-line);
+  color: var(--color-ink);
 }
 
 @media (max-width: 760px) {

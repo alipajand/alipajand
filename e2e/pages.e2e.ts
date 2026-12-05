@@ -1,5 +1,7 @@
 import { expect, type Request as PlaywrightRequest, test } from "@playwright/test";
 
+import { NAV_PRIMARY_LINKS } from "../data/nav";
+
 import {
   horizontalOverflow,
   isConsoleProblem,
@@ -114,7 +116,7 @@ for (const { name, path } of PAGES) {
       await expect(page.locator("#case-studies")).toBeVisible();
       await expect(page.locator("#contact")).toBeVisible();
       const primary = page.getByRole("navigation", { name: "Primary" }).first();
-      await expect(primary.getByRole("link")).toHaveCount(5);
+      await expect(primary.getByRole("link")).toHaveCount(NAV_PRIMARY_LINKS.length);
       await context.close();
     });
 

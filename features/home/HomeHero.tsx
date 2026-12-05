@@ -10,6 +10,8 @@ import {
   HOMEPAGE_HERO_LOCATION,
   HOMEPAGE_HERO_PRIMARY_CTA_HREF,
   HOMEPAGE_HERO_PRIMARY_CTA_LABEL,
+  HOMEPAGE_HERO_RESUME_CTA_HREF,
+  HOMEPAGE_HERO_RESUME_CTA_LABEL,
   HOMEPAGE_HERO_SECONDARY_CTA_HREF,
   HOMEPAGE_HERO_SECONDARY_CTA_LABEL,
   HOMEPAGE_HERO_TITLE,
@@ -31,6 +33,10 @@ export const HomeHero = () => (
         <div className={styles.ctas}>
           <Link href={HOMEPAGE_HERO_PRIMARY_CTA_HREF}>
             {HOMEPAGE_HERO_PRIMARY_CTA_LABEL}
+            <Chev />
+          </Link>
+          <Link href={HOMEPAGE_HERO_RESUME_CTA_HREF}>
+            {HOMEPAGE_HERO_RESUME_CTA_LABEL}
             <Chev />
           </Link>
           <Link href={HOMEPAGE_HERO_SECONDARY_CTA_HREF}>

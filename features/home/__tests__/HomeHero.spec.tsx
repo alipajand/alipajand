@@ -38,13 +38,14 @@ describe("HomeHero", () => {
     expect(screen.getByText(HOMEPAGE_HERO_BODY)).toBeInTheDocument();
   });
 
-  it("points the calls to action at the portfolio and the contact section", () => {
+  it("points the calls to action at the portfolio, the résumé and the contact section", () => {
     render(<HomeHero />);
 
     expect(screen.getByRole("link", { name: "View engineering work" })).toHaveAttribute(
       "href",
       "/portfolio"
     );
+    expect(screen.getByRole("link", { name: "Résumé and PDF" })).toHaveAttribute("href", "/resume");
     expect(screen.getByRole("link", { name: "Contact me" })).toHaveAttribute("href", "/#contact");
   });
 

@@ -1,5 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { NAV_PRIMARY_LINKS } from "../data/nav";
+
 import { settle } from "./support";
 
 const WIDTHS = [320, 375, 390, 768, 1024] as const;
@@ -103,7 +105,9 @@ for (const width of WIDTHS) {
         await page.getByRole("button", { name: "Open menu" }).tap();
         await expect(page.locator("#site-menu")).toBeVisible();
         const areas = await tapAreas(page);
-        expect(areas.filter((area) => area.group === "menu link")).toHaveLength(5);
+        expect(areas.filter((area) => area.group === "menu link")).toHaveLength(
+          NAV_PRIMARY_LINKS.length
+        );
         check(areas);
       });
 
@@ -114,7 +118,9 @@ for (const width of WIDTHS) {
           await page.goto("/");
           await page.waitForLoadState("networkidle");
           const areas = await tapAreas(page);
-          expect(areas.filter((area) => area.group === "link")).toHaveLength(5);
+          expect(areas.filter((area) => area.group === "link")).toHaveLength(
+            NAV_PRIMARY_LINKS.length
+          );
           check(areas);
         });
       });

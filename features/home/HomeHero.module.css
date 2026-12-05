@@ -61,10 +61,13 @@
     color var(--duration-component);
 }
 
+.ctas a + a {
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
+}
+
 .ctas a:first-child {
   background: var(--color-line);
   color: var(--color-ink);
-  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
 }
 
 .ctas a:first-child:hover {
@@ -76,7 +79,7 @@
   outline-offset: -4px;
 }
 
-.ctas a:last-child:hover {
+.ctas a:not(:first-child):hover {
   background: var(--color-line);
   color: var(--color-ink);
 }

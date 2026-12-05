@@ -17,6 +17,8 @@ export const HOMEPAGE_HERO_BODY =
 export const HOMEPAGE_HERO_LOCATION = "Based in Montreal, Quebec, Canada";
 export const HOMEPAGE_HERO_PRIMARY_CTA_LABEL = "View engineering work";
 export const HOMEPAGE_HERO_PRIMARY_CTA_HREF = "/portfolio";
+export const HOMEPAGE_HERO_RESUME_CTA_LABEL = "Résumé and PDF";
+export const HOMEPAGE_HERO_RESUME_CTA_HREF = "/resume";
 export const HOMEPAGE_HERO_SECONDARY_CTA_LABEL = "Contact me";
 export const HOMEPAGE_HERO_SECONDARY_CTA_HREF = "/#contact";
 
