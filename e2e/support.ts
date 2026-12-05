@@ -51,6 +51,19 @@ export const settle = async (page: Page): Promise<void> => {
   );
 };
 
+/**
+ * Brings each lazily loaded island into view and waits for its interactive version, then
+ * returns to the top, so a walk over the page sees the controls a visitor would.
+ */
+export const loadIslands = async (page: Page): Promise<void> => {
+  for (const island of await page.locator("[data-simulator]").all()) {
+    await island.scrollIntoViewIfNeeded();
+    await expect(island).toHaveAttribute("data-simulator", /^(interactive|failed)$/);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await settle(page);
+};
+
 export const scrollThrough = async (page: Page): Promise<void> => {
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const step = await page.evaluate(() => window.innerHeight * 0.8);
@@ -104,6 +117,7 @@ export const CASE_STUDY_SLUGS = [
   "alwaysgeeky",
   "emplifi",
   "controltech",
+  "ci-kit",
   "agent-tooling",
   "mapbylaw",
 ] as const;

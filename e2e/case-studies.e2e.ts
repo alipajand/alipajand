@@ -14,11 +14,15 @@ const CASE_STUDIES = [
   "ledgerguard",
   "alwaysgeeky",
   "emplifi",
+  "ci-kit",
   "agent-tooling",
   "tallyfolio",
   "controltech",
   "mapbylaw",
 ] as const;
+
+// Screenshot baselines need a darwin and a Linux file; a page joins this loop once both exist.
+const WITHOUT_BASELINES: ReadonlySet<string> = new Set(["ci-kit"]);
 
 const WITH_HERO: ReadonlySet<string> = new Set([
   "ledgerguard",
@@ -245,7 +249,7 @@ for (const slug of CASE_STUDIES) {
       }
     });
 
-    for (const viewport of BASELINE_VIEWPORTS) {
+    for (const viewport of WITHOUT_BASELINES.has(slug) ? [] : BASELINE_VIEWPORTS) {
       test(
         `matches its baseline at ${viewport.width}x${viewport.height}`,
         visualBaseline(`${slug}-${viewport.width}x${viewport.height}`),

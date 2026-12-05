@@ -9,7 +9,7 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { settle } from "./support";
+import { loadIslands, settle } from "./support";
 
 type BrowserName = "chromium" | "webkit";
 const BROWSERS: readonly BrowserName[] = ["chromium", "webkit"];
@@ -56,6 +56,7 @@ const ROUTES = [
   "/portfolio/alwaysgeeky",
   "/portfolio/emplifi",
   "/portfolio/controltech",
+  "/portfolio/ci-kit",
   "/portfolio/agent-tooling",
   "/portfolio/mapbylaw",
   "/writing",
@@ -240,6 +241,7 @@ const walk = async (
 ): Promise<WalkResult> => {
   await page.goto(path);
   await settle(page);
+  await loadIslands(page);
   const { count, positive } = await markTabbables(page);
   await page.evaluate(() => {
     (document.activeElement as HTMLElement | null)?.blur();
