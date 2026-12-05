@@ -1,0 +1,101 @@
+.switch {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: start;
+  min-height: 24px;
+}
+
+.switch:has(.input:disabled) {
+  opacity: 0.55;
+}
+
+.control {
+  position: relative;
+  display: block;
+}
+
+.label {
+  display: block;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.switch:has(.input:disabled) .label,
+.input:disabled {
+  cursor: not-allowed;
+}
+
+/* The checkbox stays in the accessibility tree and takes focus; the track draws it. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Drawn over the checkbox, so clicks and hit tests pass through to it. */
+.track {
+  position: relative;
+  display: block;
+  pointer-events: none;
+  width: 40px;
+  height: 22px;
+  margin-top: 1px;
+  border: var(--stroke-hairline) solid var(--tone-fg);
+  border-radius: var(--radius-pill);
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 14px;
+  height: 14px;
+  border: var(--stroke-hairline) solid var(--tone-fg);
+  border-radius: 50%;
+  transition:
+    translate var(--duration-component) var(--ease-standard),
+    background var(--duration-micro);
+}
+
+.input:checked + .track {
+  background: var(--tone-fg);
+}
+
+.input:checked + .track::before {
+  translate: 18px 0;
+  background: var(--tone-bg);
+  border-color: var(--tone-bg);
+}
+
+.control:dir(rtl) .input:checked + .track::before {
+  translate: -18px 0;
+}
+
+.input:focus-visible + .track {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--tone-mute);
+}
+
+@media (forced-colors: active) {
+  .input:checked + .track::before {
+    background: CanvasText;
+  }
+}

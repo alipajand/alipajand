@@ -1,0 +1,47 @@
+.trigger {
+  anchor-name: var(--popover-anchor);
+}
+
+.popover {
+  max-width: min(40ch, calc(100vw - 32px));
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--tone-fg);
+  background: var(--tone-bg);
+  border: var(--stroke-hairline) solid var(--tone-fg);
+  opacity: 1;
+  transition:
+    opacity var(--duration-micro) var(--ease-standard),
+    overlay var(--duration-micro) allow-discrete,
+    display var(--duration-micro) allow-discrete;
+}
+
+.popover:not(:popover-open) {
+  opacity: 0;
+}
+
+@starting-style {
+  .popover:popover-open {
+    opacity: 0;
+  }
+}
+
+/* Next to the trigger where anchor positioning exists; centred by the browser elsewhere. */
+@supports (anchor-name: --a) {
+  .popover {
+    position-anchor: var(--popover-anchor);
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(start);
+    margin-top: 6px;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}

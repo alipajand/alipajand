@@ -25,3 +25,17 @@ export const THEME_OPTION_LABELS = {
 
 export const DIALOG_CLOSE_LABEL = "Close";
 export const BUTTON_LOADING_LABEL = "Working";
+
+export const FIELD_REQUIRED_MARKER = "(required)";
+export const FIELD_OPTIONAL_MARKER = "(optional)";
+export const TOAST_REGION_LABEL = "Notifications";
+export const TOAST_DISMISS_LABEL = "Dismiss";
+export const PAGINATION_LABEL = "Pagination";
+export const PAGINATION_PREVIOUS_LABEL = "Previous";
+export const PAGINATION_NEXT_LABEL = "Next";
+export const paginationPageLabel = (page: number): string => `Page ${page}`;
+export const SKELETON_LOADING_LABEL = "Loading";
+export const tableSortedBy = (header: string, direction: "ascending" | "descending"): string =>
+  ` (sorted by ${header.toLowerCase()}, ${direction})`;
+export const EMPTY_STATE_KIND = "Nothing here";
+export const ERROR_STATE_KIND = "Error";

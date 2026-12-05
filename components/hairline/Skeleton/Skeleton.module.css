@@ -1,0 +1,45 @@
+.skeleton {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.line,
+.block {
+  display: block;
+  background: linear-gradient(
+      90deg,
+      var(--color-ink-2) 30%,
+      var(--tone-rule) 50%,
+      var(--color-ink-2) 70%
+    )
+    0 0 / 300% 100%;
+  animation: shimmer 1.6s var(--ease-standard) infinite;
+}
+
+.line {
+  height: 0.9em;
+}
+
+.line:last-child:not(:first-child) {
+  width: 60%;
+}
+
+.block {
+  aspect-ratio: 16 / 9;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .block {
+    background: var(--color-ink-2);
+  }
+}

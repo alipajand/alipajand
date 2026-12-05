@@ -4,6 +4,8 @@ import { type ReactNode, useEffect, useId, useRef, useState, useSyncExternalStor
 
 import { Button } from "components/hairline/Button/Button";
 import { SegmentedControl } from "components/hairline/SegmentedControl/SegmentedControl";
+import { Select } from "components/hairline/Select/Select";
+import { TextField } from "components/hairline/TextField/TextField";
 import type { ContributionType } from "data/contributions";
 import {
   OPEN_SOURCE_ACTIVITY_SERIES_LABELS,
@@ -164,56 +166,43 @@ export const OpenSourceContributionFilters = ({
           className={styles.form}
           onSubmit={(event) => event.preventDefault()}
         >
-          <div className={`${styles.field} ${styles.search}`}>
-            <label htmlFor={`${id}-q`}>{OPEN_SOURCE_FILTER_SEARCH_LABEL}</label>
-            <input
-              id={`${id}-q`}
-              type="search"
-              value={query}
-              placeholder={OPEN_SOURCE_FILTER_SEARCH_PLACEHOLDER}
-              autoComplete="off"
-              spellCheck={false}
-              maxLength={100}
-              onChange={(event) => {
-                setDraftQuery(event.target.value);
-                update({ query: event.target.value });
-              }}
-            />
-          </div>
-          <div className={styles.field}>
-            <label htmlFor={`${id}-repo`}>{OPEN_SOURCE_FILTER_REPOSITORY_LABEL}</label>
-            <select
-              id={`${id}-repo`}
-              value={repository ?? ""}
-              onChange={(event) => update({ repository: event.target.value || null })}
-            >
-              <option value="">{OPEN_SOURCE_FILTER_REPOSITORY_ALL}</option>
-              {repositories.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className={styles.field}>
-            <label htmlFor={`${id}-type`}>{OPEN_SOURCE_FILTER_TYPE_LABEL}</label>
-            <select
-              id={`${id}-type`}
-              value={type ?? ""}
-              onChange={(event) =>
-                update({
-                  type: types.find((option) => option.value === event.target.value)?.value ?? null,
-                })
-              }
-            >
-              <option value="">{OPEN_SOURCE_FILTER_TYPE_ALL}</option>
-              {types.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <TextField
+            label={OPEN_SOURCE_FILTER_SEARCH_LABEL}
+            className={styles.search}
+            size="sm"
+            type="search"
+            value={query}
+            placeholder={OPEN_SOURCE_FILTER_SEARCH_PLACEHOLDER}
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={100}
+            onChange={(event) => {
+              setDraftQuery(event.target.value);
+              update({ query: event.target.value });
+            }}
+          />
+          <Select
+            label={OPEN_SOURCE_FILTER_REPOSITORY_LABEL}
+            className={styles.field}
+            size="sm"
+            options={repositories}
+            emptyOption={OPEN_SOURCE_FILTER_REPOSITORY_ALL}
+            value={repository ?? ""}
+            onChange={(event) => update({ repository: event.target.value || null })}
+          />
+          <Select
+            label={OPEN_SOURCE_FILTER_TYPE_LABEL}
+            className={styles.field}
+            size="sm"
+            options={types}
+            emptyOption={OPEN_SOURCE_FILTER_TYPE_ALL}
+            value={type ?? ""}
+            onChange={(event) =>
+              update({
+                type: types.find((option) => option.value === event.target.value)?.value ?? null,
+              })
+            }
+          />
           <SegmentedControl<StatusChoice>
             legend={OPEN_SOURCE_FILTER_STATUS_LABEL}
             name={`${id}-status`}

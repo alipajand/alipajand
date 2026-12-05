@@ -1,0 +1,34 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page {
+  min-width: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.page[aria-current="page"] {
+  color: var(--tone-bg);
+  background: var(--tone-fg);
+  border-color: var(--tone-fg);
+}
+
+.gap {
+  min-width: 24px;
+  text-align: center;
+  color: var(--tone-mute);
+}
+
+.arrow {
+  display: inline-block;
+}
+
+.arrow:dir(rtl) {
+  scale: -1 1;
+}

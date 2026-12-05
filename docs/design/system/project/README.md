@@ -162,6 +162,17 @@ Shared primitives, for new work and later phases:
 | `Disclosure` | Native `<details>`; `group` makes an exclusive accordion. Works without JavaScript. |
 | `Dialog` | Native `<dialog>.showModal()`: modal or drawer, title bar with close, Escape and backdrop close, scroll lock, focus return. `ScreenshotFrame` uses it. |
 | `VisuallyHidden` | Text for screen readers only, as a span or a div. |
+| `TextField`, `TextArea`, `Select` | Labelled controls on a shared `Field`: label, then control, hint and error, wired with `aria-describedby`; an error sets `aria-invalid`. `sm` (32px) or `md` (44px). `Select` is native. |
+| `Checkbox`, `Switch`, `RadioGroup` | Native inputs. The label is part of the target and descriptions sit outside it, so the name stays short. `Switch` is a checkbox with `role="switch"`; `RadioGroup` is a fieldset with a legend. |
+| `Slider` | Native range input with its value shown beside the label and a `unit` read through `aria-valuetext`. |
+| `Tabs` | Roving tabindex; `activation` `automatic` (arrows select) or `manual` (Enter or Space selects). Arrows follow the text direction. |
+| `Tooltip` | Supplementary text on hover and focus, Escape to hide, hoverable, always linked as the description. Never the only copy of essential information. |
+| `Popover` | Native `popover` attribute: opens without script, light-dismisses, returns focus; placed with CSS anchor positioning where supported. |
+| `ToastRegion`, `useToasts` | A labelled polite region that is always in the page. Timers pause on hover and focus; toasts with an action stay until used or dismissed. |
+| `LiveRegion`, `useAnnouncer` | One polite status message at a time; repeating a message announces it again. |
+| `Progress`, `Skeleton` | Native `<progress>` (indeterminate without a value); placeholder shapes hidden from assistive technology with one spoken label. |
+| `EmptyState`, `ErrorState` | A titled panel with a next step. `ErrorState announce` uses `role="alert"` for errors that replace content after an action. |
+| `DataTable`, `Pagination` | A captioned `<table>` with sortable header buttons, `aria-sort` and the order in the caption, scrolling inside a focusable region; page navigation as buttons or as links that work without JavaScript. |
 | `Reveal`, `RouteTransition` | See Motion. |
 
 The diagram specs match `utils/diagramBlocks.ts`, so the same YAML blocks that render in articles render here.
