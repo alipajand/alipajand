@@ -86,6 +86,13 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   its code. The planning rules are pure functions in `utils/ciPlanner.ts`, over the synthetic
   repository in `data/ciKitSimulation.ts`; the graph reuses the architecture diagram's drawing
   (`ArchitectureDrawing`) with an `impact` edge kind.
+- The homepage composes existing data rather than restating it: selected work comes from
+  `data/projects.ts` plus the per-row framing in `data/homepage.ts`, open-source status from the
+  contribution snapshot, principles from `data/engineeringPrinciples.ts`. `HOME_SECTIONS` sets the
+  section order and the numbered section index (`ChapterRail`), so a new section is one id, one
+  label and one entry in `HomePageContent`. The hero's strata figure is server-rendered HTML (the
+  layers and the case studies behind each); the canvas behind it only draws the lines and the
+  probe, and lights the layer the probe reaches.
 - Case studies and articles are generated at build time with `generateStaticParams`. Post HTML is
   sanitised against an allowlist during the build (`utils/sanitizePostHtml.ts`).
 - Every page and feed is static. `/open-source` shows GitHub status from a committed snapshot

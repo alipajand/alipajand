@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
 import { Contact } from "components/Contact/Contact";
+import { ChapterRail } from "components/hairline/ChapterRail/ChapterRail";
 import { DisplayWord } from "components/hairline/DisplayWord/DisplayWord";
 import { Ticker } from "components/hairline/Ticker/Ticker";
 import type { WritingPost } from "components/Writing/WritingPost";
@@ -11,6 +12,7 @@ import { HomePrinciples } from "features/home/HomePrinciples";
 import { HomeSelectedWork } from "features/home/HomeSelectedWork";
 import { HomeWriting } from "features/home/HomeWriting";
 import {
+  HOME_SECTION_INDEX_LABEL,
   HOME_SECTIONS,
   type HomeSectionId,
   HOMEPAGE_CAPABILITY_TICKER,
@@ -46,6 +48,7 @@ export const HomePageContent = ({ writingFeatured, writingRecent }: HomePageCont
       <DisplayWord words={HOMEPAGE_DISPLAY_WORDS} variant="hero" motion="scroll" reach={0.42} />
       <HomeHero />
       <Ticker items={HOMEPAGE_CAPABILITY_TICKER} icon="ring" direction={1} />
+      <ChapterRail chapters={sections} label={HOME_SECTION_INDEX_LABEL} />
       {sections.map((section) => (
         <Fragment key={section.id}>{content[section.id]}</Fragment>
       ))}

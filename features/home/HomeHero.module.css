@@ -51,6 +51,19 @@
   display: inline-block;
 }
 
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .word {
+    animation: hero-word-rise var(--duration-editorial) var(--ease-enter) both;
+    animation-delay: calc(var(--word) * var(--stagger-step));
+  }
+}
+
+@keyframes hero-word-rise {
+  from {
+    translate: 0 110%;
+  }
+}
+
 .body {
   margin: 0;
   max-width: 60ch;
