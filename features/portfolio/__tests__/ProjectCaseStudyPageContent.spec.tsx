@@ -303,3 +303,41 @@ describe("portfolio index", () => {
     expect(screen.getAllByRole("link")).toHaveLength(getDedicatedCaseStudyProjects().length);
   });
 });
+
+describe("case study evidence", () => {
+  it("labels the Emplifi figure as reported and names its source", () => {
+    renderCase("emplifi");
+    const outcome = screen.getByRole("region", { name: "Outcome" });
+    const item = within(outcome)
+      .getByText(/about 80%/)
+      .closest("li")!;
+    expect(item).toHaveTextContent("Reported");
+    expect(item).toHaveTextContent(/no public report of the measurement/);
+  });
+
+  it("lists the alternatives considered under each decision that has them", () => {
+    renderCase("ledgerguard");
+    const decisions = screen.getByRole("region", { name: "Technical decisions" });
+    expect(within(decisions).getAllByText("Alternatives considered")).toHaveLength(3);
+    expect(within(decisions).getByText(/Confirm values automatically/)).toBeVisible();
+  });
+
+  it("shows public code as a focusable, named region with its tagged source", () => {
+    renderCase("agent-tooling");
+    const code = screen.getByRole("region", { name: /^Code: / });
+    expect(code).toHaveAttribute("tabindex", "0");
+    expect(code).toHaveTextContent("function assertSafeRef");
+    expect(
+      screen.getByRole("link", { name: /agent-pr-reviewer-lite v1\.0\.0, src\/git\.ts/ })
+    ).toHaveAttribute("href", expect.stringContaining("/blob/v1.0.0/src/git.ts"));
+  });
+
+  it("draws the architecture diagrams with a text version", () => {
+    renderCase("tallyfolio");
+    const architecture = screen.getByRole("region", { name: "System design" });
+    expect(within(architecture).getAllByRole("figure")).toHaveLength(2);
+    expect(
+      within(architecture).getAllByText("Text version: components and connections")
+    ).toHaveLength(2);
+  });
+});

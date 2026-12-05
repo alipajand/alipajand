@@ -25,10 +25,13 @@ export const resolveCodeLanguage = (lang: string | undefined): string => {
   return mapped && hljs.getLanguage(mapped) ? mapped : "plaintext";
 };
 
+export const highlightCode = (code: string, lang: string | undefined): string =>
+  hljs.highlight(code, { language: resolveCodeLanguage(lang), ignoreIllegals: true }).value;
+
 export const renderHighlightedCode = (code: string, lang: string | undefined): string => {
   const language = resolveCodeLanguage(lang);
   const authored = (lang ?? "").trim().split(/\s+/)[0] ?? "";
   const label = /^[a-z0-9+#-]+$/i.test(authored) ? authored.toLowerCase() : language;
-  const highlighted = hljs.highlight(code, { language, ignoreIllegals: true }).value;
+  const highlighted = highlightCode(code, language);
   return `<pre><code class="hljs language-${escapeHtml(label)}">${highlighted}</code></pre>\n`;
 };

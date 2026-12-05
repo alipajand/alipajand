@@ -19,7 +19,8 @@ import {
   openSourceReleaseLabel,
   openSourceUpstreamRepositoryUrl,
 } from "data/openSourcePage";
-import type { Project } from "data/projects";
+import { EVIDENCE_LABELS } from "data/evidence";
+import type { Project, ProjectOutcome } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_PROFILE_DETAILS } from "data/projects";
 import {
   CANONICAL_URL,
@@ -41,6 +42,11 @@ export const LLMS_FULL_TXT_PATH = "/llms-full.txt";
 
 const bulletList = (items: readonly string[]): string =>
   items.map((item) => `- ${item}`).join("\n");
+
+const outcomeLine = (outcome: ProjectOutcome): string =>
+  typeof outcome === "string"
+    ? outcome
+    : `${outcome.text} (${EVIDENCE_LABELS[outcome.evidence.kind]}: ${outcome.evidence.source})`;
 
 const caseStudyUrl = (project: Project): string => `${CANONICAL_URL}/portfolio/${project.slug}`;
 
@@ -177,7 +183,7 @@ const caseStudySection = (project: Project): string => {
     "",
     "#### Outcome",
     "",
-    bulletList(caseStudy.outcome),
+    bulletList(caseStudy.outcome.map(outcomeLine)),
     "",
     "#### Next improvements",
     "",

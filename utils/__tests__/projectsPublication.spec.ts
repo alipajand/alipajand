@@ -11,6 +11,7 @@ import {
   getDedicatedCaseStudyProjects,
   getOrderedProjects,
   getProjectBySlug,
+  outcomeText,
   toPublicProject,
 } from "utils/projects";
 
@@ -64,7 +65,7 @@ describe("published project data", () => {
   it("drops figure lines but keeps the rest of the case study", () => {
     const ledgerguard = getProjectBySlug("ledgerguard")!;
     expect(ledgerguard.caseStudy.outcome).toEqual(
-      raw("ledgerguard").caseStudy.outcome.filter((line) => !line.includes("90%"))
+      raw("ledgerguard").caseStudy.outcome.filter((line) => !outcomeText(line).includes("90%"))
     );
   });
 

@@ -1,3 +1,16 @@
+import type { UpstreamRepository } from "data/contributionSources";
+import type { EvidenceKind } from "data/evidence";
+import {
+  ALWAYSGEEKY_OWNERSHIP,
+  ALWAYSGEEKY_SYSTEM,
+  EMPLIFI_METHOD,
+  EMPLIFI_RENDERING,
+  LEDGERGUARD_REVIEW,
+  LEDGERGUARD_SYSTEM,
+  TALLYFOLIO_ACCESS,
+  TALLYFOLIO_LIFECYCLE,
+} from "data/projectArchitecture";
+import type { ArchitectureDiagramSpec } from "utils/architectureDiagram";
 import type { CompareDiagramSpec, FlowDiagramSpec, LayersDiagramSpec } from "utils/diagramBlocks";
 
 export interface ProjectFigure {
@@ -45,6 +58,7 @@ export interface ProjectDecision {
   why: string;
   tradeOff: string;
   result: string;
+  alternatives?: readonly string[];
 }
 
 export interface ProjectEngineeringPoint {
@@ -62,10 +76,48 @@ export interface ProjectLink {
   href: string;
 }
 
+/** Diagrams of employment work must be marked as conceptual; see caseStudyModelErrors. */
+export type ProjectClassification = "employment" | "independent-product" | "open-source";
+
+/** Any outcome that states a figure must say how it was produced and where it comes from. */
+export interface QualifiedOutcome {
+  text: string;
+  evidence: { kind: EvidenceKind; source: string };
+}
+
+export type ProjectOutcome = string | QualifiedOutcome;
+
+export type ProjectConsiderationArea = "security" | "privacy" | "accessibility";
+
+export interface ProjectConsideration {
+  area: ProjectConsiderationArea;
+  text: string;
+}
+
+export interface ProjectCodeExcerpt {
+  title: string;
+  language: "typescript";
+  code: string;
+  caption: string;
+  source: ProjectLink;
+}
+
+export interface ProjectArchitecture {
+  summary: string;
+  diagrams: readonly ArchitectureDiagramSpec[];
+}
+
+export interface ProjectContributionRef {
+  repository: UpstreamRepository;
+  number: number;
+}
+
 export type CaseStudySectionKey =
   | "context"
   | "problem"
   | "role"
+  | "constraints"
+  | "architecture"
   | "built"
   | "engineering"
   | "technical-decisions"
@@ -79,19 +131,34 @@ export interface CaseStudyDiagram {
   spec: FlowDiagramSpec | LayersDiagramSpec | CompareDiagramSpec;
 }
 
+/**
+ * Every case study shares one section order (utils/caseStudySections.ts), but most sections are
+ * optional so a project only says what it can back up.
+ */
 export interface ProjectCaseStudy {
   overview: string;
   context: string;
   problem: string;
+  /** What I personally owned and did, as distinct from the team's work. */
   myRole: string[];
+  constraints?: string[];
+  architecture?: ProjectArchitecture;
   whatIBuilt: string[];
   engineeringAreas?: ProjectEngineeringArea[];
   technicalDecisions: ProjectDecision[];
   uxDecisions: string[];
-  outcome: string[];
+  considerations?: ProjectConsideration[];
+  testingStrategy?: string[];
+  outcome: ProjectOutcome[];
+  lessons?: string[];
   nextImprovements: string[];
   interfaceEvidence?: ProjectFigure[];
   reviewSample?: ReviewSample;
+  codeEvidence?: ProjectCodeExcerpt[];
+  sources?: ProjectLink[];
+  /** Slugs of published posts in content/posts. */
+  relatedWriting?: string[];
+  relatedContributions?: ProjectContributionRef[];
   diagrams?: CaseStudyDiagram[];
 }
 
@@ -103,8 +170,11 @@ export interface Project {
   caseStudyTitle: string;
   caseStudyMetaTitle: string;
   caseStudyMetaDescription: string;
+  classification: ProjectClassification;
   employerContext: string;
   cardProblem: string;
+  /** One qualitative line for the portfolio index. No figures: those stay on the case study. */
+  indexOutcome: string;
   role: string;
   timeframe?: string;
   capabilityTags: string[];
@@ -150,10 +220,13 @@ export const PROJECTS: Project[] = [
     caseStudyMetaTitle: "LedgerGuard — Independent Full-Stack Engineering · Ali Pajand",
     caseStudyMetaDescription:
       "Case study: An independently developed multi-tenant contract-intelligence application across Next.js, Node.js/Fastify, PostgreSQL, Redis/BullMQ jobs, and a Python extraction worker, with human review before any AI-extracted value becomes a confirmed record.",
+    classification: "independent-product",
     employerContext:
       "Independently developed contract-intelligence application for renewals, commitments, notice windows, and financial exposure.",
     cardProblem:
       "Designed and developed a multi-tenant contract-intelligence application across Next.js, Node.js/Fastify, PostgreSQL, and queue-backed processing. Built the document ingestion and review workflow so AI-extracted information remains unconfirmed until a person reviews its source evidence.",
+    indexOutcome:
+      "Live at ledgerguard.io. AI-extracted values stay suggestions until a person confirms them against the source, enforced in the schema, the API and the UI.",
     role: "Senior Product Engineer",
     timeframe: "2026–Present",
     capabilityTags: [
@@ -177,6 +250,17 @@ export const PROJECTS: Project[] = [
         "Built the Next.js App Router product, the Fastify API, the PostgreSQL data model, authentication and tenant scoping, background-job orchestration, and the Python worker integration.",
         "Set the rule the rest of the product follows: suggested values and confirmed values are stored differently, rendered differently, and only cross the boundary through explicit review.",
       ],
+      constraints: [
+        "One engineer defining every boundary: tenant scoping, job contracts, API surfaces and the review rule had no other owner.",
+        "Financial deadlines next to probabilistic output: a notice date that is wrong but looks settled costs more than one that is missing.",
+        "Managed services only (Supabase, Railway, Vercel), with no Kubernetes or self-run orchestration to absorb complexity.",
+        "AWS Textract in synchronous mode, so very large scanned documents have to be split before OCR.",
+      ],
+      architecture: {
+        summary:
+          "The web app talks only to the API, the API only enqueues work, and the worker reports back through authenticated internal routes. The second drawing follows one extracted value from upload to the ledger.",
+        diagrams: [LEDGERGUARD_SYSTEM, LEDGERGUARD_REVIEW],
+      },
       whatIBuilt: [
         "Document ingestion and upload flows wired to async extraction state.",
         "Tenant-aware dashboard navigation and the review surfaces for contract data.",
@@ -277,7 +361,7 @@ export const PROJECTS: Project[] = [
           ],
         },
         {
-          title: "Trade-offs, known limitations, and lessons",
+          title: "Trade-offs and known limitations",
           points: [
             {
               label: "Trade-off",
@@ -286,10 +370,6 @@ export const PROJECTS: Project[] = [
             {
               label: "Known limitations",
               text: "Large scanned documents need splitting before OCR, queue alerting is not yet routed, and some data-access code still carries a leftover parameter from an earlier tenant-database design.",
-            },
-            {
-              label: "Lesson",
-              text: "The review boundary had to exist in the schema and the API before the interface could show it honestly. A label in the UI alone would have been easy to bypass.",
             },
           ],
         },
@@ -303,6 +383,10 @@ export const PROJECTS: Project[] = [
             "The separation adds Redis/BullMQ orchestration, worker lifecycle handling, and more API contracts to maintain.",
           result:
             "Background extraction can fail or retry independently while deterministic contract state remains controlled by the application and user review.",
+          alternatives: [
+            "Run extraction inside the API process: fewer moving parts, but a slow or failing model call would share fate with authenticated requests, and AI dependencies would sit inside the service that enforces tenancy.",
+            "Confirm values automatically above a confidence threshold: faster review, but a high score is still a guess, and a wrong date confirmed that way reaches the ledger without anyone seeing it.",
+          ],
         },
         {
           decision:
@@ -312,6 +396,9 @@ export const PROJECTS: Project[] = [
             "It takes more up-front structure than pushing the whole dashboard into one client-heavy tree, and every new feature has to be placed on one side of the line deliberately.",
           result:
             "Route, data, and interaction concerns stayed separable as the workflow grew past the original two screens.",
+          alternatives: [
+            "One client-heavy dashboard tree: quicker to start, but every screen would carry the review surface's state and bundle.",
+          ],
         },
         {
           decision:
@@ -320,6 +407,9 @@ export const PROJECTS: Project[] = [
           tradeOff: "More UI states mean more implementation and copy work across the review flow.",
           result:
             "Users can tell whether the product is waiting, recovering, or ready for confirmation instead of guessing from a generic pending state.",
+          alternatives: [
+            "A single spinner until extraction finishes: simpler, but it hides the difference between waiting, partial results and failure, which is what a reviewer most needs to know.",
+          ],
         },
       ],
       uxDecisions: [
@@ -536,47 +626,19 @@ export const PROJECTS: Project[] = [
         "Reached 90% unit-test coverage on the web application.",
         "Held the boundary between suggested and confirmed contract data across the schema, the API, and the UI rather than only in the interface layer.",
       ],
+      lessons: [
+        "The review boundary had to exist in the schema and the API before the interface could show it honestly. A label in the UI alone would have been easy to bypass.",
+      ],
       nextImprovements: [
         "Add more product-level evidence around exception handling so reviewers can prioritize the highest-risk contracts faster.",
         "Continue refining summary views so incomplete extraction states are easier to scan across larger contract sets.",
       ],
+      relatedWriting: [
+        "ledgerguard-truth-between-extraction-and-finance",
+        "how-i-would-design-a-document-review-workspace",
+        "how-i-approach-senior-frontend-architecture",
+      ],
       diagrams: [
-        {
-          section: "context",
-          spec: {
-            type: "layers",
-            title: "LedgerGuard system layers",
-            caption:
-              "Probabilistic extraction sits at the bottom of the stack, behind job contracts, so it cannot bypass authentication, tenant boundaries, or review.",
-            layers: [
-              {
-                label: "Next.js App Router product",
-                detail:
-                  "Server-rendered product surfaces, with client components only where review interactions need them.",
-              },
-              {
-                label: "Node.js/Fastify API",
-                detail:
-                  "Owns deterministic contract data, API rules, authentication, and tenant scoping.",
-              },
-              {
-                label: "Supabase PostgreSQL, Auth, Storage",
-                detail:
-                  "The tenant-scoped data model, where suggested and confirmed values are stored differently.",
-              },
-              {
-                label: "Redis/BullMQ orchestration",
-                detail:
-                  "Explicit job contracts that let document processing retry or fail independently.",
-              },
-              {
-                label: "Python extraction worker",
-                detail:
-                  "AWS Textract and OpenAI extraction, isolated from deterministic contract state.",
-              },
-            ],
-          },
-        },
         {
           section: "problem",
           spec: {
@@ -607,50 +669,10 @@ export const PROJECTS: Project[] = [
             ],
           },
         },
-        {
-          section: "technical-decisions",
-          spec: {
-            type: "flow",
-            title: "From uploaded document to confirmed contract data",
-            caption:
-              "Each step has a visible state, so users can tell whether the product is waiting, recovering, or ready for confirmation.",
-            steps: [
-              {
-                label: "Upload",
-                detail: "Document ingestion is wired to async extraction state from the start.",
-              },
-              {
-                label: "Queue job",
-                detail:
-                  "Redis/BullMQ hands the document to the Python worker behind an explicit job contract.",
-              },
-              {
-                label: "Extract",
-                detail:
-                  "AWS Textract and OpenAI produce suggested values. The job can fail or retry without touching confirmed data.",
-              },
-              {
-                label: "Review",
-                detail:
-                  "The verification UI shows suggested values apart from confirmed ones, with source context attached.",
-              },
-              {
-                label: "Confirm",
-                detail: "Values become confirmed contract data only through explicit user review.",
-              },
-            ],
-            loop: "Failed or partial extraction stays visible as its own state and can be retried independently.",
-          },
-        },
       ],
     },
     liveLinks: [{ label: "Live product", href: "https://ledgerguard.io/" }],
-    relatedLinks: [
-      {
-        label: "The quiet failure mode in contract AI: when the UI believes the wrong row",
-        href: "/writing/ledgerguard-truth-between-extraction-and-finance",
-      },
-    ],
+    relatedLinks: [],
   },
   {
     id: "tallyfolio",
@@ -661,10 +683,13 @@ export const PROJECTS: Project[] = [
     caseStudyMetaTitle: "TallyFolio — Independent Personal Finance Product · Ali Pajand",
     caseStudyMetaDescription:
       "Case study: An independently developed personal finance PWA on Next.js, TypeScript, and Supabase PostgreSQL, with integer money math, per-user data access enforced by row-level security, CSV import review, and tested database policies. Ali Pajand.",
+    classification: "independent-product",
     employerContext:
       "Independently developed, manual-first personal finance PWA. No bank connections.",
     cardProblem:
       "An independently developed personal finance product where correctness comes first: money stored as integer minor units and calculated in pure, tested modules, per-user data access enforced by PostgreSQL row-level security and checked by database tests, and imported or proposed transactions held for review before they count. There are no bank integrations; data enters through CSV import or by hand.",
+    indexOutcome:
+      "Live PWA with per-user isolation tested in the database, integer money math, and imported or proposed transactions held as drafts until confirmed.",
     role: "Founder · Product Engineer · Designer",
     timeframe: "Independent",
     capabilityTags: ["Full-stack product", "Financial correctness", "Privacy boundaries"],
@@ -680,6 +705,17 @@ export const PROJECTS: Project[] = [
         "Built the authenticated product workflows for imports, reporting, budgets, forecasting, subscriptions, investments, and assets.",
         "Designed the system boundaries around deterministic finance logic, privacy, and optional AI explanations.",
       ],
+      constraints: [
+        "No bank connections: every transaction arrives by CSV or XLSX import or by hand, so review has to be quick enough to stand in for aggregation.",
+        "Deterministic, explainable figures: the same inputs always produce the same totals and forecasts.",
+        "Privacy first: one person's data must be unreachable from another account, and raw import files are not kept.",
+        "Everyday use on a phone, as an installable PWA rather than a desktop-only tool.",
+      ],
+      architecture: {
+        summary:
+          "Every way data enters, a file, a person or an MCP client, lands as something to review; only confirmed rows reach the ledger the domain modules compute from. The second drawing is the access path: pages and MCP clients go through the same readers and the same row-level security.",
+        diagrams: [TALLYFOLIO_LIFECYCLE, TALLYFOLIO_ACCESS],
+      },
       whatIBuilt: [
         "Dashboard and authenticated home workflows.",
         "CSV import review and transaction management.",
@@ -698,6 +734,9 @@ export const PROJECTS: Project[] = [
             "This adds domain-modeling overhead compared with scattering financial math across UI and persistence layers.",
           result:
             "Totals, forecasts, and finance workflows remain deterministic and easier to validate.",
+          alternatives: [
+            "Floating-point amounts with the math spread across UI and persistence: less modelling up front, but rounding differences and duplicated formulas make totals hard to test or explain.",
+          ],
         },
         {
           decision:
@@ -707,6 +746,10 @@ export const PROJECTS: Project[] = [
             "Manual review adds friction compared with fully automated ingestion and requires more explicit UI states.",
           result:
             "Import review stays privacy-conscious and gives users a clearer verification step before data becomes product state.",
+          alternatives: [
+            "Bank aggregation as the baseline: automatic, but it hands the most sensitive data to a third party and makes every account depend on a connection the user does not control.",
+            "Keeping uploaded files for reprocessing: easier debugging, but a growing store of sensitive documents.",
+          ],
         },
         {
           decision:
@@ -716,6 +759,9 @@ export const PROJECTS: Project[] = [
             "This keeps the AI surface narrower and less flashy than broader assistant-style features.",
           result:
             "The product can offer assistance without weakening the boundary around financial correctness.",
+          alternatives: [
+            "A general assistant that gives financial advice: broader, but it blurs computed figures with generated opinion, which is the boundary the product exists to keep.",
+          ],
         },
         {
           decision:
@@ -725,6 +771,9 @@ export const PROJECTS: Project[] = [
             "The endpoint is off unless enabled, clients are allowlisted by hand, and every request re-checks the token, a live session, and the access level the user approved, so connecting takes more setup than an API key.",
           result:
             "A figure read over MCP cannot disagree with the same figure on screen, and no MCP call creates a ledger row. Edit and delete levels are built but stay switched off in the database until separately approved.",
+          alternatives: [
+            "A plain personal API key: quicker to connect, but a long-lived secret with no per-client consent, no allowlist and no tie to a live session.",
+          ],
         },
       ],
       uxDecisions: [
@@ -781,6 +830,25 @@ export const PROJECTS: Project[] = [
           captionBody:
             "Drafts an MCP client proposes wait above the ledger and count nowhere until confirmed. The panel exists in the app today; shown restyled from the redesign concept with synthetic data.",
         },
+      ],
+      considerations: [
+        {
+          area: "security",
+          text: "Per-user isolation lives in PostgreSQL row-level security, and pgTAP suites check that one user cannot read or change another user’s rows.",
+        },
+        {
+          area: "security",
+          text: "The MCP endpoint is off unless enabled, clients are allowlisted by hand, and every request re-checks the token, a live session and the approved access level. Edit and delete levels stay switched off in the database.",
+        },
+        {
+          area: "privacy",
+          text: "CSV and XLSX imports are parsed in memory for review; the raw files are not persisted.",
+        },
+      ],
+      testingStrategy: [
+        "pgTAP suites for row-level security isolation between users, constraints, and atomic database functions.",
+        "Vitest unit tests and Playwright end-to-end checks.",
+        "All of it runs in CI against a local Supabase stack.",
       ],
       outcome: [
         "Shipped a live full-stack finance product with privacy-conscious workflows and authenticated, per-user data access.",
@@ -864,38 +932,6 @@ export const PROJECTS: Project[] = [
             ],
           },
         },
-        {
-          section: "technical-decisions",
-          spec: {
-            type: "flow",
-            title: "Manual-first import review",
-            caption:
-              "Raw files never persist and nothing enters the data model without an explicit review step, which keeps the privacy surface narrow.",
-            steps: [
-              {
-                label: "Choose file",
-                detail: "The user selects a CSV or XLSX export to import.",
-              },
-              {
-                label: "Parse in memory",
-                detail: "The file is parsed in memory for review. The raw file is not persisted.",
-              },
-              {
-                label: "Review",
-                detail: "The user verifies and categorizes transactions before anything is saved.",
-              },
-              {
-                label: "Save",
-                detail: "Reviewed transactions become product state.",
-              },
-              {
-                label: "Compute",
-                detail:
-                  "Budgets, reports, and forecasts recalculate in pure domain modules using integer minor units.",
-              },
-            ],
-          },
-        },
       ],
     },
     liveLinks: [{ label: "Live product", href: "https://tallyfolio.com" }],
@@ -910,10 +946,13 @@ export const PROJECTS: Project[] = [
     caseStudyMetaTitle: "AlwaysGeeky Games — Shared Frontend Architecture · Ali Pajand",
     caseStudyMetaDescription:
       "Case study: Owning a shared React and TypeScript component library across four product surfaces, with component APIs, Storybook conventions, adoption support, accessibility standards, and CI checks. Senior Frontend Engineer — Ali Pajand.",
+    classification: "employment",
     employerContext:
       "Shared component library, frontend conventions, and product workflows across four product surfaces.",
     cardProblem:
       "Owned a React and TypeScript component library used across four product surfaces. Built shared component APIs, documented conventions, supported adoption across engineering teams, and maintained quality through code review, accessibility standards, and CI checks.",
+    indexOutcome:
+      "A component baseline four product surfaces were built on, kept aligned by Storybook conventions and CI gates.",
     role: "Senior Frontend Engineer",
     timeframe: "2024–2026",
     capabilityTags: ["React", "Next.js", "TypeScript", "Storybook", "GraphQL", "Accessibility"],
@@ -933,6 +972,16 @@ export const PROJECTS: Project[] = [
         "Shipped marketplace, authentication, product, and account workflows with consistent loading, empty, and error handling.",
         "Worked on the Cursor and MCP setup so editor feedback lined up with the checks CI already ran.",
       ],
+      constraints: [
+        "Four surfaces, marketplace, authentication, product and account, on one library, so every API change multiplied.",
+        "Product features shipped alongside the library work, and a one-off screen was always the faster option.",
+        "Review attention was the scarcest resource on the team, so conventions could not depend on reviewers remembering them.",
+      ],
+      architecture: {
+        summary:
+          "Conceptual only: how the surfaces, the shared library, its tokens and documentation, and the CI gates relate, and the ownership loop that kept the library in use.",
+        diagrams: [ALWAYSGEEKY_SYSTEM, ALWAYSGEEKY_OWNERSHIP],
+      },
       whatIBuilt: [
         "Shared React and TypeScript components used across the marketplace and account surfaces.",
         "Storybook documentation covering component usage and the states each one is responsible for.",
@@ -948,6 +997,9 @@ export const PROJECTS: Project[] = [
             "Codifying a pattern is slower than writing the screen in front of you, and every component gains maintenance weight.",
           result:
             "The library stayed close to the surfaces it was meant to serve instead of becoming a parallel set of components nobody reached for.",
+          alternatives: [
+            "Documenting components after they ship: cheaper at first, but each surface fills undocumented states its own way and the library drifts from the products.",
+          ],
         },
         {
           decision:
@@ -957,6 +1009,9 @@ export const PROJECTS: Project[] = [
             "Gates add friction on individual screens, and a gate that fires too often gets routed around.",
           result:
             "Standards work stayed enforceable rather than aspirational, and review time went to design decisions instead of catching lint-level drift.",
+          alternatives: [
+            "Relying on reviewers to hold the baseline: no tooling cost, but conventions decay as soon as the team is busy.",
+          ],
         },
         {
           decision:
@@ -966,6 +1021,9 @@ export const PROJECTS: Project[] = [
             "Maintaining the tooling is real work, and it only pays off if the underlying scripts stay the single source of truth.",
           result:
             "Assisted development stayed anchored to the project's real quality signals instead of to a model's guess about them.",
+          alternatives: [
+            "Editor AI without access to the project's checks: no setup, but its feedback reflects a model's guess about the rules rather than what blocks the pull request.",
+          ],
         },
       ],
       uxDecisions: [
@@ -999,6 +1057,16 @@ export const PROJECTS: Project[] = [
             "Login and recovery states follow the same component rules as the broader product UI.",
         },
       ],
+      considerations: [
+        {
+          area: "accessibility",
+          text: "Accessibility was part of the component conventions reviewers held the surfaces to: semantic structure, keyboard support and clear state messaging.",
+        },
+      ],
+      testingStrategy: [
+        "CI quality gates held the library and the four surfaces to the same lint, type and test baseline.",
+        "The same commands ran in the editor through MCP tooling, so assisted changes met the checks before review.",
+      ],
       outcome: [
         "A component baseline four product surfaces were built on, with the conventions and gates that kept them aligned.",
         "Closer agreement between Storybook documentation, shipped UI, and what CI actually enforced.",
@@ -1008,42 +1076,8 @@ export const PROJECTS: Project[] = [
         "Expand product-level regression coverage around key marketplace paths so system-level changes are easier to validate.",
         "Document more workflow-specific usage guidance inside Storybook as the shared system grows.",
       ],
+      relatedWriting: ["design-systems-that-stick", "why-i-automate-code-review-with-mcp"],
       diagrams: [
-        {
-          section: "context",
-          spec: {
-            type: "layers",
-            title: "One library under four product surfaces",
-            caption:
-              "Each layer restates the same contract a level lower, so drift gets caught before it depends on a reviewer remembering.",
-            layers: [
-              {
-                label: "Four Next.js product surfaces",
-                detail:
-                  "Marketplace, authentication, product, and account experiences, integrated over GraphQL.",
-              },
-              {
-                label: "Shared React and TypeScript library",
-                detail:
-                  "Components with explicit states and escape hatches, used across every surface.",
-              },
-              {
-                label: "Storybook documentation",
-                detail:
-                  "Where each component's contract and the states it is responsible for are written down.",
-              },
-              {
-                label: "Frontend conventions",
-                detail:
-                  "Component API shape, accessibility defaults, TypeScript rules, and what reviewers push back on.",
-              },
-              {
-                label: "CI quality gates",
-                detail: "Hold the library and the product surfaces to the same baseline.",
-              },
-            ],
-          },
-        },
         {
           section: "problem",
           spec: {
@@ -1118,10 +1152,13 @@ export const PROJECTS: Project[] = [
     caseStudyTitle: "Enterprise Analytics & Performance",
     caseStudyMetaTitle: "Emplifi — Enterprise Analytics & Performance · Ali Pajand",
     caseStudyMetaDescription:
-      "Case study: React, TypeScript, and D3.js enterprise analytics dashboards on shared accessible components, with about 80% less unnecessary re-rendering and chart-update paint work on lower-powered mobile webviews. Senior Frontend Engineer — Ali Pajand.",
+      "Case study: React, TypeScript, and D3.js enterprise analytics dashboards on shared accessible components, with rendering cost profiled and reduced on lower-powered mobile webviews. Senior Frontend Engineer — Ali Pajand.",
+    classification: "employment",
     employerContext: "Enterprise analytics dashboards with dense data views and embedded contexts.",
     cardProblem:
-      "Developed React and TypeScript analytics interfaces with D3.js for desktop and embedded environments. Profiling the mobile-webview path cut unnecessary re-renders and chart-update paint cost by about 80% on lower-powered devices, alongside reusable accessible components and engineering mentorship.",
+      "Developed React and TypeScript analytics interfaces with D3.js for desktop and embedded environments. Profiled the mobile-webview path to cut unnecessary re-renders and chart-update paint cost on lower-powered devices, alongside reusable accessible components and engineering mentorship.",
+    indexOutcome:
+      "Reduced unnecessary re-rendering and chart-update paint cost on lower-powered mobile webviews, and left reusable accessible components behind.",
     role: "Senior Frontend Engineer",
     timeframe: "2022–2023",
     capabilityTags: [
@@ -1147,6 +1184,16 @@ export const PROJECTS: Project[] = [
         "Used Sentry and Hotjar to understand how the dashboards behaved after release rather than only in local testing.",
         "Mentored one to two engineers through the company's formal mentoring program.",
       ],
+      constraints: [
+        "Embedded mobile webviews on mid-range phones, where animation and layout cost showed up long before desktop testing caught it.",
+        "Dense data had to stay: cutting what the charts showed would have fixed the symptom and broken the product.",
+        "Chart rendering (D3.js, GSAP) and React composition had to be tuned without one undoing the other.",
+      ],
+      architecture: {
+        summary:
+          "Conceptual: where React composition ends and D3.js chart work begins inside a dashboard module, and the profiling loop used on the webview path.",
+        diagrams: [EMPLIFI_RENDERING, EMPLIFI_METHOD],
+      },
       whatIBuilt: [
         "Metric-heavy dashboard modules with chart interactions and the UI around them.",
         "Shared, accessible UI components and the usage documentation around them, so dashboard work started from an existing baseline instead of from scratch.",
@@ -1162,6 +1209,9 @@ export const PROJECTS: Project[] = [
             "This requires careful coordination between chart rendering and the broader React surface.",
           result:
             "The team could tune chart-specific behavior without losing control of the surrounding dashboard UI.",
+          alternatives: [
+            "One abstraction for the whole dashboard, all React or all D3.js: simpler to explain, but it gives up either tailored chart behaviour or maintainable composition.",
+          ],
         },
         {
           decision:
@@ -1171,6 +1221,10 @@ export const PROJECTS: Project[] = [
             "Host-specific tuning adds more QA complexity and more edge conditions to account for.",
           result:
             "Dashboard modules stayed more usable in constrained contexts where performance issues would otherwise surface first.",
+          alternatives: [
+            "Assuming desktop results would carry over: less QA work, but the webview path is where the problems surfaced first.",
+            "Reducing data density instead: faster, but it removes what customers opened the dashboards for.",
+          ],
         },
       ],
       uxDecisions: [
@@ -1178,8 +1232,25 @@ export const PROJECTS: Project[] = [
         "Used production monitoring with Sentry and Hotjar to understand how dense dashboard UI behaved after release.",
         "Made motion serve orientation and hierarchy rather than decorative movement.",
       ],
+      considerations: [
+        {
+          area: "accessibility",
+          text: "The shared UI components were built to be accessible and documented, so dashboard modules started from that baseline rather than each solving it again.",
+        },
+      ],
+      testingStrategy: [
+        "Profiled the embedded mobile-webview path before and after each change, rather than relying on desktop testing.",
+        "Watched post-release behaviour with Sentry and Hotjar, not only local runs.",
+      ],
       outcome: [
-        "Cut unnecessary re-renders and chart-update paint cost on lower-powered devices by about 80%, measured by profiling the embedded mobile-webview path.",
+        {
+          text: "Cut unnecessary re-renders and chart-update paint cost on lower-powered devices by about 80%, from profiling the embedded mobile-webview path before and after the change.",
+          evidence: {
+            kind: "reported",
+            source:
+              "Profiling during the engagement, 2022–2023. There is no public report of the measurement.",
+          },
+        },
         "Left behind reusable accessible components and documentation that colleagues credited with helping the team ship faster.",
         "Left behind patterns for balancing chart interaction against readability in dense product surfaces.",
         "Kept performance work anchored to the environments the dashboards actually ran in.",
@@ -1217,66 +1288,6 @@ export const PROJECTS: Project[] = [
             ],
           },
         },
-        {
-          section: "built",
-          spec: {
-            type: "layers",
-            title: "How a dashboard module is composed",
-            caption:
-              "Splitting chart behavior from product composition let chart tuning happen without losing control of the surrounding dashboard UI.",
-            layers: [
-              {
-                label: "React product composition",
-                detail: "The dashboard UI, controls, and layout around each chart.",
-              },
-              {
-                label: "D3.js chart behavior",
-                detail:
-                  "Tailored data visualization and chart interactions, tuned on their own terms.",
-              },
-              {
-                label: "GSAP motion",
-                detail:
-                  "Used where it helps people keep their place in the data, not as decoration.",
-              },
-              {
-                label: "Shared accessible components",
-                detail:
-                  "The documented baseline dashboard modules were assembled from, instead of starting from scratch.",
-              },
-            ],
-          },
-        },
-        {
-          section: "technical-decisions",
-          spec: {
-            type: "flow",
-            title: "Performance work anchored to the webview path",
-            caption:
-              "Embedded mobile webviews surfaced animation and layout cost that desktop testing never showed, so that is where profiling started.",
-            steps: [
-              {
-                label: "Run in webview",
-                detail:
-                  "Test dashboard modules in embedded mobile webviews, not only desktop browsers.",
-              },
-              {
-                label: "Profile rendering",
-                detail: "Find unnecessary re-renders and chart-update paint work in dense views.",
-              },
-              {
-                label: "Reduce cost",
-                detail:
-                  "Cut unnecessary re-renders and chart-update paint cost on lower-powered devices by about 80%, measured by profiling the embedded mobile-webview path.",
-              },
-              {
-                label: "Monitor release",
-                detail:
-                  "Use Sentry and Hotjar to see how dense dashboards behave after release, not only in local testing.",
-              },
-            ],
-          },
-        },
       ],
     },
     liveLinks: [{ label: "Company website", href: "https://emplifi.io" }],
@@ -1291,10 +1302,13 @@ export const PROJECTS: Project[] = [
     caseStudyMetaTitle: "ControlTech — Startup Studio Frontend Delivery · Ali Pajand",
     caseStudyMetaDescription:
       "Case study: Multi-product frontend delivery across early-stage SaaS products. PWAs, workflow-heavy interfaces, Playwright/Cypress/Jest test automation, CI/CD. Frontend Engineer — Ali Pajand.",
+    classification: "employment",
     employerContext:
       "Frontend delivery across early-stage SaaS products, dashboards, and workflow-heavy tools.",
     cardProblem:
       "Four years across multiple early-stage SaaS products, dashboards, and PWAs, taken from MVP to production. Workflow-heavy interfaces built around multi-step processes, validation, async state, API integration, and the Playwright, Cypress, and Jest coverage that made repeated releases survivable.",
+    indexOutcome:
+      "Several early-stage products taken from MVP to production, with automated coverage of the workflows each release depended on.",
     role: "Frontend Engineer",
     timeframe: "2018–2022",
     capabilityTags: ["React", "TypeScript", "PWA", "Testing", "CI/CD"],
@@ -1324,6 +1338,9 @@ export const PROJECTS: Project[] = [
           tradeOff: "Building those foundations takes time away from short-term feature work.",
           result:
             "Core workflows stayed easier to ship repeatedly without depending only on manual verification.",
+          alternatives: [
+            "Leaving patterns and validation as cleanup for a later phase: more features early, but complexity compounds across releases and the cleanup rarely arrives.",
+          ],
         },
         {
           decision:
@@ -1333,6 +1350,9 @@ export const PROJECTS: Project[] = [
             "Automation setup adds maintenance and sometimes slows down rapid iteration in the short term.",
           result:
             "The delivery process had more consistent quality signals around primary product paths.",
+          alternatives: [
+            "Manual verification before each release: no setup cost, but the effort grows with every product and flow, and regressions slip through under time pressure.",
+          ],
         },
       ],
       uxDecisions: [
@@ -1426,10 +1446,13 @@ export const PROJECTS: Project[] = [
     caseStudyMetaTitle: "Agent Engineering Tools — Developer Experience Projects · Ali Pajand",
     caseStudyMetaDescription:
       "Deterministic repository audits through TypeScript CLIs, GitHub Actions, MCP, and editor skills and plugins, with human review in charge.",
+    classification: "open-source",
     employerContext:
       "Independent tooling experiments for AI-assisted development and developer experience.",
     cardProblem:
       "Three TypeScript CLIs and a GitHub Action built out of the same frustration: teams adopt AI-assisted development before their conventions, agent settings, and review process can carry it. The tools make repository readiness, instruction and settings quality, and pull-request risk into things you can check in CI rather than assume. The work now includes Action v1.2.0 and integrations v0.1.2: an MCP server, a portable skill, and editor plugins.",
+    indexOutcome:
+      "Three CLIs, a GitHub Action and MCP, skill and plugin integrations, released from public repositories with deterministic output that is safe to run on untrusted pull requests.",
     role: "Independent / Ongoing",
     capabilityTags: [
       "TypeScript",
@@ -1451,6 +1474,11 @@ export const PROJECTS: Project[] = [
         "Defined the product scope and boundaries for each tool so the claims stayed smaller than the problem.",
         "Used the projects to explore developer experience as a product surface with explicit inputs and outputs.",
       ],
+      constraints: [
+        "The tools run in CI with a token in the environment, on repositories whose contents a pull-request author controls.",
+        "Output has to be deterministic: the same input must give the same findings, or nobody can gate on them.",
+        "The scope stays smaller than the problem: the tools report evidence for human review and do not decide on their own.",
+      ],
       whatIBuilt: [
         "agent-context-doctor, because most bad agent output traces back to weak instructions rather than a weak model, and nobody was checking the instructions. It now also audits committed Claude Code and MCP settings, where a single bypassPermissions default or remote-script hook runs on every contributor's machine.",
         "agent-pr-reviewer-lite, because agent-written pull requests touch many files and reviewers need to know which ones matter. It flags auth, billing, migration, CI, secret, and agent-permission changes from fixed rules, and names each file's CODEOWNERS from the base branch.",
@@ -1467,6 +1495,9 @@ export const PROJECTS: Project[] = [
             "A smaller scope means the tools solve narrower problems and require more human interpretation.",
           result:
             "The projects stay clearer about what they evaluate, what they report, and what still requires human review.",
+          alternatives: [
+            "A broad autonomous reviewer: more impressive in a demo, but its findings would vary between runs and could not be gated on in CI.",
+          ],
         },
         {
           decision:
@@ -1484,6 +1515,9 @@ export const PROJECTS: Project[] = [
             "Bundling engines at pinned commits, reading config and CODEOWNERS from the base branch, and refusing to follow symlinks adds build and release work.",
           result:
             "Nothing is downloaded at run time, a pull request cannot change the rules that review it, and file names cannot inject workflow commands or redirect report writes.",
+          alternatives: [
+            "Installing the engines from a registry at run time, as the early version did with npx: simpler to release, but that npm name belonged to an unrelated author, so the action ran someone else's code.",
+          ],
         },
       ],
       uxDecisions: [
@@ -1503,6 +1537,64 @@ export const PROJECTS: Project[] = [
         "Continue refining repository-specific evaluation rules so the tools produce more useful feedback in real teams.",
         "Add more examples and integration paths that show how the tools fit into broader engineering workflows.",
       ],
+      codeEvidence: [
+        {
+          title: "Refusing option-shaped git refs from the repository under review",
+          language: "typescript",
+          code: [
+            "/**",
+            " * Refs can come from the config file of the repository under review, so a",
+            " * value such as `--output=/some/file` must never reach git as an option.",
+            " * `--end-of-options` is passed as well; this check gives a clear error first.",
+            " */",
+            "function assertSafeRef(value: string, name: string): void {",
+            "  assertNoNullBytes(value, name);",
+            '  if (value.trim() === "") {',
+            "    throw new Error(`Failed to run git diff: ${name} is empty`);",
+            "  }",
+            '  if (value.startsWith("-")) {',
+            "    throw new Error(",
+            '      `Failed to run git diff: ${name} must be a git ref, not an option ("${value}")`,',
+            "    );",
+            "  }",
+            "  if (/[\\x00-\\x1f\\x7f]/.test(value)) {",
+            "    throw new Error(",
+            "      `Failed to run git diff: ${name} contains a control character`,",
+            "    );",
+            "  }",
+            "}",
+          ].join("\n"),
+          caption:
+            "agent-pr-reviewer-lite reads base and head refs from the reviewed repository’s config. A ref that starts with a dash would reach git as an option, so it is rejected with a clear error before git runs, and --end-of-options is passed as a second line of defence.",
+          source: {
+            label: "agent-pr-reviewer-lite v1.0.0, src/git.ts, lines 18–38",
+            href: "https://github.com/alipajand/agent-pr-reviewer-lite/blob/v1.0.0/src/git.ts#L18-L38",
+          },
+        },
+      ],
+      sources: [
+        {
+          label: "agent-context-doctor",
+          href: "https://github.com/alipajand/agent-context-doctor",
+        },
+        {
+          label: "agent-pr-reviewer-lite",
+          href: "https://github.com/alipajand/agent-pr-reviewer-lite",
+        },
+        { label: "agent-readiness-kit", href: "https://github.com/alipajand/agent-readiness-kit" },
+        {
+          label: "agent-readiness-action",
+          href: "https://github.com/alipajand/agent-readiness-action",
+        },
+      ],
+      relatedWriting: [
+        "agent-instructions-are-code",
+        "ci-tools-for-untrusted-pull-requests",
+        "deterministic-review-triage-for-agent-prs",
+        "agent-readiness-doctor",
+        "preparing-integrations-for-anthropic-and-cursor-directories",
+      ],
+      relatedContributions: [{ repository: "gitbot-hq/Library", number: 99 }],
       diagrams: [
         {
           section: "built",
@@ -1594,10 +1686,13 @@ export const PROJECTS: Project[] = [
     caseStudyMetaTitle: "MapBylaw — AI-Assisted Zoning Exploration · Ali Pajand",
     caseStudyMetaDescription:
       "Case study: An independent, experimental zoning and property-feasibility product for Montreal. Map-led information architecture, plus AI recommendations built as a typed contract shared by a Fastify API, React dashboard, and React-PDF report. Ali Pajand.",
+    classification: "independent-product",
     employerContext:
       "Independent, experimental zoning and property-feasibility product for Montreal.",
     cardProblem:
       "An independent zoning and property-feasibility experiment for Montreal. Beyond the map-led exploration UI, the hard part was AI recommendations: one typed contract shared by the Fastify API, the React dashboard, and the React-PDF report, fed only inputs the product had already verified, with out-of-schema output rejected instead of cleaned up.",
+    indexOutcome:
+      "An experiment that turns zoning detail into a guided, map-led path, with AI recommendations tied to verified inputs.",
     role: "Independent / Product experiment",
     capabilityTags: [
       "AI product UI",
@@ -1634,6 +1729,9 @@ export const PROJECTS: Project[] = [
             "Reducing surface complexity means some details appear later in the flow rather than immediately.",
           result:
             "The product experiment demonstrates a clearer path through complex information without over-claiming completeness.",
+          alternatives: [
+            "Show every bylaw detail on the first screen: complete, but it leaves people to do the translation themselves.",
+          ],
         },
         {
           decision:
@@ -1643,6 +1741,9 @@ export const PROJECTS: Project[] = [
             "Task-oriented presentation requires more careful curation of what appears first and what remains secondary.",
           result:
             "The interface makes exploration feel more intentional and less like reading an unstructured archive.",
+          alternatives: [
+            "Follow the bylaw document's own structure: faithful to the source, but it reads like an archive rather than a path to an answer.",
+          ],
         },
         {
           decision:
@@ -1652,6 +1753,9 @@ export const PROJECTS: Project[] = [
             "A narrow context trades breadth for grounding: recommendations are less expansive, and output that steps outside the schema is rejected rather than cleaned up.",
           result:
             "Each recommendation references a computed scenario and the verified inputs it relied on, and the dashboard and PDF render the same payload.",
+          alternatives: [
+            "Free-form recommendation text, cleaned up after generation: more expansive, but there is no way to show what the model saw, and the dashboard and PDF could disagree.",
+          ],
         },
       ],
       uxDecisions: [
@@ -1692,6 +1796,11 @@ export const PROJECTS: Project[] = [
       nextImprovements: [
         "Continue exploring clearer task-based entry points for different property questions.",
         "Expand the evidence set carefully without implying official coverage or exhaustive zoning accuracy.",
+      ],
+      relatedWriting: [
+        "mapbylaw-ai-recommendations",
+        "building-tools-that-dont-fight-you",
+        "how-i-approach-senior-frontend-architecture",
       ],
       diagrams: [
         {
@@ -1750,11 +1859,6 @@ export const PROJECTS: Project[] = [
       ],
     },
     liveLinks: [{ label: "Live product", href: "https://mapbylaw.ca/" }],
-    relatedLinks: [
-      {
-        label: "Teaching MapBylaw to give honest AI recommendations",
-        href: "/writing/mapbylaw-ai-recommendations",
-      },
-    ],
+    relatedLinks: [],
   },
 ];

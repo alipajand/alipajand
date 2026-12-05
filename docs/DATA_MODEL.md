@@ -19,7 +19,8 @@ data; there is no separate `types/` directory.
 | `data/contributionsSnapshot.json`                            | GitHub facts (status, dates, latest releases), written by `pnpm data:open-source`      | `utils/contributions.ts`                  |
 | `data/contributions.ts`                                      | Hand-written problem, summary and verification per contribution; never status          | `features/open-source`, llms              |
 | `data/writing.ts`                                            | Writing labels and index copy                                                          | Writing routes, home writing section      |
-| `data/diagrams.ts`                                           | Labels for the MCP workflow diagram                                                    | `features/writing`, design kit            |
+| `data/diagrams.ts`                                           | Labels for the MCP workflow diagram and the architecture diagrams                      | `features/writing`, `components/hairline` |
+| `data/projectArchitecture.ts`                                | Architecture diagram specs (components, connections, boundaries, steps) per case study | `data/projects.ts`                        |
 | `data/now.ts`                                                | `/now` sections and the hand-set `NOW_UPDATED` date                                    | `/now`, sitemap                           |
 | `data/engineeringPrinciples.ts`                              | Principles and their evidence links                                                    | `/engineering-principles`                 |
 | `data/contact.ts`, `data/contactForm.ts`                     | Contact section copy, form labels and error messages                                   | `components/Contact`                      |
@@ -93,11 +94,22 @@ interface Project {
   role: string;
   timeframe?: string;
   capabilityTags: string[];
+  classification: "employment" | "independent-product" | "open-source";
+  indexOutcome: string;
   caseStudy: ProjectCaseStudy;
   liveLinks: ProjectLink[];
   relatedLinks: ProjectLink[];
 }
 ```
+
+A case study's `outcome` items are plain strings or `QualifiedOutcome` objects. A figure (a
+percentage, multiplier, time or size) must be a `QualifiedOutcome` whose `evidence` says how it is
+known (`measured`, `reported`, `simulated` or `illustrative`) and whose `source` says where it
+comes from. `indexOutcome`, the line on `/portfolio`, carries no figures. Optional case-study
+fields add constraints, architecture diagrams, alternatives per decision, security and
+accessibility considerations, testing strategy, lessons, code evidence, sources, related posts and
+related open-source contributions. `utils/projects.ts` checks these rules when it loads and
+throws on a violation, so a bad record fails the build.
 
 Public surfaces read projects through `utils/projects.ts`. Its `toPublicProject` applies the
 overrides in `data/projectsPublication.ts` and throws if a withheld figure is still present.

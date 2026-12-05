@@ -42,7 +42,7 @@ describe("utils/projects", () => {
       "Python extraction worker and AWS Textract",
       "Human-in-the-loop review and confirmation",
       "Testing, CI, security, and delivery",
-      "Trade-offs, known limitations, and lessons",
+      "Trade-offs and known limitations",
     ]);
     expect(
       firstProject.caseStudy.technicalDecisions.some(
