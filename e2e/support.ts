@@ -56,9 +56,9 @@ export const settle = async (page: Page): Promise<void> => {
  * returns to the top, so a walk over the page sees the controls a visitor would.
  */
 export const loadIslands = async (page: Page): Promise<void> => {
-  for (const island of await page.locator("[data-simulator]").all()) {
+  for (const island of await page.locator("[data-island]").all()) {
     await island.scrollIntoViewIfNeeded();
-    await expect(island).toHaveAttribute("data-simulator", /^(interactive|failed)$/);
+    await expect(island).toHaveAttribute("data-island", /^(interactive|failed)$/);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
   await settle(page);

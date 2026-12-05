@@ -12,6 +12,12 @@ import {
   RESUME_PATH,
   RESUME_PDF_PATH,
 } from "data/resume";
+import {
+  PLAYGROUND_META_DESCRIPTION,
+  PLAYGROUND_META_TITLE,
+  PLAYGROUND_PATH,
+  type PlaygroundLab,
+} from "data/playground";
 import { WRITING_INDEX_DESCRIPTION, WRITING_INDEX_TITLE } from "data/writing";
 import { CANONICAL_URL, SITE_NAME, TWITTER_HANDLE } from "data/site";
 import type { Post } from "utils/posts";
@@ -268,3 +274,38 @@ export const buildResumeMetadata = (): Metadata => {
     },
   };
 };
+
+const websitePageMetadata = (url: string, title: string, description: string): Metadata => ({
+  title: exactTitle(title),
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    type: "website",
+    url,
+    siteName: SITE_NAME,
+    title,
+    description,
+    locale: "en_US",
+    images: [{ ...defaultOgImage, alt: title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [defaultOgImage.url],
+    ...twitterExtras(),
+  },
+});
+
+export const buildPlaygroundMetadata = (): Metadata =>
+  websitePageMetadata(
+    `${CANONICAL_URL}${PLAYGROUND_PATH}`,
+    PLAYGROUND_META_TITLE,
+    PLAYGROUND_META_DESCRIPTION
+  );
+
+export const buildPlaygroundLabMetadata = (
+  lab: Pick<PlaygroundLab, "href">,
+  title: string,
+  description: string
+): Metadata => websitePageMetadata(`${CANONICAL_URL}${lab.href}`, title, description);

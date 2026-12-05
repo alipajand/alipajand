@@ -13,7 +13,7 @@ const violations = async (page: Page) =>
   }));
 
 const simulation = (page: Page) => page.locator("#simulation");
-const island = (page: Page) => page.locator("[data-simulator]");
+const island = (page: Page) => page.locator("[data-island]");
 const graph = (page: Page) => page.locator("[data-playback]");
 const status = (page: Page) => simulation(page).getByRole("status");
 const file = (page: Page, path: string) =>
@@ -26,7 +26,7 @@ const openSimulator = async (page: Page) => {
   await page.goto(PATH);
   await settle(page);
   await simulation(page).scrollIntoViewIfNeeded();
-  await expect(island(page)).toHaveAttribute("data-simulator", "interactive");
+  await expect(island(page)).toHaveAttribute("data-island", "interactive");
 };
 
 test.describe(PATH, () => {
@@ -38,7 +38,7 @@ test.describe(PATH, () => {
     for (const id of ["simulation", "advisories", "release", "roadmap"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    await expect(island(page)).toHaveAttribute("data-simulator", "static");
+    await expect(island(page)).toHaveAttribute("data-island", "static");
     await expect(simulation(page).getByText(/JavaScript is off/)).toBeVisible();
     await expect(file(page, "packages/utils/src/format-date.ts")).toBeChecked();
     await expect(file(page, "packages/utils/src/format-date.ts")).toBeDisabled();
@@ -56,10 +56,10 @@ test.describe(PATH, () => {
     });
     await page.goto(PATH);
     await settle(page);
-    await expect(island(page)).toHaveAttribute("data-simulator", "static");
+    await expect(island(page)).toHaveAttribute("data-island", "static");
     const before = chunks.length;
     await simulation(page).scrollIntoViewIfNeeded();
-    await expect(island(page)).toHaveAttribute("data-simulator", "interactive");
+    await expect(island(page)).toHaveAttribute("data-island", "interactive");
     expect(chunks.length).toBeGreaterThan(before);
     await expect(graph(page)).toHaveAttribute("data-playback", "idle");
   });
@@ -137,7 +137,7 @@ test.describe(PATH, () => {
       await settle(page);
       expect(await violations(page)).toEqual([]);
       await simulation(page).scrollIntoViewIfNeeded();
-      await expect(island(page)).toHaveAttribute("data-simulator", "interactive");
+      await expect(island(page)).toHaveAttribute("data-island", "interactive");
       await file(page, "scripts/seed-demo.sh").check();
       await simulation(page)
         .getByRole("button", { name: /Shared UI/ })

@@ -1,6 +1,7 @@
 /** @jest-environment node */
 
 import { OPEN_SOURCE_PROJECTS } from "data/openSourcePage";
+import { PLAYGROUND_LABS } from "data/playground";
 import { CANONICAL_URL, SITE_NAME } from "data/site";
 import { buildLlmsFullTxt, buildLlmsTxt, LLMS_FULL_TXT_PATH } from "utils/llms";
 import type { PostSummary } from "utils/posts";
@@ -38,6 +39,13 @@ describe("buildLlmsTxt", () => {
   it("should list the résumé page and its PDF", () => {
     expect(text).toContain(`[Résumé](${CANONICAL_URL}/resume)`);
     expect(text).toContain(`${CANONICAL_URL}/ali-pajand-resume.pdf`);
+  });
+
+  it("should list the playground and every lab in it", () => {
+    expect(text).toContain(`[Playground](${CANONICAL_URL}/playground)`);
+    for (const lab of PLAYGROUND_LABS) {
+      expect(text).toContain(`[${lab.title}](${CANONICAL_URL}${lab.href})`);
+    }
   });
 
   it("should point to the full-text export", () => {

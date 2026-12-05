@@ -248,11 +248,11 @@ describe("CiPlannerIsland", () => {
         <a href="#static">Static view</a>
       </CiPlannerIsland>
     );
-    const root = screen.getByText("Static view").closest("[data-simulator]")!;
-    expect(root).toHaveAttribute("data-simulator", "static");
+    const root = screen.getByText("Static view").closest("[data-island]")!;
+    expect(root).toHaveAttribute("data-island", "static");
     fireEvent.focusIn(screen.getByText("Static view"));
     expect(await screen.findByRole("checkbox", { name: new RegExp(UTILS) })).toBeInTheDocument();
-    expect(root).toHaveAttribute("data-simulator", "interactive");
+    expect(root).toHaveAttribute("data-island", "interactive");
     expect(screen.queryByText("Static view")).toBeNull();
   });
 });

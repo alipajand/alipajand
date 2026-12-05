@@ -22,6 +22,7 @@ import {
 import { EVIDENCE_LABELS } from "data/evidence";
 import type { Project, ProjectOutcome } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_PROFILE_DETAILS } from "data/projects";
+import { PLAYGROUND_LABS, PLAYGROUND_META_DESCRIPTION, PLAYGROUND_PATH } from "data/playground";
 import { RESUME_META_DESCRIPTION, RESUME_PATH, RESUME_PDF_PATH } from "data/resume";
 import {
   CANONICAL_URL,
@@ -100,6 +101,10 @@ export const buildLlmsTxt = ({
     `- [Engineering principles](${CANONICAL_URL}/engineering-principles): ${ENGINEERING_PRINCIPLES_META_DESCRIPTION}`,
     `- [Writing](${CANONICAL_URL}/writing): ${WRITING_INDEX_DESCRIPTION}`,
     `- [Now](${CANONICAL_URL}/now): ${NOW_META_DESCRIPTION}`,
+    `- [Playground](${CANONICAL_URL}${PLAYGROUND_PATH}): ${PLAYGROUND_META_DESCRIPTION}`,
+    ...PLAYGROUND_LABS.map(
+      (lab) => `  - [${lab.title}](${CANONICAL_URL}${lab.href}): ${lab.summary}`
+    ),
     "",
     "## Case studies",
     "",

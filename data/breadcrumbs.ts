@@ -70,3 +70,16 @@ export const resumeBreadcrumbs = (): BreadcrumbNavItem[] => [
   { label: BREADCRUMB_HOME_LABEL, href: "/" },
   { label: BREADCRUMB_RESUME_LABEL },
 ];
+
+export const BREADCRUMB_PLAYGROUND_LABEL = "Playground";
+
+export const playgroundBreadcrumbs = (): BreadcrumbNavItem[] => [
+  { label: BREADCRUMB_HOME_LABEL, href: "/" },
+  { label: BREADCRUMB_PLAYGROUND_LABEL },
+];
+
+export const playgroundLabBreadcrumbs = (labTitle: string): BreadcrumbNavItem[] => [
+  { label: BREADCRUMB_HOME_LABEL, href: "/" },
+  { label: BREADCRUMB_PLAYGROUND_LABEL, href: "/playground" },
+  { label: labTitle },
+];

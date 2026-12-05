@@ -1,0 +1,47 @@
+export const PLAYGROUND_PATH = "/playground";
+
+export const PLAYGROUND_PAGE_LABEL = "Playground";
+
+export const PLAYGROUND_META_TITLE = "Playground | Ali Pajand";
+
+export const PLAYGROUND_META_DESCRIPTION =
+  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, foundations, accessibility examples and compositions.";
+
+export const PLAYGROUND_HEADING = "Playground";
+
+export const PLAYGROUND_LEDE = [
+  "Labs that run the site's real code instead of describing it. Each one renders its explanation on the server, loads its interactive part only when you reach it, and labels every number with how it was produced.",
+  "Nothing here starts on its own, and every experiment has a reset.",
+];
+
+export const PLAYGROUND_LABS_HEADING = "Labs";
+
+export const PLAYGROUND_HOW_HEADING = "How the labs are built";
+
+export const PLAYGROUND_HOW = [
+  "Server-rendered first: the explanation and a static default state are in the HTML, so a lab reads completely without JavaScript.",
+  "Interactive parts are separate chunks that load when the section comes near the viewport, on focus, or on pointer entry, so other pages never pay for them.",
+  "Every figure carries an evidence label: measured on this site, reported from elsewhere, simulated from a model, or illustrative.",
+  "Controls are the same kit the rest of the site uses, so keyboard, screen reader and reduced-motion behaviour is shared rather than re-invented per lab.",
+];
+
+export interface PlaygroundLab {
+  slug: string;
+  href: string;
+  title: string;
+  summary: string;
+  covers: readonly string[];
+}
+
+/** Only labs that exist. A new lab adds its entry here when its route ships. */
+export const PLAYGROUND_LABS: readonly PlaygroundLab[] = [];
+
+export const LAB_CONTROLS_LABEL = "Controls";
+export const LAB_OUTPUT_LABEL = "Output";
+export const LAB_NOTES_HEADING = "Engineering notes";
+export const LAB_RESET_LABEL = "Reset";
+export const LAB_SECTION_NAV_LABEL = "Sections in this lab";
+export const LAB_LOAD_FAILED =
+  "The interactive version could not load. The static version above is complete; reload the page to try again.";
+export const LAB_NO_SCRIPT =
+  "JavaScript is off, so this shows the default state. The controls need JavaScript.";

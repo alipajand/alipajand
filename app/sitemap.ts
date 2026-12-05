@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { NOW_UPDATED } from "data/now";
+import { PLAYGROUND_LABS, PLAYGROUND_PATH } from "data/playground";
 import { RESUME_PATH } from "data/resume";
 import { CANONICAL_URL } from "data/site";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
@@ -65,6 +66,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.78,
     },
+    {
+      url: `${CANONICAL_URL}${PLAYGROUND_PATH}`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    ...PLAYGROUND_LABS.map((lab) => ({
+      url: `${CANONICAL_URL}${lab.href}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.55,
+    })),
     ...postEntries,
     ...caseStudyEntries,
   ];

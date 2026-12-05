@@ -1,0 +1,119 @@
+.labs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.labs > li + li {
+  border-top: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.labHead {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-right: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.labTitle {
+  composes: cardTitle from "../../components/hairline/styles/type.module.css";
+  margin: 0;
+}
+
+.labTitle a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.labTitle a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.labBody {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.labBody p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.covers {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: 18px;
+  color: var(--color-mute);
+}
+
+.heading {
+  composes: mono from "../../components/hairline/styles/type.module.css";
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 400;
+  color: var(--color-mute);
+  border-bottom: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.how {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how li {
+  padding: var(--space-4);
+  max-width: 60ch;
+  border-bottom: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.how li:nth-child(odd) {
+  border-right: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.how li:nth-last-child(-n + 2):nth-child(odd),
+.how li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .lab,
+  .how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .labHead {
+    border-right: 0;
+    border-bottom: var(--stroke-hairline) solid var(--color-rule);
+  }
+
+  .labHead,
+  .labBody,
+  .heading,
+  .how li {
+    padding-inline: 16px;
+  }
+
+  .how li:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .how li:nth-last-child(-n + 2):nth-child(odd) {
+    border-bottom: var(--stroke-hairline) solid var(--color-rule);
+  }
+}

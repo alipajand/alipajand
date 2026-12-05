@@ -5,6 +5,7 @@ jest.mock("utils/posts", () => ({
 }));
 
 import sitemap from "../sitemap";
+import { PLAYGROUND_LABS } from "data/playground";
 import { CANONICAL_URL } from "data/site";
 import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
@@ -25,6 +26,12 @@ describe("app/sitemap", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain(`${CANONICAL_URL}/resume`);
     expect(urls.some((url) => url.endsWith(".pdf"))).toBe(false);
+  });
+
+  it("should list the playground and every lab in it", () => {
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls).toContain(`${CANONICAL_URL}/playground`);
+    for (const lab of PLAYGROUND_LABS) expect(urls).toContain(`${CANONICAL_URL}${lab.href}`);
   });
 
   it("should leave out the presentation views, which are not meant to be indexed", () => {
