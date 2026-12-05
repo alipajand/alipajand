@@ -36,6 +36,8 @@ export const ARCHITECTURE_NODE_KIND_LABELS: Record<ArchitectureNodeKind, string>
   docs: "Docs",
   check: "Check",
   process: "Step",
+  infra: "Infrastructure",
+  config: "Config",
 };
 
 export const ARCHITECTURE_EDGE_KIND_LABELS: Record<ArchitectureEdgeKind, string> = {
@@ -43,6 +45,7 @@ export const ARCHITECTURE_EDGE_KIND_LABELS: Record<ArchitectureEdgeKind, string>
   data: "data",
   dependency: "depends on",
   event: "async job or event",
+  impact: "affects",
 };
 
 export const ARCHITECTURE_GROUP_KIND_LABELS: Record<ArchitectureGroupKind, string> = {
@@ -102,6 +105,7 @@ export const ARCHITECTURE_LEGEND_EDGES: Record<ArchitectureEdgeKind, string> = {
   data: "Data",
   dependency: "Depends on",
   event: "Async job or event",
+  impact: "Change affects",
 };
 
 /** A drawing of a former employer's system must never read as a leak of the real one. */

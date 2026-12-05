@@ -19,10 +19,15 @@ export type ArchitectureNodeKind =
   | "tokens"
   | "docs"
   | "check"
-  | "process";
+  | "process"
+  | "infra"
+  | "config";
 
-/** request: a call. data: data moving. dependency: built on or consumes. event: async job or event. */
-export type ArchitectureEdgeKind = "request" | "data" | "dependency" | "event";
+/**
+ * request: a call. data: data moving. dependency: built on or consumes. event: async job or
+ * event. impact: a change to the source affects the target, the reverse of a dependency.
+ */
+export type ArchitectureEdgeKind = "request" | "data" | "dependency" | "event" | "impact";
 
 /** trust: what is allowed to decide. service: a deployable unit. tenant: data scoped per owner. layer: a stratum. */
 export type ArchitectureGroupKind = "trust" | "service" | "tenant" | "layer";
