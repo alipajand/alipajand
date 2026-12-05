@@ -28,6 +28,8 @@ export interface OpenSourceProject {
   contribution: string;
   /** For structured data; set only where the repository's language is known. */
   programmingLanguage?: string;
+  /** The project's case study on this site, when it has one. */
+  caseStudyHref?: string;
   articles?: OpenSourceArticle[];
   externalReferences?: OpenSourceExternalReference[];
 }
@@ -82,6 +84,11 @@ export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
 
 export const OPEN_SOURCE_REPOSITORY_LINK_LABEL = "Repository";
+
+export const OPEN_SOURCE_CASE_STUDY_LINK_LABEL = "Case study";
+
+export const openSourceCaseStudyAriaLabel = (projectTitle: string): string =>
+  `Read the ${projectTitle} case study`;
 
 export const OPEN_SOURCE_ARTICLES_LABEL = "Related writing";
 
@@ -143,6 +150,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     contribution:
       "I treat a required check as a security boundary: when CI cannot decide, it runs more, and each guarantee's limits are written down instead of implied.",
     programmingLanguage: "JavaScript",
+    caseStudyHref: "/portfolio/ci-kit",
     articles: [ARTICLE_UNTRUSTED_PRS],
   },
   {

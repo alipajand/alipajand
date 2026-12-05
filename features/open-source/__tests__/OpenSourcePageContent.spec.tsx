@@ -37,6 +37,7 @@ import {
   openSourceCopyAriaLabel,
   openSourceInstallAriaLabel,
   openSourceProjectSlug,
+  openSourceCaseStudyAriaLabel,
   openSourceRepositoryAriaLabel,
   openSourceRouteReadout,
   openSourceSelectedAnnouncement,
@@ -247,6 +248,9 @@ describe("OpenSourcePageContent", () => {
     expect(
       within(ciKit).getByRole("link", { name: openSourceRepositoryAriaLabel("ci-kit") })
     ).toHaveAttribute("href", "https://github.com/alipajand/ci-kit");
+    expect(
+      within(ciKit).getByRole("link", { name: openSourceCaseStudyAriaLabel("ci-kit") })
+    ).toHaveAttribute("href", "/portfolio/ci-kit");
   });
 
   it("should list an external reference only on the project it belongs to", () => {

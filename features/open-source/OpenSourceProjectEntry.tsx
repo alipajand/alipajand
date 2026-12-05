@@ -5,12 +5,14 @@ import { OpenSourceCopyButton } from "features/open-source/OpenSourceCopyButton"
 import styles from "features/open-source/OpenSourceProjects.module.css";
 import {
   OPEN_SOURCE_ARTICLES_LABEL,
+  OPEN_SOURCE_CASE_STUDY_LINK_LABEL,
   OPEN_SOURCE_CONTRIBUTION_LABEL,
   OPEN_SOURCE_EXTERNAL_REFERENCES_LABEL,
   OPEN_SOURCE_FORMAT_LABEL,
   OPEN_SOURCE_INSTALL_LABEL,
   OPEN_SOURCE_REPOSITORY_LINK_LABEL,
   type OpenSourceProject,
+  openSourceCaseStudyAriaLabel,
   openSourceInstallAriaLabel,
   openSourceInstallIsSteps,
   openSourceInstallIsYaml,
@@ -75,6 +77,16 @@ export const OpenSourceProjectEntry = ({
             {OPEN_SOURCE_REPOSITORY_LINK_LABEL}
             <Chev />
           </Link>
+          {project.caseStudyHref ? (
+            <Link
+              className={styles.repo}
+              href={project.caseStudyHref}
+              aria-label={openSourceCaseStudyAriaLabel(project.title)}
+            >
+              {OPEN_SOURCE_CASE_STUDY_LINK_LABEL}
+              <Chev />
+            </Link>
+          ) : null}
         </div>
       </div>
 
