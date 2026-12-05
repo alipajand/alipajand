@@ -108,8 +108,7 @@
     padding: 8px 12px;
   }
 
-  .layer:not([data-active]) .stack,
-  .layer .work {
+  .layer:not([data-active]) .stack {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -126,11 +125,21 @@
 @media (max-width: 960px) {
   .strata {
     min-height: 0;
-    height: 456px;
+    height: 432px;
   }
 
   .layer {
     padding-block: 8px;
+  }
+
+  /* The shorter bands leave room for the name and stack only; the case studies stay readable to screen readers. */
+  .layer .work {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
