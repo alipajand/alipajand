@@ -6,17 +6,18 @@ from `generateStaticParams`, ƒ rendered per request.
 
 ## Page routes
 
-| Route                     | File                                  | Rendering | Description                                                                       |
-| ------------------------- | ------------------------------------- | --------- | --------------------------------------------------------------------------------- |
-| `/`                       | `app/page.tsx`                        | ○         | Homepage: hero, selected work, about, capabilities, open source, writing, contact |
-| `/portfolio`              | `app/portfolio/page.tsx`              | ○         | Index of case studies                                                             |
-| `/portfolio/[slug]`       | `app/portfolio/[slug]/page.tsx`       | ●         | One case study per dedicated project in `data/projects.ts`                        |
-| `/open-source`            | `app/open-source/page.tsx`            | ○         | Open-source tools and upstream contributions from the committed GitHub snapshot   |
-| `/writing`                | `app/writing/page.tsx`                | ○         | Writing index of published posts                                                  |
-| `/writing/[slug]`         | `app/writing/[slug]/page.tsx`         | ●         | One article per published post; a scheduled one is a 404 unless it is a preview   |
-| `/now`                    | `app/now/page.tsx`                    | ○         | Current focus, dated by `NOW_UPDATED` in `data/now.ts`                            |
-| `/engineering-principles` | `app/engineering-principles/page.tsx` | ○         | Engineering principles                                                            |
-| `*` (not found)           | `app/not-found.tsx`                   | ○         | 404 page (`noindex`)                                                              |
+| Route                            | File                                         | Rendering | Description                                                                       |
+| -------------------------------- | -------------------------------------------- | --------- | --------------------------------------------------------------------------------- |
+| `/`                              | `app/page.tsx`                               | ○         | Homepage: hero, selected work, about, capabilities, open source, writing, contact |
+| `/portfolio`                     | `app/portfolio/page.tsx`                     | ○         | Index of case studies                                                             |
+| `/portfolio/[slug]`              | `app/portfolio/[slug]/page.tsx`              | ●         | One case study per dedicated project in `data/projects.ts`                        |
+| `/portfolio/[slug]/presentation` | `app/portfolio/[slug]/presentation/page.tsx` | ●         | The same case study in steps, for walking an interviewer through it (`noindex`)   |
+| `/open-source`                   | `app/open-source/page.tsx`                   | ○         | Open-source tools and upstream contributions from the committed GitHub snapshot   |
+| `/writing`                       | `app/writing/page.tsx`                       | ○         | Writing index of published posts                                                  |
+| `/writing/[slug]`                | `app/writing/[slug]/page.tsx`                | ●         | One article per published post; a scheduled one is a 404 unless it is a preview   |
+| `/now`                           | `app/now/page.tsx`                           | ○         | Current focus, dated by `NOW_UPDATED` in `data/now.ts`                            |
+| `/engineering-principles`        | `app/engineering-principles/page.tsx`        | ○         | Engineering principles                                                            |
+| `*` (not found)                  | `app/not-found.tsx`                          | ○         | 404 page (`noindex`)                                                              |
 
 A post is a draft, scheduled until 00:00 America/Toronto on its `date`, or published
 (`utils/publication.ts`). Only published posts appear on `/`, `/writing`, "More writing", the
@@ -38,6 +39,13 @@ What hourly ISR does and does not promise:
 - **No simultaneous publication.** For a while after midnight in Toronto a post can be listed on one
   surface and absent from another, or its article can still answer 404. Only a deployment flips
   every route at once.
+
+Case studies list related posts, so they also re-render hourly and pick up a newly published
+post on their own.
+
+A presentation view reads the same `Project` record as its case study. It is `noindex`, its
+canonical URL is the case study, and it is left out of the sitemap and `llms.txt`. Without
+JavaScript every step stays on one scrolling page; printing it prints every step.
 
 There is no scheduled job that warms these routes. Publication runs on visitor traffic or a
 deploy.

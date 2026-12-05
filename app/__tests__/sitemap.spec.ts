@@ -18,6 +18,10 @@ describe("app/sitemap", () => {
       );
     }
   });
+
+  it("should leave out the presentation views, which are not meant to be indexed", () => {
+    expect(sitemap().some((entry) => entry.url.endsWith("/presentation"))).toBe(false);
+  });
 });
 
 describe("app/sitemap lastmod", () => {

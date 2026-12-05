@@ -1,3 +1,4 @@
+import { LinkButton } from "components/hairline/Button/Button";
 import { FactsPanel } from "components/hairline/FactsPanel/FactsPanel";
 import { Chev } from "components/hairline/Icons/Icons";
 import { ScreenshotFrame } from "components/hairline/ScreenshotFrame/ScreenshotFrame";
@@ -10,6 +11,7 @@ import {
   PROJECT_FACT_TIMEFRAME_LABEL,
   PROJECT_FIGURE_CLOSE_LABEL,
   PROJECT_FIGURE_ENLARGE_LABEL,
+  PRESENTATION_LINK_LABEL,
   projectLiveLinksAriaLabel,
 } from "data/projectsUi";
 import { figureHost, hostOf } from "utils/caseStudySections";
@@ -63,6 +65,11 @@ export const CaseStudyIntro = ({ project }: { project: Project }) => {
           {project.caseStudyTitle}
         </h2>
         <p className={styles.overview}>{project.caseStudy.overview}</p>
+        <p className={styles.present}>
+          <LinkButton href={`/portfolio/${project.slug}/presentation`} size="sm" variant="outline">
+            {PRESENTATION_LINK_LABEL}
+          </LinkButton>
+        </p>
         {hero ? <CaseStudyMeta project={project} /> : null}
       </div>
       <div className={styles.side}>
