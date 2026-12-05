@@ -153,7 +153,7 @@ export const ResumeIndependentProjects = ({ resume }: { resume: Resume }) => (
           <p className={styles.entryText}>
             {project.context} {project.outcome}
           </p>
-          <p className={styles.entryLink}>
+          <p className={`${styles.entryLink} ${styles.linkRow}`}>
             {project.live ? (
               <>
                 <AddressLink link={project.live} />

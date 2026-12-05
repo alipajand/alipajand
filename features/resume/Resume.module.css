@@ -262,6 +262,19 @@
   color: var(--color-mute);
 }
 
+/* Two links that can wrap onto adjacent lines get 24px rows to stay apart (WCAG 2.5.8). */
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.linkRow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 .subheading {
   margin: 0 0 var(--space-2);
   font-family: var(--font-mono);
@@ -538,6 +551,15 @@
 
   .entryLink {
     margin-top: 1pt;
+  }
+
+  .linkRow {
+    display: block;
+  }
+
+  .linkRow a {
+    display: inline;
+    min-height: 0;
   }
 
   .entryText .entryLink {
