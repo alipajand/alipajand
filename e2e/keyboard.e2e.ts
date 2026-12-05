@@ -86,6 +86,24 @@ const markTabbables = (page: Page) =>
         element.checkVisibility({ visibilityProperty: true }) &&
         (element.tagName !== "SUMMARY" || element.parentElement?.tagName === "DETAILS")
     );
+    // A radio group is one tab stop: Tab lands on the checked radio (or the first one when none
+    // is checked) and the arrow keys move within the group.
+    const radioStop = (radio: HTMLInputElement) => {
+      const group = elements.filter(
+        (element): element is HTMLInputElement =>
+          element instanceof HTMLInputElement &&
+          element.type === "radio" &&
+          element.name === radio.name &&
+          element.form === radio.form
+      );
+      return group.find((element) => element.checked) ?? group[0];
+    };
+    const stops = elements.filter(
+      (element) =>
+        !(element instanceof HTMLInputElement && element.type === "radio" && element.name) ||
+        radioStop(element) === element
+    );
+    elements.splice(0, elements.length, ...stops);
     elements.forEach((element, index) => element.setAttribute("data-kb", String(index)));
     return {
       count: elements.length,
