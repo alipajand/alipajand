@@ -108,6 +108,7 @@ export interface AuditRoute {
     | "open-source"
     | "engineering-principles"
     | "now"
+    | "resume"
     | "not-found";
 }
 
@@ -155,6 +156,7 @@ export const AUDIT_ROUTES: readonly AuditRoute[] = [
     family: "engineering-principles",
   },
   { name: "now", path: "/now", family: "now" },
+  { name: "resume", path: "/resume", family: "resume" },
   { name: "not-found", path: "/this-page-does-not-exist", status: 404, family: "not-found" },
 ];
 

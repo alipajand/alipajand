@@ -6,6 +6,12 @@ import { NOW_META_DESCRIPTION, NOW_PAGE_TITLE } from "data/now";
 import { OPEN_SOURCE_META_DESCRIPTION, OPEN_SOURCE_META_TITLE } from "data/openSourcePage";
 import type { Project } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_META_TITLE } from "data/projects";
+import {
+  RESUME_META_DESCRIPTION,
+  RESUME_META_TITLE,
+  RESUME_PATH,
+  RESUME_PDF_PATH,
+} from "data/resume";
 import { WRITING_INDEX_DESCRIPTION, WRITING_INDEX_TITLE } from "data/writing";
 import { CANONICAL_URL, SITE_NAME, TWITTER_HANDLE } from "data/site";
 import type { Post } from "utils/posts";
@@ -216,6 +222,36 @@ export const buildOpenSourceMetadata = (): Metadata => {
     alternates: { canonical: url },
     openGraph: {
       type: "website",
+      url,
+      siteName: SITE_NAME,
+      title,
+      description,
+      locale: "en_US",
+      images: [{ ...defaultOgImage, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [defaultOgImage.url],
+      ...twitterExtras(),
+    },
+  };
+};
+
+export const buildResumeMetadata = (): Metadata => {
+  const url = `${CANONICAL_URL}${RESUME_PATH}`;
+  const title = RESUME_META_TITLE;
+  const description = RESUME_META_DESCRIPTION;
+  return {
+    title: exactTitle(title),
+    description,
+    alternates: {
+      canonical: url,
+      types: { "application/pdf": `${CANONICAL_URL}${RESUME_PDF_PATH}` },
+    },
+    openGraph: {
+      type: "profile",
       url,
       siteName: SITE_NAME,
       title,

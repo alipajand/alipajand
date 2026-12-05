@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
 
 import { NOW_UPDATED } from "data/now";
+import { RESUME_PATH } from "data/resume";
 import { CANONICAL_URL } from "data/site";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
 import { currentTime } from "utils/clock";
 import { getPublishedPosts } from "utils/posts";
+import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
+import { resumeUpdated } from "utils/resume";
 import { modifiedDate } from "utils/publication";
 
 export const revalidate = 3600;
@@ -39,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${CANONICAL_URL}/portfolio`,
       changeFrequency: "monthly",
       priority: 0.85,
+    },
+    {
+      url: `${CANONICAL_URL}${RESUME_PATH}`,
+      lastModified: resumeUpdated(CONTRIBUTION_SNAPSHOT),
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: `${CANONICAL_URL}/engineering-principles`,

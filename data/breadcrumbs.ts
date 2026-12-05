@@ -12,6 +12,8 @@ export const BREADCRUMB_NOW_LABEL = "Now";
 
 export const BREADCRUMB_OPEN_SOURCE_LABEL = "Open source";
 
+export const BREADCRUMB_RESUME_LABEL = "Résumé";
+
 export type BreadcrumbNavItem = {
   label: string;
   href?: string;
@@ -62,4 +64,9 @@ export const nowBreadcrumbs = (): BreadcrumbNavItem[] => [
 export const openSourceBreadcrumbs = (): BreadcrumbNavItem[] => [
   { label: BREADCRUMB_HOME_LABEL, href: "/" },
   { label: BREADCRUMB_OPEN_SOURCE_LABEL },
+];
+
+export const resumeBreadcrumbs = (): BreadcrumbNavItem[] => [
+  { label: BREADCRUMB_HOME_LABEL, href: "/" },
+  { label: BREADCRUMB_RESUME_LABEL },
 ];

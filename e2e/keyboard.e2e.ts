@@ -64,6 +64,7 @@ const ROUTES = [
   "/open-source",
   "/engineering-principles",
   "/now",
+  "/resume",
   "/this-page-does-not-exist",
 ];
 

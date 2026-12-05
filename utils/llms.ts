@@ -22,6 +22,7 @@ import {
 import { EVIDENCE_LABELS } from "data/evidence";
 import type { Project, ProjectOutcome } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_PROFILE_DETAILS } from "data/projects";
+import { RESUME_META_DESCRIPTION, RESUME_PATH, RESUME_PDF_PATH } from "data/resume";
 import {
   CANONICAL_URL,
   KEYWORDS,
@@ -94,6 +95,7 @@ export const buildLlmsTxt = ({
     "",
     `- [Home](${CANONICAL_URL}/): ${HOMEPAGE_HERO_TITLE}`,
     `- [Portfolio](${CANONICAL_URL}/portfolio): ${PORTFOLIO_META_DESCRIPTION}`,
+    `- [Résumé](${CANONICAL_URL}${RESUME_PATH}): ${RESUME_META_DESCRIPTION} PDF: ${CANONICAL_URL}${RESUME_PDF_PATH}`,
     `- [Open source](${CANONICAL_URL}/open-source): ${OPEN_SOURCE_META_DESCRIPTION}`,
     `- [Engineering principles](${CANONICAL_URL}/engineering-principles): ${ENGINEERING_PRINCIPLES_META_DESCRIPTION}`,
     `- [Writing](${CANONICAL_URL}/writing): ${WRITING_INDEX_DESCRIPTION}`,

@@ -35,6 +35,11 @@ describe("buildLlmsTxt", () => {
     expect(text).toContain(`[Sample post](${CANONICAL_URL}/writing/sample-post): Sample excerpt`);
   });
 
+  it("should list the résumé page and its PDF", () => {
+    expect(text).toContain(`[Résumé](${CANONICAL_URL}/resume)`);
+    expect(text).toContain(`${CANONICAL_URL}/ali-pajand-resume.pdf`);
+  });
+
   it("should point to the full-text export", () => {
     expect(text).toContain(`${CANONICAL_URL}${LLMS_FULL_TXT_PATH}`);
   });
