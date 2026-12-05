@@ -1,0 +1,531 @@
+/*
+ * Architecture diagram. The drawing scales with its canvas: every size inside it is a fraction
+ * of the canvas width (`--u`, one viewBox unit), so text, strokes and boxes keep their
+ * proportions. Below the minimum width the canvas scrolls sideways inside a labelled group
+ * whose components are focusable, so it stays keyboard reachable.
+ */
+
+.figure {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--tone-mute);
+}
+
+.title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.interactive {
+  display: grid;
+  min-width: 0;
+}
+
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: var(--stroke-hairline) solid var(--tone-rule);
+  background: var(--surface-1);
+}
+
+.canvas {
+  --u: calc(100cqi / var(--w));
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 660px;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Boundaries: the line pattern names the kind; the label above it says it in words. */
+.group {
+  fill: none;
+  stroke: var(--color-mute);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.group[data-kind="trust"] {
+  stroke-dasharray: 7 5;
+}
+
+.group[data-kind="tenant"] {
+  stroke-dasharray: 2 4;
+}
+
+.group[data-kind="layer"] {
+  stroke: var(--color-rule);
+}
+
+.groupLabel {
+  position: absolute;
+  padding: calc(var(--u) * 8) calc(var(--u) * 10);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-mute);
+  pointer-events: none;
+}
+
+/* Edges: solid for requests and data, dashed for dependencies, dotted for async work. */
+.edge {
+  fill: none;
+  stroke: var(--color-mute);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  transition:
+    stroke var(--duration-micro) var(--ease-standard),
+    stroke-width var(--duration-micro) var(--ease-standard);
+}
+
+.edge[data-kind="dependency"] {
+  stroke-dasharray: 6 4;
+}
+
+.edge[data-kind="event"] {
+  stroke-dasharray: 1.5 4;
+  stroke-linecap: round;
+}
+
+[data-lit="on"] > .edge {
+  stroke: var(--color-line);
+  stroke-width: 2.4;
+}
+
+[data-lit="off"] > .edge {
+  stroke: var(--color-rule);
+}
+
+.arrow path {
+  fill: var(--color-mute);
+}
+
+.arrow[data-state="on"] path {
+  fill: var(--color-line);
+}
+
+.arrow[data-state="off"] path {
+  fill: var(--color-rule);
+}
+
+/* Data flow: dashes travelling along an edge. Off unless the island marks the diagram as on
+   screen, in a visible tab, with motion allowed (data-flowing), and never under reduced motion. */
+.flow {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 17.9;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interactive[data-flowing] .flow {
+    opacity: 1;
+    animation: architecture-flow var(--duration-viz) linear infinite;
+  }
+
+  .interactive[data-flowing] [data-lit="off"] > .flow {
+    opacity: 0;
+    animation: none;
+  }
+}
+
+@keyframes architecture-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.edgeLabel {
+  position: absolute;
+  translate: -50% -50%;
+  padding: calc(var(--u) * 2) calc(var(--u) * 6);
+  background: var(--surface-1);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-mute);
+  pointer-events: none;
+}
+
+.edgeLabel[data-align="start"] {
+  translate: calc(var(--u) * 4) -50%;
+}
+
+.edgeLabel[data-align="end"] {
+  translate: calc(-100% - var(--u) * 4) -50%;
+}
+
+.edgeLabel[data-lit="on"] {
+  color: var(--color-line);
+}
+
+.edgeLabel:not([data-fits]) {
+  z-index: 1;
+  border: var(--stroke-hairline) solid var(--color-line);
+  visibility: hidden;
+}
+
+.edgeLabel:not([data-fits])[data-lit="on"] {
+  visibility: visible;
+}
+
+/* Components. Their kind is written in the box; the border pattern repeats it. */
+.node {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  gap: calc(var(--u) * 5);
+  margin: 0;
+  padding: 0 calc(var(--u) * 12);
+  border: var(--stroke-hairline) solid var(--color-line);
+  background: var(--color-ink);
+  color: var(--color-line);
+  font: inherit;
+  text-align: left;
+  transition:
+    background-color var(--duration-micro) var(--ease-standard),
+    color var(--duration-micro) var(--ease-standard),
+    border-color var(--duration-micro) var(--ease-standard);
+}
+
+button.node {
+  cursor: pointer;
+}
+
+.node[data-kind="external"],
+.node[data-kind="actor"] {
+  border-style: dashed;
+}
+
+.node[data-kind="store"],
+.node[data-kind="queue"] {
+  border-bottom-width: calc(var(--u) * 4);
+  border-bottom-style: double;
+}
+
+.node[data-lit="off"] {
+  border-color: var(--color-rule);
+  color: var(--color-mute);
+}
+
+.node[data-lit="on"],
+button.node:hover {
+  border-color: var(--color-line);
+}
+
+/* The lit state is an inversion, as everywhere in the kit. */
+.node[data-expanded],
+.node[data-lit="on"]:is([data-expanded], :focus-visible) {
+  background: var(--color-line);
+  color: var(--color-ink);
+}
+
+.node:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.kind {
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 10.5);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.label {
+  font-size: calc(var(--u) * 15.5);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.count {
+  position: absolute;
+  top: calc(var(--u) * 6);
+  right: calc(var(--u) * 8);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 10.5);
+}
+
+/* The toolbar's height is reserved before hydration so its controls never shift the page. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 44px;
+  padding: 6px 0;
+}
+
+.interactive[data-steps] .toolbar {
+  min-height: 44px;
+}
+
+.hint {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-mute);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepStatus {
+  min-width: 11ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.stepDetail {
+  max-width: 70ch;
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: var(--stroke-progress) solid var(--color-line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.panel {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 16px;
+  border: var(--stroke-hairline) solid var(--color-line);
+  background: var(--surface-1);
+}
+
+.panelHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.panelHead .kind {
+  grid-column: 1 / -1;
+  font-size: var(--text-label);
+  color: var(--color-mute);
+  opacity: 1;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.panelDetail,
+.panelInside {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.panelInside {
+  color: var(--color-mute);
+}
+
+.panelLabel {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.panelList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.connection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.connectionLink {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-line);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.connectionNote {
+  color: var(--color-mute);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend svg {
+  width: 28px;
+  height: 14px;
+  overflow: visible;
+}
+
+.caption {
+  display: grid;
+  gap: 6px;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tone-mute);
+}
+
+.note {
+  font-size: 13px;
+  font-style: italic;
+}
+
+.disclosure {
+  margin-top: 2px;
+}
+
+.textOpen {
+  padding-top: 10px;
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.textSummary,
+.textLabel {
+  margin: 12px 0 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.text {
+  padding-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.textComponents {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.textComponents dt {
+  font-weight: 600;
+}
+
+.textComponents dt span,
+.textKind {
+  font-weight: 400;
+  color: var(--color-mute);
+}
+
+.textComponents dd {
+  margin: 2px 0 0;
+}
+
+.textComponents ul,
+.textList,
+.textSteps {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+@media print {
+  .scroller {
+    overflow: visible;
+    background: none;
+  }
+
+  .canvas {
+    min-width: 0;
+  }
+
+  .toolbar,
+  .panel,
+  .stepDetail {
+    display: none;
+  }
+}

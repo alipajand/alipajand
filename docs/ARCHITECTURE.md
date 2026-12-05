@@ -73,6 +73,12 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
 - Route transitions: `components/hairline/RouteTransition` wraps page content in React's
   `<ViewTransition>`, so App Router navigations cross-fade where the View Transitions API exists.
   Keyframes and the reduced-motion switch are in `app/globals.css`.
+- Architecture diagrams (`components/hairline/ArchitectureDiagram`) are drawn from a data spec
+  laid out by `utils/architectureDiagram.ts`: SVG edges, HTML component boxes and a text version
+  that is always in the page, all rendered on the server. The figure is a client component so the
+  spec crosses to the browser once, as props, rather than as a second rendered copy. After
+  hydration it adds roving keyboard focus, a details panel, a step-through mode and the flow
+  animation, which runs only on screen, in a visible tab and without reduced motion.
 - Case studies and articles are generated at build time with `generateStaticParams`. Post HTML is
   sanitised against an allowlist during the build (`utils/sanitizePostHtml.ts`).
 - Every page and feed is static. `/open-source` shows GitHub status from a committed snapshot
