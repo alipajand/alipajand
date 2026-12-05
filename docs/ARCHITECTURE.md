@@ -79,6 +79,13 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   spec crosses to the browser once, as props, rather than as a second rendered copy. After
   hydration it adds roving keyboard focus, a details panel, a step-through mode and the flow
   animation, which runs only on screen, in a visible tab and without reduced motion.
+- The ci-kit case study's planner simulation (`features/ci-kit`) is server-rendered in full for its
+  default change, with disabled controls, so the page reads the same without JavaScript. A small
+  client island (`CiPlannerIsland`) imports the interactive simulator only when the section comes
+  within 400px of the viewport, or on focus or pointer entry, so other case studies ship none of
+  its code. The planning rules are pure functions in `utils/ciPlanner.ts`, over the synthetic
+  repository in `data/ciKitSimulation.ts`; the graph reuses the architecture diagram's drawing
+  (`ArchitectureDrawing`) with an `impact` edge kind.
 - Case studies and articles are generated at build time with `generateStaticParams`. Post HTML is
   sanitised against an allowlist during the build (`utils/sanitizePostHtml.ts`).
 - Every page and feed is static. `/open-source` shows GitHub status from a committed snapshot

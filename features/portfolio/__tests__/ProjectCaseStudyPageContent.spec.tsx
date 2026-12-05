@@ -341,3 +341,36 @@ describe("case study evidence", () => {
     ).toHaveLength(2);
   });
 });
+
+describe("ci-kit case study", () => {
+  it("renders the simulation, advisories, release evidence and roadmap as sections", () => {
+    renderCase("ci-kit");
+    const simulation = screen.getByRole("region", { name: "Planner simulation" });
+    expect(within(simulation).getAllByText("Simulated").length).toBeGreaterThan(0);
+    expect(within(simulation).getByRole("checkbox", { name: /format-date\.ts/ })).toBeChecked();
+
+    const advisories = screen.getByRole("region", { name: "Security advisories" });
+    expect(within(advisories).getAllByRole("link", { name: /^Read GHSA-/ })).toHaveLength(3);
+    expect(
+      within(advisories).getByRole("link", { name: "Read GHSA-6w26-j475-gv7x on GitHub" })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/alipajand/ci-kit/security/advisories/GHSA-6w26-j475-gv7x"
+    );
+    expect(within(advisories).getByText(/What a passing CI result proves/)).toBeInTheDocument();
+
+    const release = screen.getByRole("region", { name: "Release engineering" });
+    for (const link of within(release).getAllByRole("link")) {
+      expect(link).toHaveAttribute(
+        "href",
+        expect.stringMatching(/ci-kit\/(releases\/tag|blob)\/v1\.7\.0/)
+      );
+    }
+
+    const roadmap = screen.getByRole("region", { name: "Released and planned" });
+    expect(within(roadmap).getByRole("list", { name: "In 1.7.0" })).toBeInTheDocument();
+    expect(within(roadmap).getByRole("list", { name: "Planned, not released" })).toHaveTextContent(
+      /npm package/
+    );
+  });
+});

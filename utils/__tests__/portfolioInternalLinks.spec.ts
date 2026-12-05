@@ -24,6 +24,7 @@ describe("portfolio internal links", () => {
       "ledgerguard",
       "alwaysgeeky",
       "emplifi",
+      "ci-kit",
       "agent-tooling",
       "tallyfolio",
       "controltech",

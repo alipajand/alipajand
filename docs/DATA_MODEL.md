@@ -111,5 +111,12 @@ accessibility considerations, testing strategy, lessons, code evidence, sources,
 related open-source contributions. `utils/projects.ts` checks these rules when it loads and
 throws on a violation, so a bad record fails the build.
 
+An open-source case study can also carry `advisories` (published GitHub security advisories
+against its own releases: id, severity, affected and fixed versions, the class of issue, impact,
+fix and how the fix was verified, never a reproduction), `releaseEvidence` (a claim and the public
+record that shows it), a `roadmap` that keeps a release's contents apart from planned work, and a
+`simulation` rendered with the case study. The model checks that advisory ids, dates and links
+name a published GitHub advisory, and that every release claim and the roadmap link a source.
+
 Public surfaces read projects through `utils/projects.ts`. Its `toPublicProject` applies the
 overrides in `data/projectsPublication.ts` and throws if a withheld figure is still present.

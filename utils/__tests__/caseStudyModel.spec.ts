@@ -30,12 +30,16 @@ describe("case study model", () => {
       ledgerguard: "independent-product",
       alwaysgeeky: "employment",
       emplifi: "employment",
+      "ci-kit": "open-source",
       "agent-tooling": "open-source",
       tallyfolio: "independent-product",
       controltech: "employment",
       mapbylaw: "independent-product",
     });
-    expect(getProjectsByClassification("open-source").map((p) => p.id)).toEqual(["agent-tooling"]);
+    expect(getProjectsByClassification("open-source").map((p) => p.id)).toEqual([
+      "ci-kit",
+      "agent-tooling",
+    ]);
   });
 
   it("passes the publication rules for every published project", () => {
@@ -87,6 +91,53 @@ describe("case study model", () => {
     const { caseStudy, ...card } = emplifi;
     expect(JSON.stringify(card)).not.toMatch(/80%/);
     expect(JSON.stringify(caseStudy.architecture)).not.toMatch(/80%/);
+  });
+
+  it("requires each advisory to name its published record, fix and verification", () => {
+    const base = project("ci-kit");
+    const [first] = base.caseStudy.advisories!;
+    const broken: Project = {
+      ...base,
+      caseStudy: {
+        ...base.caseStudy,
+        advisories: [
+          {
+            ...first,
+            id: "GHSA-0000-0000-0000",
+            published: "November 28, 2026",
+            href: "https://example.com/advisory",
+            verification: " ",
+          },
+        ],
+        releaseEvidence: [{ label: "Tag", detail: "Signed.", source: { label: "x", href: "/x" } }],
+        roadmap: { ...base.caseStudy.roadmap!, released: [] },
+      },
+    };
+    expect(caseStudyModelErrors(broken)).toEqual([
+      "ci-kit: advisory GHSA-0000-0000-0000 is not a GitHub advisory id.",
+      "ci-kit: advisory GHSA-0000-0000-0000 needs an ISO publication date.",
+      "ci-kit: advisory GHSA-0000-0000-0000 must link its published advisory.",
+      "ci-kit: advisory GHSA-0000-0000-0000 must say where it was fixed and how the fix was verified.",
+      "ci-kit: releaseEvidence[0] must link its evidence.",
+      "ci-kit: the roadmap needs released items and a linked source.",
+    ]);
+  });
+
+  it("separates ci-kit's release from its roadmap and links every release claim", () => {
+    const { caseStudy } = project("ci-kit");
+    expect(caseStudy.roadmap?.release).toBe("1.7.0");
+    expect(caseStudy.roadmap?.planned.length).toBeGreaterThan(0);
+    expect(caseStudy.advisories?.map((advisory) => advisory.id)).toEqual([
+      "GHSA-22rh-jppg-7h4h",
+      "GHSA-6w26-j475-gv7x",
+      "GHSA-65r6-pc6f-g83v",
+    ]);
+    for (const item of caseStudy.releaseEvidence ?? []) {
+      expect(item.source.href).toMatch(
+        /^https:\/\/github\.com\/alipajand\/ci-kit\/(releases\/tag|blob)\/v1\.7\.0/
+      );
+    }
+    expect(JSON.stringify(caseStudy)).not.toMatch(/npmjs\.com\/package|marketplace\/actions/);
   });
 
   it("finds figures written as percentages, multipliers and durations", () => {

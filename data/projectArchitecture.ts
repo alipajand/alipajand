@@ -893,3 +893,139 @@ export const EMPLIFI_METHOD: ArchitectureDiagramSpec = {
     { from: "compare", to: "monitor", kind: "event", label: "Ship" },
   ],
 };
+
+export const CI_KIT_PIPELINE: ArchitectureDiagramSpec = {
+  id: "ci-kit-pipeline",
+  title: "One pull request through ci-kit: plan, run, judge, verify",
+  caption:
+    "The plan decides which jobs run, the jobs run or skip, and CI result, the one required check, fails unless every job the plan needed succeeded. The protected verifier is optional and judges the run again from the default branch.",
+  evidence: "illustrative",
+  note: ARCHITECTURE_NOTE_INDEPENDENT,
+  nodes: [
+    {
+      id: "author",
+      label: "Pull request author",
+      kind: "actor",
+      col: 0,
+      row: 0,
+      detail:
+        "Controls the checkout: source, manifests, the config file and, unless review or a required workflow covers it, the workflow file itself.",
+    },
+    {
+      id: "checkout",
+      label: "Checkout",
+      kind: "app",
+      col: 1,
+      row: 0,
+      detail:
+        "The merge commit. Its changed files and workspace manifests are what the plan reads, and they are untrusted input.",
+    },
+    {
+      id: "config",
+      label: "Base branch config",
+      kind: "config",
+      col: 1,
+      row: 1,
+      detail:
+        "With config-source: base, the plan and the judge read .github/ci-kit.json from the base commit, so a pull request is planned by the policy it is trying to merge into, not its own copy.",
+    },
+    {
+      id: "plan",
+      label: "ci-kit/plan",
+      kind: "process",
+      col: 2,
+      row: 0,
+      detail:
+        "Maps each changed file to its workspace or component, follows their dependents, and prints a mode, a reason and the jobs. A broken config, a failed plan or an unreadable manifest plans every job.",
+    },
+    {
+      id: "ruleset",
+      label: "Branch ruleset",
+      kind: "infra",
+      col: 2,
+      row: 1,
+      detail:
+        "Requires one check, CI result. ci-kit reads repository settings and never changes them.",
+    },
+    {
+      id: "jobs",
+      label: "Planned jobs",
+      kind: "worker",
+      col: 3,
+      row: 0,
+      detail:
+        "Each job runs or skips on the plan's outputs. A skip the plan didn't ask for, from a wrong if: condition for example, still reads as passing on GitHub.",
+    },
+    {
+      id: "result",
+      label: "CI result",
+      kind: "check",
+      col: 3,
+      row: 1,
+      detail:
+        "The judge. It reads every job's result and fails unless each job the plan required succeeded. Without a usable plan it requires every job.",
+    },
+    {
+      id: "verifier",
+      label: "Protected verifier",
+      kind: "check",
+      col: 3,
+      row: 2,
+      detail:
+        "Optional. Runs from the default branch after the run and judges it against the base's policy through the API. Not independently trusted until it is set up with its own GitHub App, and ci-kit's own repository doesn't require it.",
+    },
+  ],
+  edges: [
+    { from: "author", to: "checkout", kind: "request", label: "Opens" },
+    { from: "checkout", to: "plan", kind: "data", label: "Changed files", flow: true },
+    { from: "config", to: "plan", kind: "data", label: "Policy" },
+    { from: "plan", to: "jobs", kind: "event", label: "Run or skip", flow: true },
+    { from: "plan", to: "result", kind: "data", label: "Plan" },
+    { from: "jobs", to: "result", kind: "data", label: "Results", flow: true },
+    { from: "ruleset", to: "result", kind: "dependency", label: "Requires" },
+    { from: "result", to: "verifier", kind: "event", label: "After the run" },
+  ],
+  groups: [
+    {
+      id: "untrusted",
+      label: "Written by the pull request",
+      kind: "trust",
+      nodes: ["author", "checkout"],
+    },
+    {
+      id: "trusted",
+      label: "Outside the pull request",
+      kind: "trust",
+      nodes: ["config", "ruleset"],
+    },
+  ],
+  steps: [
+    {
+      label: "Plan",
+      detail:
+        "The plan reads the change from the checkout and the policy from the base commit, then decides which jobs the change needs.",
+      nodes: ["checkout", "config", "plan"],
+      edges: ["checkout->plan", "config->plan"],
+    },
+    {
+      label: "Run",
+      detail: "Each planned job runs or skips on the plan's outputs.",
+      nodes: ["plan", "jobs"],
+      edges: ["plan->jobs"],
+    },
+    {
+      label: "Judge",
+      detail:
+        "CI result compares every job's result with the plan and fails if a required job did not succeed. The ruleset requires this one check.",
+      nodes: ["plan", "jobs", "result", "ruleset"],
+      edges: ["plan->result", "jobs->result", "ruleset->result"],
+    },
+    {
+      label: "Verify",
+      detail:
+        "Optionally, the protected verifier judges the finished run again from the default branch, where the pull request can't edit it.",
+      nodes: ["result", "verifier"],
+      edges: ["result->verifier"],
+    },
+  ],
+};

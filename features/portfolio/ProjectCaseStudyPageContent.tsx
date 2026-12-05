@@ -2,6 +2,7 @@ import { Fragment } from "react";
 
 import { ChapterRail } from "components/hairline/ChapterRail/ChapterRail";
 import { FlowBand } from "components/hairline/FlowBand/FlowBand";
+import { CaseStudyAdvisories } from "features/portfolio/CaseStudyAdvisories";
 import { CaseStudyArchitecture } from "features/portfolio/CaseStudyArchitecture";
 import { CaseStudyConsiderations } from "features/portfolio/CaseStudyConsiderations";
 import { CaseStudyCrumbs } from "features/portfolio/CaseStudyCrumbs";
@@ -13,6 +14,8 @@ import { CaseStudyIntro } from "features/portfolio/CaseStudyIntro";
 import { CaseStudyOutcome } from "features/portfolio/CaseStudyOutcome";
 import { CaseStudyPager } from "features/portfolio/CaseStudyPager";
 import { CaseStudyRelated } from "features/portfolio/CaseStudyRelated";
+import { CaseStudyRelease, CaseStudyRoadmap } from "features/portfolio/CaseStudyRelease";
+import { CaseStudySimulation } from "features/portfolio/CaseStudySimulation";
 import { CaseStudyTechnicalEvidence } from "features/portfolio/CaseStudyTechnicalEvidence";
 import { CaseStudyTextSection } from "features/portfolio/CaseStudyTextSection";
 import { portfolioCaseStudyBreadcrumbs } from "data/breadcrumbs";
@@ -58,6 +61,14 @@ const CaseStudySection = ({
       return <CaseStudyEvidence project={project} section={{ ...section, body }} index={index} />;
     case "outcome":
       return <CaseStudyOutcome section={{ ...section, body }} index={index} />;
+    case "simulation":
+      return <CaseStudySimulation section={{ ...section, body }} index={index} />;
+    case "advisories":
+      return <CaseStudyAdvisories section={{ ...section, body }} index={index} />;
+    case "release":
+      return <CaseStudyRelease section={{ ...section, body }} index={index} />;
+    case "roadmap":
+      return <CaseStudyRoadmap section={{ ...section, body }} index={index} />;
     case "related":
       return (
         <CaseStudyRelated projectName={project.name} section={{ ...section, body }} index={index} />

@@ -3,6 +3,7 @@ import type { EvidenceKind } from "data/evidence";
 import {
   ALWAYSGEEKY_OWNERSHIP,
   ALWAYSGEEKY_SYSTEM,
+  CI_KIT_PIPELINE,
   EMPLIFI_METHOD,
   EMPLIFI_RENDERING,
   LEDGERGUARD_REVIEW,
@@ -107,6 +108,43 @@ export interface ProjectArchitecture {
   diagrams: readonly ArchitectureDiagramSpec[];
 }
 
+/** A published security advisory against the project's own releases, at the public text's level. */
+export interface ProjectAdvisory {
+  /** The GitHub advisory id, GHSA-xxxx-xxxx-xxxx. */
+  id: string;
+  title: string;
+  severity: "low" | "moderate" | "high" | "critical";
+  /** ISO date the advisory was published. */
+  published: string;
+  affected: string;
+  fixedIn: string;
+  /** The class of issue, e.g. its CWE names. Never a reproduction. */
+  issueClass: string;
+  impact: string;
+  fix: string;
+  /** How the fix was verified: the tests that hold it. */
+  verification: string;
+  href: string;
+}
+
+/** A release-engineering claim and the public record that shows it. */
+export interface ProjectReleaseEvidence {
+  label: string;
+  detail: string;
+  source: ProjectLink;
+}
+
+/** What a release ships now, kept apart from what is only planned. */
+export interface ProjectRoadmap {
+  release: string;
+  released: string[];
+  planned: string[];
+  source: ProjectLink;
+}
+
+/** An interactive, clearly labelled simulation rendered with the case study. */
+export type ProjectSimulation = "ci-planner";
+
 export interface ProjectContributionRef {
   repository: UpstreamRepository;
   number: number;
@@ -118,12 +156,16 @@ export type CaseStudySectionKey =
   | "role"
   | "constraints"
   | "architecture"
+  | "simulation"
   | "built"
   | "engineering"
   | "technical-decisions"
   | "ux-decisions"
+  | "advisories"
+  | "release"
   | "evidence"
   | "outcome"
+  | "roadmap"
   | "improve";
 
 export interface CaseStudyDiagram {
@@ -143,13 +185,17 @@ export interface ProjectCaseStudy {
   myRole: string[];
   constraints?: string[];
   architecture?: ProjectArchitecture;
+  simulation?: ProjectSimulation;
   whatIBuilt: string[];
   engineeringAreas?: ProjectEngineeringArea[];
   technicalDecisions: ProjectDecision[];
   uxDecisions: string[];
   considerations?: ProjectConsideration[];
+  advisories?: ProjectAdvisory[];
   testingStrategy?: string[];
+  releaseEvidence?: ProjectReleaseEvidence[];
   outcome: ProjectOutcome[];
+  roadmap?: ProjectRoadmap;
   lessons?: string[];
   nextImprovements: string[];
   interfaceEvidence?: ProjectFigure[];
@@ -204,6 +250,7 @@ export const PORTFOLIO_CASE_STUDY_ORDER = [
   "ledgerguard",
   "alwaysgeeky",
   "emplifi",
+  "ci-kit",
   "agent-tooling",
   "tallyfolio",
   "controltech",
@@ -1436,6 +1483,320 @@ export const PROJECTS: Project[] = [
     },
     liveLinks: [{ label: "Company website", href: "https://ctrltech.org" }],
     relatedLinks: [],
+  },
+  {
+    id: "ci-kit",
+    slug: "ci-kit",
+    hasDedicatedCaseStudy: true,
+    name: "ci-kit",
+    caseStudyTitle: "Change-Aware CI That Fails Closed",
+    caseStudyMetaTitle: "ci-kit — Change-Aware CI That Fails Closed · Ali Pajand",
+    caseStudyMetaDescription:
+      "Case study: ci-kit plans which GitHub Actions jobs a pull request needs from what it affects, runs everything when it can't decide, and fails one required check unless every planned job succeeded. Release 1.7.0, its security advisories, and an interactive planner simulation.",
+    classification: "open-source",
+    employerContext:
+      "Open-source change-aware CI for GitHub Actions, which I design, build and maintain.",
+    cardProblem:
+      "Running every CI job on every pull request wastes job-minutes, but skipping jobs is risky: GitHub counts a skipped required job as passing. ci-kit plans jobs from the components a change affects, runs everything when it can't decide, and fails one required check, CI result, unless every job the plan needed succeeded.",
+    indexOutcome:
+      "Released on GitHub with signed tags, a reproducible tarball, an SBOM and build provenance, and three published security advisories against its own releases, each with a fix and regression tests.",
+    role: "Maintainer",
+    timeframe: "2026–Present",
+    capabilityTags: [
+      "GitHub Actions",
+      "JavaScript",
+      "Node.js",
+      "CI/CD",
+      "Supply-chain safety",
+      "Developer Experience",
+    ],
+    caseStudy: {
+      overview:
+        "ci-kit is change-aware CI for GitHub Actions. It decides which jobs a pull request needs from what the change affects, then one required check, CI result, fails unless every job the plan needed succeeded. I design, build, release and maintain it. This case study describes release 1.7.0, published on December 5, 2026, and keeps what is released apart from what is planned.",
+      context:
+        "In a repository with several apps and shared packages, running every job on every pull request spends most of its job-minutes testing code the change could not have touched. A documentation fix waits on the database checks; a change to one app runs the others' suites. Path filters are the usual answer, and each one is a rule somebody has to keep in step with how the code actually depends on itself.",
+      problem:
+        "Skipping jobs moves the risk from cost to verification. GitHub counts a skipped required job as passing, so a job skipped by a wrong if: condition, a stale path filter, or a pull request that edits the rules that judge it looks the same as a job that genuinely wasn't needed. Unless something checks that every skipped job was allowed to skip, the required check stops meaning that the change was verified.",
+      myRole: [
+        "Sole maintainer: design, implementation, tests, documentation, releases and security response.",
+        "Built the planner, the judge, six GitHub Actions, the CLI, the workflow linter and its rule set, and the release pipeline.",
+        "Wrote and published three security advisories against my own releases, each with a fix and regression tests.",
+      ],
+      constraints: [
+        "The pull request author controls the checkout: source, manifests, the config file, and the workflow file unless review or a required workflow covers it. Anything read from the change is untrusted.",
+        "When the planner can't decide, it must run more jobs, never fewer. No option may let a required job be missing and still pass.",
+        "No runtime dependencies in the core, and no language model in normal CI operation.",
+        "1.x stays compatible: action paths, inputs, outputs, the config format and the CLI keep working, and anything that changes an outcome is opt-in until 2.0.",
+      ],
+      architecture: {
+        summary:
+          "Four steps on every pull request. The plan reads the change and the policy and decides which jobs run; the jobs run or skip; CI result judges every job against the plan; and, optionally, the protected verifier judges the finished run again from the default branch.",
+        diagrams: [CI_KIT_PIPELINE],
+      },
+      simulation: "ci-planner",
+      whatIBuilt: [
+        "Dependency-aware planning. Each changed file maps to the workspace or component that owns it, by longest match, and the plan follows everything that depends on it, transitively and across ecosystems. Adapters read Node.js, Python, Go, Rust, JVM, .NET, Ruby, Docker and Terraform/OpenTofu manifests.",
+        "A conservative fallback. A broken config, a failed plan, an unreadable manifest or a change the planner can't place plans every job.",
+        "A fail-closed judge. CI result passes a skipped job only when the plan didn't need it, and requires every job when there is no usable plan.",
+        "Trusted policy. With config-source: base, a pull request is planned and judged by its base branch's config, and plan evidence lets the judge check, or recompute, the plan it was given.",
+        "A workflow linter, ci-kit lint, that checks workflows against a written rule set, so the wiring CI result depends on is reviewed rather than assumed.",
+        "A protected verifier that runs from the default branch after CI and judges the run through the API, outside the pull request's own workflow.",
+      ],
+      technicalDecisions: [
+        {
+          decision: "Fail closed: whatever the planner can't decide, it runs.",
+          why: "A plan that skips too much is invisible, because the skipped jobs read as passing. A plan that runs too much only costs job-minutes.",
+          tradeOff:
+            "A change to a file no component owns, or a manifest the planner can't read, runs the whole suite.",
+          result:
+            "Every failure mode of the planner costs time, not coverage, and the release notes list each change that can make a plan run more.",
+          alternatives: [
+            "Treat an unknown file as affecting nothing: cheaper on average, and it turns every gap in the component map into a silently skipped job.",
+          ],
+        },
+        {
+          decision: "Judge every job against the plan in one required check, CI result.",
+          why: "Requiring each job separately can't work when jobs skip by design, since a skipped check passes. One judge that knows the plan can tell an allowed skip from a mistaken one.",
+          tradeOff:
+            "The judge runs inside the pull request's own workflow, so it is only as trusted as that workflow file. The docs say so and name what has to sit outside it: code-owner review of the policy files, a required workflow, or the protected verifier.",
+          result: "A job skipped by mistake fails CI result instead of passing as not needed.",
+        },
+        {
+          decision:
+            "Remove remerge mode instead of patching it, after its advisory (GHSA-6w26-j475-gv7x).",
+          why: "remerge skipped every job when a head re-merged an earlier head that had passed. The earlier run couldn't establish what it had verified: it may have run under a different workflow, config or base, and the merge candidate itself never ran.",
+          tradeOff:
+            "Repositories that relied on it run their planned jobs on every re-merge again.",
+          result:
+            "Since 1.3.2 the plan never produces remerge, and CI result rejects a remerge plan, requiring every job.",
+          alternatives: [
+            "Tighten the conditions under which an earlier run counts: still an optimization that can't prove what it verified.",
+          ],
+        },
+        {
+          decision:
+            "Read the policy from the base branch, and plan from the base graph as well as the checkout.",
+          why: "A pull request that can edit its own config or manifests can choose which of its jobs run. The first advisory (GHSA-22rh-jppg-7h4h) was exactly that: renaming a workspace's package could move a change out of every job's reach.",
+          tradeOff:
+            "The plan needs the base commit in the clone and reads manifests twice; a base it can't read fails the plan, so every job runs.",
+          result:
+            "A pull request's own manifests can only add to a change's impact, never remove from it.",
+        },
+      ],
+      uxDecisions: [
+        "Every plan prints a mode and a reason, so a reviewer can see why a job ran or skipped without reading the planner.",
+        "CI result's job summary says why the run is in the state the judge found and what to do about it, one item per finding.",
+        "ci-kit explain <path> plans a single path as if a pull request changed only it, so a maintainer can check the component map before relying on it.",
+        "Each guarantee's limits are written next to it: the README, the trust model and the release notes say what each check proves and what it doesn't.",
+      ],
+      considerations: [
+        {
+          area: "security",
+          text: "The protected verifier judges GitHub's record of the run from the default branch, where a pull request can't edit it. In 1.7.0 it is implemented and not independently trusted until it is set up with its own GitHub App as documented; ci-kit's own repository doesn't require it, and its component-graph reconstruction is off, so with ecosystem components configured it requires every job.",
+        },
+        {
+          area: "security",
+          text: "Run evidence, added in 1.7.0, is consistency, not authentication: ci-kit verify-evidence says a saved verdict is intact and matches what you check it against, not who wrote it. Only an attestation over the file says that.",
+        },
+      ],
+      advisories: [
+        {
+          id: "GHSA-22rh-jppg-7h4h",
+          title:
+            "A pull request's own package manifests could make the plan skip a workspace's jobs",
+          severity: "high",
+          published: "2026-11-28",
+          affected: "1.0.0 to 1.3.0",
+          fixedIn: "1.3.1",
+          issueClass: "CWE-807, reliance on untrusted inputs in a security decision",
+          impact:
+            "The plan read the workspace graph only from the pull request's checkout, so a changed manifest could leave a source change owned by a workspace no job selects. CI result then passed without the tests that should have run. A maintainer still had to merge the pull request.",
+          fix: "On a pull request the plan also reads the workspace graph at the base commit, and owners and dependents from both graphs count. A base it can't read fails the plan, so every job runs.",
+          verification:
+            "Regression tests in test/workspace-graph.test.mjs cover a renamed or removed workspace, a dropped dependency edge and a manifest added inside a workspace; the ecosystem adapters and the protected verifier are held to the same rule.",
+          href: "https://github.com/alipajand/ci-kit/security/advisories/GHSA-22rh-jppg-7h4h",
+        },
+        {
+          id: "GHSA-6w26-j475-gv7x",
+          title:
+            "remerge mode accepted an earlier passing run that didn't verify the merge candidate",
+          severity: "high",
+          published: "2026-11-29",
+          affected: "1.0.0 to 1.3.1",
+          fixedIn: "1.3.2",
+          issueClass:
+            "CWE-345 and CWE-807, insufficient verification of data authenticity and reliance on untrusted inputs",
+          impact:
+            "When a head re-merged an earlier passing head with the base, the plan skipped every job, so CI result could report success for a merge candidate that never ran under its own workflow and config.",
+          fix: "remerge is disabled. The plan never produces it, and CI result rejects a remerge plan and requires every job.",
+          verification:
+            "Tests in test/plan.test.mjs, test/merge-queue.test.mjs and test/compat.test.mjs plan a re-merge, and a re-queued merge group, from their own changes.",
+          href: "https://github.com/alipajand/ci-kit/security/advisories/GHSA-6w26-j475-gv7x",
+        },
+        {
+          id: "GHSA-65r6-pc6f-g83v",
+          title:
+            "The protected verifier ignored ecosystem adapter components, so it could pass a run that skipped a required job",
+          severity: "high",
+          published: "2026-11-30",
+          affected: "the protected verifier in 1.4.0",
+          fixedIn: "1.4.1",
+          issueClass: "CWE-693, protection mechanism failure",
+          impact:
+            "With ecosystem components configured, the verifier treated a job selected only through a component edge as optional, so it could pass a run that skipped it.",
+          fix: "When the base's config sets components, the verifier requires every job.",
+          verification:
+            "An adversarial test in test/adversarial/protected-verifier.test.mjs and tests in test/verify.test.mjs require every job when components are set.",
+          href: "https://github.com/alipajand/ci-kit/security/advisories/GHSA-65r6-pc6f-g83v",
+        },
+      ],
+      testingStrategy: [
+        "Property tests with fast-check hold the fail-closed rule over generated configs and changes, and print a seed to replay any failure.",
+        "An adversarial suite tries to make CI result or the verifier pass a run that skipped a required job.",
+        "CI runs the tests on Node.js 22 and 24 on Linux, and the CLI tests on macOS and Windows.",
+        "ci-kit plans its own CI, and CI result is the required check on its main branch.",
+      ],
+      releaseEvidence: [
+        {
+          label: "Signed, immutable release",
+          detail:
+            "v1.7.0 is a signed annotated tag, GitHub marks the release immutable, and gh release verify v1.7.0 passes (checked December 5, 2026).",
+          source: {
+            label: "ci-kit v1.7.0 release",
+            href: "https://github.com/alipajand/ci-kit/releases/tag/v1.7.0",
+          },
+        },
+        {
+          label: "Reproducible tarball",
+          detail:
+            "The release job packs the tag twice, and a separate job rebuilds it on its own runner with plain npm pack and sha256sum. All three digests must match, or nothing is released.",
+          source: {
+            label: "release.yml at v1.7.0, lines 35–112",
+            href: "https://github.com/alipajand/ci-kit/blob/v1.7.0/.github/workflows/release.yml#L35-L112",
+          },
+        },
+        {
+          label: "Coverage gate",
+          detail:
+            "The test job runs with coverage on every supported Node.js line and fails below its line, branch and function thresholds.",
+          source: {
+            label: "ci.yml at v1.7.0, lines 151–186",
+            href: "https://github.com/alipajand/ci-kit/blob/v1.7.0/.github/workflows/ci.yml#L151-L186",
+          },
+        },
+        {
+          label: "Checks before packing",
+          detail:
+            "The tag must match the package version, the commit must be on main, and the changelog must have the release's section; the full test suite runs before anything is packed.",
+          source: {
+            label: "release.yml at v1.7.0, lines 90–103",
+            href: "https://github.com/alipajand/ci-kit/blob/v1.7.0/.github/workflows/release.yml#L90-L103",
+          },
+        },
+        {
+          label: "SBOM and build provenance",
+          detail:
+            "A CycloneDX SBOM, checked to list no runtime dependencies, and Sigstore attestations for the tarball's build provenance and for the SBOM, verifiable with gh attestation verify.",
+          source: {
+            label: "release.yml at v1.7.0, lines 117–150",
+            href: "https://github.com/alipajand/ci-kit/blob/v1.7.0/.github/workflows/release.yml#L117-L150",
+          },
+        },
+        {
+          label: "Distribution, as it is",
+          detail:
+            "Actions are pinned to a release commit SHA and the CLI runs from GitHub. The npm package @alipajand/ci-kit and a GitHub Marketplace listing are prepared and not published.",
+          source: {
+            label: "docs/DISTRIBUTION.md at v1.7.0",
+            href: "https://github.com/alipajand/ci-kit/blob/v1.7.0/docs/DISTRIBUTION.md",
+          },
+        },
+      ],
+      outcome: [
+        "Released 1.7.0 on December 5, 2026, with six GitHub Actions and a CLI, no runtime dependencies, and adapters for nine ecosystems.",
+        "Published three high-severity advisories against my own releases, each fixed in a patch release with regression tests.",
+        {
+          text: "In a trial against GitHub's real API, the verifier's component-graph reconstruction matched the planner's graph and selected the same jobs in 16 of 16 cases. The reconstruction stays off until its activation is decided.",
+          evidence: {
+            kind: "reported",
+            source:
+              "https://github.com/alipajand/ci-kit/blob/v1.7.0/docs/evidence/graph-trial/README.md",
+          },
+        },
+      ],
+      roadmap: {
+        release: "1.7.0",
+        released: [
+          "Planning across nine ecosystems, with one dependency graph across them, merge-queue planning and draft profiles.",
+          "config-source: base, plan evidence with verify and recompute, and plan authenticity through the API.",
+          "Run evidence and ci-kit verify-evidence, the policy action and ci-kit policy check, and CI failure diagnostics.",
+          "Signed, reproducible releases with an SBOM and provenance attestations.",
+        ],
+        planned: [
+          "Turning on the protected verifier and its component-graph reconstruction, which are implemented and off.",
+          "A verdict-only mode for the policy action, whose full report can expose workflow details.",
+          "Optional AI contribution planning and an MCP server in 1.8 and 1.9, outside normal CI and never needed to plan or judge.",
+          "config-source: base as the default in 2.0.",
+          "Publishing the npm package and the Marketplace listing, which are prepared and not yet published.",
+        ],
+        source: {
+          label: "ROADMAP.md at v1.7.0",
+          href: "https://github.com/alipajand/ci-kit/blob/v1.7.0/ROADMAP.md",
+        },
+      },
+      nextImprovements: [
+        "Measure job-minutes on real repositories before and after adopting ci-kit, so a savings claim can rest on data instead of a model.",
+        "Raise the bus factor above one with a second maintainer.",
+      ],
+      sources: [
+        { label: "ci-kit repository", href: "https://github.com/alipajand/ci-kit" },
+        {
+          label: "Trust model at v1.7.0",
+          href: "https://github.com/alipajand/ci-kit/blob/v1.7.0/docs/TRUST_MODEL.md",
+        },
+        {
+          label: "CHANGELOG at v1.7.0",
+          href: "https://github.com/alipajand/ci-kit/blob/v1.7.0/CHANGELOG.md",
+        },
+      ],
+      relatedWriting: ["ci-tools-for-untrusted-pull-requests"],
+      diagrams: [
+        {
+          section: "advisories",
+          spec: {
+            type: "compare",
+            title: "What a passing CI result proves, and what it doesn't",
+            caption:
+              'From ci-kit\'s trust model at 1.7.0. Each guarantee is narrower than "CI passed", and the limits are part of the contract.',
+            columns: [
+              {
+                label: "Proves",
+                items: [
+                  "Every job the plan required ran and succeeded",
+                  "Without a usable plan, every job was required",
+                  "With config-source: base, the policy came from the base commit",
+                  "With plan evidence, the plan belongs to this run, commit and config",
+                ],
+              },
+              {
+                label: "Doesn't prove",
+                items: [
+                  "That the code or its tests are correct: the jobs run the pull request's code",
+                  "That the workflow file was trusted, unless review or a required workflow covers it",
+                  "Who wrote a saved verdict: run evidence is consistency, not authentication",
+                  "That the verifier posted a check, unless the required check is pinned to its App",
+                ],
+              },
+            ],
+          },
+        },
+      ],
+    },
+    liveLinks: [],
+    relatedLinks: [
+      { label: "Open Source page", href: "/open-source#p-ci-kit" },
+      { label: "ci-kit on GitHub", href: "https://github.com/alipajand/ci-kit" },
+    ],
   },
   {
     id: "agent-tooling",

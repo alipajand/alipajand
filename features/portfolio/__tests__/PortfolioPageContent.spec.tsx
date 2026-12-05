@@ -102,6 +102,7 @@ describe("PortfolioPageContent", () => {
       "ledgerguard",
       "alwaysgeeky",
       "emplifi",
+      "ci-kit",
       "agent-tooling",
       "tallyfolio",
       "controltech",

@@ -1,6 +1,7 @@
 import type {
   CaseStudySectionKey,
   Project,
+  ProjectAdvisory,
   ProjectArchitecture,
   ProjectCodeExcerpt,
   ProjectConsideration,
@@ -9,9 +10,13 @@ import type {
   ProjectFigure,
   ProjectLink,
   ProjectOutcome,
+  ProjectReleaseEvidence,
+  ProjectRoadmap,
+  ProjectSimulation,
   ReviewSample,
 } from "data/projects";
 import {
+  PROJECT_CASE_STUDY_SECTION_ADVISORIES,
   PROJECT_CASE_STUDY_SECTION_ARCHITECTURE,
   PROJECT_CASE_STUDY_SECTION_CONSTRAINTS,
   PROJECT_CASE_STUDY_SECTION_CONTEXT,
@@ -21,6 +26,9 @@ import {
   PROJECT_CASE_STUDY_SECTION_LESSONS,
   PROJECT_CASE_STUDY_SECTION_OUTCOME,
   PROJECT_CASE_STUDY_SECTION_PROBLEM,
+  PROJECT_CASE_STUDY_SECTION_RELEASE,
+  PROJECT_CASE_STUDY_SECTION_ROADMAP,
+  PROJECT_CASE_STUDY_SECTION_SIMULATION,
   PROJECT_CASE_STUDY_SECTION_TECHNICAL_DECISIONS,
   PROJECT_CASE_STUDY_SECTION_TECHNICAL_EVIDENCE,
   PROJECT_CASE_STUDY_SECTION_TESTING,
@@ -42,7 +50,11 @@ export type CaseSectionBody =
   | { kind: "considerations"; items: ProjectConsideration[] }
   | { kind: "technical-evidence"; code: ProjectCodeExcerpt[]; sources: ProjectLink[] }
   | { kind: "outcome"; items: ProjectOutcome[] }
-  | { kind: "related"; links: ProjectLink[] };
+  | { kind: "related"; links: ProjectLink[] }
+  | { kind: "simulation"; simulation: ProjectSimulation }
+  | { kind: "advisories"; advisories: ProjectAdvisory[] }
+  | { kind: "release"; items: ProjectReleaseEvidence[] }
+  | { kind: "roadmap"; roadmap: ProjectRoadmap };
 
 export interface CaseSectionModel {
   id: string;
@@ -108,6 +120,11 @@ export const buildCaseSections = (
         : null,
     },
     {
+      id: "simulation",
+      title: PROJECT_CASE_STUDY_SECTION_SIMULATION,
+      body: cs.simulation ? { kind: "simulation", simulation: cs.simulation } : null,
+    },
+    {
       id: "built",
       title: PROJECT_CASE_STUDY_SECTION_WHAT_I_BUILT,
       body: cs.whatIBuilt.length ? { kind: "items", items: cs.whatIBuilt, layout: "cells" } : null,
@@ -137,9 +154,19 @@ export const buildCaseSections = (
       body: considerations.length ? { kind: "considerations", items: considerations } : null,
     },
     {
+      id: "advisories",
+      title: PROJECT_CASE_STUDY_SECTION_ADVISORIES,
+      body: cs.advisories?.length ? { kind: "advisories", advisories: cs.advisories } : null,
+    },
+    {
       id: "testing",
       title: PROJECT_CASE_STUDY_SECTION_TESTING,
       body: rows(cs.testingStrategy),
+    },
+    {
+      id: "release",
+      title: PROJECT_CASE_STUDY_SECTION_RELEASE,
+      body: cs.releaseEvidence?.length ? { kind: "release", items: cs.releaseEvidence } : null,
     },
     {
       id: "evidence",
@@ -161,6 +188,11 @@ export const buildCaseSections = (
       id: "outcome",
       title: PROJECT_CASE_STUDY_SECTION_OUTCOME,
       body: cs.outcome.length ? { kind: "outcome", items: cs.outcome } : null,
+    },
+    {
+      id: "roadmap",
+      title: PROJECT_CASE_STUDY_SECTION_ROADMAP,
+      body: cs.roadmap ? { kind: "roadmap", roadmap: cs.roadmap } : null,
     },
     {
       id: "lessons",

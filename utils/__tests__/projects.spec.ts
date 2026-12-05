@@ -14,6 +14,7 @@ describe("utils/projects", () => {
       "ledgerguard",
       "alwaysgeeky",
       "emplifi",
+      "ci-kit",
       "agent-tooling",
       "tallyfolio",
       "controltech",
@@ -65,6 +66,7 @@ describe("utils/projects", () => {
       "ledgerguard",
       "alwaysgeeky",
       "emplifi",
+      "ci-kit",
       "agent-tooling",
       "tallyfolio",
       "controltech",
@@ -77,6 +79,7 @@ describe("utils/projects", () => {
       "ledgerguard",
       "alwaysgeeky",
       "emplifi",
+      "ci-kit",
       "agent-tooling",
       "tallyfolio",
       "controltech",
@@ -87,7 +90,8 @@ describe("utils/projects", () => {
   it("should return the next dedicated case study in order", () => {
     expect(getNextDedicatedCaseStudyProject("ledgerguard")?.slug).toBe("alwaysgeeky");
     expect(getNextDedicatedCaseStudyProject("alwaysgeeky")?.slug).toBe("emplifi");
-    expect(getNextDedicatedCaseStudyProject("emplifi")?.slug).toBe("agent-tooling");
+    expect(getNextDedicatedCaseStudyProject("emplifi")?.slug).toBe("ci-kit");
+    expect(getNextDedicatedCaseStudyProject("ci-kit")?.slug).toBe("agent-tooling");
     expect(getNextDedicatedCaseStudyProject("agent-tooling")?.slug).toBe("tallyfolio");
     expect(getNextDedicatedCaseStudyProject("tallyfolio")?.slug).toBe("controltech");
     expect(getNextDedicatedCaseStudyProject("controltech")?.slug).toBe("mapbylaw");

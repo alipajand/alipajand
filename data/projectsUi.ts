@@ -34,6 +34,36 @@ export const PROJECT_CASE_STUDY_SECTION_TECHNICAL_EVIDENCE = "Technical evidence
 
 export const PROJECT_CASE_STUDY_SECTION_LESSONS = "Lessons";
 
+export const PROJECT_CASE_STUDY_SECTION_SIMULATION = "Planner simulation";
+
+export const PROJECT_CASE_STUDY_SECTION_ADVISORIES = "Security advisories";
+
+export const PROJECT_CASE_STUDY_SECTION_RELEASE = "Release engineering";
+
+export const PROJECT_CASE_STUDY_SECTION_ROADMAP = "Released and planned";
+
+export const PROJECT_ADVISORY_LABELS = {
+  affected: "Affected",
+  fixedIn: "Fixed in",
+  issueClass: "Class",
+  impact: "Impact",
+  fix: "Fix",
+  verification: "Verified by",
+} as const;
+
+export const projectAdvisoryMeta = (severity: string, published: string): string =>
+  `${severity[0].toUpperCase()}${severity.slice(1)} severity · published ${published}`;
+
+export const projectAdvisoryLinkLabel = (id: string): string => `Read ${id} on GitHub`;
+
+export const PROJECT_RELEASE_SOURCE_LABEL = "Evidence";
+
+export const projectRoadmapReleasedLabel = (release: string): string => `In ${release}`;
+
+export const PROJECT_ROADMAP_PLANNED_LABEL = "Planned, not released";
+
+export const PROJECT_ROADMAP_SOURCE_LABEL = "Source";
+
 export const PROJECT_CONSIDERATION_LABELS: Record<ProjectConsiderationArea, string> = {
   security: "Security",
   privacy: "Privacy",

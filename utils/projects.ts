@@ -40,10 +40,18 @@ const FIGURE = /\d\s?%|\b\d+(?:\.\d+)?x\b|\b\d+(?:\.\d+)?\s?(?:ms|s|kb|mb)\b/i;
 
 export const statesFigure = (text: string): boolean => FIGURE.test(text);
 
+/** GitHub advisory ids use this alphabet, in three groups of four. */
+const ADVISORY_ID = /^GHSA(-[23456789cfghjmpqrvwx]{4}){3}$/;
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+const isHttps = (href: string) => href.startsWith("https://");
+
 /**
  * The rules every published case study must meet. A figure in an outcome carries its evidence
  * label; the index line carries no figure; diagrams are valid; and a diagram of a job is marked
- * as conceptual, never presented as the employer's real system.
+ * as conceptual, never presented as the employer's real system. An advisory names its published
+ * GitHub record, its fix and how the fix was verified, and every release claim links its evidence.
  */
 export const caseStudyModelErrors = (project: Project): string[] => {
   const errors: string[] = [];
@@ -64,6 +72,25 @@ export const caseStudyModelErrors = (project: Project): string[] => {
     ) {
       errors.push(`${project.id}: ${spec.id} must carry the employer note.`);
     }
+  }
+  for (const advisory of cs.advisories ?? []) {
+    const at = `${project.id}: advisory ${advisory.id}`;
+    if (!ADVISORY_ID.test(advisory.id)) errors.push(`${at} is not a GitHub advisory id.`);
+    if (!ISO_DATE.test(advisory.published)) errors.push(`${at} needs an ISO publication date.`);
+    if (!isHttps(advisory.href) || !advisory.href.endsWith(`/security/advisories/${advisory.id}`)) {
+      errors.push(`${at} must link its published advisory.`);
+    }
+    if (!advisory.fixedIn.trim() || !advisory.verification.trim()) {
+      errors.push(`${at} must say where it was fixed and how the fix was verified.`);
+    }
+  }
+  (cs.releaseEvidence ?? []).forEach((item, index) => {
+    if (!isHttps(item.source.href)) {
+      errors.push(`${project.id}: releaseEvidence[${index}] must link its evidence.`);
+    }
+  });
+  if (cs.roadmap && (!isHttps(cs.roadmap.source.href) || cs.roadmap.released.length === 0)) {
+    errors.push(`${project.id}: the roadmap needs released items and a linked source.`);
   }
   return errors;
 };
