@@ -210,11 +210,69 @@ canvas {
   display: block;
 }
 
+/*
+ * Route transitions: React's <ViewTransition> (components/hairline/RouteTransition) names the
+ * page content `hl-route`; browsers without the View Transitions API navigate without them.
+ * The overlay never takes clicks, so a transition can't swallow the next navigation.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.hl-route) {
+  animation: var(--duration-micro) var(--ease-exit) both hl-fade-out;
+}
+
+::view-transition-new(.hl-route) {
+  animation:
+    var(--duration-component) var(--ease-enter) var(--duration-instant) both hl-fade-in,
+    var(--duration-layout) var(--ease-enter) both hl-rise;
+}
+
+::view-transition-group(.hl-indicator) {
+  animation-duration: var(--duration-component);
+  animation-timing-function: var(--ease-standard);
+}
+
+@keyframes hl-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hl-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hl-rise {
+  from {
+    translate: 0 var(--motion-shift);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  /* Pseudo-elements `*` does not reach. Separate rules, so one unsupported selector can't void the rest. */
+  *::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  *::details-content {
+    transition: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

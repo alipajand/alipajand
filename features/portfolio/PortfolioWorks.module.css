@@ -30,7 +30,7 @@
   gap: 20px;
   padding: 26px 24px;
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
-  transition: color 0.35s var(--ease-hairline);
+  transition: color var(--duration-layout) var(--ease-hairline);
 }
 
 .work::before {
@@ -41,7 +41,7 @@
   background: var(--color-bone);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.45s var(--ease-hairline);
+  transition: transform var(--duration-layout) var(--ease-hairline);
 }
 
 .work:hover,
@@ -114,7 +114,7 @@
   font-size: 15px;
   line-height: 1.55;
   color: var(--color-mute);
-  transition: color 0.35s;
+  transition: color var(--duration-layout);
 }
 
 .role {
@@ -127,7 +127,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-mute);
-  transition: color 0.35s;
+  transition: color var(--duration-layout);
 }
 
 .work:hover .summary,
@@ -149,7 +149,7 @@
   flex: none;
   width: 54px;
   height: 22px;
-  transition: transform 0.45s var(--ease-hairline);
+  transition: transform var(--duration-layout) var(--ease-hairline);
 }
 
 .go path {

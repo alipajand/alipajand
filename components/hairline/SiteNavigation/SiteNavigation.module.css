@@ -106,8 +106,8 @@
 
 .cta a {
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-micro),
+    color var(--duration-micro);
 }
 
 .cta a:hover {

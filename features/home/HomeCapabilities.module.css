@@ -5,8 +5,8 @@
   padding: 24px;
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
   transition:
-    background 0.4s,
-    color 0.4s;
+    background var(--duration-layout),
+    color var(--duration-layout);
 }
 
 .index {
@@ -27,7 +27,7 @@
   color: var(--color-mute);
   font-size: 14px;
   line-height: 1.5;
-  transition: color 0.4s;
+  transition: color var(--duration-layout);
 }
 
 .title {
@@ -50,7 +50,7 @@
 .list li {
   color: var(--color-mute);
   font-size: 15px;
-  transition: color 0.4s;
+  transition: color var(--duration-layout);
 }
 
 .list li::first-letter {

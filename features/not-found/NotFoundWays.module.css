@@ -16,8 +16,8 @@
   line-height: 0.9;
   text-decoration: none;
   transition:
-    background 0.3s,
-    color 0.3s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .way:first-child {

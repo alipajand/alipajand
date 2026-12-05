@@ -50,8 +50,8 @@
   list-style: none;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
   transition:
-    background 0.4s,
-    color 0.4s;
+    background var(--duration-layout),
+    color var(--duration-layout);
 }
 
 .steps li:last-child {
@@ -136,8 +136,8 @@
 .val > * {
   grid-area: 1 / 1;
   transition:
-    opacity 0.45s,
-    transform 0.45s var(--ease-hairline);
+    opacity var(--duration-layout),
+    transform var(--duration-layout) var(--ease-hairline);
 }
 
 .new {
@@ -237,8 +237,8 @@
   stroke: var(--color-line);
   stroke-width: 1.2;
   transition:
-    stroke-dasharray 0.3s,
-    opacity 0.3s;
+    stroke-dasharray var(--duration-component),
+    opacity var(--duration-component);
 }
 
 .scene[data-step="2"] .links path {
@@ -259,7 +259,7 @@
   border: var(--stroke-hairline) solid var(--color-line);
   opacity: 0;
   transform: translate(-50%, -50%);
-  transition: opacity 0.3s;
+  transition: opacity var(--duration-component);
 }
 
 .scene[data-step="2"] .x {

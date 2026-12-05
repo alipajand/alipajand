@@ -9,7 +9,7 @@
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   text-decoration: none;
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
-  transition: color 0.4s var(--ease-hairline);
+  transition: color var(--duration-layout) var(--ease-hairline);
 }
 
 .feature::before {
@@ -20,7 +20,7 @@
   background: var(--color-bone);
   transform: scaleY(0);
   transform-origin: bottom;
-  transition: transform 0.55s var(--ease-hairline);
+  transition: transform var(--duration-editorial) var(--ease-hairline);
 }
 
 .feature:hover,
@@ -78,7 +78,7 @@
 .feature .mono,
 .feature .tagline {
   color: var(--color-mute);
-  transition: color 0.4s;
+  transition: color var(--duration-layout);
 }
 
 .feature:hover .mono,

@@ -12,8 +12,8 @@
   border-right: var(--stroke-hairline) solid var(--tone-rule);
   text-decoration: none;
   transition:
-    background 0.3s,
-    color 0.3s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .link:last-child {
@@ -23,7 +23,7 @@
 .eyebrow {
   composes: mono from "../styles/type.module.css";
   color: var(--color-mute);
-  transition: color 0.3s;
+  transition: color var(--duration-component);
 }
 
 .title {

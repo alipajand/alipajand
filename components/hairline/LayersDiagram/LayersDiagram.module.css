@@ -14,8 +14,8 @@
   padding: 14px 16px;
   border: var(--stroke-hairline) solid var(--tone-rule);
   transition:
-    background 0.4s,
-    color 0.4s;
+    background var(--duration-layout),
+    color var(--duration-layout);
 }
 
 .layers li:nth-child(2) {
@@ -53,7 +53,7 @@
   font-size: 15px;
   line-height: 1.45;
   color: var(--tone-mute);
-  transition: color 0.4s;
+  transition: color var(--duration-layout);
 }
 
 .layers li[data-on] {

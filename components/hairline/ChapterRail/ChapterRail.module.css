@@ -27,8 +27,8 @@
   text-decoration: none;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .index {

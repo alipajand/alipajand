@@ -87,7 +87,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background 0.25s;
+  transition: background var(--duration-component);
 }
 
 .live:hover {

@@ -29,9 +29,9 @@
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+    background var(--duration-micro),
+    color var(--duration-micro),
+    border-color var(--duration-micro);
 }
 
 .chip span {
@@ -77,8 +77,8 @@
   padding: 22px 24px;
   text-decoration: none;
   transition:
-    background 0.3s,
-    color 0.3s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .post:hover,

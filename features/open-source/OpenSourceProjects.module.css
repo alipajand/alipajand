@@ -14,8 +14,8 @@
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
   text-decoration: none;
   transition:
-    background 0.35s,
-    color 0.35s;
+    background var(--duration-layout),
+    color var(--duration-layout);
 }
 
 .index li:last-child a {
@@ -36,7 +36,7 @@
 .indexFormat {
   color: var(--tone-mute);
   font-size: 14px;
-  transition: color 0.35s;
+  transition: color var(--duration-layout);
 }
 
 .indexVersion {
@@ -111,7 +111,7 @@
   letter-spacing: -0.02em;
   color: transparent;
   -webkit-text-stroke: 1px var(--color-line);
-  transition: color 0.5s;
+  transition: color var(--duration-layout);
 }
 
 .project[data-on] .numeral {
@@ -172,8 +172,8 @@
   border: var(--stroke-hairline) solid var(--tone-rule);
   text-decoration: none;
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .repo:hover,
@@ -330,8 +330,8 @@
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
   text-decoration: none;
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .reads li:last-child a {
@@ -389,8 +389,8 @@
   border: var(--stroke-hairline) solid var(--tone-rule);
   text-decoration: none;
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .refLink:hover,

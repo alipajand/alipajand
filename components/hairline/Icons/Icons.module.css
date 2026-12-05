@@ -9,7 +9,7 @@
   flex: none;
   width: 40px;
   height: 16px;
-  transition: transform 0.45s var(--ease-hairline);
+  transition: transform var(--duration-layout) var(--ease-hairline);
 }
 
 .chev path {

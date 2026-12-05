@@ -99,7 +99,7 @@
 }
 
 .week {
-  transition: opacity 0.4s;
+  transition: opacity var(--duration-layout);
 }
 
 .week[data-off] {

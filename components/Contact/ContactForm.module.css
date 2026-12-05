@@ -107,7 +107,7 @@
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
   border-radius: 0;
   resize: vertical;
-  transition: border-color 0.2s;
+  transition: border-color var(--duration-micro);
 }
 
 .field input::placeholder,
@@ -208,7 +208,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.25s;
+  transition: background var(--duration-component);
 }
 
 .submit:hover {

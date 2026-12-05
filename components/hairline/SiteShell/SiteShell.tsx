@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Frame } from "components/hairline/Frame/Frame";
+import { RouteTransition } from "components/hairline/RouteTransition/RouteTransition";
 import { SiteFooter } from "components/hairline/SiteFooter/SiteFooter";
 import { SiteNavigation } from "components/hairline/SiteNavigation/SiteNavigation";
 import styles from "components/hairline/SiteShell/SiteShell.module.css";
@@ -16,7 +17,7 @@ export const SiteShell = ({ children }: SiteShellProps) => (
     <SkipLink className={styles.skip} href="#main-content" label={SKIP_TO_CONTENT_LABEL} />
     <Frame>
       <SiteNavigation />
-      {children}
+      <RouteTransition>{children}</RouteTransition>
       <SiteFooter />
     </Frame>
   </>

@@ -15,7 +15,7 @@
   gap: 18px;
   padding: 26px 24px 24px;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
-  transition: color 0.35s var(--ease-hairline);
+  transition: color var(--duration-layout) var(--ease-hairline);
 }
 
 .case:last-child {
@@ -30,7 +30,7 @@
   background: var(--color-bone);
   transform: scaleY(0);
   transform-origin: bottom;
-  transition: transform 0.5s var(--ease-hairline);
+  transition: transform var(--duration-layout) var(--ease-hairline);
 }
 
 .case:hover,
@@ -73,7 +73,7 @@
 .label {
   composes: mono from "../../components/hairline/styles/type.module.css";
   color: var(--color-mute);
-  transition: color 0.35s;
+  transition: color var(--duration-layout);
 }
 
 .glyph {
@@ -120,7 +120,7 @@
 .case .support {
   color: var(--color-mute);
   font-style: italic;
-  transition: color 0.35s;
+  transition: color var(--duration-layout);
 }
 
 .case:hover .label,

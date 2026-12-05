@@ -38,7 +38,7 @@
 
 .segment a {
   text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s;
+  transition: text-decoration-color var(--duration-micro);
 }
 
 .segment a:hover {
