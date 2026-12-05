@@ -22,3 +22,6 @@ export const THEME_OPTION_LABELS = {
   dark: "Dark",
   system: "System",
 } as const;
+
+export const DIALOG_CLOSE_LABEL = "Close";
+export const BUTTON_LOADING_LABEL = "Working";

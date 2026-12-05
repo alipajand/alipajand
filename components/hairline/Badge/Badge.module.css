@@ -1,0 +1,57 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--tone-fg);
+  border: var(--stroke-hairline) solid var(--tone-rule);
+  vertical-align: 1px;
+}
+
+.solid {
+  color: var(--tone-bg);
+  background: var(--tone-fg);
+  border-color: var(--tone-fg);
+}
+
+.chip {
+  padding: 2px 7px;
+  letter-spacing: var(--tracking-chip);
+  text-transform: none;
+  border-color: currentColor;
+  border-radius: var(--radius-pill);
+}
+
+/* Each evidence kind has its own mark shape, so the label never depends on colour. */
+.mark {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+}
+
+.mark[data-kind="measured"] {
+  background: currentColor;
+}
+
+.mark[data-kind="reported"] {
+  background: transparent;
+  border: var(--stroke-hairline) solid currentColor;
+}
+
+.mark[data-kind="simulated"] {
+  border-radius: 50%;
+  background: transparent;
+  border: var(--stroke-hairline) dashed currentColor;
+}
+
+.mark[data-kind="illustrative"] {
+  height: 0;
+  border-top: var(--stroke-hairline) solid currentColor;
+  background: transparent;
+}

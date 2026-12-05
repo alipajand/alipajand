@@ -58,13 +58,13 @@
   display: block;
   width: 100%;
   height: auto;
-  background: #151515;
+  background: var(--color-media);
 }
 
 .crop {
   display: block;
   overflow: hidden;
-  background: #151515;
+  background: var(--color-media);
 }
 
 .crop img {
@@ -72,12 +72,7 @@
 }
 
 .provenance {
-  composes: mono from "../styles/type.module.css";
-  display: inline-block;
-  padding: 1px 6px;
-  border: var(--stroke-hairline) solid var(--tone-rule);
   color: var(--color-line);
-  vertical-align: 1px;
 }
 
 .shot figcaption {
@@ -100,59 +95,6 @@
 
 .side figcaption {
   order: -1;
-}
-
-.dialog {
-  margin: auto;
-  width: 96vw;
-  max-width: min(1600px, 96vw);
-  max-height: 94vh;
-  padding: 0;
-  background: var(--color-ink);
-  color: var(--color-line);
-  border: var(--stroke-hairline) solid var(--color-rule);
-  overscroll-behavior: contain;
-}
-
-.dialog::backdrop {
-  background: rgb(15 15 14 / 86%);
-}
-
-:global(:root):has(.dialog[open]) {
-  overflow: hidden;
-}
-
-:global(:root):has(.dialog[open]) :global(body) {
-  padding-right: var(--scroll-lock-gap, 0px);
-}
-
-.dialogBar {
-  composes: mono from "../styles/type.module.css";
-  position: sticky;
-  top: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: var(--color-ink);
-  border-bottom: var(--stroke-hairline) solid var(--color-rule);
-}
-
-.dialogBar button {
-  padding: 6px 10px;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: var(--color-line);
-  background: transparent;
-  border: var(--stroke-hairline) solid var(--color-rule);
-  cursor: pointer;
-}
-
-.dialogBar button:hover {
-  background: var(--color-line);
-  color: var(--color-ink);
 }
 
 .dialogImage {

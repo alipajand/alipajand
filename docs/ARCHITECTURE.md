@@ -10,7 +10,7 @@ The server-side surface is two API routes: the contact form and the Resend inbou
 
 ```
 app/                     App Router tree: pages, API routes, metadata routes, feeds
-  layout.tsx             Root layout: fonts, site shell, analytics, structured data
+  layout.tsx             Root layout: fonts, pre-paint theme script, site shell, structured data
   page.tsx               Homepage
   portfolio/             /portfolio and /portfolio/[slug], each with its own Open Graph image
   open-source/           /open-source
@@ -26,7 +26,8 @@ features/                Page-level sections, one folder per route
 
 components/              Shared UI
   hairline/              The site's component kit: shell, navigation, footer, bands, diagrams,
-                         screenshot frame, motion toggle, tickers
+                         screenshot frame, motion toggle, tickers, theme switch, and the shared
+                         primitives (Button, Badge, Dialog, Disclosure, Reveal, RouteTransition)
   Contact/               Contact section and form (react-hook-form)
   *JsonLd/, StructuredData/, HomeStructuredData/   JSON-LD script tags
   RouteChangeFocus/, SkipLink/, NotFoundMainFocus/ Focus management
@@ -39,7 +40,9 @@ utils/                   Pure helpers and hooks
   metadata.ts            Per-route Next.js Metadata builders
   projects.ts            Case-study ordering and the public-claim filter
   llms.ts, feed.ts       Builders for /llms.txt, /llms-full.txt and /feed.xml
-  motion/                Shared scroll scheduler, useMotion lifecycle, reduced-motion and pause
+  motion/                Shared scroll scheduler, useMotion lifecycle, reduced-motion and pause,
+                         motion tokens, tween and chart interpolation helpers
+  theme/                 Light/dark/system store, the pre-paint script and the JS palette
 
 e2e/                     Playwright specs (run against a production build)
 public/                  Static assets: case-study screenshots, post images
@@ -64,6 +67,12 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
 - Motion islands share one scroll listener and one animation-frame loop
   (`utils/motion/scrollScheduler.ts`). They pause off screen and in hidden tabs, respect
   `prefers-reduced-motion`, and stop idle animation when the visitor pauses motion.
+- Themes: an inline script in `<head>` (`utils/theme/themeConfig.ts`) sets `data-theme` before the
+  body is parsed, so the first paint uses the stored or system theme. Colour tokens are CSS
+  `light-dark()` pairs; the client store (`utils/theme/theme.ts`) only handles switching.
+- Route transitions: `components/hairline/RouteTransition` wraps page content in React's
+  `<ViewTransition>`, so App Router navigations cross-fade where the View Transitions API exists.
+  Keyframes and the reduced-motion switch are in `app/globals.css`.
 - Case studies and articles are generated at build time with `generateStaticParams`. Post HTML is
   sanitised against an allowlist during the build (`utils/sanitizePostHtml.ts`).
 - Every page and feed is static except `/open-source`, which renders per request. One function

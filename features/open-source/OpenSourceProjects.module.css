@@ -249,31 +249,6 @@
   content: none;
 }
 
-.copy {
-  font: inherit;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-line);
-  background: transparent;
-  border: var(--stroke-hairline) solid var(--tone-rule);
-  padding: 5px 10px;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-
-.copy:hover {
-  background: var(--color-line);
-  color: var(--color-ink);
-}
-
-.srOnly {
-  composes: srOnly from "../../components/hairline/styles/type.module.css";
-}
-
 .why {
   display: grid;
   margin: 0;
