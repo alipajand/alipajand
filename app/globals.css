@@ -276,3 +276,27 @@ canvas {
     animation: none !important;
   }
 }
+
+/*
+ * A page whose main element is marked data-print-document (the résumé) prints as a document:
+ * black on white whichever theme is on screen, without the site header, footer or skip link.
+ */
+@media print {
+  :root:has(main[data-print-document]) {
+    color-scheme: light;
+    --color-ink: #fff;
+    --color-ink-2: #fff;
+    --color-line: #000;
+    --color-mute: #333;
+    --color-rule: #888;
+    --color-focus: #000;
+  }
+
+  :root:has(main[data-print-document]) [data-site-chrome] {
+    display: none;
+  }
+}
+
+@page document {
+  margin: 12mm 15mm;
+}

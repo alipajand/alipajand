@@ -5,6 +5,7 @@ import { HomeStructuredData } from "components/HomeStructuredData/HomeStructured
 import { RESUME_HEADINGS, RESUME_META_TITLE, RESUME_PDF_PATH } from "data/resume";
 import { CANONICAL_URL, PERSON_SCHEMA_ID, WEBSITE_SCHEMA_ID } from "data/site";
 import { buildResume } from "utils/resume";
+import { formatFileSize, resumePdfSize } from "utils/resumeFile";
 
 const jsonLd = (container: HTMLElement) =>
   Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(
@@ -52,6 +53,17 @@ describe("/resume", () => {
       );
     }
     expect(screen.getByText(resume.headline)).toBeInTheDocument();
+  });
+
+  it("should offer the PDF with its type and size", () => {
+    render(<ResumePage />);
+    const download = screen.getByRole("link", { name: /Download PDF/ });
+    expect(download).toHaveAttribute("href", RESUME_PDF_PATH);
+    expect(download).toHaveAttribute("download");
+    expect(download).toHaveAttribute("type", "application/pdf");
+    const bytes = resumePdfSize();
+    expect(bytes).not.toBeNull();
+    expect(download).toHaveTextContent(`(PDF, ${formatFileSize(bytes!)})`);
   });
 
   it("should show the last-updated date from the data", () => {

@@ -8,7 +8,7 @@ interface SiteFooterProps {
 }
 
 export const SiteFooter = ({ year = new Date().getFullYear() }: SiteFooterProps) => (
-  <footer className={styles.foot} aria-label={FOOTER_ARIA_LABEL}>
+  <footer className={styles.foot} aria-label={FOOTER_ARIA_LABEL} data-site-chrome="">
     <span>{SITE_NAME}</span>
     <span>{LOCATION}</span>
     <span>

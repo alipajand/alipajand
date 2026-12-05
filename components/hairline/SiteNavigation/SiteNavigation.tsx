@@ -57,7 +57,7 @@ export const SiteNavigation = () => {
   }));
 
   return (
-    <header className={styles.nav}>
+    <header className={styles.nav} data-site-chrome="">
       <Link className={styles.name} href="/" aria-current={homeBrandAriaCurrent(pathname)}>
         {SITE_NAME}
       </Link>

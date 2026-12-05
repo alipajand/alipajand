@@ -340,3 +340,226 @@
     gap: 2px;
   }
 }
+
+/*
+ * Print: one column of black text on white that fits one or two pages. The colours and the
+ * hidden site chrome come from the print rules in app/globals.css.
+ */
+@media print {
+  /*
+   * Static system faces on paper: Chromium can only embed the variable Archivo and Geist Mono
+   * as Type 3 glyph procedures, which some applicant tracking systems fail to read.
+   */
+  .page {
+    --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --font-display: var(--font-sans);
+    --font-mono: var(--font-sans);
+    page: document;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    line-height: 1.3;
+  }
+
+  .page [data-print="hide"],
+  .screenOnly {
+    display: none;
+  }
+
+  .printOnly {
+    display: inline;
+  }
+
+  .page a {
+    text-decoration: none;
+  }
+
+  .intro,
+  .introHead,
+  .section {
+    border: 0;
+  }
+
+  .introHead {
+    padding: 0;
+  }
+
+  .overline {
+    margin: 0 0 2pt;
+    font-size: 7.5pt;
+    letter-spacing: 0;
+  }
+
+  .overline span:first-child {
+    display: none;
+  }
+
+  .name {
+    font-size: 22pt;
+    letter-spacing: 0;
+  }
+
+  .headline {
+    margin-top: 3pt;
+    font-size: 11pt;
+    font-weight: 600;
+  }
+
+  .focus {
+    max-width: none;
+    margin-top: 1pt;
+    color: inherit;
+  }
+
+  .focus strong {
+    font-weight: 400;
+  }
+
+  .contactLine {
+    margin-top: 3pt;
+    gap: 0 10pt;
+    font-family: var(--font-sans);
+    font-size: 9pt;
+    color: inherit;
+  }
+
+  .glance,
+  .section {
+    display: block;
+  }
+
+  .glanceHeading {
+    display: none;
+  }
+
+  .sectionHeading {
+    margin-top: 7pt;
+    padding: 0 0 1pt;
+    border: 0;
+    border-bottom: 0.75pt solid var(--color-rule);
+    color: var(--color-line);
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    break-after: avoid;
+  }
+
+  .glanceBody,
+  .sectionBody {
+    padding: 3pt 0 0;
+  }
+
+  .pairs > div {
+    grid-template-columns: 1.55in minmax(0, 1fr);
+    gap: 0 8pt;
+    padding-block: 1pt;
+    border: 0;
+    break-inside: avoid;
+  }
+
+  .pairs dt {
+    font-family: var(--font-sans);
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 600;
+    color: var(--color-line);
+  }
+
+  .lead {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .lead + .lead {
+    margin-top: 2pt;
+    color: inherit;
+  }
+
+  .skills {
+    display: inline;
+  }
+
+  .skills li {
+    display: inline;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+  }
+
+  .skills li + li::before {
+    content: ", ";
+  }
+
+  .entry,
+  .compact li {
+    break-inside: avoid;
+  }
+
+  .entry + .entry {
+    margin-top: 4pt;
+    padding-top: 0;
+    border: 0;
+  }
+
+  .entryTitle,
+  .itemTitle {
+    font-size: 10pt;
+  }
+
+  .entryMeta,
+  .entryLink,
+  .compactMeta,
+  .subheading {
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+  }
+
+  .entryText,
+  .compactText,
+  .note {
+    margin-top: 1pt;
+    color: inherit;
+  }
+
+  .compactText {
+    display: inline;
+  }
+
+  .compactText::before {
+    content: "· ";
+  }
+
+  .bullets {
+    margin-top: 1pt;
+  }
+
+  .bullets li + li {
+    margin-top: 0;
+  }
+
+  .entryLink {
+    margin-top: 1pt;
+  }
+
+  .entryText .entryLink {
+    margin-left: 2pt;
+  }
+
+  .compact {
+    gap: 2pt;
+  }
+
+  .compact + .subheading {
+    margin-top: 4pt;
+  }
+
+  .subheading {
+    margin-bottom: 1pt;
+    font-weight: 600;
+    color: inherit;
+  }
+
+  .note {
+    margin-top: 2pt;
+    font-size: 8pt;
+  }
+}

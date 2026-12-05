@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf .next",
     "data:open-source": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/refresh-contributions.ts",
+    "resume:pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/resume-pdf.ts",
     "prepare": "husky"
   },
   "dependencies": {
