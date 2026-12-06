@@ -31,6 +31,7 @@ describe("publication refresh", () => {
       "page.tsx",
       "playground/ai/page.tsx",
       "portfolio/[slug]/page.tsx",
+      "search-index.json/route.ts",
       "sitemap.ts",
       "writing/[slug]/opengraph-image.tsx",
       "writing/[slug]/page.tsx",

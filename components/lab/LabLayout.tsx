@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 import styles from "components/lab/Lab.module.css";
-import { type LabNavItem, LabSectionNav } from "components/lab/LabSectionNav";
-import { LAB_SECTION_NAV_LABEL } from "data/playground";
+import { LabSectionNav } from "components/lab/LabSectionNav";
+import { LAB_SECTION_NAV_LABEL, type LabNavItem } from "data/playground";
 
 interface LabLayoutProps {
   nav: readonly LabNavItem[];

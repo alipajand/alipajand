@@ -28,8 +28,8 @@ from `generateStaticParams`, ƒ rendered per request.
 
 A post is a draft, scheduled until 00:00 America/Toronto on its `date`, or published
 (`utils/publication.ts`). Only published posts appear on `/`, `/writing`, "More writing", the
-sitemap, RSS, `llms.txt` and `llms-full.txt`. Every non-draft slug is generated so it exists under
-`dynamicParams = false`; before its date the article and OG image answer 404, or a `noindex`
+sitemap, RSS, `llms.txt`, `llms-full.txt` and the search index. Every non-draft slug is generated
+so it exists under `dynamicParams = false`; before its date the article and OG image answer 404, or a `noindex`
 preview without structured data when the post sets `preview: true`. All of this is evaluated when
 a route renders. Every one of these routes is static with hourly ISR (`revalidate = 3600`), so a
 scheduled post goes live without a deploy. A deployment publishes it at once.
@@ -41,8 +41,8 @@ What hourly ISR does and does not promise:
   get the new page. A route nobody visits keeps its old render, so "within an hour" holds only for
   routes with traffic.
 - **Routes revalidate independently.** `/`, `/writing`, each article, its OG image, the sitemap,
-  RSS, `llms.txt` and `llms-full.txt` each keep their own cache and their own hour. Each one
-  re-renders on its own next request.
+  RSS, `llms.txt`, `llms-full.txt` and the search index each keep their own cache and their own
+  hour. Each one re-renders on its own next request.
 - **No simultaneous publication.** For a while after midnight in Toronto a post can be listed on one
   surface and absent from another, or its article can still answer 404. Only a deployment flips
   every route at once.
@@ -73,6 +73,7 @@ deploy.
 | `/feed.xml`                          | `app/feed.xml/route.ts`                    | RSS feed of posts (`force-static`)              |
 | `/llms.txt`                          | `app/llms.txt/route.ts`                    | Site summary for language models                |
 | `/llms-full.txt`                     | `app/llms-full.txt/route.ts`               | Full text of case studies and posts             |
+| `/search-index.json`                 | `app/search-index.json/route.ts`           | Site search entries, fetched on first use       |
 | `/opengraph-image`                   | `app/opengraph-image.tsx`                  | Default Open Graph image                        |
 | `/portfolio/opengraph-image`         | `app/portfolio/opengraph-image.tsx`        | Portfolio index Open Graph image                |
 | `/portfolio/[slug]/opengraph-image`  | `app/portfolio/[slug]/opengraph-image.tsx` | Per-case-study Open Graph image                 |

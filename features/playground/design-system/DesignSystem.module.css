@@ -215,12 +215,6 @@
   text-underline-offset: 4px;
 }
 
-.planned {
-  margin: 0;
-  padding-inline-start: 18px;
-  color: var(--color-mute);
-}
-
 .block {
   display: grid;
   gap: var(--space-3);

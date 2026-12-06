@@ -25,7 +25,8 @@ test("the screenshot list matches the case studies that have screenshots", async
   const withShots: string[] = [];
   for (const slug of CASE_STUDY_SLUGS) {
     await page.goto(`/portfolio/${slug}`);
-    if ((await page.locator("button[aria-haspopup='dialog']").count()) > 0) withShots.push(slug);
+    if ((await page.locator("#main-content button[aria-haspopup='dialog']").count()) > 0)
+      withShots.push(slug);
   }
   expect(withShots).toEqual([...DIALOG_SLUGS]);
 });
@@ -40,7 +41,7 @@ test.describe("screenshot dialogs", () => {
         const page = await context.newPage();
         await page.goto(`/portfolio/${slug}`);
         await settle(page);
-        const openers = page.locator("button[aria-haspopup='dialog']");
+        const openers = page.locator("#main-content button[aria-haspopup='dialog']");
         const count = await openers.count();
         expect(count, "every case study has at least one enlargeable screenshot").toBeGreaterThan(
           0

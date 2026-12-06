@@ -60,6 +60,7 @@ docs/                    This documentation, the decision register and the desig
 ```
 data/*.ts            ──► features/ and components/ ──► app/**/page.tsx
 content/posts/*.md   ──► utils/posts.ts ──► app/writing/**, feed, sitemap, llms
+site data + posts    ──► utils/searchIndex.ts ──► /search-index.json ──► search palette
 data/projects.ts     ──► utils/projects.ts (toPublicProject) ──► case studies, llms
 app/api/contact      ──► Resend API (server only)
 Resend webhook       ──► app/api/webhooks/resend ──► Resend API (forward inbound mail)
@@ -76,6 +77,11 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
 - Themes: an inline script in `<head>` (`utils/theme/themeConfig.ts`) sets `data-theme` before the
   body is parsed, so the first paint uses the stored or system theme. Colour tokens are CSS
   `light-dark()` pairs; the client store (`utils/theme/theme.ts`) only handles switching.
+- Search: the header holds a small client trigger (`components/hairline/CommandPalette/SearchTrigger`)
+  that listens for Cmd+K or Ctrl+K. The palette component and `/search-index.json` load the first
+  time a visitor hovers, focuses or opens search, so no page pays for them up front. The index is
+  built from the same data as the pages (`utils/searchIndex.ts`) and ranked in the browser
+  (`utils/searchRank.ts`); there is no search service.
 - Route transitions: `components/hairline/RouteTransition` wraps page content in React's
   `<ViewTransition>`, so App Router navigations cross-fade where the View Transitions API exists.
   Keyframes and the reduced-motion switch are in `app/globals.css`.

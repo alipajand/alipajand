@@ -1,11 +1,7 @@
 import { Disclosure } from "components/hairline/Disclosure/Disclosure";
-import { COMPONENT_DOCS } from "data/designSystem/components";
 import {
-  REFERENCE_GROUP_ORDER,
   REFERENCE_IMPORT_LABEL,
   REFERENCE_PASSES_THROUGH,
-  REFERENCE_PLANNED,
-  REFERENCE_PLANNED_HEADING,
   referenceOpenInWorkbench,
   referencePropsCaption,
   REFERENCE_USAGE_SUMMARY,
@@ -14,18 +10,11 @@ import {
   WORKBENCH_PARAM,
   WORKBENCH_SECTION,
 } from "data/designSystem/lab";
-import type { ComponentGroup } from "data/designSystem/types";
+import { componentReferenceId, REFERENCE_GROUPS, referenceGroupId } from "data/designSystem/nav";
 import styles from "features/playground/design-system/DesignSystem.module.css";
 import { PropsTable } from "features/playground/design-system/PropsTable";
 import { generateUsage } from "utils/designSystem/codegen";
 import { initialValues } from "utils/designSystem/controls";
-
-export const referenceGroupId = (group: ComponentGroup) => `components-${group.toLowerCase()}`;
-
-export const REFERENCE_GROUPS = REFERENCE_GROUP_ORDER.map((group) => ({
-  group,
-  docs: COMPONENT_DOCS.filter((doc) => doc.group === group),
-})).filter(({ docs }) => docs.length > 0);
 
 /** Every component's documentation, rendered on the server. */
 export const ComponentReference = () => (
@@ -43,7 +32,7 @@ export const ComponentReference = () => (
         {docs.map((doc) => (
           <article
             key={doc.id}
-            id={`component-${doc.id}`}
+            id={componentReferenceId(doc.id)}
             className={styles.entry}
             aria-labelledby={`component-${doc.id}-title`}
           >
@@ -91,15 +80,5 @@ export const ComponentReference = () => (
         ))}
       </section>
     ))}
-    <section className={styles.group} aria-labelledby="components-planned-title">
-      <h3 id="components-planned-title" className={styles.groupTitle}>
-        {REFERENCE_PLANNED_HEADING}
-      </h3>
-      <ul className={styles.planned}>
-        {REFERENCE_PLANNED.map((line, index) => (
-          <li key={index}>{line}</li>
-        ))}
-      </ul>
-    </section>
   </>
 );

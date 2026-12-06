@@ -33,7 +33,7 @@ const swipe = async (
 };
 
 const openShot = async (page: Page, touch: boolean) => {
-  const opener = page.locator("button[aria-haspopup='dialog']").nth(1);
+  const opener = page.locator("#main-content button[aria-haspopup='dialog']").nth(1);
   await opener.scrollIntoViewIfNeeded();
   if (touch) await opener.tap();
   else await opener.click();

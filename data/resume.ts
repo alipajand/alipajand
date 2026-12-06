@@ -9,6 +9,9 @@ export const RESUME_PATH = "/resume";
 
 export const RESUME_PDF_PATH = "/ali-pajand-resume.pdf";
 
+/** Anchor of one role in the résumé's experience section. */
+export const resumeRoleId = (experienceId: string): string => `role-${experienceId}`;
+
 /** The day the selections below were last checked against their sources. */
 export const RESUME_REVIEWED = "2026-12-05";
 

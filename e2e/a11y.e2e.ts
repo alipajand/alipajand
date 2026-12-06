@@ -197,11 +197,24 @@ for (const browserName of BROWSERS) {
         const page = await openPage(browserName, { viewport });
         await page.goto("/portfolio/ledgerguard");
         await settle(page);
-        const opener = page.locator("button[aria-haspopup='dialog']").first();
+        const opener = page.locator("#main-content button[aria-haspopup='dialog']").first();
         await opener.scrollIntoViewIfNeeded();
         await opener.click();
         await expect(page.locator("dialog[open]")).toBeVisible();
         expect(await scan(page, "state__dialog-open", browserName)).toEqual(CLEAN);
+      });
+
+      test("open search with results", async ({ openPage }) => {
+        const page = await openPage(browserName, { viewport });
+        await page.goto("/");
+        await settle(page);
+        await page
+          .locator("header")
+          .getByRole("button", { name: /^Search/ })
+          .click();
+        await page.getByRole("combobox").fill("react");
+        await expect(page.getByRole("listbox").getByRole("option").first()).toBeVisible();
+        expect(await scan(page, "state__search-open", browserName)).toEqual(CLEAN);
       });
 
       test("open launch contents", async ({ openPage }) => {

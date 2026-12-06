@@ -3,12 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import styles from "components/lab/Lab.module.css";
-
-export interface LabNavItem {
-  id: string;
-  label: string;
-  children?: readonly LabNavItem[];
-}
+import type { LabNavItem } from "data/playground";
 
 interface LabSectionNavProps {
   label: string;

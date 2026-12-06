@@ -8,6 +8,7 @@ import { load } from "js-yaml";
 import { GET as feed } from "../feed.xml/route";
 import { GET as llmsFull } from "../llms-full.txt/route";
 import { GET as llms } from "../llms.txt/route";
+import { GET as searchIndex } from "../search-index.json/route";
 import sitemap from "../sitemap";
 import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { contributionKey } from "utils/contributionSnapshot";
@@ -113,7 +114,7 @@ describe("content/drafts", () => {
     }
   });
 
-  it("should stay out of the sitemap, the feed and both llms files", async () => {
+  it("should stay out of the sitemap, the feed, both llms files and the search index", async () => {
     const outputs = {
       sitemap: sitemap()
         .map((entry) => entry.url)
@@ -121,6 +122,7 @@ describe("content/drafts", () => {
       feed: await feed().text(),
       llms: await llms().text(),
       llmsFull: await llmsFull().text(),
+      search: await searchIndex().text(),
     };
     for (const [name, output] of Object.entries(outputs)) {
       for (const draft of drafts) {

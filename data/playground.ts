@@ -25,6 +25,13 @@ export const PLAYGROUND_HOW = [
   "Controls are the same kit the rest of the site uses, so keyboard, screen reader and reduced-motion behaviour is shared rather than re-invented per lab.",
 ];
 
+/** One entry of a lab's section index; ids are the anchors on the lab page. */
+export interface LabNavItem {
+  id: string;
+  label: string;
+  children?: readonly LabNavItem[];
+}
+
 export interface PlaygroundLab {
   slug: string;
   href: string;

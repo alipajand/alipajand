@@ -9,7 +9,7 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { loadIslands, settle } from "./support";
+import { loadIslands, MENU_MAX_WIDTH, settle } from "./support";
 
 type BrowserName = "chromium" | "webkit";
 const BROWSERS: readonly BrowserName[] = ["chromium", "webkit"];
@@ -441,7 +441,7 @@ for (const browserName of BROWSERS) {
       expect(inMain, "Tab from the focused 404 content stays in it").toBe(true);
     });
 
-    for (const width of [320, 520]) {
+    for (const width of [320, MENU_MAX_WIDTH]) {
       test(`the site menu takes focus, closes on Escape and returns focus at ${width}px`, async ({
         openPage,
       }) => {
@@ -481,7 +481,7 @@ for (const browserName of BROWSERS) {
         const page = await openPage(browserName, { viewport });
         await page.goto("/portfolio/ledgerguard");
         await settle(page);
-        const opener = page.locator("button[aria-haspopup='dialog']").nth(1);
+        const opener = page.locator("#main-content button[aria-haspopup='dialog']").nth(1);
         await opener.focus();
         await finishTransitions(page);
         const scrollY = await page.evaluate(() => window.scrollY);

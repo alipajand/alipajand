@@ -557,7 +557,7 @@ test.describe("motion system", () => {
     await page.goto("/portfolio/ledgerguard");
     await settle(page);
 
-    const opener = page.locator("button[aria-haspopup='dialog']").first();
+    const opener = page.locator("#main-content button[aria-haspopup='dialog']").first();
     await opener.scrollIntoViewIfNeeded();
     await opener.click();
     const dialog = page.locator("dialog[open]");

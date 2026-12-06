@@ -8,6 +8,7 @@ import {
   type AuditViewport,
   FAMILY_ROUTES,
   horizontalOverflow,
+  MENU_MAX_WIDTH,
   settle,
 } from "./support";
 
@@ -101,7 +102,7 @@ test.describe("focus visibility", () => {
   }
 });
 
-const MENU_VIEWPORTS = AUDIT_VIEWPORTS.filter((viewport) => viewport.width <= 520);
+const MENU_VIEWPORTS = AUDIT_VIEWPORTS.filter((viewport) => viewport.width <= MENU_MAX_WIDTH);
 
 test.describe("site menu (emulated phones)", () => {
   for (const viewport of MENU_VIEWPORTS) {

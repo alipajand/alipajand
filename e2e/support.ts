@@ -221,5 +221,8 @@ export const AUDIT_VIEWPORTS: readonly AuditViewport[] = [
   { width: 1920, height: 1080, kind: "desktop" },
 ];
 
+/** The widest viewport where the header folds its links into the menu button. */
+export const MENU_MAX_WIDTH = 760;
+
 export const horizontalOverflow = (page: Page): Promise<number> =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

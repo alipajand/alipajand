@@ -1,6 +1,5 @@
 import { LabHeader } from "components/lab/LabHeader";
 import { LabLayout, LabSection } from "components/lab/LabLayout";
-import type { LabNavItem } from "components/lab/LabSectionNav";
 import { labNoticeClassName } from "components/lab/Experiment";
 import { playgroundLabBreadcrumbs } from "data/breadcrumbs";
 import {
@@ -17,42 +16,15 @@ import {
   ACCESSIBILITY_SECTION,
 } from "data/designSystem/accessibilityLab";
 import { COMPOSITION_EXPERIMENTS, COMPOSITIONS_SECTION } from "data/designSystem/compositions";
-import { FOUNDATION_BLOCKS, FOUNDATIONS_SECTION } from "data/designSystem/foundations";
+import { FOUNDATIONS_SECTION } from "data/designSystem/foundations";
+import { DESIGN_SYSTEM_LAB_NAV } from "data/designSystem/nav";
 import { LAB_LOAD_FAILED } from "data/playground";
 import styles from "features/playground/design-system/DesignSystem.module.css";
 import { Foundations } from "features/playground/design-system/Foundations";
 import { LabExperiments } from "features/playground/design-system/LabExperiments";
-import {
-  ComponentReference,
-  REFERENCE_GROUPS,
-  referenceGroupId,
-} from "features/playground/design-system/ComponentReference";
+import { ComponentReference } from "features/playground/design-system/ComponentReference";
 import { WorkbenchIsland } from "features/playground/design-system/WorkbenchIsland";
 import { WorkbenchStatic } from "features/playground/design-system/WorkbenchStatic";
-
-const NAV: readonly LabNavItem[] = [
-  { id: WORKBENCH_SECTION.id, label: WORKBENCH_SECTION.title },
-  {
-    id: REFERENCE_SECTION.id,
-    label: REFERENCE_SECTION.title,
-    children: REFERENCE_GROUPS.map(({ group }) => ({ id: referenceGroupId(group), label: group })),
-  },
-  {
-    id: FOUNDATIONS_SECTION.id,
-    label: FOUNDATIONS_SECTION.title,
-    children: Object.values(FOUNDATION_BLOCKS).map(({ id, title }) => ({ id, label: title })),
-  },
-  {
-    id: ACCESSIBILITY_SECTION.id,
-    label: ACCESSIBILITY_SECTION.title,
-    children: ACCESSIBILITY_EXPERIMENTS.map(({ id, title }) => ({ id, label: title })),
-  },
-  {
-    id: COMPOSITIONS_SECTION.id,
-    label: COMPOSITIONS_SECTION.title,
-    children: COMPOSITION_EXPERIMENTS.map(({ id, title }) => ({ id, label: title })),
-  },
-];
 
 export const DesignSystemLab = () => (
   <main id="main-content" tabIndex={-1}>
@@ -62,7 +34,7 @@ export const DesignSystemLab = () => (
       title={DESIGN_SYSTEM_TITLE}
       lede={DESIGN_SYSTEM_LEDE}
     />
-    <LabLayout nav={NAV}>
+    <LabLayout nav={DESIGN_SYSTEM_LAB_NAV}>
       <LabSection
         id={WORKBENCH_SECTION.id}
         title={WORKBENCH_SECTION.title}

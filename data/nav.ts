@@ -16,3 +16,5 @@ export const NAV_PRIMARY_LINKS = [
 export const NAV_STATUS_LABEL = "Open to roles";
 
 export const NAV_BOOK_CALL_LABEL = "Book a call";
+
+export const NAV_SEARCH_LABEL = "Search";

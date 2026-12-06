@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 
+import { SearchTrigger } from "components/hairline/CommandPalette/SearchTrigger";
 import { Chev } from "components/hairline/Icons/Icons";
 import { useSiteMenu } from "components/hairline/SiteNavigation/useSiteMenu";
 import styles from "components/hairline/SiteNavigation/SiteNavigation.module.css";
@@ -89,6 +90,10 @@ export const SiteNavigation = () => {
             {NAV_BOOK_CALL_LABEL}
           </a>
         ) : null}
+      </div>
+
+      <div className={styles.search}>
+        <SearchTrigger className={styles.searchButton} hintClassName={styles.shortcut} />
       </div>
 
       <div className={styles.menu}>

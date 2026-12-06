@@ -10,6 +10,7 @@ import {
   RESUME_CONTACT_FORM_LABEL,
   RESUME_CONTACT_LINK_HREF,
   RESUME_HEADINGS,
+  resumeRoleId,
   RESUME_OPEN_SOURCE_MORE_HREF,
   RESUME_OPEN_SOURCE_MORE_LABEL,
   RESUME_UPSTREAM_COUNTS,
@@ -99,7 +100,7 @@ export const ResumeExperience = ({ resume }: { resume: Resume }) => (
   <ResumeSection id="experience" title={RESUME_HEADINGS.experience}>
     <ol className={styles.entries}>
       {resume.roles.map((role) => (
-        <li key={role.id} className={styles.entry}>
+        <li key={role.id} id={resumeRoleId(role.id)} className={styles.entry}>
           <div className={styles.entryHead}>
             <h3 className={styles.entryTitle}>{role.organization}</h3>
             <p className={styles.entryMeta}>

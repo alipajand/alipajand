@@ -121,10 +121,6 @@ export const REFERENCE_PASSES_THROUGH = "Also accepts";
 export const referenceOpenInWorkbench = (name: string) => `Open ${name} in the workbench`;
 export const REFERENCE_USAGE_SUMMARY = "Usage";
 export const referenceUsageLabel = (name: string) => `${name} usage code`;
-export const REFERENCE_PLANNED_HEADING = "Not built yet";
-export const REFERENCE_PLANNED = [
-  "Command palette: no page on this site needs one yet. It gets a slot here when one does.",
-];
 
 export const PROPS_TABLE_HEADERS = {
   name: "Prop",
