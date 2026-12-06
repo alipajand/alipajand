@@ -100,8 +100,17 @@ export const finishTransitions = async (page: Page): Promise<void> => {
   });
 };
 
+/**
+ * Network idle can come before React has hydrated a large page on a busy machine. The first
+ * frame after hydration then changes the page under a check: a chapter rail or a contents list
+ * marks its current entry and a scroll scene picks its step, each starting a transition. The
+ * header's scroll progress is written in that same frame, so its value marks a hydrated page.
+ */
 export const settle = async (page: Page): Promise<void> => {
   await page.waitForLoadState("networkidle");
+  await page.waitForFunction(
+    () => !document.getElementById("top") || document.querySelector("#top [style*='--p']") !== null
+  );
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.evaluate(
     () =>
