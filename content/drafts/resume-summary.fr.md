@@ -18,8 +18,8 @@ frontend**
 
 Architecture frontend · Systèmes de design · Expérience développeur
 
-Montréal (Québec), Canada · alipajand@gmail.com · linkedin.com/in/alipajand ·
-github.com/alipajand · alipajand.com
+Montréal (Québec), Canada · linkedin.com/in/alipajand · github.com/alipajand ·
+calendly.com/alipajand/intro · alipajand.com
 
 ## En bref
 
