@@ -43,7 +43,9 @@ const test = base.extend<
         timezoneId: "UTC",
         ...options,
       });
-      const traced = name === "webkit";
+      // Recording costs about half of a WebKit scan on the largest pages (a DOM snapshot per
+      // action plus screencast frames), so only a retry records, and it keeps the trace if it fails.
+      const traced = name === "webkit" && testInfo.retry > 0;
       if (traced) await context.tracing.start({ screenshots: true, snapshots: true });
       contexts.push({ context, traced });
       return context.newPage();
