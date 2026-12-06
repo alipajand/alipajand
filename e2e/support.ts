@@ -58,6 +58,22 @@ export const settle = async (page: Page): Promise<void> => {
 };
 
 /**
+ * `next start` hands the browser the `stale-while-revalidate` meant for a CDN. After a reload,
+ * Chromium answers the router's link prefetches from that stale cache and holds each background
+ * revalidation open for about 30 seconds, so the page never reaches network idle. Clearing the
+ * cache is not enough, because prefetches still in flight refill it, so the cache stays off for
+ * the rest of the page's life.
+ */
+export const reloadWithoutStaleCache = async (page: Page): Promise<void> => {
+  if (page.context().browser()?.browserType().name() === "chromium") {
+    const session = await page.context().newCDPSession(page);
+    await session.send("Network.enable");
+    await session.send("Network.setCacheDisabled", { cacheDisabled: true });
+  }
+  await page.reload();
+};
+
+/**
  * Brings each lazily loaded island into view and waits for its interactive version, then
  * returns to the top, so a walk over the page sees the controls a visitor would.
  */

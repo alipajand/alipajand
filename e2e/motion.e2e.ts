@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
-import { settle } from "./support";
+import { reloadWithoutStaleCache, settle } from "./support";
 
 const PAUSE = "Pause automatic motion";
 const RESUME = "Resume automatic motion";
@@ -190,7 +190,7 @@ test.describe("motion control", () => {
     await page.getByRole("button", { name: PAUSE, exact: true }).click();
     expect(await page.evaluate(() => localStorage.getItem("motion-paused"))).toBe("1");
 
-    await page.reload();
+    await reloadWithoutStaleCache(page);
     await settle(page);
     await expect(page.getByRole("button", { name: RESUME, exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-motion-paused", "");
@@ -214,7 +214,7 @@ test.describe("motion control", () => {
     await expect(page.getByRole("button", { name: RESUME, exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-motion-paused", "");
 
-    await page.reload();
+    await reloadWithoutStaleCache(page);
     await settle(page);
     await expect(page.getByRole("button", { name: PAUSE, exact: true })).toBeVisible();
     expect(errors).toEqual([]);
