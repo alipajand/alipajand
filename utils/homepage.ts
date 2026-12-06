@@ -18,7 +18,7 @@ import { getProjectBySlug } from "utils/projects";
 export interface StrataLayer {
   name: string;
   stack: string;
-  work: string[];
+  work: { name: string; href: string }[];
 }
 
 export interface HomeWorkView {
@@ -61,7 +61,7 @@ export const homeStrataLayers = (): StrataLayer[] =>
   HOME_STRATA_LAYERS.map((layer) => ({
     name: layer.name,
     stack: layer.stack,
-    work: layer.work.map((slug) => projectFor(slug).name),
+    work: layer.work.map((slug) => ({ name: projectFor(slug).name, href: `/portfolio/${slug}` })),
   }));
 
 const evidenceText = (

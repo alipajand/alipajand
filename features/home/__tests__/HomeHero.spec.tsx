@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 import { HomeHero } from "features/home/HomeHero";
 import {
@@ -96,14 +96,47 @@ describe("HomeHero", () => {
     expect(proof).not.toHaveTextContent(/%/);
   });
 
-  it("renders every strata layer and the case studies behind it as HTML", () => {
+  it("renders every strata layer and links to the case studies behind it as HTML", () => {
     render(<HomeHero />);
 
     const figure = screen.getByRole("figure", { name: HOME_STRATA_CAPTION });
-    const layers = within(figure).getAllByRole("listitem");
+    const layers = Array.from(figure.querySelectorAll<HTMLElement>("[data-layer]"));
     expect(layers).toHaveLength(HOME_STRATA_LAYERS.length);
     expect(layers[0]).toHaveAttribute("data-active");
     expect(layers[0]).toHaveTextContent(/Interface.*React · Next\.js · TypeScript.*LedgerGuard/);
-    expect(layers[5]).toHaveTextContent(/Tooling.*ci-kit/);
+    HOME_STRATA_LAYERS.forEach((layer, index) => {
+      const links = within(layers[index]).getAllByRole("link");
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(
+        layer.work.map((slug) => `/portfolio/${slug}`)
+      );
+    });
+    expect(within(layers[5]).getByRole("link", { name: "ci-kit" })).toBeInTheDocument();
+  });
+
+  it("lights the layer whose case studies take keyboard focus, and lets go on the way out", () => {
+    render(<HomeHero />);
+
+    const figure = screen.getByRole("figure", { name: HOME_STRATA_CAPTION });
+    const layers = Array.from(figure.querySelectorAll<HTMLElement>("[data-layer]"));
+    const [apiLink] = within(layers[2]).getAllByRole("link");
+    act(() => apiLink.focus());
+    expect(layers[2]).toHaveAttribute("data-active");
+    expect(figure.querySelectorAll("[data-active]")).toHaveLength(1);
+    expect(figure.querySelector("[data-readout]")).toHaveTextContent("03 / 06 · API");
+
+    const [toolingLink] = within(layers[5]).getAllByRole("link");
+    act(() => toolingLink.focus());
+    expect(layers[5]).toHaveAttribute("data-active");
+    expect(layers[2]).not.toHaveAttribute("data-active");
+  });
+
+  it("pins a layer when its band is tapped", () => {
+    render(<HomeHero />);
+
+    const figure = screen.getByRole("figure", { name: HOME_STRATA_CAPTION });
+    const layers = Array.from(figure.querySelectorAll<HTMLElement>("[data-layer]"));
+    fireEvent.click(layers[3]);
+    expect(layers[3]).toHaveAttribute("data-active");
+    expect(figure.querySelectorAll("[data-active]")).toHaveLength(1);
   });
 });

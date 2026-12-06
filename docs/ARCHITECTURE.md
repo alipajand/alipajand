@@ -144,8 +144,11 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   contribution snapshot, principles from `data/engineeringPrinciples.ts`. `HOME_SECTIONS` sets the
   section order and the numbered section index (`ChapterRail`), so a new section is one id, one
   label and one entry in `HomePageContent`. The hero's strata figure is server-rendered HTML (the
-  layers and the case studies behind each); the canvas behind it only draws the lines and the
-  probe, and lights the layer the probe reaches.
+  layers and links to the case studies behind each), so it doubles as a case-study index. The
+  canvas behind it only draws the lines and the probe: the probe follows the scroll and lights the
+  layer it reaches, and hovering, tapping or tabbing into a layer sends it there on the shared
+  frame loop (instantly under reduced motion). Wide screens show the lit layer's links; screens
+  up to 960px list every layer's links and size the bands to them.
 - Case studies and articles are generated at build time with `generateStaticParams`. Post HTML is
   sanitised against an allowlist during the build (`utils/sanitizePostHtml.ts`).
 - Every page and feed is static. `/open-source` shows GitHub status from a committed snapshot

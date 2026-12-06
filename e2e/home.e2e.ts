@@ -65,6 +65,18 @@ test.describe("home", () => {
       await expect(strata(page).locator("[data-layer]").last()).toHaveAttribute("data-active");
       await expect(strata(page).locator("[data-active]")).toHaveCount(1);
     });
+
+    test("should still move the lit layer with keyboard focus, without a glide", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      await settle(page);
+      const layers = strata(page).locator("[data-layer]");
+      await layers.nth(1).getByRole("link").first().focus();
+      await expect(layers.nth(1)).toHaveAttribute("data-active");
+      await expect(strata(page).locator("[data-active]")).toHaveCount(1);
+      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    });
   });
 
   test("should mark the section in view as current in the section index", async ({ page }) => {
@@ -96,6 +108,79 @@ test.describe("home", () => {
       )
       .toBeGreaterThan(0);
     await expect(strata(page).locator("[data-active]")).toHaveCount(1);
+  });
+
+  test("should send the probe to a layer the pointer rests on and open its case studies", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await settle(page);
+    const layers = strata(page).locator("[data-layer]");
+    const api = layers.nth(2);
+    const shownWidth = () =>
+      api.getByRole("list").evaluate((list) => list.getBoundingClientRect().width);
+    expect(await shownWidth()).toBeLessThanOrEqual(1);
+
+    await api.hover({ position: { x: 400, y: 30 } });
+    await expect(api).toHaveAttribute("data-active");
+    await expect(strata(page).locator("[data-active]")).toHaveCount(1);
+    await expect(strata(page).locator("[data-readout]")).toHaveText(/03 \/ 06 · API/);
+    expect(await shownWidth()).toBeGreaterThan(24);
+
+    await api.getByRole("link", { name: "LedgerGuard" }).click();
+    await expect(page).toHaveURL(/\/portfolio\/ledgerguard$/);
+  });
+
+  test("should light the layer whose case studies hold keyboard focus", async ({ page }) => {
+    await page.goto("/");
+    await settle(page);
+    const layers = strata(page).locator("[data-layer]");
+    const ciKit = layers.nth(5).getByRole("link", { name: "ci-kit" });
+    await ciKit.focus();
+    await expect(ciKit).toBeVisible();
+    await expect(layers.nth(5)).toHaveAttribute("data-active");
+    expect(await ciKit.evaluate((link) => getComputedStyle(link).outlineStyle)).not.toBe("none");
+
+    await page.keyboard.press("Shift+Tab");
+    await expect(layers.nth(4)).toHaveAttribute("data-active");
+    await expect(strata(page).locator("[data-active]")).toHaveCount(1);
+  });
+
+  test("should list every layer's case studies on a phone and pin a tapped layer", async ({
+    browser,
+    baseURL,
+  }) => {
+    const context = await browser.newContext({
+      baseURL,
+      colorScheme: "dark",
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+    await settle(page);
+    const layers = strata(page).locator("[data-layer]");
+    for (const link of await strata(page).getByRole("link").all()) {
+      await expect(link).toBeVisible();
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+    }
+    await strata(page).scrollIntoViewIfNeeded();
+    await settle(page);
+    const litIndex = () =>
+      layers.evaluateAll((all) => all.findIndex((layer) => layer.hasAttribute("data-active")));
+    const lit = await litIndex();
+    const other = lit === 3 ? 1 : 3;
+    await layers.nth(other).locator("[class*='name']").tap();
+    await expect.poll(litIndex).toBe(other);
+
+    await page.evaluate(() =>
+      document.body.dispatchEvent(
+        new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" })
+      )
+    );
+    await expect.poll(litIndex).toBe(lit);
+    await context.close();
   });
 
   test("should give the section index visible keyboard focus", async ({ page }) => {
