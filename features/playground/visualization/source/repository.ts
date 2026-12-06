@@ -26,10 +26,13 @@ const walk = (dir: string): string[] =>
 
 const toRepoPath = (path: string) => relative(ROOT, path).split(sep).join("/");
 
-/** Read at build time, so the page describes the source of the build it ships in. */
+/**
+ * Read at build time, so the page describes the source of the build it ships in. The pages that
+ * use it are prerendered, so the files are not traced into the server output.
+ */
 export const readSourceFiles = (folders: readonly string[]): SourceFile[] =>
   folders.flatMap((folder) =>
-    walk(join(ROOT, folder)).map((path) => ({
+    walk(join(/*turbopackIgnore: true*/ ROOT, folder)).map((path) => ({
       path: toRepoPath(path),
       text: readFileSync(path, "utf8"),
     }))
