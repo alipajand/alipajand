@@ -67,11 +67,16 @@ const ROUTES = [
   "/resume",
   "/playground",
   "/playground/design-system",
+  "/playground/architecture",
   "/this-page-does-not-exist",
 ];
 
 /** Pages with enough controls that one Tab walk can take minutes. */
-const LONG_WALKS = new Set(["/open-source", "/playground/design-system"]);
+const LONG_WALKS = new Set([
+  "/open-source",
+  "/playground/design-system",
+  "/playground/architecture",
+]);
 
 const markTabbables = (page: Page) =>
   page.evaluate(() => {

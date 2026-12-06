@@ -22,6 +22,7 @@ test("the sitemap lists every page family", async ({ request }) => {
     "/resume",
     "/playground",
     "/playground/design-system",
+    "/playground/architecture",
   ]) {
     expect(paths, expected).toContain(expected);
   }
