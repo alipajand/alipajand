@@ -25,7 +25,7 @@ import { CACHE_POLICIES, CACHE_VIEWERS } from "features/playground/architecture/
 import styles from "features/playground/architecture/Architecture.module.css";
 import { announce } from "components/lab/announcer";
 import { ClockControls } from "features/playground/architecture/viz/ClockControls";
-import { useClock, useSimulation } from "features/playground/architecture/viz/playback";
+import { useClock, useSimulation } from "components/lab/playback";
 
 const CacheLab = () => {
   const [settings, setSettings] = useState<CacheSettings>(CACHE_DEFAULTS);

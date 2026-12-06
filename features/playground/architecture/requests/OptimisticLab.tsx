@@ -23,7 +23,7 @@ import {
 } from "features/playground/architecture/requests/optimistic";
 import { OptimisticView } from "features/playground/architecture/requests/OptimisticView";
 import { announce } from "components/lab/announcer";
-import { usePlayback } from "features/playground/architecture/viz/playback";
+import { usePlayback } from "components/lab/playback";
 import { PlaybackControls } from "features/playground/architecture/viz/PlaybackControls";
 
 const OptimisticLab = () => {

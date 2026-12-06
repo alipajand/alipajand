@@ -2,7 +2,7 @@
 
 import { Button } from "components/hairline/Button/Button";
 import { PLAYBACK_LABELS } from "data/architectureLab/lab";
-import type { Playback } from "features/playground/architecture/viz/playback";
+import type { Playback } from "components/lab/playback";
 import styles from "features/playground/architecture/viz/Viz.module.css";
 
 interface PlaybackControlsProps {

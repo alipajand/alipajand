@@ -30,7 +30,8 @@ components/              Shared UI
                          screenshot frame, motion toggle, tickers, theme switch, and the shared
                          primitives (Button, Badge, Dialog, Disclosure, Reveal, RouteTransition)
   lab/                   The playground's lab shell: header, section navigation, Experiment frame,
-                         and LazyIsland for code that loads only when a visitor gets near it
+                         LazyIsland for code that loads only when a visitor gets near it, the
+                         shared announcer, and playback hooks that drive a virtual clock
   Contact/               Contact section and form (react-hook-form)
   *JsonLd/, StructuredData/, HomeStructuredData/   JSON-LD script tags
   RouteChangeFocus/, SkipLink/, NotFoundMainFocus/ Focus management
@@ -98,13 +99,14 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   against each component's props; the workbench generates controls and usage code from them
   (`utils/designSystem`), and Jest compiles the generated code against the real components.
 - The architecture lab (`features/playground/architecture`) keeps every simulation in pure
-  modules under `model/`: a virtual-clock scheduler, a seeded server and a deterministic model per
-  experiment (request races, optimistic updates, the query cache, App Router navigation, rendering
-  timelines, double submit, stale tabs, the offline outbox, undoable deletes). The server renders
-  each experiment's default state from the same model, and each experiment is its own lazy chunk
-  (`LabIsland`). Jest replays the races against every guard, including the naive variant that
-  shows the bug, and checks the inbox's measured render counts against `model/renders.ts`. The
-  component-pattern excerpts are the demo files themselves, read and highlighted at build time.
+  modules under `model/`: a seeded server on the shared virtual clock (`utils/scheduler.ts`) and a
+  deterministic model per experiment (request races, optimistic updates, the query cache, App
+  Router navigation, rendering timelines, double submit, stale tabs, the offline outbox, undoable
+  deletes). The server renders each experiment's default state from the same model, and each
+  experiment is its own lazy chunk (`LabIsland`). Jest replays the races against every guard,
+  including the naive variant that shows the bug, and checks the inbox's measured render counts
+  against `model/renders.ts`. The component-pattern excerpts are the demo files themselves, read
+  and highlighted at build time.
 - The performance lab (`features/playground/performance`) pairs browser measurements with pure
   models under `model/`: trial statistics (nearest-rank percentiles, warm-ups excluded, a time
   budget), frame analysis, list windowing, predicted React render counts, forced layouts, a

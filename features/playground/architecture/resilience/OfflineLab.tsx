@@ -14,7 +14,7 @@ import {
 import { OfflineView } from "features/playground/architecture/resilience/OfflineView";
 import { announce } from "components/lab/announcer";
 import { ClockControls } from "features/playground/architecture/viz/ClockControls";
-import { useClock, useSimulation } from "features/playground/architecture/viz/playback";
+import { useClock, useSimulation } from "components/lab/playback";
 
 const OfflineLab = () => {
   const [keys, setKeys] = useState(true);

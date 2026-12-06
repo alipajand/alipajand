@@ -20,7 +20,7 @@ import {
 } from "features/playground/architecture/resilience/DeletionView";
 import { announce } from "components/lab/announcer";
 import { ClockControls } from "features/playground/architecture/viz/ClockControls";
-import { useClock, useSimulation } from "features/playground/architecture/viz/playback";
+import { useClock, useSimulation } from "components/lab/playback";
 
 const create = () => createDeletions(DELETION_ITEMS, DELETION_OPTIONS);
 

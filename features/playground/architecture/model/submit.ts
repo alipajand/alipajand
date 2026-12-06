@@ -1,4 +1,4 @@
-import { createScheduler } from "features/playground/architecture/model/scheduler";
+import { createScheduler } from "utils/scheduler";
 
 /**
  * none: every click sends a request, and a timed-out request is sent again as a new one.

@@ -1,4 +1,4 @@
-import { createScheduler, type Scheduler } from "features/playground/architecture/model/scheduler";
+import { createScheduler, type Scheduler } from "utils/scheduler";
 
 /**
  * none: every read goes to the network; two components asking at once send two requests.

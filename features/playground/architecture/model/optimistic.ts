@@ -1,4 +1,4 @@
-import { createScheduler } from "features/playground/architecture/model/scheduler";
+import { createScheduler } from "utils/scheduler";
 
 /**
  * snapshot: remember the value before each change and put it back if that change fails; write

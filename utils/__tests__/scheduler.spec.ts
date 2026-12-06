@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { createScheduler } from "features/playground/architecture/model/scheduler";
+import { createScheduler } from "utils/scheduler";
 
 describe("createScheduler", () => {
   it("runs tasks in time order and same-time tasks in the order they were scheduled", () => {

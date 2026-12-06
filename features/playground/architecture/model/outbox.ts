@@ -1,4 +1,4 @@
-import { createScheduler, type Scheduler } from "features/playground/architecture/model/scheduler";
+import { createScheduler, type Scheduler } from "utils/scheduler";
 
 export interface OutboxOptions {
   latencyMs: number;

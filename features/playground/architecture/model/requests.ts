@@ -1,4 +1,4 @@
-import { createScheduler } from "features/playground/architecture/model/scheduler";
+import { createScheduler } from "utils/scheduler";
 
 /**
  * naive: every response is written to the screen when it arrives.
