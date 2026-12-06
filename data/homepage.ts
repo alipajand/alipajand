@@ -163,6 +163,7 @@ export const HOME_WORK: readonly HomeWorkEntry[] = [
     complexity:
       "With no bank connections, import review has to stand in for aggregation, and the same inputs must always produce the same totals and forecasts.",
     evidence: { kind: "live" },
+    preview: "/portfolio-media/tallyfolio-dashboard.png",
   },
 ];
 
