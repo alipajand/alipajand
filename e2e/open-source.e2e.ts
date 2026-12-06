@@ -6,7 +6,7 @@ import { settle } from "./support";
 import { AXE_TAGS } from "./qualityGates";
 
 /**
- * The contribution timeline on /open-source (Phase 05): filters and search kept in the URL, the
+ * The contribution timeline on /open-source: filters and search kept in the URL, the
  * technical-summary disclosures, the list without JavaScript, and axe in both themes.
  */
 

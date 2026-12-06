@@ -1,6 +1,6 @@
 /**
- * How a public number or figure was produced. Every figure on the site carries one of these
- * (Portfolio 2.0 evidence rules); EvidenceBadge renders the label and its meaning.
+ * How a public number or figure was produced. Every figure on the site carries one of these;
+ * EvidenceBadge renders the label and its meaning.
  */
 export type EvidenceKind = "measured" | "reported" | "simulated" | "illustrative";
 

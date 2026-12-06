@@ -2,7 +2,7 @@
  * Motion tokens, mirrored from the custom properties in app/globals.css so CSS and JavaScript
  * animate on the same scale. A Jest test keeps the two in step.
  *
- * Duration ranges come from the Portfolio 2.0 motion spec; each token sits inside its range.
+ * Each duration token sits inside the range noted beside it.
  * Reduced motion is not a token: with `prefers-reduced-motion: reduce` every CSS animation and
  * transition is switched off in globals.css, and `motionDuration()` returns 0 for JavaScript.
  */

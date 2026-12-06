@@ -5,7 +5,7 @@ import { AUDIT_ROUTES, settle } from "./support";
 import { AXE_TAGS } from "./qualityGates";
 
 /**
- * Light, dark and system themes (D-03). Every other suite pins the dark reference theme; this
+ * Light, dark and system themes. Every other suite pins the dark reference theme; this
  * one covers the system default, the switch, persistence, no flash before paint, the no-JS
  * fallback and accessibility in the light theme.
  */

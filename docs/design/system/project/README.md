@@ -51,7 +51,7 @@ Five supporting tokens cover what the eight roles could not: `placeholder` (form
 
 ### Charts
 
-Grey only, by owner decision. `--chart-cat-1..4` each reach 3:1 against the ground in both themes, and each series pairs its colour with its own dash pattern and marker (`chartSeriesStyle(i)` in `utils/theme/palette.ts`), so colour never carries a series alone. Past four series, label lines directly or use small multiples. `--chart-seq-1..7` is a ramp from the ground to the text colour for ordered values. Grid lines use `rule`, axis labels `mute`.
+Grey only: there is no accent hue. `--chart-cat-1..4` each reach 3:1 against the ground in both themes, and each series pairs its colour with its own dash pattern and marker (`chartSeriesStyle(i)` in `utils/theme/palette.ts`), so colour never carries a series alone. Past four series, label lines directly or use small multiples. `--chart-seq-1..7` is a ramp from the ground to the text colour for ordered values. Grid lines use `rule`, axis labels `mute`.
 
 ### Type
 
@@ -152,7 +152,7 @@ No emoji and no pictorial icons. Icons are inline SVG with `aria-hidden="true"`,
 | CompareDiagram | Diagrams | A dim column of failure modes beside a lit column |
 | FlowBand | Diagrams | Numbered steps on the bone band, lit in order |
 
-Shared primitives, for new work and later phases:
+Shared primitives:
 
 | Primitive | Use |
 | --- | --- |

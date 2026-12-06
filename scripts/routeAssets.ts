@@ -40,7 +40,7 @@ const routeFromFile = (appDir: string, file: string): string => {
   return path === "index" ? "/" : `/${path}`;
 };
 
-/** Gzip level 9, as in the bundle baseline. One instance per build so shared chunks are read once. */
+/** Gzip level 9. One instance per build so shared chunks are read once. */
 export const createGzipSizer = (nextDir: string) => {
   const sizes = new Map<string, number>();
   return (href: string): number => {

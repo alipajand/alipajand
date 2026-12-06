@@ -15,7 +15,7 @@ export interface RouteCss {
 }
 
 /**
- * Gzipped size (level 9, as in the bundle baseline) of the stylesheets each prerendered page
+ * Gzipped size (level 9) of the stylesheets each prerendered page
  * links, read from a finished `next build`. Pages that link no CSS are skipped.
  */
 export const measureRouteCss = (nextDir: string): RouteCss[] =>

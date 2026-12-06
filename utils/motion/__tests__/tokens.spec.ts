@@ -15,7 +15,7 @@ import {
 } from "utils/motion/tokens";
 
 describe("motion tokens", () => {
-  it("should keep every duration inside its range from the motion spec", () => {
+  it("should keep every duration inside its documented range", () => {
     Object.entries(DURATION).forEach(([token, ms]) => {
       const [low, high] = DURATION_RANGE[token as keyof typeof DURATION];
       expect(ms).toBeGreaterThanOrEqual(low);
