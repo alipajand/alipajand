@@ -12,7 +12,6 @@ export interface PlannerComponent {
   label: string;
   /** Directory prefixes the component owns, each ending in "/". */
   paths: readonly string[];
-  /** Ids of the components this one depends on. */
   dependsOn: readonly string[];
   /** CI configuration: a change here changes the rules, so the plan runs every job. */
   policy?: boolean;

@@ -3,7 +3,6 @@ import { type ComponentPropsWithRef, type ReactNode, useId } from "react";
 import styles from "components/hairline/Checkbox/Choice.module.css";
 
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<"input">, "type" | "children"> {
-  /** The visible label; clicking it toggles the box. */
   label: ReactNode;
   /** Secondary text under the label, linked with aria-describedby. */
   description?: string;

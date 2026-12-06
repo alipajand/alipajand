@@ -27,7 +27,6 @@ export interface ChartFigureProps {
   summary: string;
   meta: ChartMeta;
   legend?: ReactNode;
-  /** The drawing. */
   children: ReactNode;
   /** The same data as a table, inside a disclosure so the page stays short. */
   table: ReactNode;

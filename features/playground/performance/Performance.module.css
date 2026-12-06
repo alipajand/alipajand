@@ -217,7 +217,6 @@
   text-align: center;
 }
 
-/* Tables */
 .tableScroll {
   max-inline-size: 100%;
   overflow-x: auto;
@@ -284,7 +283,6 @@
   background: var(--chart-cat-2);
 }
 
-/* Charts */
 .figure {
   display: grid;
   gap: var(--space-1);
@@ -405,7 +403,6 @@
   margin-block-start: var(--space-1);
 }
 
-/* Lists */
 .listScroll {
   block-size: calc(360px + 36px);
   overflow: auto;
@@ -476,7 +473,6 @@
   transform: translateY(var(--offset));
 }
 
-/* React render board */
 .board {
   display: grid;
   gap: var(--space-2);
@@ -532,7 +528,6 @@
   color: var(--color-mute);
 }
 
-/* Layout experiments */
 .animationStage {
   position: relative;
   block-size: 360px;
@@ -609,7 +604,6 @@
   border-color: var(--color-line);
 }
 
-/* Search */
 .results {
   display: grid;
   gap: var(--space-1);

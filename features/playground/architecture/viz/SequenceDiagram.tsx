@@ -18,7 +18,6 @@ export interface SequenceDiagramProps {
   caption: string;
   participants: readonly { id: string; label: string }[];
   messages: readonly SequenceMessage[];
-  /** Highlights the most recent message. */
   highlightLast?: boolean;
   empty: string;
   describe: (from: string, to: string) => string;

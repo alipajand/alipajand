@@ -43,8 +43,6 @@
   border-top: var(--stroke-hairline) solid currentColor;
 }
 
-/* Upstream projects */
-
 .cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -198,8 +196,6 @@
 .refTitle {
   font-weight: 600;
 }
-
-/* Timeline */
 
 .filters {
   padding: 16px 24px;

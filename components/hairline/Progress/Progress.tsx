@@ -7,7 +7,6 @@ export interface ProgressProps {
   /** Leave out for work of unknown length: the bar becomes indeterminate. */
   value?: number;
   max?: number;
-  /** Shows the percentage beside the label. */
   showValue?: boolean;
   className?: string;
 }

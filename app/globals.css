@@ -79,7 +79,6 @@
   --focus-offset: 3px;
   --color-focus: var(--color-line);
 
-  /* Layout. */
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
   --page-max: 1440px;

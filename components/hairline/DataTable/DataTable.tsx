@@ -30,7 +30,6 @@ export interface DataTableProps<Row> {
   hideCaption?: boolean;
   columns: readonly DataTableColumn<Row>[];
   rows: readonly Row[];
-  /** The field that identifies a row. */
   rowKey: ColumnKey<Row>;
   /** Controlled sort. Pass `onSortChange` with it. */
   sort?: SortState<ColumnKey<Row>> | null;

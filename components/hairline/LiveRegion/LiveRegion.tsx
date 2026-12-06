@@ -6,7 +6,6 @@ import { VisuallyHidden } from "components/hairline/VisuallyHidden/VisuallyHidde
 
 export interface LiveRegionProps {
   children: ReactNode;
-  /** Keeps the region for screen readers only. */
   visuallyHidden?: boolean;
   className?: string;
 }

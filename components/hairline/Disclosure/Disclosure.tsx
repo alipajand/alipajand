@@ -6,7 +6,6 @@ export interface DisclosureProps extends Omit<
   DetailsHTMLAttributes<HTMLDetailsElement>,
   "children" | "title"
 > {
-  /** The always-visible label that toggles the content. */
   summary: ReactNode;
   /** Start open. Uncontrolled: the browser keeps the state, so it works without JavaScript. */
   defaultOpen?: boolean;
