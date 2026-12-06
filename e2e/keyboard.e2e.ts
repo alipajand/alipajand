@@ -9,7 +9,7 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { loadIslands, MENU_MAX_WIDTH, settle } from "./support";
+import { finishTransitions, loadIslands, MENU_MAX_WIDTH, settle } from "./support";
 
 type BrowserName = "chromium" | "webkit";
 const BROWSERS: readonly BrowserName[] = ["chromium", "webkit"];
@@ -182,21 +182,6 @@ const focusState = (page: Page) =>
       box: { x: box.left, y: box.top, width: box.width, height: box.height },
     };
   });
-
-const finishTransitions = (page: Page) =>
-  page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation.playState === "running" &&
-            animation.timeline instanceof DocumentTimeline &&
-            animation.effect?.getTiming().iterations !== Infinity
-        )
-        .map((animation) => animation.finished.catch(() => undefined))
-    )
-  );
 
 const showsFocus = async (page: Page) => {
   await page.evaluate(() =>

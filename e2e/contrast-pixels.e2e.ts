@@ -9,7 +9,7 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { settle } from "./support";
+import { finishTransitions, settle } from "./support";
 
 type BrowserName = "chromium" | "webkit";
 
@@ -63,21 +63,6 @@ const VIEWPORTS = [
 ];
 
 const PER_KIND = 2;
-
-const finishTransitions = (page: Page) =>
-  page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation.playState === "running" &&
-            animation.timeline instanceof DocumentTimeline &&
-            animation.effect?.getTiming().iterations !== Infinity
-        )
-        .map((animation) => animation.finished.catch(() => undefined))
-    )
-  );
 
 const frames = (page: Page) =>
   page.evaluate(
