@@ -321,6 +321,7 @@ export const CsvActions = ({
 }) => {
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const text = () => toCsv(header, rows);
   return (
     <div className={styles.buttonRow}>

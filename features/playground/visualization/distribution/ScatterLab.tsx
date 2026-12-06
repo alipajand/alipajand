@@ -71,6 +71,7 @@ const ScatterLab = () => {
   });
   const [cursor, setCursor] = useState<number | null>(null);
   const quiet = useRef(0);
+  useEffect(() => () => window.clearTimeout(quiet.current), []);
   const points = useMemo(
     () =>
       createScatter(

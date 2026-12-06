@@ -95,6 +95,7 @@ const OverviewLab = () => {
   };
 
   const quiet = useRef(0);
+  useEffect(() => () => window.clearTimeout(quiet.current), []);
   useWheelZoom(cursorRef, (factor, anchor) => {
     setWindow(zoomWindow(latest.current.window, factor, anchor, EXTENT, MIN_SPAN), false);
     window.clearTimeout(quiet.current);
