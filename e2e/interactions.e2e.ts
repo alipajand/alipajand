@@ -19,7 +19,7 @@ const touchContext = (viewport: { width: number; height: number }) => ({
 const name = (viewport: { width: number; height: number }) =>
   `${viewport.width}x${viewport.height}`;
 
-const DIALOG_SLUGS = ["ledgerguard", "tallyfolio", "alwaysgeeky", "mapbylaw"] as const;
+const DIALOG_SLUGS = ["ledgerguard", "tallyfolio", "alwaysgeeky", "emplifi", "mapbylaw"] as const;
 
 test("the screenshot list matches the case studies that have screenshots", async ({ page }) => {
   const withShots: string[] = [];
