@@ -1,5 +1,6 @@
 /** @jest-environment node */
 
+import committed from "data/qualitySnapshot.json";
 import {
   assertPublishable,
   parseQualitySnapshot,
@@ -172,6 +173,13 @@ const withChange = (change: (snapshot: Mutable) => void): unknown => {
 };
 
 describe("parseQualitySnapshot", () => {
+  it("accepts the committed snapshot", () => {
+    const snapshot = parseQualitySnapshot(committed);
+
+    expect(snapshot.history.at(-1)?.sha).toBe(snapshot.commit.sha);
+    expect(snapshot.routes.map((route) => route.path)).toContain("/");
+  });
+
   it("accepts a well-formed snapshot and drops keys it does not know", () => {
     const parsed = parseQualitySnapshot({ ...fixture(), extra: "ignored" });
 

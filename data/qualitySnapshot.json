@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-12-06T07:53:27.480Z",
+  "commit": {
+    "sha": "bb72c378de5c8cbe2e87d5b6e0f5ec7694563585",
+    "committedAt": "2026-12-06T07:52:22.000Z"
+  },
+  "toolchain": {
+    "node": "v24.22.1",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "typescript": "6.0.3",
+    "jest": "30.5.2",
+    "playwright": "1.65.1"
+  },
+  "machine": { "platform": "darwin", "arch": "arm64", "cpus": 12 },
+  "unit": {
+    "suites": 173,
+    "tests": 1978,
+    "passed": 1978,
+    "failed": 0,
+    "skipped": 0,
+    "coverage": {
+      "files": 606,
+      "lines": { "covered": 60313, "total": 67839 },
+      "statements": { "covered": 60313, "total": 67839 },
+      "functions": { "covered": 2165, "total": 2622 },
+      "branches": { "covered": 8431, "total": 9393 }
+    }
+  },
+  "e2e": {
+    "tests": 1839,
+    "specs": [
+      { "file": "a11y.e2e.ts", "tests": 158, "webkit": 79, "firefox": 0, "visual": 0 },
+      { "file": "ai.e2e.ts", "tests": 8, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "architecture.e2e.ts", "tests": 6, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "case-studies.e2e.ts", "tests": 168, "webkit": 0, "firefox": 0, "visual": 14 },
+      { "file": "ci-kit.e2e.ts", "tests": 8, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "contrast-pixels.e2e.ts", "tests": 44, "webkit": 22, "firefox": 0, "visual": 0 },
+      { "file": "history.e2e.ts", "tests": 44, "webkit": 20, "firefox": 0, "visual": 0 },
+      { "file": "home.e2e.ts", "tests": 12, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "interactions.e2e.ts", "tests": 50, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "keyboard.e2e.ts", "tests": 170, "webkit": 85, "firefox": 0, "visual": 0 },
+      { "file": "motion.e2e.ts", "tests": 24, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "now-ruler-label.e2e.ts", "tests": 12, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "now-updated.e2e.ts", "tests": 4, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "now.e2e.ts", "tests": 5, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "open-source.e2e.ts", "tests": 9, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "pages.e2e.ts", "tests": 39, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "performance.e2e.ts", "tests": 9, "webkit": 1, "firefox": 1, "visual": 0 },
+      { "file": "playground.e2e.ts", "tests": 13, "webkit": 0, "firefox": 0, "visual": 0 },
+      {
+        "file": "portfolio-architecture.e2e.ts",
+        "tests": 36,
+        "webkit": 0,
+        "firefox": 0,
+        "visual": 0
+      },
+      { "file": "remaining-pages.e2e.ts", "tests": 93, "webkit": 0, "firefox": 0, "visual": 8 },
+      { "file": "responsive.e2e.ts", "tests": 464, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "resume.e2e.ts", "tests": 8, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "scene-contrast.e2e.ts", "tests": 18, "webkit": 9, "firefox": 0, "visual": 0 },
+      {
+        "file": "screenshot-dialog-resolution.e2e.ts",
+        "tests": 5,
+        "webkit": 0,
+        "firefox": 0,
+        "visual": 0
+      },
+      { "file": "screenshot-dialog.e2e.ts", "tests": 22, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "scroll-regions.e2e.ts", "tests": 15, "webkit": 5, "firefox": 0, "visual": 0 },
+      { "file": "smoke.e2e.ts", "tests": 19, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "theme.e2e.ts", "tests": 41, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "touch-targets.e2e.ts", "tests": 11, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "visual.e2e.ts", "tests": 14, "webkit": 0, "firefox": 0, "visual": 14 },
+      { "file": "visualization.e2e.ts", "tests": 7, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "vitals.e2e.ts", "tests": 68, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "writing.e2e.ts", "tests": 235, "webkit": 0, "firefox": 0, "visual": 10 }
+    ],
+    "baselines": { "darwin": 46, "linux": 46 },
+    "axe": {
+      "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+      "disabledRules": 0,
+      "knownFindings": 0
+    }
+  },
+  "vitals": {
+    "limits": { "lcpMs": 2500, "cls": 0.1, "longTaskMs": 250 },
+    "results": [
+      { "route": "/", "viewport": 390, "lcpMs": 88, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/", "viewport": 1440, "lcpMs": 736, "cls": 0, "longestTaskMs": 0 },
+      {
+        "route": "/engineering-principles",
+        "viewport": 390,
+        "lcpMs": 28,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "route": "/engineering-principles",
+        "viewport": 1440,
+        "lcpMs": 32,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      { "route": "/now", "viewport": 390, "lcpMs": 28, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/now", "viewport": 1440, "lcpMs": 28, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/open-source", "viewport": 390, "lcpMs": 44, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/open-source", "viewport": 1440, "lcpMs": 44, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/playground", "viewport": 390, "lcpMs": 24, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/playground", "viewport": 1440, "lcpMs": 28, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/portfolio", "viewport": 390, "lcpMs": 36, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/portfolio", "viewport": 1440, "lcpMs": 40, "cls": 0, "longestTaskMs": 0 },
+      {
+        "route": "/portfolio/ledgerguard",
+        "viewport": 390,
+        "lcpMs": 52,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "route": "/portfolio/ledgerguard",
+        "viewport": 1440,
+        "lcpMs": 52,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "route": "/portfolio/ledgerguard/presentation",
+        "viewport": 390,
+        "lcpMs": 36,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "route": "/portfolio/ledgerguard/presentation",
+        "viewport": 1440,
+        "lcpMs": 36,
+        "cls": 0.0135,
+        "longestTaskMs": 0
+      },
+      { "route": "/resume", "viewport": 390, "lcpMs": 28, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/resume", "viewport": 1440, "lcpMs": 32, "cls": 0, "longestTaskMs": 0 },
+      {
+        "route": "/this-page-does-not-exist",
+        "viewport": 390,
+        "lcpMs": 32,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "route": "/this-page-does-not-exist",
+        "viewport": 1440,
+        "lcpMs": 28,
+        "cls": 0.0381,
+        "longestTaskMs": 0
+      },
+      { "route": "/writing", "viewport": 390, "lcpMs": 32, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/writing", "viewport": 1440, "lcpMs": 36, "cls": 0.0001, "longestTaskMs": 0 },
+      {
+        "route": "/writing/agent-readiness-doctor",
+        "viewport": 390,
+        "lcpMs": 32,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "route": "/writing/agent-readiness-doctor",
+        "viewport": 1440,
+        "lcpMs": 32,
+        "cls": 0,
+        "longestTaskMs": 0
+      }
+    ]
+  },
+  "routes": [
+    {
+      "path": "/",
+      "source": "/",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "home",
+      "cssBudgeted": true,
+      "htmlBytes": 147572,
+      "js": { "files": 11, "gzipBytes": 206186 },
+      "css": { "files": 21, "gzipBytes": 23648 }
+    },
+    {
+      "path": "/_global-error",
+      "source": "/_global-error",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "global-error",
+      "cssBudgeted": true,
+      "htmlBytes": 9189,
+      "js": { "files": 7, "gzipBytes": 174974 },
+      "css": { "files": 0, "gzipBytes": 0 }
+    },
+    {
+      "path": "/_not-found",
+      "source": "/_not-found",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "not-found",
+      "cssBudgeted": true,
+      "htmlBytes": 35399,
+      "js": { "files": 9, "gzipBytes": 185716 },
+      "css": { "files": 9, "gzipBytes": 10590 }
+    },
+    {
+      "path": "/engineering-principles",
+      "source": "/engineering-principles",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "engineering-principles",
+      "cssBudgeted": true,
+      "htmlBytes": 103159,
+      "js": { "files": 10, "gzipBytes": 189706 },
+      "css": { "files": 14, "gzipBytes": 13968 }
+    },
+    {
+      "path": "/now",
+      "source": "/now",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "now",
+      "cssBudgeted": true,
+      "htmlBytes": 66217,
+      "js": { "files": 10, "gzipBytes": 189514 },
+      "css": { "files": 15, "gzipBytes": 14476 }
+    },
+    {
+      "path": "/open-source",
+      "source": "/open-source",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "open-source",
+      "cssBudgeted": true,
+      "htmlBytes": 305606,
+      "js": { "files": 11, "gzipBytes": 198806 },
+      "css": { "files": 19, "gzipBytes": 20196 }
+    },
+    {
+      "path": "/playground",
+      "source": "/playground",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "playground",
+      "cssBudgeted": false,
+      "htmlBytes": 57178,
+      "js": { "files": 9, "gzipBytes": 185716 },
+      "css": { "files": 11, "gzipBytes": 12210 }
+    },
+    {
+      "path": "/playground/ai",
+      "source": "/playground/ai",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "playground",
+      "cssBudgeted": false,
+      "htmlBytes": 202809,
+      "js": { "files": 10, "gzipBytes": 188682 },
+      "css": { "files": 13, "gzipBytes": 14848 }
+    },
+    {
+      "path": "/playground/architecture",
+      "source": "/playground/architecture",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "playground",
+      "cssBudgeted": false,
+      "htmlBytes": 388303,
+      "js": { "files": 10, "gzipBytes": 188884 },
+      "css": { "files": 14, "gzipBytes": 16650 }
+    },
+    {
+      "path": "/playground/design-system",
+      "source": "/playground/design-system",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "playground",
+      "cssBudgeted": false,
+      "htmlBytes": 394744,
+      "js": { "files": 10, "gzipBytes": 188304 },
+      "css": { "files": 13, "gzipBytes": 14546 }
+    },
+    {
+      "path": "/playground/performance",
+      "source": "/playground/performance",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "playground",
+      "cssBudgeted": false,
+      "htmlBytes": 345256,
+      "js": { "files": 10, "gzipBytes": 188772 },
+      "css": { "files": 14, "gzipBytes": 17227 }
+    },
+    {
+      "path": "/playground/visualization",
+      "source": "/playground/visualization",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "playground",
+      "cssBudgeted": false,
+      "htmlBytes": 1492729,
+      "js": { "files": 10, "gzipBytes": 189008 },
+      "css": { "files": 13, "gzipBytes": 15842 }
+    },
+    {
+      "path": "/portfolio",
+      "source": "/portfolio",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "portfolio",
+      "cssBudgeted": true,
+      "htmlBytes": 109515,
+      "js": { "files": 10, "gzipBytes": 192311 },
+      "css": { "files": 18, "gzipBytes": 18244 }
+    },
+    {
+      "path": "/portfolio/agent-tooling",
+      "source": "/portfolio/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "case-study",
+      "cssBudgeted": true,
+      "htmlBytes": 122285,
+      "js": { "files": 11, "gzipBytes": 204454 },
+      "css": { "files": 25, "gzipBytes": 26814 }
+    },
+    {
+      "path": "/portfolio/agent-tooling/presentation",
+      "source": "/portfolio/[slug]/presentation",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "presentation",
+      "cssBudgeted": true,
+      "htmlBytes": 63896,
+      "js": { "files": 10, "gzipBytes": 194626 },
+      "css": { "files": 17, "gzipBytes": 18819 }
+    },
+    {
+      "path": "/portfolio/alwaysgeeky",
+      "source": "/portfolio/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "case-study",
+      "cssBudgeted": true,
+      "htmlBytes": 149773,
+      "js": { "files": 11, "gzipBytes": 204454 },
+      "css": { "files": 25, "gzipBytes": 26814 }
+    },
+    {
+      "path": "/portfolio/alwaysgeeky/presentation",
+      "source": "/portfolio/[slug]/presentation",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "presentation",
+      "cssBudgeted": true,
+      "htmlBytes": 90458,
+      "js": { "files": 10, "gzipBytes": 194626 },
+      "css": { "files": 17, "gzipBytes": 18819 }
+    },
+    {
+      "path": "/portfolio/ci-kit",
+      "source": "/portfolio/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "ci-kit",
+      "cssBudgeted": true,
+      "htmlBytes": 238941,
+      "js": { "files": 11, "gzipBytes": 204454 },
+      "css": { "files": 25, "gzipBytes": 26814 }
+    },
+    {
+      "path": "/portfolio/ci-kit/presentation",
+      "source": "/portfolio/[slug]/presentation",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "presentation",
+      "cssBudgeted": true,
+      "htmlBytes": 88978,
+      "js": { "files": 10, "gzipBytes": 194626 },
+      "css": { "files": 17, "gzipBytes": 18819 }
+    },
+    {
+      "path": "/portfolio/controltech",
+      "source": "/portfolio/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "case-study",
+      "cssBudgeted": true,
+      "htmlBytes": 90644,
+      "js": { "files": 11, "gzipBytes": 204454 },
+      "css": { "files": 25, "gzipBytes": 26814 }
+    },
+    {
+      "path": "/portfolio/controltech/presentation",
+      "source": "/portfolio/[slug]/presentation",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "presentation",
+      "cssBudgeted": true,
+      "htmlBytes": 53540,
+      "js": { "files": 10, "gzipBytes": 194626 },
+      "css": { "files": 17, "gzipBytes": 18819 }
+    },
+    {
+      "path": "/portfolio/emplifi",
+      "source": "/portfolio/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "case-study",
+      "cssBudgeted": true,
+      "htmlBytes": 125572,
+      "js": { "files": 11, "gzipBytes": 204454 },
+      "css": { "files": 25, "gzipBytes": 26814 }
+    },
+    {
+      "path": "/portfolio/emplifi/presentation",
+      "source": "/portfolio/[slug]/presentation",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "presentation",
+      "cssBudgeted": true,
+      "htmlBytes": 85711,
+      "js": { "files": 10, "gzipBytes": 194626 },
+      "css": { "files": 17, "gzipBytes": 18819 }
+    },
+    {
+      "path": "/portfolio/ledgerguard",
+      "source": "/portfolio/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "case-study",
+      "cssBudgeted": true,
+      "htmlBytes": 192921,
+      "js": { "files": 11, "gzipBytes": 204454 },
+      "css": { "files": 25, "gzipBytes": 26814 }
+    },
+    {
+      "path": "/portfolio/ledgerguard/presentation",
+      "source": "/portfolio/[slug]/presentation",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "presentation",
+      "cssBudgeted": true,
+      "htmlBytes": 102233,
+      "js": { "files": 10, "gzipBytes": 194626 },
+      "css": { "files": 17, "gzipBytes": 18819 }
+    },
+    {
+      "path": "/portfolio/mapbylaw",
+      "source": "/portfolio/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "case-study",
+      "cssBudgeted": true,
+      "htmlBytes": 108448,
+      "js": { "files": 11, "gzipBytes": 204454 },
+      "css": { "files": 25, "gzipBytes": 26814 }
+    },
+    {
+      "path": "/portfolio/mapbylaw/presentation",
+      "source": "/portfolio/[slug]/presentation",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "presentation",
+      "cssBudgeted": true,
+      "htmlBytes": 57683,
+      "js": { "files": 10, "gzipBytes": 194626 },
+      "css": { "files": 17, "gzipBytes": 18819 }
+    },
+    {
+      "path": "/portfolio/tallyfolio",
+      "source": "/portfolio/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "case-study",
+      "cssBudgeted": true,
+      "htmlBytes": 172905,
+      "js": { "files": 11, "gzipBytes": 204454 },
+      "css": { "files": 25, "gzipBytes": 26814 }
+    },
+    {
+      "path": "/portfolio/tallyfolio/presentation",
+      "source": "/portfolio/[slug]/presentation",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "presentation",
+      "cssBudgeted": true,
+      "htmlBytes": 104247,
+      "js": { "files": 10, "gzipBytes": 194626 },
+      "css": { "files": 17, "gzipBytes": 18819 }
+    },
+    {
+      "path": "/resume",
+      "source": "/resume",
+      "rendering": "static",
+      "revalidateSeconds": null,
+      "budgetId": "resume",
+      "cssBudgeted": true,
+      "htmlBytes": 105607,
+      "js": { "files": 9, "gzipBytes": 185716 },
+      "css": { "files": 10, "gzipBytes": 12271 }
+    },
+    {
+      "path": "/writing",
+      "source": "/writing",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "writing",
+      "cssBudgeted": true,
+      "htmlBytes": 106804,
+      "js": { "files": 10, "gzipBytes": 192426 },
+      "css": { "files": 17, "gzipBytes": 15957 }
+    },
+    {
+      "path": "/writing/agent-instructions-are-code",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 118736,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/agent-readiness-doctor",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 70129,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/building-tools-that-dont-fight-you",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 100064,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/career-ops-ai-job-search-agent",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 104889,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/ci-tools-for-untrusted-pull-requests",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 118385,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/design-systems-that-stick",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 119252,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/designing-a-small-library-for-logs-too-big-to-hold",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 130030,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/deterministic-review-triage-for-agent-prs",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 113577,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/how-i-approach-senior-frontend-architecture",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 122172,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/how-i-structure-a-frontend-that-owns-almost-no-truth",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 121379,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/how-i-use-ai-in-my-frontend-engineering-workflow",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 119250,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/how-i-would-build-a-real-time-backgammon-platform",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 176622,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/how-i-would-design-a-document-review-workspace",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 139052,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/ledgerguard-truth-between-extraction-and-finance",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 124930,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/mapbylaw-ai-recommendations",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 122659,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/preparing-integrations-for-anthropic-and-cursor-directories",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 105181,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    },
+    {
+      "path": "/writing/why-i-automate-code-review-with-mcp",
+      "source": "/writing/[slug]",
+      "rendering": "revalidated",
+      "revalidateSeconds": 3600,
+      "budgetId": "article",
+      "cssBudgeted": true,
+      "htmlBytes": 118066,
+      "js": { "files": 10, "gzipBytes": 190906 },
+      "css": { "files": 15, "gzipBytes": 18376 }
+    }
+  ],
+  "budgets": {
+    "classes": [
+      { "id": "home", "label": "Home", "jsGzipBytes": 212992 },
+      { "id": "portfolio", "label": "Portfolio index", "jsGzipBytes": 199782 },
+      { "id": "ci-kit", "label": "ci-kit case study", "jsGzipBytes": 209920 },
+      { "id": "case-study", "label": "Case studies", "jsGzipBytes": 206029 },
+      { "id": "presentation", "label": "Case-study presentations", "jsGzipBytes": 206029 },
+      { "id": "open-source", "label": "Open source", "jsGzipBytes": 200192 },
+      { "id": "writing", "label": "Writing index", "jsGzipBytes": 198554 },
+      { "id": "article", "label": "Articles", "jsGzipBytes": 198861 },
+      { "id": "now", "label": "Now", "jsGzipBytes": 197018 },
+      { "id": "engineering-principles", "label": "Engineering principles", "jsGzipBytes": 197222 },
+      { "id": "resume", "label": "Résumé", "jsGzipBytes": 194560 },
+      { "id": "engineering-quality", "label": "Engineering quality", "jsGzipBytes": 194560 },
+      { "id": "playground", "label": "Playground and labs", "jsGzipBytes": 235520 },
+      { "id": "not-found", "label": "Not found", "jsGzipBytes": null },
+      { "id": "global-error", "label": "Error boundary", "jsGzipBytes": null }
+    ],
+    "cssGzipBytes": 30720,
+    "lazyChunkGzipBytes": 81920
+  },
+  "lazyChunks": { "count": 59, "totalGzipBytes": 444644, "largestGzipBytes": 18079 },
+  "architecture": {
+    "pageRoutes": 18,
+    "handlers": ["/api/contact", "/api/webhooks/resend"],
+    "modules": 464,
+    "clientModules": 122,
+    "sharedComponents": 52,
+    "strictTypeScript": true
+  },
+  "verification": {
+    "workflows": [
+      {
+        "file": "agent-readiness.yml",
+        "name": "Agent readiness",
+        "triggers": ["pull_request", "push"],
+        "jobs": [
+          {
+            "id": "audit",
+            "name": "Agent readiness audit",
+            "manualOnly": false,
+            "parallel": 1,
+            "timeoutMinutes": 5,
+            "steps": ["Checkout repository", "Audit agent readiness and instruction files"]
+          }
+        ]
+      },
+      {
+        "file": "ci.yml",
+        "name": "CI",
+        "triggers": ["pull_request", "push"],
+        "jobs": [
+          {
+            "id": "ci",
+            "name": "Lint, typecheck, test, build",
+            "manualOnly": false,
+            "parallel": 1,
+            "timeoutMinutes": null,
+            "steps": [
+              "Checkout repository",
+              "Set up pnpm",
+              "Set up Node.js",
+              "Install dependencies",
+              "Lint",
+              "Typecheck",
+              "Test",
+              "Build",
+              "CSS budget",
+              "JavaScript budget"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "e2e.yml",
+        "name": "E2E",
+        "triggers": ["pull_request", "push", "workflow_dispatch"],
+        "jobs": [
+          {
+            "id": "e2e-shard",
+            "name": "Playwright e2e (Chromium, Linux, shard n/4)",
+            "manualOnly": false,
+            "parallel": 4,
+            "timeoutMinutes": 30,
+            "steps": [
+              "Checkout repository",
+              "Set up pnpm",
+              "Set up Node.js",
+              "Install dependencies",
+              "Check the image matches @playwright/test",
+              "Check the visual baseline inventory",
+              "Build",
+              "Fingerprint the committed baselines",
+              "Run behavioural, responsive and accessibility checks",
+              "Compare visual baselines",
+              "Check that no baseline was written",
+              "Upload the Playwright report"
+            ]
+          },
+          {
+            "id": "e2e",
+            "name": "Playwright e2e (Chromium, Linux)",
+            "manualOnly": false,
+            "parallel": 1,
+            "timeoutMinutes": 5,
+            "steps": ["Require every shard to pass"]
+          },
+          {
+            "id": "update-visual-baselines",
+            "name": "update-visual-baselines",
+            "manualOnly": true,
+            "parallel": 1,
+            "timeoutMinutes": 20,
+            "steps": [
+              "Checkout ref_name",
+              "Set up pnpm",
+              "Set up Node.js",
+              "Install dependencies",
+              "Check the image matches @playwright/test",
+              "Build",
+              "Render Linux baselines",
+              "Upload Linux baselines for review"
+            ]
+          }
+        ]
+      }
+    ],
+    "hooks": {
+      "preCommit": [],
+      "prePush": ["pnpm lint", "pnpm format:check", "pnpm build", "pnpm typecheck", "pnpm test"]
+    },
+    "runs": []
+  },
+  "dependencies": {
+    "runtime": 17,
+    "development": 29,
+    "installed": 754,
+    "audit": {
+      "production": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0 },
+      "all": { "critical": 1, "high": 4, "moderate": 5, "low": 0, "info": 0 }
+    }
+  },
+  "history": [
+    {
+      "sha": "bb72c378de5c8cbe2e87d5b6e0f5ec7694563585",
+      "collectedAt": "2026-12-06T07:53:27.480Z",
+      "unitTests": 1978,
+      "e2eTests": 1839,
+      "lineCoverage": { "covered": 60313, "total": 67839 },
+      "homeJsGzipBytes": 206186
+    }
+  ]
+}
