@@ -135,7 +135,7 @@ export const HOME_WORK: readonly HomeWorkEntry[] = [
       "Every API change multiplied across marketplace, authentication, product and account flows, and conventions had to hold without relying on reviewers' memory.",
     evidence: {
       kind: "employment",
-      note: "Employer work with private code. The marketplace and sign-in it shipped are public.",
+      note: "Employer work with private code that shipped a marketplace and sign-in.",
     },
     preview: "/portfolio-media/alwaysgeeky-marketplace.png",
   },
