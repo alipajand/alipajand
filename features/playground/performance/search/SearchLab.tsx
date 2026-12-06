@@ -141,6 +141,7 @@ const SearchLab = () => {
   const [workerResult, setWorkerResult] = useState<{ size: number; result: SearchResult } | null>(
     null
   );
+  const [workerFailed, setWorkerFailed] = useState(false);
   const [table, setTable] = useState<Measures[]>([]);
   const [cost, setCost] = useState<Partial<Record<QueryMode, { x: number; y: number }[]>>>({});
   const [canUseWorker] = useState(supportsWorkers);
@@ -274,6 +275,10 @@ const SearchLab = () => {
       current.pending = null;
       if (next !== null) send(next);
     };
+    instance.onerror = () => {
+      current.busy = false;
+      if (worker.current === current) setWorkerFailed(true);
+    };
     instance.postMessage({ type: "load", count: size, seed: DATASET_SEED });
     const pendingRequests = requests.current;
     return () => {
@@ -316,6 +321,7 @@ const SearchLab = () => {
 
   const reset = (next: () => void) => {
     next();
+    setWorkerFailed(false);
     clearQuery();
   };
 
@@ -522,7 +528,11 @@ const SearchLab = () => {
       {run.blocked ? <p className={styles.note}>{RUN_LABELS.busy}</p> : null}
       <div className={styles.stage}>
         {strategy === "worker" ? (
-          workerResult && workerResult.size === size ? (
+          workerFailed ? (
+            <p className={styles.placeholder} role="alert">
+              {SEARCH_COPY.workerFailed}
+            </p>
+          ) : workerResult && workerResult.size === size ? (
             <WorkerResults
               result={workerResult.result}
               pending={workerResult.result.query !== typed}

@@ -34,6 +34,7 @@ jest.mock("features/playground/performance/measure/environment", () => ({
 
 class FakeWorker {
   onmessage: ((event: MessageEvent<WorkerResponse>) => void) | null = null;
+  onerror: ((event: ErrorEvent) => void) | null = null;
   posted: WorkerRequest[] = [];
   terminated = false;
   postMessage(message: WorkerRequest) {
@@ -44,6 +45,9 @@ class FakeWorker {
   }
   reply(message: WorkerResponse) {
     act(() => this.onmessage?.({ data: message } as MessageEvent<WorkerResponse>));
+  }
+  fail() {
+    act(() => this.onerror?.(new ErrorEvent("error")));
   }
   searches() {
     return this.posted.filter(
@@ -189,6 +193,18 @@ describe("SearchLab", () => {
 
     unmount();
     expect(worker.terminated).toBe(true);
+  });
+
+  it("says so when the worker fails instead of waiting on it", () => {
+    const worker = new FakeWorker();
+    jest.mocked(createSearchWorker).mockReturnValue(worker as unknown as Worker);
+    render(<SearchLab />);
+    fireEvent.click(screen.getByRole("radio", { name: new RegExp(SEARCH_STRATEGY_LABELS.worker) }));
+    expect(screen.getByText(SEARCH_COPY.workerLoading)).toBeInTheDocument();
+
+    worker.fail();
+    expect(screen.getByRole("alert")).toHaveTextContent(SEARCH_COPY.workerFailed);
+    expect(screen.queryByText(SEARCH_COPY.workerLoading)).not.toBeInTheDocument();
   });
 });
 

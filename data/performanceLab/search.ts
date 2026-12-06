@@ -59,6 +59,8 @@ export const SEARCH_COPY = {
   workerUnsupported:
     "This browser cannot start a Web Worker, so the worker strategy is unavailable.",
   workerLoading: "Preparing the dataset in the worker",
+  workerFailed:
+    "The worker stopped with an error. Choose another strategy, or reload the page to try again.",
   inputMetric: "Keystroke to the frame that shows it",
   resultsMetric: "Keystroke to results",
   measuresCaption: "Keystrokes measured this visit, per strategy",
