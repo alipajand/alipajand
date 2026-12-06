@@ -57,7 +57,7 @@ export const PatternsSection = () => (
       </h3>
       {PATTERN_IDS.map((id) => (
         <Disclosure key={id} summary={PATTERN_COPY.sourceSummary(PATTERN_FILES[id])}>
-          <pre className={styles.code} tabIndex={0} aria-label={PATTERN_FILES[id]}>
+          <pre className={styles.code} role="region" tabIndex={0} aria-label={PATTERN_FILES[id]}>
             <code
               className="hljs language-tsx"
               dangerouslySetInnerHTML={{ __html: patternSource(id) }}

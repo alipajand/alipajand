@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Button } from "components/hairline/Button/Button";
-import { SegmentedControl } from "components/hairline/SegmentedControl/SegmentedControl";
+import { RadioGroup } from "components/hairline/RadioGroup/RadioGroup";
 import { Slider } from "components/hairline/Slider/Slider";
 import {
   CACHE_COPY,
@@ -42,7 +42,8 @@ const CacheLab = () => {
   return (
     <div className={styles.stack}>
       <div className={styles.controlRow}>
-        <SegmentedControl
+        <RadioGroup
+          orientation="horizontal"
           legend={CACHE_POLICY_LEGEND}
           name="cache-policy"
           options={CACHE_POLICIES.map((value) => ({ value, label: CACHE_POLICY_LABELS[value] }))}

@@ -404,8 +404,10 @@
 }
 
 .treeName {
+  min-inline-size: 0;
   font-family: var(--font-mono);
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .treeNote,

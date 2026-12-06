@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 
 import { Button } from "components/hairline/Button/Button";
-import { SegmentedControl } from "components/hairline/SegmentedControl/SegmentedControl";
+import { RadioGroup } from "components/hairline/RadioGroup/RadioGroup";
 import { LAB_RESET_LABEL } from "data/playground";
 import {
   INBOX_COPY,
@@ -71,7 +71,8 @@ const StateLab = () => {
   return (
     <div className={styles.stack}>
       <div className={styles.controlRow}>
-        <SegmentedControl
+        <RadioGroup
+          orientation="horizontal"
           legend={STATE_STRATEGY_LEGEND}
           name="state-strategy"
           options={OPTIONS}
