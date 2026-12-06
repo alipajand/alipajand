@@ -57,6 +57,12 @@ const CLASSIFICATION_PLURALS: Record<ProjectClassification, string> = {
 
 export const PORTFOLIO_INDEX_LABEL = "Index";
 
+export const PORTFOLIO_OPEN_SOURCE_NOTE = "Maintained tools and upstream pull requests";
+export const PORTFOLIO_OPEN_SOURCE_CTA = {
+  label: "Open-source work",
+  href: "/open-source",
+} as const;
+
 export const PORTFOLIO_INDEX_OUTCOME_LABEL = "Outcome";
 
 export const portfolioIndexSummary = (

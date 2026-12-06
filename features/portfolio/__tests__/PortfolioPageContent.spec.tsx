@@ -93,6 +93,16 @@ describe("PortfolioPageContent", () => {
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
+  it("should point from the case-study index to the open-source page", () => {
+    render(<PortfolioPageContent />);
+
+    const index = document.getElementById("case-studies") as HTMLElement;
+    expect(within(index).getByRole("link", { name: /Open-source work/ })).toHaveAttribute(
+      "href",
+      "/open-source"
+    );
+  });
+
   it("should label each row with its kind of work, its problem and an outcome without figures", () => {
     render(<PortfolioPageContent />);
 

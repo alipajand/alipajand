@@ -2,13 +2,15 @@ import Link from "next/link";
 
 import { Badge } from "components/hairline/Badge/Badge";
 import { Reveal } from "components/hairline/Reveal/Reveal";
-import { SectionHead } from "components/hairline/SectionHead/SectionHead";
+import { SectionFoot, SectionHead } from "components/hairline/SectionHead/SectionHead";
 import { Tags } from "components/hairline/Tags/Tags";
 import styles from "features/portfolio/PortfolioWorks.module.css";
 import {
   PORTFOLIO_CLASSIFICATION_LABELS,
   PORTFOLIO_INDEX_LABEL,
   PORTFOLIO_INDEX_OUTCOME_LABEL,
+  PORTFOLIO_OPEN_SOURCE_CTA,
+  PORTFOLIO_OPEN_SOURCE_NOTE,
   portfolioIndexSummary,
   portfolioWorksNote,
 } from "data/portfolioIndex";
@@ -91,6 +93,7 @@ export const PortfolioWorks = () => {
           <WorkRow key={project.id} project={project} index={index} />
         ))}
       </ol>
+      <SectionFoot count={PORTFOLIO_OPEN_SOURCE_NOTE} action={PORTFOLIO_OPEN_SOURCE_CTA} />
     </section>
   );
 };

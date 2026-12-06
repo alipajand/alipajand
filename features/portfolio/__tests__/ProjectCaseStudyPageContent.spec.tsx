@@ -289,7 +289,11 @@ describe("portfolio index", () => {
   it("lists every case study without the held-back figures", () => {
     const { container } = render(<PortfolioWorks />);
     expect(container.innerHTML).not.toMatch(HELD_BACK);
-    expect(screen.getAllByRole("link")).toHaveLength(getDedicatedCaseStudyProjects().length);
+    expect(
+      screen
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("href")?.startsWith("/portfolio/"))
+    ).toHaveLength(getDedicatedCaseStudyProjects().length);
   });
 });
 
