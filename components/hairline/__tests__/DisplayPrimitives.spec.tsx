@@ -209,6 +209,29 @@ describe("DataTable", () => {
     expect(cells).toEqual(["item 1", "item 10", "Item 2"]);
   });
 
+  it("should scroll a focused header fully into the region when it starts clipped", () => {
+    render(<DataTable caption="Packages" columns={columns} rows={ROWS} rowKey="id" />);
+    const region = screen.getByRole("region", { name: "Packages" });
+    const button = screen.getByRole("button", { name: "Size" });
+    const rect = (left: number, width: number) =>
+      ({ left, right: left + width, width, top: 0, bottom: 20, height: 20 }) as DOMRect;
+    Object.defineProperty(region, "clientWidth", { value: 228 });
+    region.getBoundingClientRect = () => rect(46, 228);
+    button.getBoundingClientRect = () => rect(272, 122);
+    fireEvent.focus(button);
+    expect(region.scrollLeft).toBe(120);
+
+    region.scrollLeft = 300;
+    button.getBoundingClientRect = () => rect(-100, 122);
+    fireEvent.focus(button);
+    expect(region.scrollLeft).toBe(154);
+
+    region.scrollLeft = 0;
+    button.getBoundingClientRect = () => rect(80, 122);
+    fireEvent.focus(button);
+    expect(region.scrollLeft).toBe(0);
+  });
+
   it("should report sort changes when controlled and show the empty slot", () => {
     const onSortChange = jest.fn();
     const { rerender } = render(

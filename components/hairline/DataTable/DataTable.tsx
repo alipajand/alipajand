@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useId, useState } from "react";
+import { type FocusEvent, type ReactNode, useId, useState } from "react";
 
 import styles from "components/hairline/DataTable/DataTable.module.css";
 import {
@@ -49,6 +49,18 @@ const SortMark = ({ direction }: { direction?: SortDirection }) => (
   </svg>
 );
 
+// Chrome leaves a focused control in place when any sliver of it shows inside a scrolling box,
+// so a sort button at the clipped edge could take focus while almost entirely hidden.
+const revealFocused = (event: FocusEvent<HTMLDivElement>) => {
+  const scroller = event.currentTarget;
+  if (event.target === scroller) return;
+  const box = event.target.getBoundingClientRect();
+  const left = scroller.getBoundingClientRect().left + scroller.clientLeft;
+  const right = left + scroller.clientWidth;
+  if (box.left < left) scroller.scrollLeft -= left - box.left;
+  else if (box.right > right) scroller.scrollLeft += Math.min(box.right - right, box.left - left);
+};
+
 /**
  * A real <table> with a caption, column headers and optional sorting. Sortable headers are
  * buttons, the sorted column carries aria-sort, and the caption says how the rows are ordered.
@@ -85,6 +97,7 @@ export const DataTable = <Row,>({
       role="region"
       aria-labelledby={`${id}-caption`}
       tabIndex={0}
+      onFocus={revealFocused}
     >
       <table className={[styles.table, size === "sm" ? styles.sm : ""].join(" ").trim()}>
         <caption
