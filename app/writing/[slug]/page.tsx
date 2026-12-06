@@ -8,6 +8,9 @@ import { writingPostBreadcrumbs } from "data/breadcrumbs";
 import { CANONICAL_URL } from "data/site";
 import { WRITING_LAUNCH_ARTICLES } from "data/writing";
 import { currentTime } from "utils/clock";
+import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
+import { resolvePostRelated } from "utils/postRelated";
+import { getDedicatedCaseStudyProjects } from "utils/projects";
 import { getGeneratedPostSlugs, getPublishedPosts, getRoutablePost } from "utils/posts";
 import { isPreview } from "utils/publication";
 import { buildArticleMetadata } from "utils/metadata";
@@ -42,14 +45,23 @@ export default async function PostPage({ params }: PageProps) {
   const preview = isPreview(post, now);
 
   const { contentHtml, headings, diagrams, ...postForJsonLd } = post;
+  const published = getPublishedPosts(now);
+  const related = resolvePostRelated(post, {
+    posts: published,
+    projects: getDedicatedCaseStudyProjects(),
+    contributions: buildContributionViews(CONTRIBUTION_SNAPSHOT),
+  });
 
   const postUrl = `${CANONICAL_URL}/writing/${post.slug}`;
   const article = {
     slug: post.slug,
     title: post.title,
     date: post.date,
+    ...(post.updated ? { updated: post.updated } : {}),
+    readingMinutes: post.readingMinutes,
     excerpt: post.excerpt,
     tags: post.tags ?? [],
+    sources: post.sources ?? [],
     contentHtml,
     headings,
     diagrams,
@@ -66,11 +78,12 @@ export default async function PostPage({ params }: PageProps) {
         </>
       )}
       {WRITING_LAUNCH_ARTICLES.includes(post.slug) ? (
-        <WritingLaunchPageContent post={article} />
+        <WritingLaunchPageContent post={article} related={related} />
       ) : (
         <WritingPostPageContent
           post={article}
-          posts={getPublishedPosts(now).map(({ slug: postSlug, title, date }) => ({
+          related={related}
+          posts={published.map(({ slug: postSlug, title, date }) => ({
             slug: postSlug,
             title,
             date,

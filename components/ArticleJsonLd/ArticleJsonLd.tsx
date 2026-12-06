@@ -18,6 +18,18 @@ export const ArticleJsonLd = ({ post }: ArticleJsonLdProps) => {
     datePublished: publicationTimestamp(post.date),
     dateModified: publicationTimestamp(modifiedDate(post)),
     url,
+    wordCount: post.wordCount,
+    timeRequired: `PT${post.readingMinutes}M`,
+    ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
+    ...(post.sources?.length
+      ? {
+          citation: post.sources.map((source) => ({
+            "@type": "CreativeWork",
+            name: source.title,
+            url: source.url,
+          })),
+        }
+      : {}),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,

@@ -19,6 +19,7 @@ export const WRITING_INDEX_DESCRIPTION =
 export const WRITING_SECTION_HEADING = "Writing";
 
 export const WRITING_INDEX_EMPTY_MESSAGE = "No posts yet. Check back soon.";
+export const WRITING_NO_MATCHES_MESSAGE = "No articles match this search and topic.";
 
 export const WRITING_POST_MCP_FIGCAPTION =
   "High-level MCP loop: the editor calls tools on the server; lint, types, and tests feed structured results back into the IDE.";
@@ -40,6 +41,9 @@ export const WRITING_ALL_POSTS_HEADING = "All posts";
 export const WRITING_FILTER_LABEL = "Topic";
 export const WRITING_FILTER_GROUP_LABEL = "Filter by topic";
 export const WRITING_FILTER_ALL = "All";
+export const WRITING_SEARCH_LABEL = "Search articles";
+export const WRITING_SEARCH_PLACEHOLDER = "Title, topic or keyword";
+export const WRITING_FILTERS_LABEL = "Find an article";
 export const writingShownCount = (shown: number, total: number): string =>
   `${shown} of ${total} posts`;
 export const WRITING_READ_ARTICLE = "Read article";
@@ -54,6 +58,17 @@ export const WRITING_INDEX_NEXT_LINKS: readonly NextLink[] = [
 
 export const WRITING_ARTICLE_PUBLISHED = "Published";
 export const WRITING_ARTICLE_TOPICS = "Topics";
+export const WRITING_ARTICLE_UPDATED = "Updated";
+export const WRITING_ARTICLE_READING = "Reading time";
+export const writingReadingTime = (minutes: number): string => `${minutes} min read`;
+export const WRITING_SOURCES_HEADING = "Sources";
+export const WRITING_RELATED_HEADING = "Related";
+export const WRITING_RELATED_GROUPS = {
+  caseStudies: "Case studies",
+  contributions: "Open-source contributions",
+  experiments: "Try it in the playground",
+  posts: "Articles on the same topics",
+} as const;
 export const WRITING_ARTICLE_SUMMARY = "Summary";
 export const WRITING_ARTICLE_TOC_EYEBROW = "[ On this page ]";
 export const WRITING_LAUNCH_TOC_EYEBROW = "On this page";

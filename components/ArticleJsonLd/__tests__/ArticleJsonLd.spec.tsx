@@ -11,6 +11,8 @@ describe("ArticleJsonLd", () => {
           title: "Test title",
           date: "2025-06-01",
           excerpt: "Test excerpt.",
+          wordCount: 1150,
+          readingMinutes: 5,
         }}
       />
     );
@@ -30,7 +32,14 @@ describe("ArticleJsonLd", () => {
     const title = "</script><script>alert(1)</script>";
     const { container } = render(
       <ArticleJsonLd
-        post={{ slug: "test-slug", title, date: "2025-06-01", excerpt: "Test excerpt." }}
+        post={{
+          slug: "test-slug",
+          title,
+          date: "2025-06-01",
+          excerpt: "Test excerpt.",
+          wordCount: 10,
+          readingMinutes: 1,
+        }}
       />
     );
     const script = container.querySelector('script[type="application/ld+json"]');

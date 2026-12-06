@@ -37,7 +37,7 @@ import {
   CONTRIBUTION_SNAPSHOT,
   formatSnapshotTime,
 } from "utils/contributions";
-import type { PostSummary } from "utils/posts";
+import type { PostMeta } from "utils/posts";
 
 export const LLMS_TXT_PATH = "/llms.txt";
 export const LLMS_FULL_TXT_PATH = "/llms-full.txt";
@@ -52,7 +52,7 @@ const outcomeLine = (outcome: ProjectOutcome): string =>
 
 const caseStudyUrl = (project: Project): string => `${CANONICAL_URL}/portfolio/${project.slug}`;
 
-const postUrl = (post: PostSummary): string => `${CANONICAL_URL}/writing/${post.slug}`;
+const postUrl = (post: PostMeta): string => `${CANONICAL_URL}/writing/${post.slug}`;
 
 const contactLines = (): string => LINKS.map((link) => `- ${link.label}: ${link.href}`).join("\n");
 
@@ -61,7 +61,7 @@ export const buildLlmsTxt = ({
   posts,
 }: {
   projects: Project[];
-  posts: PostSummary[];
+  posts: PostMeta[];
 }): string => {
   const caseStudies = projects
     .map(
@@ -206,7 +206,7 @@ export const buildLlmsFullTxt = ({
   getPostMarkdown,
 }: {
   projects: Project[];
-  posts: PostSummary[];
+  posts: PostMeta[];
   getPostMarkdown: (slug: string) => string | null;
 }): string => {
   const openSource = OPEN_SOURCE_PROJECTS.map((project) =>

@@ -4,11 +4,13 @@ import { join } from "path";
 import { load } from "js-yaml";
 import { marked } from "marked";
 
+import { PLAYGROUND_LABS } from "data/playground";
 import { isCalendarDate, isPublished, isRoutable } from "utils/publication";
 
 import { assertDiagramSlots, extractDiagramBlocks, type DiagramSpec } from "utils/diagramBlocks";
 import { addHeadingIds, type PostHeading } from "utils/headings";
 import { renderHighlightedCode } from "utils/highlightCode";
+import { countWords, readingMinutes } from "utils/readingTime";
 import { sanitizePostHtml } from "utils/sanitizePostHtml";
 
 marked.use({
@@ -46,6 +48,16 @@ const toSafeSlug = (value: string): string => {
     .replace(/^-+|-+$/g, "");
 };
 
+export interface PostSource {
+  title: string;
+  url: string;
+}
+
+export interface PostExperiment {
+  label: string;
+  href: string;
+}
+
 export interface PostFrontmatter {
   title: string;
   date: string;
@@ -57,26 +69,23 @@ export interface PostFrontmatter {
   tags?: string[];
   draft?: boolean;
   preview?: boolean;
+  /** Works the article cites, listed under "Sources" at its end. */
+  sources?: PostSource[];
+  /** Upstream pull requests and issues as `owner/repo#number`, resolved against the snapshot. */
+  contributions?: string[];
+  /** Playground sections the article points readers to. */
+  experiments?: PostExperiment[];
 }
 
-export interface Post {
-  slug: string;
-  title: string;
-  date: string;
-  updated?: string;
-  excerpt: string;
-  seoTitle?: string;
-  seoDescription?: string;
-  featured?: boolean;
-  tags?: string[];
-  draft?: boolean;
-  preview?: boolean;
+export type PostMeta = { slug: string } & PostFrontmatter;
+
+export type PostSummary = PostMeta & { wordCount: number; readingMinutes: number };
+
+export interface Post extends PostSummary {
   contentHtml: string;
   headings: PostHeading[];
   diagrams: DiagramSpec[];
 }
-
-export type PostSummary = Omit<Post, "contentHtml" | "headings" | "diagrams">;
 
 const getPostSlugs = (): string[] => {
   if (!readdirSync(POSTS_DIR, { withFileTypes: true })) return [];
@@ -88,7 +97,44 @@ const getPostSlugs = (): string[] => {
 
 const OPTIONAL_FLAGS = ["featured", "draft", "preview"] as const;
 
-export const toPostSummary = (slug: string, data: Record<string, unknown>): PostSummary => {
+const CONTRIBUTION_REF_RE = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+#[1-9]\d*$/;
+const ANCHOR_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const isNonEmptyString = (value: unknown): value is string =>
+  typeof value === "string" && value.trim().length > 0;
+
+const isHttpsUrl = (value: string): boolean => {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+export const isExperimentHref = (href: string): boolean => {
+  const [path, anchor, ...rest] = href.split("#");
+  return (
+    rest.length === 0 &&
+    PLAYGROUND_LABS.some((lab) => lab.href === path) &&
+    (anchor === undefined || ANCHOR_RE.test(anchor))
+  );
+};
+
+const listOf = <T>(
+  value: unknown,
+  field: string,
+  fail: (message: string) => never,
+  check: (entry: unknown, index: number) => T
+): T[] | undefined => {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value) || value.length === 0) fail(`"${field}" must be a non-empty list`);
+  return (value as unknown[]).map(check);
+};
+
+export const toPostSummary = (slug: string, data: Record<string, unknown>): PostMeta => {
   const fail = (message: string): never => {
     throw new Error(`content/posts/${slug}.md: ${message}`);
   };
@@ -105,6 +151,25 @@ export const toPostSummary = (slug: string, data: Record<string, unknown>): Post
   }
   if (fm.draft === true && fm.preview === true) fail(`a draft cannot also be a preview`);
 
+  const sources = listOf(fm.sources, "sources", fail, (entry, index) => {
+    if (!isRecord(entry) || !isNonEmptyString(entry.title) || !isNonEmptyString(entry.url))
+      return fail(`"sources[${index}]" needs a title and a url`);
+    if (!isHttpsUrl(entry.url)) return fail(`"sources[${index}].url" must be an https URL`);
+    return { title: entry.title, url: entry.url };
+  });
+  const contributions = listOf(fm.contributions, "contributions", fail, (entry, index) =>
+    typeof entry === "string" && CONTRIBUTION_REF_RE.test(entry)
+      ? entry
+      : fail(`"contributions[${index}]" must look like owner/repo#123`)
+  );
+  const experiments = listOf(fm.experiments, "experiments", fail, (entry, index) => {
+    if (!isRecord(entry) || !isNonEmptyString(entry.label) || !isNonEmptyString(entry.href))
+      return fail(`"experiments[${index}]" needs a label and an href`);
+    if (!isExperimentHref(entry.href))
+      return fail(`"experiments[${index}].href" must point into a playground lab`);
+    return { label: entry.label, href: entry.href };
+  });
+
   return {
     slug,
     title: typeof fm.title === "string" ? fm.title : slug,
@@ -119,15 +184,29 @@ export const toPostSummary = (slug: string, data: Record<string, unknown>): Post
     ...(Array.isArray(fm.tags) && fm.tags.length > 0 ? { tags: fm.tags as string[] } : {}),
     ...(fm.draft === true ? { draft: true as const } : {}),
     ...(fm.preview === true ? { preview: true as const } : {}),
+    ...(sources ? { sources } : {}),
+    ...(contributions ? { contributions } : {}),
+    ...(experiments ? { experiments } : {}),
   };
+};
+
+/** Marks a question only the author can answer; a post that still has one cannot go out. */
+export const AUTHOR_PLACEHOLDER = "[Ali:";
+
+const toSummary = (slug: string, raw: string): { summary: PostSummary; content: string } => {
+  const { data, content } = parseFrontmatter(raw);
+  const meta = toPostSummary(slug, data);
+  if (meta.draft !== true && content.includes(AUTHOR_PLACEHOLDER))
+    throw new Error(
+      `content/posts/${slug}.md: still has an author placeholder; resolve it or set draft: true`
+    );
+  const wordCount = countWords(content);
+  return { summary: { ...meta, wordCount, readingMinutes: readingMinutes(wordCount) }, content };
 };
 
 export const getAllPosts = (): PostSummary[] =>
   getPostSlugs()
-    .map((slug) => {
-      const { data } = parseFrontmatter(readFileSync(join(POSTS_DIR, `${slug}.md`), "utf-8"));
-      return toPostSummary(slug, data);
-    })
+    .map((slug) => toSummary(slug, readFileSync(join(POSTS_DIR, `${slug}.md`), "utf-8")).summary)
     .sort((a, b) => b.date.localeCompare(a.date));
 
 const POST_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -155,8 +234,7 @@ export const getPostBySlug = (slug: string): Post | null => {
   const raw = readPostFile(slug);
   if (raw === null) return null;
 
-  const { data, content } = parseFrontmatter(raw);
-  const summary = toPostSummary(slug, data);
+  const { summary, content } = toSummary(slug, raw);
   const { html: contentHtml, headings, diagrams } = renderPostHtml(content);
   return { ...summary, contentHtml, headings, diagrams };
 };
