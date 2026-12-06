@@ -5,7 +5,6 @@ import { ChapterRail } from "components/hairline/ChapterRail/ChapterRail";
 import { DisplayWord } from "components/hairline/DisplayWord/DisplayWord";
 import { Ticker } from "components/hairline/Ticker/Ticker";
 import type { WritingPost } from "components/Writing/WritingPost";
-import { HomeExperience } from "features/home/HomeExperience";
 import { HomeHero } from "features/home/HomeHero";
 import { HomeOpenSource } from "features/home/HomeOpenSource";
 import { HomePrinciples } from "features/home/HomePrinciples";
@@ -29,7 +28,6 @@ export const HomePageContent = ({ writingFeatured, writingRecent }: HomePageCont
   const hasWriting = writingFeatured !== null || writingRecent.length > 0;
   const content: Record<HomeSectionId, ReactNode> = {
     "case-studies": <HomeSelectedWork />,
-    experience: <HomeExperience />,
     "open-source-work": <HomeOpenSource />,
     principles: <HomePrinciples />,
     writing: hasWriting ? (

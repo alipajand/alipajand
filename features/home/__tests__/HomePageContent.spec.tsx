@@ -67,6 +67,14 @@ describe("HomePageContent", () => {
     expect(container.querySelector('main a[href^="/playground"]')).toBeNull();
   });
 
+  it("leaves the work history to the resume", () => {
+    const { container } = render(<HomePageContent writingFeatured={post} writingRecent={[]} />);
+
+    expect(container.querySelector("#experience")).toBeNull();
+    const index = screen.getByRole("navigation", { name: HOME_SECTION_INDEX_LABEL });
+    expect(within(index).queryByRole("link", { name: /experience/i })).toBeNull();
+  });
+
   it("has one contact block", () => {
     const { container } = render(<HomePageContent writingFeatured={null} writingRecent={[]} />);
 

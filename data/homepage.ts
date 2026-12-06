@@ -67,7 +67,7 @@ export const HOME_STRATA_CAPTION =
 export const HOME_STRATA_DEPTH_LABEL = "Depth";
 
 export type HomeSectionId =
-  "case-studies" | "experience" | "open-source-work" | "principles" | "writing" | "contact";
+  "case-studies" | "open-source-work" | "principles" | "writing" | "contact";
 
 export interface HomeSection {
   id: HomeSectionId;
@@ -77,7 +77,6 @@ export interface HomeSection {
 /** Page order below the hero. The section index is built from this list. */
 export const HOME_SECTIONS: readonly HomeSection[] = [
   { id: "case-studies", label: "Work" },
-  { id: "experience", label: "Experience" },
   { id: "open-source-work", label: "Open source" },
   { id: "principles", label: "Principles" },
   { id: "writing", label: "Writing" },
@@ -179,8 +178,6 @@ export const homeWorkReleaseEvidence = (tag: string, date: string): string =>
   `Public repository · latest release ${tag}, ${date}`;
 export const homepageCaseCount = (shown: number, total: number): string =>
   `${shown} of ${total} case studies`;
-
-export const HOME_EXPERIENCE_CTA = { label: "Full résumé", href: "/resume" } as const;
 
 export const HOME_OPEN_SOURCE_HEADING = "Open-source engineering";
 export const HOME_OPEN_SOURCE_LEDE =
