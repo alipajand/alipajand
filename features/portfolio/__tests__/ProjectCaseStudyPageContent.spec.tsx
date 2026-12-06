@@ -223,11 +223,41 @@ describe("case-study screenshots", () => {
     }
   });
 
+  it("labels Emplifi's screenshots as today's product, without its figures or its AI as my work", () => {
+    const project = getProjectBySlug("emplifi")!;
+    const figures = project.caseStudy.interfaceEvidence!;
+    expect(figures.map((f) => f.src)).toEqual([
+      "/portfolio-media/emplifi-content-performance.png",
+      "/portfolio-media/emplifi-community.png",
+      "/portfolio-media/emplifi-listening.png",
+      "/portfolio-media/emplifi-cross-platform.png",
+    ]);
+    expect(project.caseStudy.interfaceEvidenceIntro).toMatch(/current product/);
+    for (const figure of figures) {
+      expect(figure.provenance).toBe("Current product");
+      expect(figure.captionBody).toMatch(/current product|today/);
+      expect(`${figure.alt} ${figure.captionLead} ${figure.captionBody}`).not.toMatch(/\d/);
+      if (/\bAI\b/.test(figure.captionBody)) {
+        expect(figure.captionBody).toMatch(/AI [^.;]+ came after my time\.$/);
+      }
+    }
+  });
+
+  it("frames Emplifi's product areas above the screenshots", () => {
+    renderCase("emplifi");
+    const evidence = screen.getByRole("region", { name: "Interface evidence" });
+    const intro = within(evidence).getByText(/^Beyond the chart-heavy dashboards/);
+    const [first] = within(evidence).getAllByRole("figure");
+    expect(intro.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(evidence).getAllByRole("figure")).toHaveLength(3);
+  });
+
   it("shows the provenance note beside each edited or sample screenshot", () => {
     for (const [slug, note] of [
       ["ledgerguard", "Redesign, fictional data"],
       ["mapbylaw", "Account row blurred"],
       ["tallyfolio", "Redesign concept, synthetic data"],
+      ["emplifi", "Current product"],
     ] as const) {
       const { unmount } = renderCase(slug);
       const evidence = screen.getByRole("region", { name: "Interface evidence" });

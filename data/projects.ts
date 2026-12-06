@@ -199,6 +199,8 @@ export interface ProjectCaseStudy {
   lessons?: string[];
   nextImprovements: string[];
   interfaceEvidence?: ProjectFigure[];
+  /** Shown above the figures after the hero, when they need framing the captions can't give. */
+  interfaceEvidenceIntro?: string;
   reviewSample?: ReviewSample;
   codeEvidence?: ProjectCodeExcerpt[];
   sources?: ProjectLink[];
@@ -1301,6 +1303,57 @@ export const PROJECTS: Project[] = [
         "Left behind reusable accessible components and documentation that colleagues credited with helping the team ship faster.",
         "Left behind patterns for balancing chart interaction against readability in dense product surfaces.",
         "Kept performance work anchored to the environments the dashboards actually ran in.",
+      ],
+      interfaceEvidenceIntro:
+        "Beyond the chart-heavy dashboards, these are the product areas I worked across as a frontend engineer. The screenshots show the current product, which has gained AI features since I left.",
+      interfaceEvidence: [
+        {
+          type: "image",
+          src: "/portfolio-media/emplifi-content-performance.png",
+          width: 2388,
+          height: 1386,
+          provenance: "Current product",
+          alt: "Emplifi Unified Analytics showing the Content performance report: a sidebar of reporting sections, filters for profile, date range and interval, and bar charts comparing engagement by post format and the media types used on Facebook and Instagram, with an onboarding tour step open over the charts.",
+          captionLead: "Unified Analytics.",
+          captionBody:
+            "The Content performance report compares post formats and media types across networks, here with an onboarding tour step open. Screenshot of the current product.",
+        },
+        {
+          type: "image",
+          src: "/portfolio-media/emplifi-community.png",
+          layout: "side",
+          width: 768,
+          height: 768,
+          provenance: "Current product",
+          alt: "Emplifi Community inbox with a direct message and a comment from Instagram, each with assign, note and resolve actions and an urgency label, an AI reply assistant menu for changing the tone and length of a reply, and a tooltip explaining an AI priority score.",
+          captionLead: "One inbox for conversations.",
+          captionBody:
+            "High-volume DMs, comments and mentions in one place, so a team can see what needs a reply first. Emplifi Community today; the AI reply assistant and priority scores came after my time.",
+        },
+        {
+          type: "image",
+          src: "/portfolio-media/emplifi-listening.png",
+          layout: "side",
+          width: 768,
+          height: 768,
+          provenance: "Current product",
+          alt: "Emplifi social listening dashboard for a sample brand, with icons for X, Instagram, Facebook, TikTok, YouTube and Reddit, an AI query highlights panel summarising discussion topics, a mention count card, a negative comment with reply and mark-as-done actions, and a spike alert listing the users notified.",
+          captionLead: "Listening across networks.",
+          captionBody:
+            "Monitoring what people say about a brand across social networks, and picking out the mentions that need a response. Emplifi Listening today; the AI query highlights came after my time.",
+        },
+        {
+          type: "image",
+          src: "/portfolio-media/emplifi-cross-platform.png",
+          layout: "side",
+          width: 768,
+          height: 768,
+          provenance: "Current product",
+          alt: "Emplifi Unified Analytics cross-platform overview with tabs for profile comparison and campaigns, a follower count card, a prompt box for generating charts with AI, a monthly content trend bar chart comparing two networks, and an AI insights panel.",
+          captionLead: "Cross-platform analytics.",
+          captionBody:
+            "Comparing performance across platforms and profiles in one report instead of one network at a time. Emplifi Unified Analytics today; the AI chart prompts and insights came after my time.",
+        },
       ],
       nextImprovements: [
         "Document clearer motion and rendering budgets so new modules inherit the same constraints more consistently.",

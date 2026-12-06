@@ -45,7 +45,7 @@ export type CaseSectionBody =
   | { kind: "items"; items: string[]; layout: "rows" | "cells" }
   | { kind: "engineering"; areas: ProjectEngineeringArea[] }
   | { kind: "decisions"; decisions: ProjectDecision[] }
-  | { kind: "evidence"; figures: ProjectFigure[]; sample?: ReviewSample }
+  | { kind: "evidence"; intro?: string; figures: ProjectFigure[]; sample?: ReviewSample }
   | { kind: "architecture"; architecture: ProjectArchitecture }
   | { kind: "considerations"; items: ProjectConsideration[] }
   | { kind: "technical-evidence"; code: ProjectCodeExcerpt[]; sources: ProjectLink[] }
@@ -173,7 +173,12 @@ export const buildCaseSections = (
       title: PROJECT_CASE_STUDY_SECTION_EVIDENCE,
       body:
         evidence.length > 1 || cs.reviewSample
-          ? { kind: "evidence", figures: evidence.slice(1), sample: cs.reviewSample }
+          ? {
+              kind: "evidence",
+              intro: cs.interfaceEvidenceIntro,
+              figures: evidence.slice(1),
+              sample: cs.reviewSample,
+            }
           : null,
     },
     {

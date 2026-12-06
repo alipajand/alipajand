@@ -1,4 +1,4 @@
-import { CaseSection } from "components/hairline/CaseSection/CaseSection";
+import { CaseLead, CaseSection } from "components/hairline/CaseSection/CaseSection";
 import { ReviewSample } from "components/hairline/ReviewSample/ReviewSample";
 import { ScreenshotFrame } from "components/hairline/ScreenshotFrame/ScreenshotFrame";
 import styles from "features/portfolio/CaseStudyEvidence.module.css";
@@ -15,6 +15,7 @@ interface CaseStudyEvidenceProps {
 
 export const CaseStudyEvidence = ({ project, section, index }: CaseStudyEvidenceProps) => (
   <CaseSection id={section.id} legacyId={section.legacyId} index={index} title={section.title}>
+    {section.body.intro ? <CaseLead>{section.body.intro}</CaseLead> : null}
     <div className={styles.evidence}>
       {section.body.sample ? <ReviewSample {...section.body.sample} /> : null}
       {section.body.figures.map((figure) =>

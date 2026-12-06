@@ -24,6 +24,7 @@ const CASE_STUDIES = [
 const WITH_HERO: ReadonlySet<string> = new Set([
   "ledgerguard",
   "alwaysgeeky",
+  "emplifi",
   "tallyfolio",
   "mapbylaw",
 ]);
@@ -31,6 +32,7 @@ const WITH_HERO: ReadonlySet<string> = new Set([
 const WITH_EVIDENCE: ReadonlySet<string> = new Set([
   "ledgerguard",
   "alwaysgeeky",
+  "emplifi",
   "mapbylaw",
   "tallyfolio",
 ]);

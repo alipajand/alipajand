@@ -94,6 +94,16 @@ describe("buildCaseSections", () => {
     });
   });
 
+  it("carries a project's evidence intro with its figures", () => {
+    const project = getProjectBySlug("emplifi")!;
+    const evidence = buildCaseSections(project).find((section) => section.id === "evidence")!;
+    expect(evidence.body).toEqual({
+      kind: "evidence",
+      intro: project.caseStudy.interfaceEvidenceIntro,
+      figures: project.caseStudy.interfaceEvidence!.slice(1),
+    });
+  });
+
   it("shows evidence for an interactive sample even without extra screenshots", () => {
     const ledgerguard = getProjectBySlug("ledgerguard")!;
     const sampleOnly = {
