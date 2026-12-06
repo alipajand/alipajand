@@ -23,7 +23,7 @@ import {
 import { CacheView } from "features/playground/architecture/caching/CacheView";
 import { CACHE_POLICIES, CACHE_VIEWERS } from "features/playground/architecture/model/cache";
 import styles from "features/playground/architecture/Architecture.module.css";
-import { announce } from "features/playground/architecture/viz/announcer";
+import { announce } from "components/lab/announcer";
 import { ClockControls } from "features/playground/architecture/viz/ClockControls";
 import { useClock, useSimulation } from "features/playground/architecture/viz/playback";
 

@@ -6,7 +6,7 @@ import { Select } from "components/hairline/Select/Select";
 import { Switch } from "components/hairline/Switch/Switch";
 import { NAVIGATION_COPY, NAVIGATION_DEFAULTS } from "data/architectureLab/routing";
 import styles from "features/playground/architecture/Architecture.module.css";
-import { announce } from "features/playground/architecture/viz/announcer";
+import { announce } from "components/lab/announcer";
 import {
   NAVIGATION_PATHS,
   navigationPlan,

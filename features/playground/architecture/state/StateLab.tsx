@@ -28,7 +28,7 @@ import {
   RenderRegistryContext,
 } from "features/playground/architecture/state/renderRegistry";
 import { describeRenderChange, inboxRenderTree } from "features/playground/architecture/state/tree";
-import { announce } from "features/playground/architecture/viz/announcer";
+import { announce } from "components/lab/announcer";
 import { RenderTree } from "features/playground/architecture/viz/RenderTree";
 
 const INITIAL = { filter: "", messages: INBOX_MESSAGES };

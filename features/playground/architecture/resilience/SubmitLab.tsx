@@ -17,7 +17,7 @@ import {
   submitTraces,
 } from "features/playground/architecture/resilience/submit";
 import { SubmitView } from "features/playground/architecture/resilience/SubmitView";
-import { announce } from "features/playground/architecture/viz/announcer";
+import { announce } from "components/lab/announcer";
 import { usePlayback } from "features/playground/architecture/viz/playback";
 import { PlaybackControls } from "features/playground/architecture/viz/PlaybackControls";
 

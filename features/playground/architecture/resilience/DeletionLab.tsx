@@ -18,7 +18,7 @@ import {
   deletionLabel,
   DeletionView,
 } from "features/playground/architecture/resilience/DeletionView";
-import { announce } from "features/playground/architecture/viz/announcer";
+import { announce } from "components/lab/announcer";
 import { ClockControls } from "features/playground/architecture/viz/ClockControls";
 import { useClock, useSimulation } from "features/playground/architecture/viz/playback";
 

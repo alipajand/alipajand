@@ -34,7 +34,7 @@ import { RequestsSection } from "features/playground/architecture/requests/Reque
 import { ResilienceSection } from "features/playground/architecture/resilience/ResilienceSection";
 import { RoutingSection } from "features/playground/architecture/routing/RoutingSection";
 import { StateSection } from "features/playground/architecture/state/StateSection";
-import { LabAnnouncer } from "features/playground/architecture/viz/LabAnnouncer";
+import { LabAnnouncer } from "components/lab/LabAnnouncer";
 
 const entry = ({ id, title }: { id: string; title: string }) => ({ id, label: title });
 

@@ -22,7 +22,7 @@ import {
   optimisticTraces,
 } from "features/playground/architecture/requests/optimistic";
 import { OptimisticView } from "features/playground/architecture/requests/OptimisticView";
-import { announce } from "features/playground/architecture/viz/announcer";
+import { announce } from "components/lab/announcer";
 import { usePlayback } from "features/playground/architecture/viz/playback";
 import { PlaybackControls } from "features/playground/architecture/viz/PlaybackControls";
 

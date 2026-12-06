@@ -28,7 +28,7 @@ import {
   raceTraces,
 } from "features/playground/architecture/requests/race";
 import { RaceView } from "features/playground/architecture/requests/RaceView";
-import { announce } from "features/playground/architecture/viz/announcer";
+import { announce } from "components/lab/announcer";
 import { usePlayback } from "features/playground/architecture/viz/playback";
 import { PlaybackControls } from "features/playground/architecture/viz/PlaybackControls";
 

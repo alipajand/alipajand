@@ -6,7 +6,7 @@ import {
   type PlannedMutation,
   simulateOptimistic,
 } from "features/playground/architecture/model/optimistic";
-import { createRandom, randomBetween } from "features/playground/architecture/model/scheduler";
+import { createRandom, randomBetween } from "utils/random";
 
 // "High" fails slowly after "Low" has already been confirmed.
 const OVERLAPPING: PlannedMutation[] = [

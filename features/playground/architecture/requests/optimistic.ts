@@ -12,7 +12,7 @@ import {
   type PlannedMutation,
   simulateOptimistic,
 } from "features/playground/architecture/model/optimistic";
-import { createRandom, randomBetween } from "features/playground/architecture/model/scheduler";
+import { createRandom, randomBetween } from "utils/random";
 
 export interface OptimisticSettings {
   scenario: OptimisticScenarioId;

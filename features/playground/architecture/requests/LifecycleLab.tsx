@@ -16,7 +16,7 @@ import {
 } from "features/playground/architecture/model/lifecycle";
 import styles from "features/playground/architecture/Architecture.module.css";
 import { LifecycleView } from "features/playground/architecture/requests/LifecycleView";
-import { announce } from "features/playground/architecture/viz/announcer";
+import { announce } from "components/lab/announcer";
 
 const LifecycleLab = () => {
   const [state, setState] = useState(INITIAL_LIFECYCLE);
