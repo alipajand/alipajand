@@ -12,7 +12,6 @@ I’m a software engineer in Montreal with 9+ years building web applications. I
 - **Emplifi.** I profiled chart updates inside mobile webviews and reduced the work React and D3 did on each update. I also deployed a React app through S3 and CloudFront and mentored engineers through Emplifi’s formal program. [Case study](https://alipajand.com/portfolio/emplifi)
 - **LedgerGuard.** I built the review screen, API and database behind a contract ledger. I started with Lambda, API Gateway and RDS, then moved to Fastify and Supabase PostgreSQL. A Python worker uses AWS Textract for scanned contract pages. [Case study](https://alipajand.com/portfolio/ledgerguard)
 - **TallyFolio.** I built a personal finance app around manual entry and CSV imports. PostgreSQL enforces access per user, and transactions enter the totals only after review. [Case study](https://alipajand.com/portfolio/tallyfolio)
-- **MigMig.** I built a personal interview practice app with Next.js, local SQLite storage and a Python FastAPI speech service. It reuses generated audio when I replay a question with the same voice and speed.
 
 ## Open source
 
