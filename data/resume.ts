@@ -56,7 +56,7 @@ export const RESUME_HEADINGS = {
   independent: "Independent projects",
   openSource: "Open source",
   maintained: "Maintained",
-  upstream: "Contributing upstream",
+  upstream: "Upstream pull requests",
   education: "Education",
   walkthroughs: "Interview walkthroughs",
   contact: "Contact",
