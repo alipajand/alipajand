@@ -200,6 +200,26 @@ describe("LazyIsland", () => {
     expect(screen.getByText("Static")).toBeInTheDocument();
   });
 
+  it("should bring back the static rendering with a note when the island throws", async () => {
+    const error = jest.spyOn(console, "error").mockImplementation(() => {});
+    const Broken = (): never => {
+      throw new Error("render failed");
+    };
+    const load = jest.fn(() => Promise.resolve({ default: Broken }));
+    const { container } = render(
+      <LazyIsland load={load} failedMessage="Could not load." noteClassName="note">
+        <p>Static</p>
+      </LazyIsland>
+    );
+    await act(async () => {
+      fireEvent.pointerEnter(container.firstElementChild!);
+    });
+    expect(container.firstElementChild).toHaveAttribute("data-island", "failed");
+    expect(screen.getByRole("note")).toHaveTextContent("Could not load.");
+    expect(screen.getByText("Static")).toBeInTheDocument();
+    error.mockRestore();
+  });
+
   it("should load at once where IntersectionObserver is missing", async () => {
     Object.assign(window, { IntersectionObserver: undefined });
     const load = jest.fn(() => Promise.resolve({ default: Interactive }));

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentType, type ReactNode, useEffect, useRef, useState } from "react";
+import { Component, type ComponentType, type ReactNode, useEffect, useRef, useState } from "react";
 
 export type IslandState = "static" | "interactive" | "failed";
 
@@ -16,11 +16,27 @@ export interface LazyIslandProps<P extends object> {
   rootMargin?: string;
 }
 
+class IslandBoundary extends Component<{ onError: () => void; children: ReactNode }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 /**
  * Swaps server-rendered content for its interactive version once the visitor is near it: when
  * it comes within `rootMargin` of the viewport, or on focus or pointer entry if that comes
- * first. Until then the page ships none of the island's code, and if the chunk fails to load
- * the static rendering stays with a note.
+ * first. Until then the page ships none of the island's code. If the chunk fails to load, or
+ * the interactive version throws while rendering, the static rendering comes back with a note.
  */
 export const LazyIsland = <P extends object>({
   load,
@@ -77,6 +93,11 @@ export const LazyIsland = <P extends object>({
     };
   }, [rootMargin]);
 
+  const fail = () => {
+    setIsland(null);
+    setFailed(true);
+  };
+
   const state: IslandState = Island ? "interactive" : failed ? "failed" : "static";
   return (
     <div ref={rootRef} data-island={state}>
@@ -85,7 +106,13 @@ export const LazyIsland = <P extends object>({
           {failedMessage}
         </p>
       ) : null}
-      {Island ? <Island {...(props ?? ({} as P))} /> : children}
+      {Island ? (
+        <IslandBoundary onError={fail}>
+          <Island {...(props ?? ({} as P))} />
+        </IslandBoundary>
+      ) : (
+        children
+      )}
     </div>
   );
 };
