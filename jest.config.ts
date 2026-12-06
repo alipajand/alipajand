@@ -34,6 +34,8 @@ const ESM_PACKAGES = [
   "dom-serializer",
   "domelementtype",
   "entities",
+  "d3-[a-z-]+",
+  "internmap",
 ];
 
 const jestConfig = async (): Promise<Config> => {
