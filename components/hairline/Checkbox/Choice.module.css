@@ -1,0 +1,93 @@
+.choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: start;
+  min-height: 24px;
+}
+
+.label {
+  display: block;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.choice:has(input:disabled) {
+  opacity: 0.55;
+}
+
+.choice:has(input:disabled) .label {
+  cursor: not-allowed;
+}
+
+/* The native box keeps forced-colours and platform rendering; accent-color themes it. */
+.input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--tone-fg);
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--tone-mute);
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.hiddenLegend {
+  composes: srOnly from "../styles/type.module.css";
+}
+
+.options {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--tone-mute);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.error::before {
+  content: "\00d7\00a0";
+}

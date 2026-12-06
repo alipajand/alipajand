@@ -1,0 +1,294 @@
+import type { UpstreamRepository } from "data/contributionSources";
+import type { ContributionKind } from "utils/contributionSnapshot";
+
+/**
+ * Hand-written context for each upstream pull request and issue on /open-source. Status, dates
+ * and titles are not kept here: they come from GitHub through data/contributionsSnapshot.json
+ * (`pnpm data:open-source`). This file holds what GitHub cannot say: what the problem was, what
+ * the change does and how it was verified, written from each pull request's own description.
+ * Keep the text status-neutral ("adds", not "merged"): the snapshot owns status.
+ */
+
+export const CONTRIBUTION_TYPES = [
+  "production-fix",
+  "regression-test",
+  "reproduction",
+  "documentation",
+  "security-remediation",
+  "feature",
+  "investigation",
+] as const;
+export type ContributionType = (typeof CONTRIBUTION_TYPES)[number];
+
+export const CONTRIBUTION_TYPE_LABELS: Record<ContributionType, string> = {
+  "production-fix": "Production fix",
+  "regression-test": "Regression test",
+  reproduction: "Reproduction",
+  documentation: "Documentation",
+  "security-remediation": "Security remediation",
+  feature: "Feature implementation",
+  investigation: "Investigation",
+};
+
+export interface CuratedContribution {
+  repository: UpstreamRepository;
+  number: number;
+  kind: ContributionKind;
+  type: ContributionType;
+  /** The project area or workstream, e.g. "Adapter API". */
+  category: string;
+  /** The technical domain, e.g. "Streaming". */
+  domain: string;
+  problem: string;
+  summary: string;
+  /** How the change was checked, as stated in the pull request or issue. */
+  evidence: readonly string[];
+}
+
+export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
+  {
+    repository: "vercel/next.js",
+    number: 102902,
+    kind: "pr",
+    type: "production-fix",
+    category: "Adapter API",
+    domain: "Framework API contracts · caching",
+    problem:
+      "The docs tell adapters to migrate to onCacheEntryV2 from the deprecated onCacheEntry, but an adapter that provided only onCacheEntryV2 received no cache entry notifications in apps without Cache Components (#102722).",
+    summary:
+      "Calls onCacheEntryV2 when Cache Components is disabled. Adapters that provide both callbacks keep today's precedence, so only adapters that had already migrated see a change, and exactly one callback runs per invocation.",
+    evidence: [
+      "New production tests fail on unchanged canary and pass with the fix under both Turbopack and webpack, 28 of 32 before and 32 of 32 after.",
+      "The pull request lists what they do not cover: RSC requests, minimal mode, and callbacks that take over the response.",
+    ],
+  },
+  {
+    repository: "vercel/ai",
+    number: 25862,
+    kind: "pr",
+    type: "reproduction",
+    category: "Subagent streaming",
+    domain: "Streaming · UI message protocol",
+    problem:
+      "A reported out-of-memory crash (#25838) in the documented subagent pattern: every streamed chunk resends the whole accumulated message, so the payload grows quadratically with the subagent's output.",
+    summary:
+      "Reproduces the growth and traces the cause through the streaming pipeline, from readUIMessageStream to the SSE serializer. It changes no production code and proposes no fix, leaving that choice to maintainers.",
+    evidence: [
+      "Adds six regression tests for behavior any fix must keep: final message integrity, replace semantics, parallel subagents, the replay copy, errors, and cancellation.",
+      "I checked them against deliberate breakages, and left payload size unasserted so CI does not lock in one fix before maintainers choose.",
+    ],
+  },
+  {
+    repository: "storybookjs/storybook",
+    number: 37842,
+    kind: "pr",
+    type: "feature",
+    category: "CSF test tags",
+    domain: "Testing API",
+    problem:
+      "A story.test() child inherits all of its story's tags, so a project-wide !snapshot cannot remove an inherited snapshot without tagging every test.",
+    summary:
+      "Adds a testTags annotation, set in definePreview or definePreviewAddon, that gives every story.test() child default tags. testTags apply before the built-in test-fn and !autodocs tags, so they cannot change how Storybook tells a test from a story, and a test's own tags still win.",
+    evidence: [
+      "Without testTags, every child's tags are unchanged.",
+      "The pull request documents that testTags change runtime tags but not index.json tags, and leaves static-index support as an open question for maintainers instead of changing the public indexer contract on its own.",
+    ],
+  },
+  {
+    repository: "storybookjs/storybook",
+    number: 38048,
+    kind: "pr",
+    type: "production-fix",
+    category: "Builder Vite",
+    domain: "Build tooling",
+    problem:
+      "Builder Vite dropped a definePreview() configuration that .storybook/preview re-exports from a shared package (#38034).",
+    summary:
+      "The generated code now uses the loaded preview's composed annotations; the direct CSF 4 path is unchanged.",
+    evidence: ["New tests fail on unchanged next for both re-export forms."],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 7610,
+    kind: "pr",
+    type: "regression-test",
+    category: "Web app",
+    domain: "Browser testing · job lifecycle",
+    problem:
+      "A report (#7564) said opening a running worker mid-evaluation reloaded the page and interrupted the run.",
+    summary:
+      "A browser regression suite for the reported reload. I could not reproduce the report on current main, so the pull request pins the expected behavior, records what I checked, and changes no product code.",
+    evidence: [
+      "Checked in the dev server with Chrome and WebKit and in the built app, with a real reload mid-run as the control: only the reload interrupted the worker.",
+      "With the worker link changed to a full page load, the first test fails and the reload test still passes.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 7611,
+    kind: "pr",
+    type: "feature",
+    category: "Job-board providers",
+    domain: "Data normalization",
+    problem:
+      "Job had no department or team, although six job-board providers already return them in dedicated fields.",
+    summary:
+      "Optional department and team fields on Job, read from the dedicated fields six job-board providers already return (Ashby, Lever, Greenhouse, Workable, SmartRecruiters, Recruitee). Nothing is inferred from titles or descriptions.",
+    evidence: [
+      "Tests check every existing field is unchanged: each provider's fixture is parsed with and without the new keys and the rest compared.",
+      "Field names were checked against live public boards before writing fixtures with fictional companies.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 7922,
+    kind: "pr",
+    type: "documentation",
+    category: "Agent docs",
+    domain: "Headless worker permissions",
+    problem:
+      "The headless worker table that the agent instructions point to had no command for Hermes Agent or Oh My Pi, two CLIs the project already documents.",
+    summary:
+      "Headless worker commands for Hermes Agent and Oh My Pi in the agent instructions, with each CLI's write restrictions next to the permission rule they depend on.",
+    evidence: [
+      "Documents limits the code already enforces and adds no approval flag, bypass, or permission.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 7923,
+    kind: "issue",
+    type: "investigation",
+    category: "Agent docs",
+    domain: "Headless worker permissions",
+    problem:
+      "The Hermes docs said the web refuses Hermes for evaluation workers, but the web's gate lets Hermes run them.",
+    summary:
+      "Traces the drift: the docs were right when written, and a later change that took write access away from evaluation workers changed the gate and its test but not the docs. The issue sets out both ways to align them and leaves the choice to maintainers.",
+    evidence: [
+      "Found by reading the code, not by running the Hermes CLI; the existing fencing test shows the gate's behavior.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 7959,
+    kind: "pr",
+    type: "feature",
+    category: "Web app",
+    domain: "CLI integration · permissions",
+    problem:
+      "career-ops had no Kimi Code CLI support, and an earlier community pull request for it (#2633) had open review threads.",
+    summary:
+      "Adopts #2633 with its four original commits and authorship, limits it to Kimi, addresses the open review threads and adds regression tests. It was approved, then closed when my fork was recreated; #8041 replaces it.",
+    evidence: [
+      "Regression tests cover registration, argument safety, the read-only fence, stream parsing and error classification. The pull request states it was not tested against a real Kimi binary.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8037,
+    kind: "pr",
+    type: "feature",
+    category: "Web app",
+    domain: "Untrusted input · local archive",
+    problem: "A job description without a URL could not be added or evaluated (#7854).",
+    summary:
+      "Add a job by pasting its description, archived locally and cited from the pipeline. It builds on an earlier community pull request, whose commit keeps its original author. The archive has a single writer that refuses symlinks and path traversal, and the evaluation reads the archive on the server instead of fetching it.",
+    evidence: [
+      "28 capture tests cover validation, duplicates, traversal and overlong row names, both action orders, and six captures from separate processes at once.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8038,
+    kind: "pr",
+    type: "feature",
+    category: "Web app",
+    domain: "File parsing · untrusted uploads",
+    problem:
+      "A job description kept as a file still had to be copied into the app by hand (#7854).",
+    summary:
+      "Reads a PDF, DOCX, Markdown, or text job description into the same Paste text box. The upload route only reads and answers, so nothing is archived or evaluated before you have seen the text.",
+    evidence: [
+      "55 reader tests treat every upload as hostile: ZIP decoys and bombs, encrypted archives, DOCX edge cases, and PDF readers that spin, run out of memory or crash. Results are asserted, never durations.",
+      "A route test checks that nothing is written.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8041,
+    kind: "pr",
+    type: "feature",
+    category: "Web app",
+    domain: "CLI integration · permissions",
+    problem:
+      "The approved #7959 closed when my fork was recreated, and the merge queue found a Windows-only test failure.",
+    summary:
+      "Kimi Code CLI support for the web app. It replaces the approved #7959, fixes a Windows-only test assertion, and keeps the original contributor's commits and authorship.",
+    evidence: [
+      "The Windows fix compares executable paths case-insensitively on Windows only; production code is unchanged.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8465,
+    kind: "pr",
+    type: "production-fix",
+    category: "CV fact gate",
+    domain: "Text analysis · false positives",
+    problem:
+      "The CV fact gate blocked source-backed claims as authorship escalations whenever the CV also had an unrelated bullet describing delegated work (#8457).",
+    summary:
+      "Fixes the three defects behind it: shared generic words no longer link a claim to unrelated delegated work, co-authorship is read as joint work, and reordered statements are matched on both sides. Genuine claims to have personally built delegated or teammate work still block.",
+    evidence: [
+      "The issue's reproduction fails on main and passes with the fix.",
+      "15 new tests: 7 of the original 11 fail on main, and the guards that keep delegated work blocked pass before and after.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8468,
+    kind: "pr",
+    type: "feature",
+    category: "Web app",
+    domain: "Agent permissions · secrets",
+    problem:
+      "On installs where the code and the data live in separate folders, five web routes start Claude workers without access to the code folder (#8433).",
+    summary:
+      "Passes --add-dir for the code root to the assistant, apply planner, CV ingest and explore workers; a single-folder install's arguments stay byte-for-byte the same. The apply planner, which reads untrusted form text, also gets absolute .env deny rules for the added folder, and is not granted it when the path cannot be written as a literal rule.",
+    evidence: [
+      "Each route's real handler is tested with only the CLI process stubbed; removing the grant from any one route fails two tests.",
+      "A real-CLI smoke test found the grant was not needed for reads but does load the code root's skills. The pull request sets that out as a decision for maintainers.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8478,
+    kind: "pr",
+    type: "feature",
+    category: "Web app",
+    domain: "Filtering · URL state",
+    problem:
+      "The commute plugin writes a drive time per posting, but the web Pipeline could not show or filter by it (#8452).",
+    summary:
+      "A commute column and filter on the Pipeline, with independent toggles for remote and unknown postings and the filter state kept in the URL. Without the plugin's file there is no column and no filter, and the web app makes no network calls for it.",
+    evidence: [
+      "23 new unit tests and a browser suite on a fictional fixture: a 45-minute limit keeps 45 and drops 46, the toggles work independently, and the state survives a reload and a trip to a report.",
+    ],
+  },
+  {
+    repository: "gitbot-hq/Library",
+    number: 99,
+    kind: "pr",
+    type: "feature",
+    category: "GitBot Library",
+    domain: "Agent instructions · review workflow",
+    problem:
+      "Instruction files such as AGENTS.md and CLAUDE.md go stale quietly, and nobody reads them directly, so a wrong one makes every agent run slightly worse.",
+    summary:
+      "Adds the Agent Readiness Doctor bot. It finds instruction files and agent config, audits them with agent-context-doctor and agent-readiness-kit when they are installed, verifies each finding, and edits only what the user approves.",
+    evidence: [
+      "Tested end to end in GitBot with the final text on one fixture repository, and in headless runs on seven synthetic fixtures, mostly with earlier drafts: no audit wrote into a repository, the clean repository got no edits, and a planted prompt injection was flagged and not followed.",
+    ],
+  },
+];

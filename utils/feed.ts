@@ -1,6 +1,6 @@
 import { CANONICAL_URL, SITE_NAME } from "data/site";
 import { WRITING_INDEX_DESCRIPTION } from "data/writing";
-import type { PostSummary } from "utils/posts";
+import type { PostMeta } from "utils/posts";
 import { publicationInstant } from "utils/publication";
 
 export const FEED_PATH = "/feed.xml";
@@ -15,7 +15,7 @@ const escapeXml = (value: string): string =>
 
 const toRfc822 = (date: string): string => publicationInstant(date).toUTCString();
 
-export const buildRssFeed = (posts: PostSummary[]): string => {
+export const buildRssFeed = (posts: PostMeta[]): string => {
   const items = posts
     .map((post) => {
       const url = `${CANONICAL_URL}/writing/${post.slug}`;

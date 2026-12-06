@@ -1,4 +1,5 @@
 import { WRITING_TOPIC_LANE_MIN_POSTS } from "data/writing";
+import { matchesAllWords } from "utils/searchText";
 
 export interface WritingListPost {
   slug: string;
@@ -7,6 +8,7 @@ export interface WritingListPost {
   excerpt: string;
   tags: string[];
   featured: boolean;
+  readingMinutes: number;
 }
 
 export interface TopicLane {
@@ -35,6 +37,50 @@ export const topicLanes = (
 
 export const hasTopic = (post: Pick<WritingListPost, "tags">, key: string): boolean =>
   key === "all" || post.tags.some((tag) => topicKey(tag) === key);
+
+export interface WritingFilters {
+  topic: string;
+  query: string;
+}
+
+const FILTER_PARAMS = { topic: "topic", query: "q" } as const;
+const MAX_QUERY_LENGTH = 100;
+
+/** Read filters from a query string. A topic that is not a lane falls back to all posts. */
+export const parseWritingFilters = (
+  search: string,
+  lanes: readonly Pick<TopicLane, "key">[]
+): WritingFilters => {
+  const params = new URLSearchParams(search);
+  const topic = params.get(FILTER_PARAMS.topic) ?? "all";
+  return {
+    topic: lanes.some((lane) => lane.key === topic) ? topic : "all",
+    query: (params.get(FILTER_PARAMS.query) ?? "").slice(0, MAX_QUERY_LENGTH),
+  };
+};
+
+/** Write filters into a query string, keeping unrelated parameters; defaults are left out. */
+export const serializeWritingFilters = (filters: WritingFilters, existing = ""): string => {
+  const params = new URLSearchParams(existing);
+  const values = {
+    topic: filters.topic === "all" ? null : filters.topic,
+    query: filters.query.trim() || null,
+  };
+  (Object.keys(FILTER_PARAMS) as (keyof WritingFilters)[]).forEach((key) => {
+    const value = values[key];
+    if (value) params.set(FILTER_PARAMS[key], value);
+    else params.delete(FILTER_PARAMS[key]);
+  });
+  const query = params.toString();
+  return query ? `?${query}` : "";
+};
+
+export const matchesWritingFilters = (
+  post: Pick<WritingListPost, "title" | "excerpt" | "tags">,
+  filters: WritingFilters
+): boolean =>
+  hasTopic(post, filters.topic) &&
+  matchesAllWords([post.title, post.excerpt, ...post.tags].join(" "), filters.query);
 
 export const pickFeatured = <P extends Pick<WritingListPost, "featured">>(
   posts: readonly P[]

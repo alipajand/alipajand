@@ -1,8 +1,9 @@
 .nav {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-raised);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+  grid-template-areas: "name links cta search theme";
   margin-top: 16px;
   border-top: var(--stroke-hairline) solid var(--color-rule);
   border-bottom: var(--stroke-hairline) solid var(--color-rule);
@@ -10,7 +11,9 @@
 
 .name,
 .links,
+.theme,
 .cta,
+.search,
 .menu {
   display: flex;
   align-items: center;
@@ -19,6 +22,7 @@
 }
 
 .name {
+  grid-area: name;
   padding-inline: 16px;
   font-size: 15px;
   font-weight: 500;
@@ -28,7 +32,14 @@
 }
 
 .links {
+  grid-area: links;
   padding-inline: 20px;
+}
+
+.theme {
+  grid-area: theme;
+  align-items: stretch;
+  border-right: 0;
 }
 
 .links ul {
@@ -47,7 +58,7 @@
   white-space: nowrap;
 }
 
-@media (min-width: 521px) {
+@media (min-width: 761px) {
   .links a {
     position: relative;
   }
@@ -71,11 +82,11 @@
 }
 
 .cta {
+  grid-area: cta;
   display: grid;
   grid-template-rows: 1fr 1fr;
   align-items: stretch;
   min-width: 200px;
-  border-right: 0;
 }
 
 .cta > * {
@@ -96,8 +107,8 @@
 
 .cta a {
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-micro),
+    color var(--duration-micro);
 }
 
 .cta a:hover {
@@ -130,6 +141,64 @@
   }
 }
 
+.search {
+  grid-area: search;
+  align-items: stretch;
+}
+
+.searchButton {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline: 18px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--duration-micro),
+    color var(--duration-micro);
+}
+
+.searchButton:hover {
+  background: var(--color-line);
+  color: var(--color-ink);
+}
+
+.searchButton:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Blank until hydration knows the platform, so the box is fixed and never sized by its text. */
+.shortcut {
+  flex: none;
+  box-sizing: content-box;
+  inline-size: 6ch;
+  block-size: 16px;
+  overflow: hidden;
+  padding: 1px 5px;
+  line-height: 16px;
+  white-space: nowrap;
+  border: var(--stroke-hairline) solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+}
+
+@media (pointer: coarse) {
+  .shortcut {
+    display: none;
+  }
+}
+
 .progress {
   position: absolute;
   left: 0;
@@ -147,14 +216,23 @@
   display: none;
 }
 
-@media (max-width: 960px) {
+.menu {
+  grid-area: menu;
+}
+
+.panel {
+  grid-area: panel;
+}
+
+@media (max-width: 1360px) {
   .nav {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas:
+      "name cta search theme"
+      "links links links links";
   }
 
   .links {
-    grid-column: 1 / -1;
-    grid-row: 2;
     min-height: 46px;
     padding-inline: 16px;
     border-top: var(--stroke-hairline) solid var(--color-rule);
@@ -174,11 +252,6 @@
     font-size: 13px;
   }
 
-  .links a {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-  }
-
   .cta {
     min-width: 0;
   }
@@ -186,20 +259,49 @@
   .cta > * {
     padding-inline: 12px;
   }
-}
 
-@media (max-width: 520px) {
+  .nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name cta"
+      "search menu"
+      "panel panel"
+      "theme theme";
+  }
+
   .links {
     display: none;
   }
 
+  .cta,
   .menu {
-    display: flex;
-    grid-column: 1 / -1;
-    grid-row: 2;
+    border-right: 0;
+  }
+
+  .search,
+  .menu {
     min-height: 46px;
     border-top: var(--stroke-hairline) solid var(--color-rule);
-    border-right: 0;
+  }
+
+  .searchButton {
+    padding-inline: 16px;
+    letter-spacing: 0.06em;
+  }
+
+  .menu {
+    display: flex;
+  }
+
+  /* On phones the theme choice sits at the end of the open menu. */
+  .theme {
+    display: none;
+    min-height: 46px;
+    border-top: var(--stroke-hairline) solid var(--color-rule);
+  }
+
+  .nav:has(.panel:not([hidden])) .theme {
+    display: flex;
   }
 
   .menu button {
@@ -238,8 +340,6 @@
 
   .panel:not([hidden]) {
     display: grid;
-    grid-column: 1 / -1;
-    grid-row: 3;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -276,7 +376,25 @@
   }
 }
 
-@media (max-width: 520px) and (scripting: none) {
+/* Without JavaScript the theme follows the system, and neither the switch nor search is shown. */
+@media (scripting: none) {
+  .theme,
+  .search {
+    display: none;
+  }
+
+  .cta {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 760px) and (scripting: none) {
+  .nav {
+    grid-template-areas:
+      "name cta"
+      "links links";
+  }
+
   .links {
     display: flex;
     padding-block: 2px;
@@ -292,6 +410,8 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
   }
 
   .menu {

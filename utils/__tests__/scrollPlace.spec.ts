@@ -1,4 +1,8 @@
-import { SCROLL_PLACE_SCRIPT, SCROLL_PLACE_STORAGE_KEY } from "utils/scrollPlace";
+import {
+  SCROLL_PLACE_RESTORE_EVENT,
+  SCROLL_PLACE_SCRIPT,
+  SCROLL_PLACE_STORAGE_KEY,
+} from "utils/scrollPlace";
 
 type Listener = { type: string; listener: EventListener };
 
@@ -161,6 +165,55 @@ describe("SCROLL_PLACE_SCRIPT", () => {
     expect(Object.keys(kept)).toHaveLength(50);
     expect(kept).not.toHaveProperty("old-0");
     expect(kept.newest).toBe(10);
+  });
+
+  const traverseTo = (key: string, url: string) =>
+    fire(
+      "navigation:navigate",
+      Object.assign(new Event("navigate"), {
+        navigationType: "traverse",
+        destination: { sameDocument: true, key, url },
+      })
+    );
+
+  it("should hold a Back to another page until it renders, then restore its place", () => {
+    sessionStorage.setItem(
+      SCROLL_PLACE_STORAGE_KEY,
+      JSON.stringify({ "entry-b": 18234, "entry-a": 0 })
+    );
+    run({ type: "navigate" });
+    traverseTo("entry-b", "http://localhost/portfolio/ledgerguard");
+    // The old, shorter page clamps the browser's own restoration; that must not be recorded.
+    setScrollY(7017);
+    fire("scroll");
+    expect(stored()["entry-b"]).toBe(18234);
+
+    fire(SCROLL_PLACE_RESTORE_EVENT);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 18234, left: 0, behavior: "instant" });
+  });
+
+  it("should leave a Back within the same page to the browser", () => {
+    sessionStorage.setItem(SCROLL_PLACE_STORAGE_KEY, JSON.stringify({ "entry-b": 900 }));
+    run({ type: "navigate" });
+    traverseTo("entry-b", `${window.location.origin}${window.location.pathname}#context`);
+    setScrollY(400);
+    fire("scroll");
+    fire(SCROLL_PLACE_RESTORE_EVENT);
+
+    expect(scrollTo).not.toHaveBeenCalled();
+    expect(stored()["entry-a"]).toBe(400);
+  });
+
+  it("should skip the restore when the place is unknown or already reached", () => {
+    sessionStorage.setItem(SCROLL_PLACE_STORAGE_KEY, JSON.stringify({ "entry-b": 300 }));
+    run({ type: "navigate" });
+    traverseTo("entry-c", "http://localhost/now");
+    fire(SCROLL_PLACE_RESTORE_EVENT);
+    traverseTo("entry-b", "http://localhost/now");
+    setScrollY(300);
+    fire(SCROLL_PLACE_RESTORE_EVENT);
+
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 
   it("should do nothing without the Navigation API", () => {

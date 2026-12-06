@@ -22,7 +22,7 @@ for (const viewport of VIEWPORTS) {
     test("loads an image as sharp as the size it is shown at", async ({ page }) => {
       await page.goto("/portfolio/ledgerguard");
       await settle(page);
-      const opener = page.locator("button[aria-haspopup='dialog']").first();
+      const opener = page.locator("#main-content button[aria-haspopup='dialog']").first();
       await opener.scrollIntoViewIfNeeded();
       await opener.click();
       const image = page.locator("dialog[open] img");

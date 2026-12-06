@@ -1,15 +1,8 @@
-import { OPEN_SOURCE_CONTRIBUTION_SNAPSHOT } from "data/openSourceActivity";
 import {
   OPEN_SOURCE_PROJECTS,
   openSourceProjectSlug,
   openSourceRouteReadout,
 } from "data/openSourcePage";
-import {
-  calendarLayout,
-  contributionStats,
-  monthlyContributions,
-  pluralize,
-} from "utils/contributions";
 import { WEEKS_IN_RULER, weekOfYear } from "utils/week";
 
 describe("weekOfYear", () => {
@@ -23,46 +16,6 @@ describe("weekOfYear", () => {
   it("should fold the partial last week into week 52", () => {
     expect(weekOfYear(new Date(2026, 11, 31))).toBe(WEEKS_IN_RULER);
     expect(weekOfYear(new Date(2028, 11, 31))).toBe(WEEKS_IN_RULER);
-  });
-});
-
-describe("contribution snapshot", () => {
-  const snapshot = OPEN_SOURCE_CONTRIBUTION_SNAPSHOT;
-
-  it("should hold one count and one level per day", () => {
-    expect(snapshot.levels).toHaveLength(snapshot.counts.length);
-    expect(snapshot.counts.reduce((sum, count) => sum + count, 0)).toBe(snapshot.total);
-  });
-
-  it("should derive the stats shown on the page", () => {
-    const stats = contributionStats(snapshot);
-    expect(stats.total).toBe(16511);
-    expect(stats.days).toBe(snapshot.counts.length);
-    expect(stats.activeDays).toBe(snapshot.counts.filter(Boolean).length);
-    expect(stats.busiestCount).toBe(Math.max(...snapshot.counts));
-    expect(stats.first.toISOString().slice(0, 10)).toBe(snapshot.from);
-    expect(stats.last.toISOString().slice(0, 10)).toBe(snapshot.taken);
-  });
-
-  it("should lay the calendar out one column per week, Sunday first", () => {
-    const layout = calendarLayout(snapshot);
-    const cells = layout.weeks.flat();
-    expect(cells).toHaveLength(snapshot.counts.length);
-    expect(cells.map((cell) => cell.index)).toEqual(snapshot.counts.map((_, index) => index));
-    expect(layout.weeks[0]).toHaveLength(7);
-    expect(layout.months.length).toBeGreaterThanOrEqual(11);
-    expect(cells[cells.length - 1].label).toBe("Oct 27, 2026 · 42 contributions");
-  });
-
-  it("should sum contributions per month", () => {
-    const months = monthlyContributions(snapshot);
-    expect(months[0].month).toBe("October 2025");
-    expect(months.reduce((sum, month) => sum + month.total, 0)).toBe(snapshot.total);
-  });
-
-  it("should pluralise counts", () => {
-    expect(pluralize(1, "day")).toBe("1 day");
-    expect(pluralize(1200, "contribution")).toBe("1,200 contributions");
   });
 });
 

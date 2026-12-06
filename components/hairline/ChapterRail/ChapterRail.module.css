@@ -1,7 +1,12 @@
+/* Focus moves and jumps to a chapter stop below the stuck rail instead of under it. */
+:global(html):has(.rail) {
+  scroll-padding-top: 50px;
+}
+
 .rail {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: var(--z-sticky);
   background: var(--color-ink);
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
 }
@@ -27,8 +32,8 @@
   text-decoration: none;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .index {

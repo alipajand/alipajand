@@ -14,6 +14,7 @@ const CASE_STUDIES = [
   "ledgerguard",
   "alwaysgeeky",
   "emplifi",
+  "ci-kit",
   "agent-tooling",
   "tallyfolio",
   "controltech",
@@ -23,6 +24,7 @@ const CASE_STUDIES = [
 const WITH_HERO: ReadonlySet<string> = new Set([
   "ledgerguard",
   "alwaysgeeky",
+  "emplifi",
   "tallyfolio",
   "mapbylaw",
 ]);
@@ -30,6 +32,7 @@ const WITH_HERO: ReadonlySet<string> = new Set([
 const WITH_EVIDENCE: ReadonlySet<string> = new Set([
   "ledgerguard",
   "alwaysgeeky",
+  "emplifi",
   "mapbylaw",
   "tallyfolio",
 ]);
@@ -160,7 +163,7 @@ for (const slug of CASE_STUDIES) {
     });
 
     test("leaves motion at rest under reduced motion", async ({ browser }) => {
-      const context = await browser.newContext({ reducedMotion: "reduce" });
+      const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce" });
       const page = await context.newPage();
       await page.goto(path);
       await settle(page);
@@ -182,7 +185,7 @@ for (const slug of CASE_STUDIES) {
     test("keeps content, screenshots and navigation usable without JavaScript", async ({
       browser,
     }) => {
-      const context = await browser.newContext({ javaScriptEnabled: false });
+      const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
       const page = await context.newPage();
       await page.goto(path);
       await expect(page.locator("h1")).toHaveCount(1);
@@ -250,7 +253,11 @@ for (const slug of CASE_STUDIES) {
         `matches its baseline at ${viewport.width}x${viewport.height}`,
         visualBaseline(`${slug}-${viewport.width}x${viewport.height}`),
         async ({ browser }) => {
-          const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+          const context = await browser.newContext({
+            colorScheme: "dark",
+            viewport,
+            reducedMotion: "reduce",
+          });
           const page = await context.newPage();
           await page.goto(path);
           await settle(page);
@@ -313,7 +320,7 @@ test.describe("anchors from before the kit's ids", () => {
     test(`${slug}: every old section anchor lands on its chapter without JavaScript`, async ({
       browser,
     }) => {
-      const context = await browser.newContext({ javaScriptEnabled: false });
+      const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
       const page = await context.newPage();
       const path = `/portfolio/${slug}`;
       await page.goto(path);

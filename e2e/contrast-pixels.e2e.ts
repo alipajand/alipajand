@@ -9,7 +9,7 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { settle } from "./support";
+import { finishTransitions, settle } from "./support";
 
 type BrowserName = "chromium" | "webkit";
 
@@ -30,6 +30,7 @@ const test = base.extend<
     await provide(async (name, options) => {
       const target = name === "webkit" ? await webkit() : browser;
       const context = await target.newContext({
+        colorScheme: "dark",
         baseURL,
         locale: "en-US",
         timezoneId: "UTC",
@@ -62,20 +63,6 @@ const VIEWPORTS = [
 ];
 
 const PER_KIND = 2;
-
-const finishTransitions = (page: Page) =>
-  page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation.playState === "running" &&
-            animation.effect?.getTiming().iterations !== Infinity
-        )
-        .map((animation) => animation.finished.catch(() => undefined))
-    )
-  );
 
 const frames = (page: Page) =>
   page.evaluate(

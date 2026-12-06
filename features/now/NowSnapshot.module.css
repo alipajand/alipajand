@@ -8,7 +8,7 @@
   min-width: 0;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
-  transition: background 0.35s;
+  transition: background var(--duration-layout);
 }
 
 .cell:nth-child(2n) {

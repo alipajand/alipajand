@@ -37,8 +37,8 @@
   text-decoration: none;
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .row strong {
@@ -66,15 +66,6 @@
 .row:hover .date,
 .row:focus-visible .date {
   color: var(--color-mute-ink);
-}
-
-.row[aria-current] {
-  color: var(--color-mute);
-}
-
-.row[aria-current]:hover,
-.row[aria-current]:focus-visible {
-  color: var(--color-ink);
 }
 
 @media (max-width: 760px) {

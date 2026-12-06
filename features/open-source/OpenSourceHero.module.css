@@ -23,8 +23,7 @@
 }
 
 .title {
-  composes: display from "../../components/hairline/styles/type.module.css";
-  font-stretch: 118%;
+  composes: displayCompact from "../../components/hairline/styles/type.module.css";
   font-size: clamp(30px, 3.4vw, 52px);
   line-height: 0.92;
   text-wrap: balance;
@@ -65,8 +64,8 @@
   text-transform: uppercase;
   text-decoration: none;
   transition:
-    background 0.25s,
-    color 0.25s;
+    background var(--duration-component),
+    color var(--duration-component);
 }
 
 .ctas a:first-child {

@@ -1,12 +1,7 @@
+/** A primary link is current on its own page and on every page below it; links to a hash never are. */
 export const navLinkAriaCurrent = (href: string, pathname: string | null): "page" | undefined => {
-  if (pathname == null) return undefined;
-  if (href === "/writing") {
-    return pathname === "/writing" || pathname.startsWith("/writing/") ? "page" : undefined;
-  }
-  if (href === "/portfolio") {
-    return pathname === "/portfolio" || pathname.startsWith("/portfolio/") ? "page" : undefined;
-  }
-  return undefined;
+  if (pathname == null || href.includes("#")) return undefined;
+  return pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
 };
 
 export const homeBrandAriaCurrent = (pathname: string | null): "page" | undefined => {

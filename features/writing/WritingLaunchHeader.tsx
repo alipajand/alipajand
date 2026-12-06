@@ -4,6 +4,7 @@ import {
   WRITING_ARTICLE_PUBLISHED,
   WRITING_ARTICLE_SUMMARY,
   WRITING_ARTICLE_TOPICS,
+  writingReadingTime,
 } from "data/writing";
 import { formatDate } from "utils/date";
 
@@ -12,6 +13,7 @@ interface WritingLaunchHeaderProps {
   title: string;
   excerpt: string;
   date: string;
+  readingMinutes: number;
   tags: readonly string[];
 }
 
@@ -20,6 +22,7 @@ export const WritingLaunchHeader = ({
   title,
   excerpt,
   date,
+  readingMinutes,
   tags,
 }: WritingLaunchHeaderProps) => (
   <header>
@@ -33,6 +36,7 @@ export const WritingLaunchHeader = ({
         <dt>{WRITING_ARTICLE_PUBLISHED}</dt>
         <dd>
           <time dateTime={date}>{formatDate(date)}</time>
+          {` · ${writingReadingTime(readingMinutes)}`}
         </dd>
       </div>
       <div>

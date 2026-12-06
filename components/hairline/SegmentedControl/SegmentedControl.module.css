@@ -1,0 +1,85 @@
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  composes: mono from "../styles/type.module.css";
+  margin-bottom: var(--space-1);
+  padding: 0;
+  color: var(--tone-mute);
+}
+
+.hiddenLegend {
+  composes: srOnly from "../styles/type.module.css";
+}
+
+.options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  align-items: stretch;
+  border: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--tone-fg);
+  cursor: pointer;
+  transition:
+    background var(--duration-micro),
+    color var(--duration-micro);
+}
+
+.option + .option {
+  border-left: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.sm .option {
+  min-height: 28px;
+  padding: 4px 10px;
+}
+
+.md .option {
+  min-height: 44px;
+  padding: 10px 16px;
+}
+
+/* The radio stays in the accessibility tree and takes focus; the label draws it. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.option:hover {
+  background: var(--color-ink-2);
+}
+
+.option:has(.input:checked) {
+  background: var(--tone-fg);
+  color: var(--tone-bg);
+}
+
+.option:has(.input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-offset) - var(--focus-width));
+  z-index: 1;
+}
+
+.option:has(.input:checked:focus-visible) {
+  outline-color: var(--tone-bg);
+}

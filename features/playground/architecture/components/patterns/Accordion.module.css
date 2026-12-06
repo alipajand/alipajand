@@ -1,0 +1,141 @@
+.accordion {
+  border-block-start: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.item {
+  border-block-end: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.trigger::after {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--color-mute);
+}
+
+.trigger[aria-expanded="true"]::after {
+  content: "−";
+}
+
+.trigger[data-icon="start"] {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.trigger:focus-visible,
+.link:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.panel {
+  padding: 0 4px 12px;
+  color: var(--color-mute);
+  line-height: 1.55;
+}
+
+.body {
+  margin: 0;
+}
+
+.demo {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.state {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-mute);
+  overflow-wrap: anywhere;
+}
+
+.rows {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px var(--space-2);
+  padding-block: 10px;
+  border-block-end: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.rowTitle {
+  margin: 0;
+  font: inherit;
+  font-weight: 500;
+}
+
+.rowBody {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-mute);
+}
+
+.link {
+  min-block-size: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--color-line);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-2);
+}
+
+.cards > .state {
+  grid-column: 1 / -1;
+}
+
+.card {
+  padding: 4px 10px;
+  border: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.card[data-open] {
+  border-color: var(--color-line);
+}

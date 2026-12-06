@@ -81,5 +81,3 @@ export const EDUCATION: EducationEntry[] = [
     institution: "Allameh Tabataba'i University",
   },
 ];
-
-export const experienceCount = (roles: number): string => `${roles} roles`;

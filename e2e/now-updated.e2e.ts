@@ -2,15 +2,15 @@ import { expect, test } from "@playwright/test";
 
 import { settle } from "./support";
 
-const NOW_UPDATED = "2026-05-08";
-const UPDATED_TEXT = "Updated May 8, 2026";
+const NOW_UPDATED = "2026-12-05";
+const UPDATED_TEXT = "Updated Dec 5, 2026";
 
 for (const { timezoneId, at } of [
   { timezoneId: "America/Toronto", at: "2027-01-01T05:30:00Z" },
   { timezoneId: "Pacific/Auckland", at: "2026-12-31T11:30:00Z" },
 ]) {
   test(`keeps NOW_UPDATED's year after New Year in ${timezoneId}`, async ({ browser }) => {
-    const context = await browser.newContext({ timezoneId });
+    const context = await browser.newContext({ colorScheme: "dark", timezoneId });
     const page = await context.newPage();
     await page.clock.install({ time: new Date(at) });
     await page.goto("/now");
@@ -23,7 +23,7 @@ for (const { timezoneId, at } of [
 }
 
 test("shows the Updated line and the same dateModified without JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+  const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/now");
   const line = page.locator("[data-now-updated]");

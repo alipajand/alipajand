@@ -8,7 +8,8 @@ import {
   PORTFOLIO_SCENE_HEADING,
   PORTFOLIO_SCENE_STEPS,
 } from "data/portfolioIndex";
-import { clamp, fitCanvas, LINE_RGB } from "utils/motion/canvas";
+import { clamp, fitCanvas } from "utils/motion/canvas";
+import { canvasPalette } from "utils/theme/palette";
 import { useMotion } from "utils/motion/useMotion";
 
 const LAT = 16;
@@ -24,7 +25,8 @@ const activeStep = (t: number) => (t < 0.34 ? 0 : t < 0.67 ? 1 : 2);
 export const OperatingModelScene = () => {
   const ref = useRef<HTMLElement>(null);
 
-  useMotion(ref, ({ element, reducedMotion }) => {
+  useMotion(ref, ({ element, reducedMotion, theme }) => {
+    const { lineRgb: LINE_RGB } = canvasPalette(theme);
     const canvas = element.querySelector("canvas");
     const readout = element.querySelector<HTMLElement>("[data-readout]");
     const bar = element.querySelector<HTMLElement>("[data-bar]");

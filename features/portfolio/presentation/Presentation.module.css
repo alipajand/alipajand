@@ -1,0 +1,204 @@
+.page {
+  display: grid;
+}
+
+.header {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 32px 24px 28px;
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.eyebrow,
+.label,
+.number,
+.status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 120%;
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.deck {
+  display: grid;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 10px 24px;
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+  background: var(--surface-0);
+}
+
+.stepList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 24px;
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--color-mute);
+  text-decoration: none;
+}
+
+.stepLink span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.stepLink:hover,
+.stepLink[aria-current] {
+  color: var(--color-line);
+}
+
+.stepLink[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-progress);
+  text-underline-offset: 6px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status {
+  min-width: 7ch;
+  text-align: center;
+}
+
+.hint {
+  margin: 0;
+  padding: 8px 24px;
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+  font-size: 13px;
+  color: var(--color-mute);
+}
+
+.steps {
+  display: grid;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px;
+  padding: 36px 24px 48px;
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+  scroll-margin-top: 64px;
+}
+
+.title {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 120%;
+  font-size: clamp(28px, 2.6vw, 44px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.title:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.body {
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.text {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.block {
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .header,
+  .nav,
+  .hint,
+  .step {
+    padding-inline: 16px;
+  }
+}
+
+/* A display rule rather than the hidden attribute, so print can still show every step. */
+@media screen {
+  .step[data-off] {
+    display: none;
+  }
+}
+
+@media print {
+  .nav,
+  .hint {
+    display: none;
+  }
+
+  .step + .step {
+    break-before: page;
+  }
+}

@@ -20,6 +20,11 @@ const PORTFOLIO_MEDIA: Record<string, string> = {
   "alwaysgeeky-login.png": "edd769a8da1d188a0a5efd17ca33c0a7cb554542e3b9d830dbc68dca8ce99b73",
   "alwaysgeeky-marketplace.png": "00e2baf7cb8ef834da027574d846f1c5c65e0d3e8c1bdb1e533b44994865d72a",
   "data-flow.png": "f0472dbd3a2ffaa1e9f8bddff0fe4e70dddead3a3a45cac94b24fca197e1cc5b",
+  "emplifi-community.png": "1440a09f6778ba45ef113b96c46fc99e6e7758205db959c60c02f528db7064a0",
+  "emplifi-content-performance.png":
+    "e748cc15a8fcec700976b80909e682e49a6226a9104bc373dd78ec3f103469ce",
+  "emplifi-cross-platform.png": "dd29896162a16ecc8992e0d30f7f92f75703966f22c356ecfc1cd6f126213fa4",
+  "emplifi-listening.png": "d1b4b000f72e71b8804550a0a8296016a3715dc6343d18d93c98f74e8f6b09e4",
   "ledgerguard-contracts-sample.png":
     "8768128d97348b3fd73a4db560a5d3ddc5781b308bed2cfa721dbdfbb81a5707",
   "ledgerguard-dashboard-sample.png":
@@ -31,14 +36,10 @@ const PORTFOLIO_MEDIA: Record<string, string> = {
   "mapbylaw-dashboard-redacted.png":
     "f9bf7369181f20dc5b91e796535e245bba3592155d487e48c7bcd2ca227c3d8b",
   "mapbylaw-landing.png": "5744c1fb0e6c8e8152d455a6f7b53d07fbeb38325789b691788233fed899bb37",
-  "tallyfolio-dashboard-concept.png":
-    "deaf4cb9b2e15d96d9bdaa84e412d3fcf01bfeab081ceda81cb365e7d9ab9748",
-  "tallyfolio-drafts-concept.png":
-    "f0d7c70209692cf60dabea9ebec3e939cab31c2ceef3b256eff105c08b8d61c2",
-  "tallyfolio-landing-concept.png":
-    "e5dc260bdba41003d30c4ccbf778735d109aa6d90bcd7969cfe94dee315011d5",
-  "tallyfolio-transactions-concept.png":
-    "f86de8a7a3efad3228186695b4d1544c02216213c1c4e97ee93805a1ac5fb77b",
+  "tallyfolio-dashboard.png": "deaf4cb9b2e15d96d9bdaa84e412d3fcf01bfeab081ceda81cb365e7d9ab9748",
+  "tallyfolio-drafts.png": "f0d7c70209692cf60dabea9ebec3e939cab31c2ceef3b256eff105c08b8d61c2",
+  "tallyfolio-landing.png": "e5dc260bdba41003d30c4ccbf778735d109aa6d90bcd7969cfe94dee315011d5",
+  "tallyfolio-transactions.png": "f86de8a7a3efad3228186695b4d1544c02216213c1c4e97ee93805a1ac5fb77b",
 };
 
 const UNREDACTED_IMAGES: Record<string, string> = {

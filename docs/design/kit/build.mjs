@@ -115,6 +115,7 @@ const display = (name) => {
 const HIDDEN_FIGURE = /\b[89]0%/;
 const scrubCase = (project) => {
   const cs = structuredClone(project.caseStudy);
+  cs.outcome = cs.outcome.map((line) => (typeof line === "string" ? line : line.text));
   for (const key of ["myRole", "whatIBuilt", "uxDecisions", "outcome", "nextImprovements"]) {
     cs[key] = (cs[key] ?? []).filter((line) => !HIDDEN_FIGURE.test(line));
   }

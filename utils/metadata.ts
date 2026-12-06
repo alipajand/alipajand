@@ -3,9 +3,22 @@ import type { Metadata } from "next";
 
 import { ENGINEERING_PRINCIPLES_META_DESCRIPTION } from "data/engineeringPrinciples";
 import { NOW_META_DESCRIPTION, NOW_PAGE_TITLE } from "data/now";
+import { QUALITY_META_DESCRIPTION, QUALITY_META_TITLE, QUALITY_PATH } from "data/quality";
 import { OPEN_SOURCE_META_DESCRIPTION, OPEN_SOURCE_META_TITLE } from "data/openSourcePage";
 import type { Project } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_META_TITLE } from "data/projects";
+import {
+  RESUME_META_DESCRIPTION,
+  RESUME_META_TITLE,
+  RESUME_PATH,
+  RESUME_PDF_PATH,
+} from "data/resume";
+import {
+  PLAYGROUND_META_DESCRIPTION,
+  PLAYGROUND_META_TITLE,
+  PLAYGROUND_PATH,
+  type PlaygroundLab,
+} from "data/playground";
 import { WRITING_INDEX_DESCRIPTION, WRITING_INDEX_TITLE } from "data/writing";
 import { CANONICAL_URL, SITE_NAME, TWITTER_HANDLE } from "data/site";
 import type { Post } from "utils/posts";
@@ -232,3 +245,75 @@ export const buildOpenSourceMetadata = (): Metadata => {
     },
   };
 };
+
+export const buildResumeMetadata = (): Metadata => {
+  const url = `${CANONICAL_URL}${RESUME_PATH}`;
+  const title = RESUME_META_TITLE;
+  const description = RESUME_META_DESCRIPTION;
+  return {
+    title: exactTitle(title),
+    description,
+    alternates: {
+      canonical: url,
+      types: { "application/pdf": `${CANONICAL_URL}${RESUME_PDF_PATH}` },
+    },
+    openGraph: {
+      type: "profile",
+      url,
+      siteName: SITE_NAME,
+      title,
+      description,
+      locale: "en_US",
+      images: [{ ...defaultOgImage, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [defaultOgImage.url],
+      ...twitterExtras(),
+    },
+  };
+};
+
+const websitePageMetadata = (url: string, title: string, description: string): Metadata => ({
+  title: exactTitle(title),
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    type: "website",
+    url,
+    siteName: SITE_NAME,
+    title,
+    description,
+    locale: "en_US",
+    images: [{ ...defaultOgImage, alt: title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [defaultOgImage.url],
+    ...twitterExtras(),
+  },
+});
+
+export const buildEngineeringQualityMetadata = (): Metadata =>
+  websitePageMetadata(
+    `${CANONICAL_URL}${QUALITY_PATH}`,
+    QUALITY_META_TITLE,
+    QUALITY_META_DESCRIPTION
+  );
+
+export const buildPlaygroundMetadata = (): Metadata =>
+  websitePageMetadata(
+    `${CANONICAL_URL}${PLAYGROUND_PATH}`,
+    PLAYGROUND_META_TITLE,
+    PLAYGROUND_META_DESCRIPTION
+  );
+
+export const buildPlaygroundLabMetadata = (
+  lab: Pick<PlaygroundLab, "href">,
+  title: string,
+  description: string
+): Metadata => websitePageMetadata(`${CANONICAL_URL}${lab.href}`, title, description);

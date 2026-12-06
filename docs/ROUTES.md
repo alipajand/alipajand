@@ -6,22 +6,30 @@ from `generateStaticParams`, ƒ rendered per request.
 
 ## Page routes
 
-| Route                     | File                                  | Rendering | Description                                                                       |
-| ------------------------- | ------------------------------------- | --------- | --------------------------------------------------------------------------------- |
-| `/`                       | `app/page.tsx`                        | ○         | Homepage: hero, selected work, about, capabilities, open source, writing, contact |
-| `/portfolio`              | `app/portfolio/page.tsx`              | ○         | Index of case studies                                                             |
-| `/portfolio/[slug]`       | `app/portfolio/[slug]/page.tsx`       | ●         | One case study per dedicated project in `data/projects.ts`                        |
-| `/open-source`            | `app/open-source/page.tsx`            | ƒ         | Open-source tools and the GitHub contribution calendar, cached for 6 hours        |
-| `/writing`                | `app/writing/page.tsx`                | ○         | Writing index of published posts                                                  |
-| `/writing/[slug]`         | `app/writing/[slug]/page.tsx`         | ●         | One article per published post; a scheduled one is a 404 unless it is a preview   |
-| `/now`                    | `app/now/page.tsx`                    | ○         | Current focus, dated by `NOW_UPDATED` in `data/now.ts`                            |
-| `/engineering-principles` | `app/engineering-principles/page.tsx` | ○         | Engineering principles                                                            |
-| `*` (not found)           | `app/not-found.tsx`                   | ○         | 404 page (`noindex`)                                                              |
+| Route                            | File                                         | Rendering | Description                                                                          |
+| -------------------------------- | -------------------------------------------- | --------- | ------------------------------------------------------------------------------------ |
+| `/`                              | `app/page.tsx`                               | ○         | Homepage: hero, selected work, experience, open source, principles, writing, contact |
+| `/portfolio`                     | `app/portfolio/page.tsx`                     | ○         | Index of case studies                                                                |
+| `/portfolio/[slug]`              | `app/portfolio/[slug]/page.tsx`              | ●         | One case study per dedicated project in `data/projects.ts`                           |
+| `/portfolio/[slug]/presentation` | `app/portfolio/[slug]/presentation/page.tsx` | ●         | The same case study in steps, for walking an interviewer through it (`noindex`)      |
+| `/open-source`                   | `app/open-source/page.tsx`                   | ○         | Open-source tools and upstream contributions from the committed GitHub snapshot      |
+| `/writing`                       | `app/writing/page.tsx`                       | ○         | Writing index of published posts                                                     |
+| `/writing/[slug]`                | `app/writing/[slug]/page.tsx`                | ●         | One article per published post; a scheduled one is a 404 unless it is a preview      |
+| `/now`                           | `app/now/page.tsx`                           | ○         | Current focus, dated by `NOW_UPDATED` in `data/now.ts`                               |
+| `/engineering-principles`        | `app/engineering-principles/page.tsx`        | ○         | Engineering principles                                                               |
+| `/engineering/quality`           | `app/engineering/quality/page.tsx`           | ○         | Tests, budgets, accessibility checks and CI, from `data/qualitySnapshot.json`        |
+| `/playground`                    | `app/playground/page.tsx`                    | ○         | Index of the labs listed in `PLAYGROUND_LABS` (`data/playground.ts`)                 |
+| `/playground/design-system`      | `app/playground/design-system/page.tsx`      | ○         | Design-system lab: workbench, component reference, foundations, a11y, compositions   |
+| `/playground/architecture`       | `app/playground/architecture/page.tsx`       | ○         | Architecture lab: state, requests, caching, routing, component APIs, resilient UI    |
+| `/playground/performance`        | `app/playground/performance/page.tsx`        | ○         | Performance lab: measured experiments beside models, budgets, exportable results     |
+| `/playground/ai`                 | `app/playground/ai/page.tsx`                 | ○         | AI lab: scripted extraction, review, streaming, tool calls, evaluation, boundaries   |
+| `/playground/visualization`      | `app/playground/visualization/page.tsx`      | ○         | Visualization lab: thirteen charts with keyboard exploration, tables and CSV         |
+| `*` (not found)                  | `app/not-found.tsx`                          | ○         | 404 page (`noindex`)                                                                 |
 
 A post is a draft, scheduled until 00:00 America/Toronto on its `date`, or published
 (`utils/publication.ts`). Only published posts appear on `/`, `/writing`, "More writing", the
-sitemap, RSS, `llms.txt` and `llms-full.txt`. Every non-draft slug is generated so it exists under
-`dynamicParams = false`; before its date the article and OG image answer 404, or a `noindex`
+sitemap, RSS, `llms.txt`, `llms-full.txt` and the search index. Every non-draft slug is generated
+so it exists under `dynamicParams = false`; before its date the article and OG image answer 404, or a `noindex`
 preview without structured data when the post sets `preview: true`. All of this is evaluated when
 a route renders. Every one of these routes is static with hourly ISR (`revalidate = 3600`), so a
 scheduled post goes live without a deploy. A deployment publishes it at once.
@@ -33,11 +41,18 @@ What hourly ISR does and does not promise:
   get the new page. A route nobody visits keeps its old render, so "within an hour" holds only for
   routes with traffic.
 - **Routes revalidate independently.** `/`, `/writing`, each article, its OG image, the sitemap,
-  RSS, `llms.txt` and `llms-full.txt` each keep their own cache and their own hour. Each one
-  re-renders on its own next request.
+  RSS, `llms.txt`, `llms-full.txt` and the search index each keep their own cache and their own
+  hour. Each one re-renders on its own next request.
 - **No simultaneous publication.** For a while after midnight in Toronto a post can be listed on one
   surface and absent from another, or its article can still answer 404. Only a deployment flips
   every route at once.
+
+Case studies list related posts, so they also re-render hourly and pick up a newly published
+post on their own.
+
+A presentation view reads the same `Project` record as its case study. It is `noindex`, its
+canonical URL is the case study, and it is left out of the sitemap and `llms.txt`. Without
+JavaScript every step stays on one scrolling page; printing it prints every step.
 
 There is no scheduled job that warms these routes. Publication runs on visitor traffic or a
 deploy.
@@ -58,6 +73,7 @@ deploy.
 | `/feed.xml`                          | `app/feed.xml/route.ts`                    | RSS feed of posts (`force-static`)              |
 | `/llms.txt`                          | `app/llms.txt/route.ts`                    | Site summary for language models                |
 | `/llms-full.txt`                     | `app/llms-full.txt/route.ts`               | Full text of case studies and posts             |
+| `/search-index.json`                 | `app/search-index.json/route.ts`           | Site search entries, fetched on first use       |
 | `/opengraph-image`                   | `app/opengraph-image.tsx`                  | Default Open Graph image                        |
 | `/portfolio/opengraph-image`         | `app/portfolio/opengraph-image.tsx`        | Portfolio index Open Graph image                |
 | `/portfolio/[slug]/opengraph-image`  | `app/portfolio/[slug]/opengraph-image.tsx` | Per-case-study Open Graph image                 |

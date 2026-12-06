@@ -1,6 +1,7 @@
 import { act, render } from "@testing-library/react";
 
 import { RouteChangeFocus } from "components/RouteChangeFocus/RouteChangeFocus";
+import { SCROLL_PLACE_RESTORE_EVENT } from "utils/scrollPlace";
 import { scrollToTop } from "utils/scrollToTop";
 
 jest.mock("next/navigation", () => ({
@@ -153,6 +154,8 @@ describe("RouteChangeFocus", () => {
   });
 
   it("should keep the restored scroll position after a Back or Forward step", () => {
+    const restored = jest.fn();
+    window.addEventListener(SCROLL_PLACE_RESTORE_EVENT, restored);
     const main = document.createElement("main");
     main.id = "main-content";
     main.tabIndex = -1;
@@ -172,7 +175,9 @@ describe("RouteChangeFocus", () => {
 
     expect(scrollToTopMock).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(main);
+    expect(restored).toHaveBeenCalledTimes(1);
 
+    window.removeEventListener(SCROLL_PLACE_RESTORE_EVENT, restored);
     window.history.replaceState(null, "", "/");
     document.body.innerHTML = "";
   });

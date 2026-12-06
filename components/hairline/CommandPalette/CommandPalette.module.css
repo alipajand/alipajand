@@ -1,0 +1,153 @@
+/* Element-qualified so it outranks the Dialog size class whichever stylesheet loads last. */
+dialog.palette {
+  width: min(640px, calc(100vw - 2 * var(--space-2)));
+  max-width: none;
+  max-height: calc(100dvh - min(12vh, 96px) - var(--space-2));
+  margin: min(12vh, 96px) auto auto;
+}
+
+dialog.palette[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  border-bottom: var(--stroke-hairline) solid var(--color-rule);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--color-line);
+  font: inherit;
+  font-size: 18px;
+}
+
+.input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline-offset: -4px;
+}
+
+.results {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 var(--space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groupLabel {
+  composes: mono from "../styles/type.module.css";
+  padding: 14px 16px 6px;
+  color: var(--color-mute);
+}
+
+.option {
+  display: grid;
+  gap: 2px;
+  padding: 10px 16px 10px 14px;
+  border-inline-start: var(--stroke-progress) solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-instant) var(--ease-standard),
+    border-color var(--duration-instant) var(--ease-standard);
+}
+
+.option[aria-selected="true"] {
+  border-inline-start-color: var(--color-line);
+  background: var(--color-ink-2);
+}
+
+.title {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.detail {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-mute);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.option mark {
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-hairline);
+  text-underline-offset: 3px;
+}
+
+.empty {
+  padding: var(--space-4) 16px;
+  color: var(--color-mute);
+}
+
+.empty p {
+  margin: 0;
+}
+
+.empty p.emptyTitle {
+  margin-bottom: var(--space-1);
+  color: var(--color-line);
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 10px 16px;
+  border-top: var(--stroke-hairline) solid var(--color-rule);
+  color: var(--color-mute);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  list-style: none;
+}
+
+.hints kbd {
+  padding: 1px 5px;
+  border: var(--stroke-hairline) solid var(--color-rule);
+  color: var(--color-line);
+  font: inherit;
+}
+
+@media (pointer: coarse) {
+  .hints {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  dialog.palette {
+    width: calc(100vw - 2 * var(--space-1));
+    max-height: calc(100dvh - 2 * var(--space-1));
+    margin-top: var(--space-1);
+  }
+}
+
+@media (forced-colors: active) {
+  .option[aria-selected="true"] {
+    outline: var(--stroke-progress) solid Highlight;
+    outline-offset: -2px;
+  }
+}

@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import styles from "components/hairline/CaseSection/CaseSection.module.css";
+import { longestWordEm } from "utils/displayTitleWidth";
 
 interface CaseSectionProps {
   id: string;
@@ -20,7 +21,11 @@ export const CaseSection = ({ id, legacyId, index, title, children }: CaseSectio
         <span className={styles.number} aria-hidden="true">
           [ {pad(index)} ]
         </span>
-        <h2 id={`${id}-heading`} className={styles.title}>
+        <h2
+          id={`${id}-heading`}
+          className={styles.title}
+          style={{ "--longest-word-em": longestWordEm(title) } as CSSProperties}
+        >
           {title}
         </h2>
       </div>

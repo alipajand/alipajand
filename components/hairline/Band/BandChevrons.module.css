@@ -19,8 +19,8 @@
   flex: none;
   height: auto;
   transition:
-    opacity 0.3s,
-    transform 0.3s;
+    opacity var(--duration-component),
+    transform var(--duration-component);
 }
 
 .row svg {

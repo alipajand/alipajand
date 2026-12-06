@@ -9,7 +9,7 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { settle } from "./support";
+import { finishTransitions, loadIslands, MENU_MAX_WIDTH, settle } from "./support";
 
 type BrowserName = "chromium" | "webkit";
 const BROWSERS: readonly BrowserName[] = ["chromium", "webkit"];
@@ -31,6 +31,7 @@ const test = base.extend<
     await provide(async (name, options) => {
       const target = name === "webkit" ? await webkit() : browser;
       const context = await target.newContext({
+        colorScheme: "dark",
         baseURL,
         locale: "en-US",
         timezoneId: "UTC",
@@ -55,15 +56,34 @@ const ROUTES = [
   "/portfolio/alwaysgeeky",
   "/portfolio/emplifi",
   "/portfolio/controltech",
+  "/portfolio/ci-kit",
   "/portfolio/agent-tooling",
   "/portfolio/mapbylaw",
   "/writing",
   "/writing/agent-readiness-doctor",
   "/open-source",
   "/engineering-principles",
+  "/engineering/quality",
   "/now",
+  "/resume",
+  "/playground",
+  "/playground/design-system",
+  "/playground/architecture",
+  "/playground/performance",
+  "/playground/ai",
+  "/playground/visualization",
   "/this-page-does-not-exist",
 ];
+
+/** Pages with enough controls that one Tab walk can take minutes. */
+const LONG_WALKS = new Set([
+  "/open-source",
+  "/playground/design-system",
+  "/playground/architecture",
+  "/playground/performance",
+  "/playground/ai",
+  "/playground/visualization",
+]);
 
 const markTabbables = (page: Page) =>
   page.evaluate(() => {
@@ -85,6 +105,24 @@ const markTabbables = (page: Page) =>
         element.checkVisibility({ visibilityProperty: true }) &&
         (element.tagName !== "SUMMARY" || element.parentElement?.tagName === "DETAILS")
     );
+    // A radio group is one tab stop: Tab lands on the checked radio (or the first one when none
+    // is checked) and the arrow keys move within the group.
+    const radioStop = (radio: HTMLInputElement) => {
+      const group = elements.filter(
+        (element): element is HTMLInputElement =>
+          element instanceof HTMLInputElement &&
+          element.type === "radio" &&
+          element.name === radio.name &&
+          element.form === radio.form
+      );
+      return group.find((element) => element.checked) ?? group[0];
+    };
+    const stops = elements.filter(
+      (element) =>
+        !(element instanceof HTMLInputElement && element.type === "radio" && element.name) ||
+        radioStop(element) === element
+    );
+    elements.splice(0, elements.length, ...stops);
     elements.forEach((element, index) => element.setAttribute("data-kb", String(index)));
     return {
       count: elements.length,
@@ -144,20 +182,6 @@ const focusState = (page: Page) =>
       box: { x: box.left, y: box.top, width: box.width, height: box.height },
     };
   });
-
-const finishTransitions = (page: Page) =>
-  page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation.playState === "running" &&
-            animation.effect?.getTiming().iterations !== Infinity
-        )
-        .map((animation) => animation.finished.catch(() => undefined))
-    )
-  );
 
 const showsFocus = async (page: Page) => {
   await page.evaluate(() =>
@@ -220,6 +244,7 @@ const walk = async (
 ): Promise<WalkResult> => {
   await page.goto(path);
   await settle(page);
+  await loadIslands(page);
   const { count, positive } = await markTabbables(page);
   await page.evaluate(() => {
     (document.activeElement as HTMLElement | null)?.blur();
@@ -266,7 +291,8 @@ for (const browserName of BROWSERS) {
     for (const width of [320, 768, 1024]) {
       for (const path of ROUTES) {
         test(`Tab reaches every control on ${path} at ${width}px`, async ({ openPage }) => {
-          test.setTimeout(120_000);
+          // A full walk of a long page takes about a minute alone and can pass two in a parallel run.
+          test.setTimeout(LONG_WALKS.has(path) ? 240_000 : 120_000);
           const page = await openPage(browserName, { viewport: viewportFor(width) });
           expect(await walk(page, browserName, path, width)).toEqual(CLEAN_WALK);
         });
@@ -400,7 +426,7 @@ for (const browserName of BROWSERS) {
       expect(inMain, "Tab from the focused 404 content stays in it").toBe(true);
     });
 
-    for (const width of [320, 520]) {
+    for (const width of [320, MENU_MAX_WIDTH]) {
       test(`the site menu takes focus, closes on Escape and returns focus at ${width}px`, async ({
         openPage,
       }) => {
@@ -440,7 +466,7 @@ for (const browserName of BROWSERS) {
         const page = await openPage(browserName, { viewport });
         await page.goto("/portfolio/ledgerguard");
         await settle(page);
-        const opener = page.locator("button[aria-haspopup='dialog']").nth(1);
+        const opener = page.locator("#main-content button[aria-haspopup='dialog']").nth(1);
         await opener.focus();
         await finishTransitions(page);
         const scrollY = await page.evaluate(() => window.scrollY);

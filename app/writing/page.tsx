@@ -17,10 +17,15 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildWritingIndexMetadata();
 
 export default async function WritingPage() {
-  const posts = getPublishedPosts(currentTime()).map((post) => ({
-    ...post,
+  const published = getPublishedPosts(currentTime());
+  const posts = published.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    excerpt: post.excerpt,
     tags: post.tags ?? [],
     featured: post.featured === true,
+    readingMinutes: post.readingMinutes,
   }));
   const pageUrl = `${CANONICAL_URL}/writing`;
 
@@ -31,7 +36,7 @@ export default async function WritingPage() {
         id={`${pageUrl}#archive`}
         name={WRITING_INDEX_COLLECTION_NAME}
         description={WRITING_INDEX_DESCRIPTION}
-        items={posts.map((post) => ({
+        items={published.map((post) => ({
           url: `${pageUrl}/${post.slug}`,
           name: post.title,
           description: post.seoDescription ?? post.excerpt,

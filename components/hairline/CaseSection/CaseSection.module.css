@@ -2,17 +2,16 @@
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
-  scroll-margin-top: 50px;
 }
 
 .side {
+  container-type: inline-size;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
 }
 
 .legacyAnchor {
   display: block;
   height: 0;
-  scroll-margin-top: 50px;
 }
 
 .stick {
@@ -28,10 +27,10 @@
   color: var(--color-mute);
 }
 
+/* A title whose longest word is wider than the column, such as "Accessibility", shrinks to fit it. */
 .title {
   composes: display from "../styles/type.module.css";
-  font-stretch: 120%;
-  font-size: clamp(28px, 3vw, 50px);
+  font-size: min(var(--text-section), calc((100cqi - 48px) / var(--longest-word-em, 1)));
   line-height: 0.92;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -57,7 +56,7 @@
 .lead {
   max-width: 58ch;
   margin: 0;
-  font-size: clamp(19px, 1.6vw, 23px);
+  font-size: var(--text-lead);
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -137,7 +136,7 @@
   }
 
   .title {
-    font-size: 9cqi;
+    font-size: min(9cqi, calc((100cqi - 32px) / var(--longest-word-em, 1)));
   }
 
   .main > * {

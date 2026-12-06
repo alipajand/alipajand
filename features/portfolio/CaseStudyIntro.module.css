@@ -23,8 +23,7 @@
 }
 
 .title {
-  composes: display from "../../components/hairline/styles/type.module.css";
-  font-stretch: 118%;
+  composes: displayCompact from "../../components/hairline/styles/type.module.css";
   font-size: clamp(30px, 3.2vw, 52px);
   line-height: 0.92;
   text-wrap: balance;
@@ -87,7 +86,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background 0.25s;
+  transition: background var(--duration-component);
 }
 
 .live:hover {
@@ -123,4 +122,8 @@
   .side {
     padding: 18px 16px;
   }
+}
+
+.present {
+  margin: 0;
 }

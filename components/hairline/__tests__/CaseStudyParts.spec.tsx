@@ -11,17 +11,6 @@ import { NextLinks } from "components/hairline/NextLinks/NextLinks";
 import { ScreenshotFrame } from "components/hairline/ScreenshotFrame/ScreenshotFrame";
 import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
 
-jest.mock("next/image", () => ({
-  __esModule: true,
-  default: ({
-    priority: _priority,
-    ...props
-  }: React.ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean }) => (
-    // eslint-disable-next-line jsx-a11y/alt-text
-    <img {...props} />
-  ),
-}));
-
 beforeEach(() => {
   installMatchMedia(false);
   installObservers();
@@ -117,9 +106,13 @@ describe("case-study parts", () => {
       />
     );
 
+    expect(screen.getAllByAltText("Dashboard with alerts")).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Enlarge: Alert review" }));
     expect(showModal).toHaveBeenCalledTimes(1);
     const dialog = screen.getByRole("dialog", { name: "Alert review" });
+    const enlarged = within(dialog).getByAltText("Dashboard with alerts");
+    expect(enlarged).not.toHaveAttribute("loading");
+    expect(enlarged.getAttribute("sizes")).toContain("1600px");
 
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     expect(close).toHaveBeenCalledTimes(1);

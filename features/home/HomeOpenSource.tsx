@@ -1,66 +1,109 @@
-import { Chev, Spark } from "components/hairline/Icons/Icons";
+import Link from "next/link";
+
+import { Chev } from "components/hairline/Icons/Icons";
+import { Reveal } from "components/hairline/Reveal/Reveal";
 import { SectionFoot, SectionHead } from "components/hairline/SectionHead/SectionHead";
+import { ContributionStatusBadge } from "features/open-source/ContributionStatusBadge";
+import { OpenSourceFreshness } from "features/open-source/OpenSourceFreshness";
 import styles from "features/home/HomeOpenSource.module.css";
-import { homepageToolCount } from "data/homepage";
 import {
-  HOME_OPEN_SOURCE_TOOLS,
-  OPEN_SOURCE_TOOL_REPOSITORY_LINK_LABEL,
-  OPEN_SOURCE_TOOLS,
-  OPEN_SOURCE_TOOLS_CTA_HREF,
-  OPEN_SOURCE_TOOLS_CTA_LABEL,
-  OPEN_SOURCE_TOOLS_HEADING,
-  OPEN_SOURCE_TOOLS_LEDE,
-  openSourceToolRepositoryAriaLabel,
-} from "data/openSourceTools";
+  HOME_OPEN_SOURCE_CTA,
+  HOME_OPEN_SOURCE_HEADING,
+  HOME_OPEN_SOURCE_LEDE,
+  HOME_OPEN_SOURCE_MAINTAINED_LABEL,
+  HOME_OPEN_SOURCE_UPSTREAM_LABEL,
+  homeOpenSourceCount,
+  homeOpenSourceMore,
+  homeOpenSourceReleaseLabel,
+} from "data/homepage";
+import { openSourceProjectSlug, openSourceUpstreamListLabel } from "data/openSourcePage";
+import {
+  buildContributionViews,
+  CONTRIBUTION_SNAPSHOT,
+  formatContributionDate,
+} from "utils/contributions";
+import { maintainedToolViews, upstreamViews } from "utils/homepage";
 
-const releaseMonth = (isoDate: string) => {
-  const [year, month] = isoDate.split("-");
-  return new Date(Date.UTC(Number(year), Number(month) - 1, 1)).toLocaleDateString("en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-};
+const SECTION_ID = "open-source-work";
 
-export const HomeOpenSource = () => (
-  <section id="open-source-tools" aria-labelledby="open-source-tools-heading">
-    <SectionHead
-      title={OPEN_SOURCE_TOOLS_HEADING}
-      titleId="open-source-tools-heading"
-      lede={OPEN_SOURCE_TOOLS_LEDE}
-    />
-    <ul className={styles.tools}>
-      {HOME_OPEN_SOURCE_TOOLS.map((tool) => (
-        <li key={tool.name} className={styles.tool}>
-          <div className={styles.top}>
-            <h3>{tool.name}</h3>
-            <time className={styles.date} dateTime={tool.releasedOn}>
-              {releaseMonth(tool.releasedOn)}
-            </time>
-          </div>
-          <p>{tool.problem}</p>
-          <ul aria-label={`${tool.name} capabilities`}>
-            {tool.capabilities.map((capability) => (
-              <li key={capability}>
-                <Spark />
-                {capability}
-              </li>
+export const HomeOpenSource = () => {
+  const maintained = maintainedToolViews(CONTRIBUTION_SNAPSHOT);
+  const upstream = upstreamViews(buildContributionViews(CONTRIBUTION_SNAPSHOT));
+
+  return (
+    <section id={SECTION_ID} aria-labelledby={`${SECTION_ID}-heading`}>
+      <SectionHead
+        title={HOME_OPEN_SOURCE_HEADING}
+        titleId={`${SECTION_ID}-heading`}
+        lede={HOME_OPEN_SOURCE_LEDE}
+      />
+      <OpenSourceFreshness fetchedAt={CONTRIBUTION_SNAPSHOT.fetchedAt} />
+      <div className={styles.columns}>
+        <div className={styles.column}>
+          <h3 id={`${SECTION_ID}-maintained`} className={styles.group}>
+            {HOME_OPEN_SOURCE_MAINTAINED_LABEL}
+          </h3>
+          <ul className={styles.list} aria-labelledby={`${SECTION_ID}-maintained`}>
+            {maintained.map((tool, index) => (
+              <Reveal as="li" kind="rise" index={index} key={index} className={styles.item}>
+                <h4 className={styles.name}>
+                  <Link href={tool.href}>
+                    {tool.title}
+                    <Chev />
+                  </Link>
+                </h4>
+                <p className={styles.line}>{tool.line}</p>
+                {tool.release ? (
+                  <p className={styles.meta}>
+                    <time dateTime={tool.release.publishedAt}>
+                      {homeOpenSourceReleaseLabel(
+                        tool.release.tag,
+                        formatContributionDate(tool.release.publishedAt)
+                      )}
+                    </time>
+                  </p>
+                ) : null}
+              </Reveal>
             ))}
           </ul>
-          <a
-            className={styles.repo}
-            href={tool.repositoryUrl}
-            aria-label={openSourceToolRepositoryAriaLabel(tool.name)}
-          >
-            {OPEN_SOURCE_TOOL_REPOSITORY_LINK_LABEL}
-            <Chev />
-          </a>
-        </li>
-      ))}
-    </ul>
-    <SectionFoot
-      count={homepageToolCount(HOME_OPEN_SOURCE_TOOLS.length, OPEN_SOURCE_TOOLS.length)}
-      action={{ href: OPEN_SOURCE_TOOLS_CTA_HREF, label: OPEN_SOURCE_TOOLS_CTA_LABEL }}
-    />
-  </section>
-);
+        </div>
+        <div className={styles.column}>
+          <h3 id={`${SECTION_ID}-upstream`} className={styles.group}>
+            {HOME_OPEN_SOURCE_UPSTREAM_LABEL}
+          </h3>
+          <ul className={styles.list} aria-labelledby={`${SECTION_ID}-upstream`}>
+            {upstream.map((project, index) => (
+              <Reveal as="li" kind="rise" index={index} key={index} className={styles.item}>
+                <h4 className={styles.name}>{project.title}</h4>
+                <p className={styles.meta}>{project.role}</p>
+                <ul className={styles.prs} aria-label={openSourceUpstreamListLabel(project.title)}>
+                  {project.shown.map((item) => (
+                    <li key={item.key}>
+                      <ContributionStatusBadge status={item.status} label={item.statusLabel} />
+                      <Link href={`/open-source#${item.anchor}`}>
+                        <span className={styles.number}>#{item.number}</span> {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                {project.more > 0 ? (
+                  <Link
+                    className={styles.more}
+                    href={`/open-source#${openSourceProjectSlug(project.title)}`}
+                  >
+                    {homeOpenSourceMore(project.more, project.title)}
+                    <Chev />
+                  </Link>
+                ) : null}
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <SectionFoot
+        count={homeOpenSourceCount(maintained.length, upstream.length)}
+        action={HOME_OPEN_SOURCE_CTA}
+      />
+    </section>
+  );
+};

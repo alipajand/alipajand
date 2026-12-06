@@ -3,6 +3,7 @@ import path from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { record, stubVercelScripts, videoDir } from "./evidence";
+import { VITALS_LIMITS } from "./qualityGates";
 import { AUDIT_ROUTES, FAMILY_ROUTES, settle } from "./support";
 
 const PHONE = { width: 390, height: 844 };
@@ -105,7 +106,11 @@ for (const route of FAMILY_ROUTES) {
     }
 
     test("stays at rest and says motion is off under reduced motion", async ({ browser }) => {
-      const context = await browser.newContext({ reducedMotion: "reduce", viewport: PHONE });
+      const context = await browser.newContext({
+        colorScheme: "dark",
+        reducedMotion: "reduce",
+        viewport: PHONE,
+      });
       const page = await context.newPage();
       await countFrames(page);
       await page.goto(route.path);
@@ -136,6 +141,7 @@ for (const route of FAMILY_ROUTES) {
       browser,
     }) => {
       const context = await browser.newContext({
+        colorScheme: "dark",
         viewport: size,
         isMobile: size === PHONE,
         hasTouch: size === PHONE,
@@ -207,10 +213,10 @@ for (const route of FAMILY_ROUTES) {
         longTasks: vitals.long,
       });
       expect(vitals.lcp, "LCP").toBeGreaterThan(0);
-      expect(vitals.lcp, "LCP").toBeLessThan(2500);
-      expect(vitals.cls, "CLS").toBeLessThan(0.1);
-      expect(vitals.inp, "INP").toBeLessThan(200);
-      expect(vitals.long.filter((duration) => duration >= 250)).toEqual([]);
+      expect(vitals.lcp, "LCP").toBeLessThan(VITALS_LIMITS.lcpMs);
+      expect(vitals.cls, "CLS").toBeLessThan(VITALS_LIMITS.cls);
+      expect(vitals.inp, "INP").toBeLessThan(VITALS_LIMITS.interactionMs);
+      expect(vitals.long.filter((duration) => duration >= VITALS_LIMITS.longTaskMs)).toEqual([]);
       await context.close();
     });
   }
@@ -231,6 +237,7 @@ test.describe("scroll recordings", () => {
             ? { width: 960, height: 600 }
             : { width: size.width, height: size.height };
         const context = await browser.newContext({
+          colorScheme: "dark",
           viewport: size,
           isMobile: size === PHONE,
           hasTouch: size === PHONE,

@@ -1,5 +1,6 @@
 .band {
   --tone-fg: var(--color-ink);
+  --tone-bg: var(--color-bone);
   --tone-mute: var(--color-mute-ink);
   --tone-rule: var(--color-ink);
   background: var(--color-bone);

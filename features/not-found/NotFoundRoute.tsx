@@ -3,8 +3,8 @@
 import { useRef } from "react";
 
 import styles from "features/not-found/NotFoundRoute.module.css";
-import { NOT_FOUND_ROUTE_LABEL } from "data/notFound";
-import { clamp, fitCanvas, LINE, LINE_RGB, tokenFontFamily } from "utils/motion/canvas";
+import { clamp, fitCanvas, tokenFontFamily } from "utils/motion/canvas";
+import { canvasPalette } from "utils/theme/palette";
 import { createEasedPointer } from "utils/motion/easedPointer";
 import { useMotion } from "utils/motion/useMotion";
 
@@ -13,19 +13,21 @@ const SCRAMBLE_STEP_MS = 45;
 
 interface NotFoundRouteProps {
   code: string;
+  label: string;
 }
 
-export const NotFoundRoute = ({ code }: NotFoundRouteProps) => {
+export const NotFoundRoute = ({ code, label: routeLabel }: NotFoundRouteProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
-  useMotion(ref, ({ element, reducedMotion, idleMotion }) => {
+  useMotion(ref, ({ element, reducedMotion, idleMotion, theme }) => {
+    const { line: LINE, lineRgb: LINE_RGB } = canvasPalette(theme);
     const canvasEl = element.querySelector("canvas");
     const codeEl = element.querySelector<HTMLElement>("[data-code]");
     if (!canvasEl || !codeEl) return;
     const canvas: HTMLCanvasElement = canvasEl;
     const codeText: HTMLElement = codeEl;
     const mono = tokenFontFamily("--font-mono", "ui-monospace, monospace");
-    const label = NOT_FOUND_ROUTE_LABEL.toUpperCase();
+    const label = routeLabel.toUpperCase();
 
     function draw() {
       const surface = fitCanvas(canvas);

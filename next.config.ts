@@ -31,5 +31,12 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   compress: true,
+  experimental: {
+    // Turbopack's default CSS chunking merges stylesheets across routes whenever import order
+    // allows, so every page downloaded nearly all of the site's CSS, lazy-loaded islands
+    // included. The graph strategy splits by which routes import what; a low request cost keeps
+    // stylesheets that only a few routes use (the playground's, the CI planner's) off the rest.
+    cssChunking: { type: "graph", requestCost: 5000 },
+  },
 };
 export default nextConfig;

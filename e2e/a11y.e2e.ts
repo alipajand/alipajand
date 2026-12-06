@@ -9,21 +9,13 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { AUDIT_ROUTES, settle } from "./support";
-
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-const DISABLED_RULES: string[] = [];
-
-interface KnownFinding {
-  id: string;
-  rule: string;
-  within: string;
-  reason: string;
-  owner: string;
-  seenIn: string[];
-}
-
-const KNOWN_FINDINGS: KnownFinding[] = [];
+import { AUDIT_ROUTES, finishTransitions, settle } from "./support";
+import {
+  AXE_DISABLED_RULES,
+  AXE_KNOWN_FINDINGS,
+  AXE_TAGS,
+  type KnownFinding,
+} from "./qualityGates";
 
 type BrowserName = "chromium" | "webkit";
 const BROWSERS: readonly BrowserName[] = ["chromium", "webkit"];
@@ -45,12 +37,15 @@ const test = base.extend<
     await provide(async (name, options) => {
       const target = name === "webkit" ? await webkit() : browser;
       const context = await target.newContext({
+        colorScheme: "dark",
         baseURL,
         locale: "en-US",
         timezoneId: "UTC",
         ...options,
       });
-      const traced = name === "webkit";
+      // Recording costs about half of a WebKit scan on the largest pages (a DOM snapshot per
+      // action plus screencast frames), so only a retry records, and it keeps the trace if it fails.
+      const traced = name === "webkit" && testInfo.retry > 0;
       if (traced) await context.tracing.start({ screenshots: true, snapshots: true });
       contexts.push({ context, traced });
       return context.newPage();
@@ -86,29 +81,12 @@ const scan = async (
   page: Page,
   label: string,
   browserName: BrowserName,
-  findings: readonly KnownFinding[] = KNOWN_FINDINGS
+  findings: readonly KnownFinding[] = AXE_KNOWN_FINDINGS
 ) => {
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-      )
-  );
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation.playState === "running" &&
-            animation.effect?.getTiming().iterations !== Infinity
-        )
-        .map((animation) => animation.finished.catch(() => undefined))
-    )
-  );
+  await finishTransitions(page);
   const results = await new AxeBuilder({ page })
-    .withTags(TAGS)
-    .disableRules(DISABLED_RULES)
+    .withTags(AXE_TAGS)
+    .disableRules(AXE_DISABLED_RULES)
     .analyze();
   const summary = results.violations.map((violation) => ({
     id: violation.id,
@@ -203,11 +181,24 @@ for (const browserName of BROWSERS) {
         const page = await openPage(browserName, { viewport });
         await page.goto("/portfolio/ledgerguard");
         await settle(page);
-        const opener = page.locator("button[aria-haspopup='dialog']").first();
+        const opener = page.locator("#main-content button[aria-haspopup='dialog']").first();
         await opener.scrollIntoViewIfNeeded();
         await opener.click();
         await expect(page.locator("dialog[open]")).toBeVisible();
         expect(await scan(page, "state__dialog-open", browserName)).toEqual(CLEAN);
+      });
+
+      test("open search with results", async ({ openPage }) => {
+        const page = await openPage(browserName, { viewport });
+        await page.goto("/");
+        await settle(page);
+        await page
+          .locator("header")
+          .getByRole("button", { name: /^Search/ })
+          .click();
+        await page.getByRole("combobox").fill("react");
+        await expect(page.getByRole("listbox").getByRole("option").first()).toBeVisible();
+        expect(await scan(page, "state__search-open", browserName)).toEqual(CLEAN);
       });
 
       test("open launch contents", async ({ openPage }) => {

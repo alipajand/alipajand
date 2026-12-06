@@ -1,12 +1,13 @@
 /** @jest-environment node */
 
 import { OPEN_SOURCE_PROJECTS } from "data/openSourcePage";
+import { PLAYGROUND_LABS } from "data/playground";
 import { CANONICAL_URL, SITE_NAME } from "data/site";
 import { buildLlmsFullTxt, buildLlmsTxt, LLMS_FULL_TXT_PATH } from "utils/llms";
-import type { PostSummary } from "utils/posts";
+import type { PostMeta } from "utils/posts";
 import { getDedicatedCaseStudyProjects } from "utils/projects";
 
-const posts: PostSummary[] = [
+const posts: PostMeta[] = [
   {
     slug: "sample-post",
     title: "Sample post",
@@ -33,6 +34,31 @@ describe("buildLlmsTxt", () => {
       expect(text).toContain(`[${project.title}](${project.repositoryUrl})`);
     });
     expect(text).toContain(`[Sample post](${CANONICAL_URL}/writing/sample-post): Sample excerpt`);
+  });
+
+  it("should list the resume page and its PDF", () => {
+    expect(text).toContain(`[Resume](${CANONICAL_URL}/resume)`);
+    expect(text).toContain(`${CANONICAL_URL}/ali-pajand-resume.pdf`);
+  });
+
+  it("should list the engineering quality page", () => {
+    expect(text).toContain(`[Engineering quality](${CANONICAL_URL}/engineering/quality)`);
+  });
+
+  it("should list the playground and every lab in it", () => {
+    expect(text).toContain(`[Playground](${CANONICAL_URL}/playground)`);
+    for (const lab of PLAYGROUND_LABS) {
+      expect(text).toContain(`[${lab.title}](${CANONICAL_URL}${lab.href})`);
+    }
+  });
+
+  it("should offer LinkedIn, GitHub, booking and the contact form, and no email address", () => {
+    const contact = text.slice(text.indexOf("## Contact"), text.indexOf("## Optional"));
+    expect(contact).toContain("https://linkedin.com/in/alipajand");
+    expect(contact).toContain("https://github.com/alipajand");
+    expect(contact).toContain("https://calendly.com/alipajand/intro");
+    expect(contact).toContain(`${CANONICAL_URL}/#contact`);
+    expect(text).not.toMatch(/mailto:|@gmail\.com/);
   });
 
   it("should point to the full-text export", () => {

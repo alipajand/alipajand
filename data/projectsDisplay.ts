@@ -7,6 +7,7 @@ export const CASE_STUDY_DISPLAY: Readonly<Record<string, CaseStudyDisplay>> = {
   ledgerguard: { words: ["Ledger", "Guard"], fit: 0.0912 },
   alwaysgeeky: { words: ["AlwaysGeeky", "Games"], fit: 0.0643 },
   emplifi: { words: ["Emplifi", "Case study"], fit: 0.0694 },
+  "ci-kit": { words: ["ci-kit", "Change-aware CI"], fit: 0.056 },
   "agent-tooling": { words: ["Agent", "Engineering Tools"], fit: 0.0511 },
   tallyfolio: { words: ["Tally", "Folio"], fit: 0.1159 },
   controltech: { words: ["Control", "Tech"], fit: 0.0911 },

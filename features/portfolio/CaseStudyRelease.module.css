@@ -1,0 +1,123 @@
+/* Advisories, release evidence and the released/planned split: bordered lists in the kit's greys. */
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.list > li {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.list > li:last-child {
+  border-bottom: 0;
+}
+
+.advisoryHead {
+  display: grid;
+  gap: 4px;
+}
+
+.advisoryId,
+.meta,
+.facts dt,
+.columnLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.advisoryTitle {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 4px 16px;
+}
+
+.facts dt {
+  padding-top: 3px;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.item {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.item b {
+  font-weight: 500;
+}
+
+.source {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.source a,
+.advisoryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  border: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.column[data-planned] {
+  border-style: dashed;
+}
+
+.column ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .facts > div,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

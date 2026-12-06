@@ -1,3 +1,5 @@
+import type { ProjectClassification } from "data/projects";
+
 export const PORTFOLIO_DISPLAY_WORDS = ["Selected", "Work"] as const;
 
 export const PORTFOLIO_HERO_COORDINATES = ["45.5017° N", "73.5673° W"] as const;
@@ -41,11 +43,31 @@ export const PORTFOLIO_STACK_WORDS = [
 export const PORTFOLIO_QUOTE = "AI as acceleration, not authority.";
 export const PORTFOLIO_QUOTE_CITE = "Operating principle";
 
-export const PORTFOLIO_GROUPS = [
-  { label: "Lead", size: 3 },
-  { label: "Supporting", size: 3 },
-  { label: "Experiment", size: 1 },
-] as const;
+export const PORTFOLIO_CLASSIFICATION_LABELS: Record<ProjectClassification, string> = {
+  employment: "Employment",
+  "independent-product": "Independent product",
+  "open-source": "Open source",
+};
+
+const CLASSIFICATION_PLURALS: Record<ProjectClassification, string> = {
+  employment: "employment",
+  "independent-product": "independent products",
+  "open-source": "open source",
+};
+
+export const PORTFOLIO_INDEX_LABEL = "Index";
+
+export const PORTFOLIO_OPEN_SOURCE_NOTE = "Maintained tools and upstream pull requests";
+export const PORTFOLIO_OPEN_SOURCE_CTA = {
+  label: "Open-source work",
+  href: "/open-source",
+} as const;
+
+export const PORTFOLIO_INDEX_OUTCOME_LABEL = "Outcome";
+
+export const portfolioIndexSummary = (
+  counts: ReadonlyArray<readonly [ProjectClassification, number]>
+): string => counts.map(([kind, count]) => `${count} ${CLASSIFICATION_PLURALS[kind]}`).join(" · ");
 
 export const PORTFOLIO_SCENE_EYEBROW = "[ Operating model ]";
 export const PORTFOLIO_SCENE_HEADING = "Design systems as product infrastructure";

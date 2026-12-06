@@ -1,6 +1,7 @@
 import React, { act } from "react";
 import { fireEvent, render, renderHook, waitFor } from "@testing-library/react";
 import { useContactForm } from "components/Contact/hooks/useContactForm";
+import { CONTACT_FORM_ERROR_NETWORK, CONTACT_FORM_ERROR_RATE_LIMITED } from "data/contactForm";
 
 global.fetch = jest.fn();
 
@@ -260,9 +261,7 @@ describe("useContactForm", () => {
       });
 
       expect(result.current.selectors.status).toBe("error");
-      expect(result.current.selectors.errorMessage).toBe(
-        "Too many messages in a short time. Please wait a few minutes or email directly."
-      );
+      expect(result.current.selectors.errorMessage).toBe(CONTACT_FORM_ERROR_RATE_LIMITED);
     });
 
     it("should handle fetch errors", async () => {
@@ -283,9 +282,7 @@ describe("useContactForm", () => {
       });
 
       expect(result.current.selectors.status).toBe("error");
-      expect(result.current.selectors.errorMessage).toBe(
-        "Failed to send. Please try again or email directly."
-      );
+      expect(result.current.selectors.errorMessage).toBe(CONTACT_FORM_ERROR_NETWORK);
     });
 
     it("should handle invalid JSON response", async () => {

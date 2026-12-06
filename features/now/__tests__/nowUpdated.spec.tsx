@@ -92,6 +92,6 @@ describe("/now as-of date", () => {
 
   it("should date the Now section of llms-full.txt", () => {
     const text = buildLlmsFullTxt({ projects: [], posts: [], getPostMarkdown: () => null });
-    expect(text).toContain(`## Now\n\nUpdated: ${NOW_UPDATED}\n\n### Building`);
+    expect(text).toContain(`## Now\n\nUpdated: ${NOW_UPDATED}\n\n### Shipped`);
   });
 });

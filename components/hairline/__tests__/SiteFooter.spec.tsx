@@ -13,6 +13,21 @@ describe("SiteFooter", () => {
     expect(within(footer).getByText("alipajand.com · 2026")).toBeInTheDocument();
   });
 
+  it("should link the resume", () => {
+    render(<SiteFooter year={2026} />);
+    const footer = screen.getByRole("contentinfo", { name: FOOTER_ARIA_LABEL });
+    expect(within(footer).getByRole("link", { name: "Resume" })).toHaveAttribute("href", "/resume");
+  });
+
+  it("should link the playground", () => {
+    render(<SiteFooter year={2026} />);
+    const footer = screen.getByRole("contentinfo", { name: FOOTER_ARIA_LABEL });
+    expect(within(footer).getByRole("link", { name: "Playground" })).toHaveAttribute(
+      "href",
+      "/playground"
+    );
+  });
+
   it("should not repeat the direct channels", () => {
     render(<SiteFooter year={2026} />);
     const footer = screen.getByRole("contentinfo", { name: FOOTER_ARIA_LABEL });

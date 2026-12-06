@@ -10,6 +10,7 @@ import {
   type MediaControl,
 } from "utils/motion/testEnvironment";
 import { type MotionOptions, type MotionSetup, useMotion } from "utils/motion/useMotion";
+import { resetThemeForTests, setThemePreference, THEME_STORAGE_KEY } from "utils/theme/theme";
 
 const Island = ({
   setup,
@@ -32,6 +33,10 @@ beforeEach(() => {
   media = installMatchMedia(false);
   installObservers();
   frames = installManualFrames();
+  // One matchMedia mock answers every query, so pin the theme: the reduced-motion toggles
+  // below would otherwise flip the system colour scheme too.
+  resetThemeForTests();
+  window.localStorage.setItem(THEME_STORAGE_KEY, "dark");
 });
 
 describe("useMotion", () => {
@@ -173,6 +178,20 @@ describe("useMotion", () => {
     expect(setup).toHaveBeenLastCalledWith(
       expect.objectContaining({ reducedMotion: true, idleMotion: false })
     );
+  });
+});
+
+describe("useMotion theme", () => {
+  it("should pass the theme on screen and set up again when it changes", () => {
+    const destroy = jest.fn();
+    const setup = jest.fn(() => ({ destroy }));
+    render(<Island setup={setup} />);
+    expect(setup).toHaveBeenLastCalledWith(expect.objectContaining({ theme: "dark" }));
+
+    act(() => setThemePreference("light"));
+    expect(destroy).toHaveBeenCalledTimes(1);
+    expect(setup).toHaveBeenCalledTimes(2);
+    expect(setup).toHaveBeenLastCalledWith(expect.objectContaining({ theme: "light" }));
   });
 });
 

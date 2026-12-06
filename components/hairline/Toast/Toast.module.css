@@ -1,0 +1,61 @@
+.region {
+  position: fixed;
+  inset-block-end: max(16px, env(safe-area-inset-bottom, 0px));
+  inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
+  z-index: var(--z-overlay);
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.inline {
+  position: static;
+  width: 100%;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  color: var(--tone-fg);
+  background: var(--tone-bg);
+  border: var(--stroke-hairline) solid var(--tone-fg);
+  pointer-events: auto;
+  animation: enter var(--duration-component) var(--ease-enter);
+}
+
+.tone {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--tone-mute);
+}
+
+.message {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-shift);
+  }
+}

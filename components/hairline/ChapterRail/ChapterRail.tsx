@@ -71,7 +71,9 @@ export const ChapterRail = ({ chapters, label }: ChapterRailProps) => {
         const index = sections.findIndex((section) => section?.contains(target));
         if (index === -1) return -1;
         const top = target.getBoundingClientRect().top;
-        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const margin =
+          (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) +
+          (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
         const atTarget = Math.abs(top - margin) <= 2;
         const bottomedOut = y >= max - 4 && top > margin && top < vh;
         return atTarget || bottomedOut ? index : -1;

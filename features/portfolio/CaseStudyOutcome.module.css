@@ -38,3 +38,23 @@
     grid-template-columns: 40px minmax(0, 1fr);
   }
 }
+
+.qualified {
+  display: grid;
+  gap: 12px;
+}
+
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.source {
+  max-width: 60ch;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-mute);
+}

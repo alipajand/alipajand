@@ -127,7 +127,7 @@ for (const { name, path } of ROUTES) {
     });
 
     test("stays at rest under reduced motion", async ({ browser }) => {
-      const context = await browser.newContext({ reducedMotion: "reduce" });
+      const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce" });
       const page = await context.newPage();
       await page.goto(path);
       await settle(page);
@@ -156,12 +156,13 @@ for (const { name, path } of ROUTES) {
     });
 
     test("keeps its content and links usable without JavaScript", async ({ browser }) => {
-      const context = await browser.newContext({ javaScriptEnabled: false });
+      const context = await browser.newContext({ colorScheme: "dark", javaScriptEnabled: false });
       const page = await context.newPage();
       await page.goto(path);
       await expect(page.locator("h1")).toBeVisible();
       if (name === "writing") {
         await expect(page.locator("#posts article")).toHaveCount(SLUGS.length);
+        await expect(page.getByRole("search")).toBeHidden();
       } else {
         await expect(page.locator("[data-prose] p").first()).toBeVisible();
         const toc = page.locator("[data-toc-link]");
@@ -225,6 +226,40 @@ test.describe("writing: contents keyboard", () => {
     const shown = await page.locator("#posts article").count();
     expect(shown).toBeLessThan(SLUGS.length);
     await expect(group.getByRole("status")).toContainText(`${shown} of ${SLUGS.length}`);
+  });
+
+  test("searches the index from the keyboard and keeps the search in the address", async ({
+    page,
+  }) => {
+    await page.goto("/writing");
+    await settle(page);
+    const search = page.getByRole("searchbox", { name: "Search articles" });
+    await search.focus();
+    await page.keyboard.type("symlinks");
+    await expect(page.locator("#posts article")).toHaveCount(1);
+    await expect(page.getByRole("status").filter({ hasText: "of" })).toContainText(
+      `1 of ${SLUGS.length}`
+    );
+    await expect(page).toHaveURL(/\?q=symlinks$/);
+
+    await page.reload();
+    await expect(search).toHaveValue("symlinks");
+    await expect(page.locator("#posts article")).toHaveCount(1);
+  });
+});
+
+test.describe("writing: related links", () => {
+  test("lists the case studies that cite a post and posts on its topics", async ({ page }) => {
+    await page.goto("/writing/ci-tools-for-untrusted-pull-requests");
+    const related = page.getByRole("region", { name: "Related" });
+    await expect(related.getByRole("link", { name: "ci-kit" })).toHaveAttribute(
+      "href",
+      "/portfolio/ci-kit"
+    );
+    await expect(
+      related.getByRole("heading", { name: "Articles on the same topics" })
+    ).toBeVisible();
+    await expect(page.getByText(/^\d+ min read$/)).toBeVisible();
   });
 });
 

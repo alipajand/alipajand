@@ -2,7 +2,7 @@
 
 import { type RefObject, useCallback, useEffect, useState } from "react";
 
-export const SITE_MENU_QUERY = "(max-width: 520px)";
+export const SITE_MENU_QUERY = "(max-width: 760px)";
 
 export interface SiteMenu {
   isOpen: boolean;

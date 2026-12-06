@@ -1,0 +1,90 @@
+/*
+ * The end of the page shell, in its own band below the footer. With scripting it turns sticky so
+ * it can come up at the bottom of the viewport while the reader heads back up, and it rests in
+ * that band at the end, so it never sits on the footer. Only the link takes pointer events.
+ */
+.dock {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-2);
+  pointer-events: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: var(--stroke-hairline) solid var(--color-rule);
+  background: var(--color-ink);
+  color: var(--color-line);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-decoration: none;
+  text-transform: uppercase;
+  pointer-events: auto;
+  transition:
+    background var(--duration-micro),
+    color var(--duration-micro);
+}
+
+.link:hover {
+  background: var(--color-line);
+  color: var(--color-ink);
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/*
+ * Out of sight while the reader reads, so it never sits over the text, but still a stop at the
+ * end of the tab order: it shows whenever it holds focus or the pointer. It appears and goes
+ * without a fade, so it is never caught half drawn.
+ */
+@media (scripting: enabled) {
+  .dock {
+    position: sticky;
+    bottom: env(safe-area-inset-bottom, 0px);
+    z-index: var(--z-sticky);
+  }
+
+  .dock:not([data-visible], :focus-within, :hover) .link {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :global(:root:has([data-toast-region="fixed"] li)) .dock {
+    visibility: hidden;
+  }
+
+  @media (max-width: 760px) {
+    .link {
+      padding-inline: 0;
+    }
+
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+@media print {
+  .dock {
+    display: none;
+  }
+}

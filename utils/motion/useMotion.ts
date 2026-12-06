@@ -4,6 +4,7 @@ import { type RefObject, useEffect, useEffectEvent } from "react";
 
 import { useMotionPaused } from "utils/motion/motionPreference";
 import { useReducedMotion } from "utils/motion/reducedMotion";
+import { type ResolvedTheme, useResolvedTheme } from "utils/theme/theme";
 import {
   holdContinuousFrames,
   requestScrollFrame,
@@ -15,6 +16,8 @@ export interface MotionContext<E extends Element> {
   element: E;
   reducedMotion: boolean;
   idleMotion: boolean;
+  /** The theme on screen. Setup runs again when it changes, so drawn colours follow it. */
+  theme: ResolvedTheme;
 }
 
 export interface MotionController {
@@ -49,6 +52,7 @@ export const useMotion = <E extends Element>(
   const reducedMotion = useReducedMotion();
   const motionPaused = useMotionPaused();
   const idleMotion = !reducedMotion && !motionPaused;
+  const theme = useResolvedTheme();
   const runSetup = useEffectEvent((context: MotionContext<E>) => setup(context));
 
   useEffect(() => {
@@ -57,7 +61,7 @@ export const useMotion = <E extends Element>(
 
     let controller: MotionController | void;
     try {
-      controller = runSetup({ element, reducedMotion, idleMotion });
+      controller = runSetup({ element, reducedMotion, idleMotion, theme });
     } catch (error) {
       markFailed(element, error);
       return;
@@ -159,5 +163,5 @@ export const useMotion = <E extends Element>(
     cleanups.push(() => window.removeEventListener("pageshow", onPageShow));
 
     return teardown;
-  }, [ref, enabled, reducedMotion, idleMotion, rootMargin, alwaysActive, resetKey]);
+  }, [ref, enabled, reducedMotion, idleMotion, theme, rootMargin, alwaysActive, resetKey]);
 };

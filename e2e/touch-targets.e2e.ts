@@ -1,6 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 
-import { settle } from "./support";
+import { NAV_PRIMARY_LINKS } from "../data/nav";
+
+import { MENU_MAX_WIDTH, settle } from "./support";
 
 const WIDTHS = [320, 375, 390, 768, 1024] as const;
 const MIN = 44;
@@ -24,6 +26,7 @@ const tapAreas = (page: Page): Promise<Area[]> =>
     add("name", document.querySelector("header > a"));
     document.querySelectorAll("header nav a").forEach((link) => add("link", link));
     add("menu", document.querySelector("header button[aria-controls='site-menu']"));
+    add("search", document.querySelector("header button[aria-haspopup='dialog']"));
     document.querySelectorAll("#site-menu a").forEach((link) => add("menu link", link));
     add("book", document.querySelector("header a[target='_blank']"));
     add("motion", document.querySelector("footer button[data-motion-control]"));
@@ -96,14 +99,16 @@ for (const width of WIDTHS) {
       check(await tapAreas(page));
     });
 
-    if (width <= 520) {
+    if (width <= MENU_MAX_WIDTH) {
       test("stay large enough with the menu open", async ({ page }) => {
         await page.goto("/");
         await settle(page);
         await page.getByRole("button", { name: "Open menu" }).tap();
         await expect(page.locator("#site-menu")).toBeVisible();
         const areas = await tapAreas(page);
-        expect(areas.filter((area) => area.group === "menu link")).toHaveLength(5);
+        expect(areas.filter((area) => area.group === "menu link")).toHaveLength(
+          NAV_PRIMARY_LINKS.length
+        );
         check(areas);
       });
 
@@ -114,7 +119,9 @@ for (const width of WIDTHS) {
           await page.goto("/");
           await page.waitForLoadState("networkidle");
           const areas = await tapAreas(page);
-          expect(areas.filter((area) => area.group === "link")).toHaveLength(5);
+          expect(areas.filter((area) => area.group === "link")).toHaveLength(
+            NAV_PRIMARY_LINKS.length
+          );
           check(areas);
         });
       });

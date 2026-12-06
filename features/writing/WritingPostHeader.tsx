@@ -1,6 +1,12 @@
 import styles from "features/writing/WritingPostHeader.module.css";
 import { titleFitStyle } from "features/writing/titleFit";
-import { WRITING_ARTICLE_PUBLISHED, WRITING_ARTICLE_TOPICS } from "data/writing";
+import {
+  WRITING_ARTICLE_PUBLISHED,
+  WRITING_ARTICLE_READING,
+  WRITING_ARTICLE_TOPICS,
+  WRITING_ARTICLE_UPDATED,
+  writingReadingTime,
+} from "data/writing";
 import { formatShortDate } from "utils/date";
 
 interface WritingPostHeaderProps {
@@ -8,6 +14,8 @@ interface WritingPostHeaderProps {
   title: string;
   excerpt: string;
   date: string;
+  updated?: string;
+  readingMinutes: number;
   tags: readonly string[];
 }
 
@@ -16,6 +24,8 @@ export const WritingPostHeader = ({
   title,
   excerpt,
   date,
+  updated,
+  readingMinutes,
   tags,
 }: WritingPostHeaderProps) => (
   <header className={styles.head}>
@@ -26,6 +36,18 @@ export const WritingPostHeader = ({
           <dd>
             <time dateTime={date}>{formatShortDate(date)}</time>
           </dd>
+        </div>
+        {updated && updated !== date ? (
+          <div>
+            <dt>{WRITING_ARTICLE_UPDATED}</dt>
+            <dd>
+              <time dateTime={updated}>{formatShortDate(updated)}</time>
+            </dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>{WRITING_ARTICLE_READING}</dt>
+          <dd>{writingReadingTime(readingMinutes)}</dd>
         </div>
         {tags.length > 0 ? (
           <div>

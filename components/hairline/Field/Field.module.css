@@ -1,0 +1,102 @@
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--tone-fg);
+  overflow-wrap: anywhere;
+}
+
+.hiddenLabel {
+  composes: srOnly from "../styles/type.module.css";
+}
+
+.marker {
+  color: var(--tone-mute);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.control {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--tone-fg);
+  background: transparent;
+  border: 0;
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+  border-radius: 0;
+  transition: border-color var(--duration-micro);
+}
+
+.sm .control {
+  min-height: 32px;
+  padding-block: 4px;
+}
+
+.control:hover:not(:disabled) {
+  border-bottom-color: var(--tone-fg);
+}
+
+.control::placeholder {
+  color: var(--color-placeholder);
+}
+
+.control:focus-visible {
+  outline-offset: 2px;
+}
+
+.control[aria-invalid="true"] {
+  border-bottom: var(--stroke-progress) solid var(--tone-fg);
+}
+
+.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+textarea.control {
+  resize: vertical;
+  min-height: 7.5em;
+  line-height: var(--leading-body);
+}
+
+select.control {
+  cursor: pointer;
+}
+
+select.control option {
+  color: var(--color-line);
+  background: var(--color-ink);
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--tone-mute);
+}
+
+/* The cross marks an error without relying on weight or colour. */
+.error {
+  font-weight: 600;
+  color: var(--tone-fg);
+}
+
+.error::before {
+  content: "\00d7\00a0";
+}

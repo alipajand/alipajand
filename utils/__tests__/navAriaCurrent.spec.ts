@@ -28,3 +28,13 @@ describe("navAriaCurrent", () => {
     expect(homeBrandAriaCurrent(null)).toBeUndefined();
   });
 });
+
+describe("navLinkAriaCurrent for every primary section", () => {
+  it("should mark a link on its own page and below it, and nowhere else", () => {
+    expect(navLinkAriaCurrent("/resume", "/resume")).toBe("page");
+    expect(navLinkAriaCurrent("/open-source", "/open-source")).toBe("page");
+    expect(navLinkAriaCurrent("/engineering-principles", "/engineering-principles")).toBe("page");
+    expect(navLinkAriaCurrent("/resume", "/resume-old")).toBeUndefined();
+    expect(navLinkAriaCurrent("/open-source", "/")).toBeUndefined();
+  });
+});

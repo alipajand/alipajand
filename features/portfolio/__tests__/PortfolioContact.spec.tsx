@@ -5,13 +5,20 @@ import { CONTACT_AVAILABILITY, CONTACT_NOW_HREF, CONTACT_NOW_LINK_LABEL } from "
 import { PORTFOLIO_PROFILE_LINKS_ARIA_LABEL } from "data/projectsUi";
 
 describe("PortfolioContact", () => {
-  it("should lead the link list with the email address", () => {
+  it("should list the profiles and the booking link, with no email address", () => {
     render(<PortfolioContact />);
 
     const list = screen.getByRole("list", { name: PORTFOLIO_PROFILE_LINKS_ARIA_LABEL });
-    const [first] = within(list).getAllByRole("link");
-    expect(first).toHaveAttribute("href", "mailto:alipajand@gmail.com");
-    expect(within(list).getByText("alipajand@gmail.com")).toBeInTheDocument();
+    expect(
+      within(list)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+    ).toEqual([
+      "https://github.com/alipajand",
+      "https://linkedin.com/in/alipajand",
+      "https://calendly.com/alipajand/intro",
+    ]);
+    expect(within(list).queryByText(/@/)).toBeNull();
   });
 
   it("should default to the portfolio page ids", () => {

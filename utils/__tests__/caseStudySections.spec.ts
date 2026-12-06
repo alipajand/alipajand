@@ -12,12 +12,22 @@ const KIT_ORDER = [
   "context",
   "problem",
   "role",
+  "constraints",
+  "architecture",
+  "simulation",
   "built",
   "engineering",
   "technical-decisions",
   "ux",
+  "considerations",
+  "advisories",
+  "testing",
+  "release",
   "evidence",
+  "technical-evidence",
   "outcome",
+  "roadmap",
+  "lessons",
   "improve",
   "related",
 ];
@@ -31,12 +41,15 @@ describe("buildCaseSections", () => {
       "ledgerguard-context": "context",
       "ledgerguard-problem": "problem",
       "ledgerguard-role": "role",
+      "ledgerguard-constraints": "constraints",
+      "ledgerguard-architecture": "architecture",
       "ledgerguard-built": "built",
       "ledgerguard-engineering": "engineering",
       "ledgerguard-technical-decisions": "technical-decisions",
       "ledgerguard-ux-decisions": "ux",
       "ledgerguard-evidence": "evidence",
       "ledgerguard-outcome": "outcome",
+      "ledgerguard-lessons": "lessons",
       "ledgerguard-improve": "improve",
       "ledgerguard-related": "related",
     });
@@ -78,6 +91,16 @@ describe("buildCaseSections", () => {
       kind: "evidence",
       figures: project.caseStudy.interfaceEvidence!.slice(1),
       sample: project.caseStudy.reviewSample,
+    });
+  });
+
+  it("carries a project's evidence intro with its figures", () => {
+    const project = getProjectBySlug("emplifi")!;
+    const evidence = buildCaseSections(project).find((section) => section.id === "evidence")!;
+    expect(evidence.body).toEqual({
+      kind: "evidence",
+      intro: project.caseStudy.interfaceEvidenceIntro,
+      figures: project.caseStudy.interfaceEvidence!.slice(1),
     });
   });
 

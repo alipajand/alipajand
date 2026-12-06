@@ -1,103 +1,137 @@
-import { SectionHead } from "components/hairline/SectionHead/SectionHead";
-import styles from "features/open-source/OpenSourceActivity.module.css";
-import { OpenSourceActivityGraph } from "features/open-source/OpenSourceActivityGraph";
-import type { ContributionSnapshot } from "data/openSourceActivity";
-import {
-  OPEN_SOURCE_ACTIVITY_HEADING,
-  OPEN_SOURCE_ACTIVITY_SNAPSHOT_LEDE,
-  OPEN_SOURCE_ACTIVITY_STAT_LABELS,
-  OPEN_SOURCE_ACTIVITY_TABLE_HEADERS,
-  openSourceActivityDaysLabel,
-  openSourceActivitySnapshotLabel,
-  openSourceActivityStreakUnit,
-  openSourceActivitySummary,
-  openSourceActivityTableCaption,
-} from "data/openSourcePage";
-import {
-  calendarLayout,
-  contributionStats,
-  formatSnapshotDay,
-  monthlyContributions,
-  pluralize,
-} from "utils/contributions";
+import type { CSSProperties } from "react";
 
-const formatCount = (count: number) => count.toLocaleString("en-US");
+import { EvidenceBadge } from "components/hairline/Badge/Badge";
+import { Disclosure } from "components/hairline/Disclosure/Disclosure";
+import { SectionHead } from "components/hairline/SectionHead/SectionHead";
+import {
+  OPEN_SOURCE_ACTIVITY_EVIDENCE_SOURCE,
+  OPEN_SOURCE_ACTIVITY_HEADING,
+  OPEN_SOURCE_ACTIVITY_ID,
+  OPEN_SOURCE_ACTIVITY_LEDE,
+  OPEN_SOURCE_ACTIVITY_SERIES_LABELS,
+  OPEN_SOURCE_ACTIVITY_TABLE_HEADERS,
+  OPEN_SOURCE_ACTIVITY_TABLE_REGION_LABEL,
+  OPEN_SOURCE_ACTIVITY_TABLE_SUMMARY,
+  openSourceActivityCaption,
+  openSourceActivityRowLabel,
+} from "data/openSourcePage";
+import styles from "features/open-source/OpenSourceActivity.module.css";
+import { CONTRIBUTION_STATUSES, type SnapshotContribution } from "utils/contributionSnapshot";
+import { formatContributionDate, formatMonth, monthlyActivity } from "utils/contributions";
 
 interface OpenSourceActivityProps {
-  snapshot: ContributionSnapshot;
+  contributions: readonly SnapshotContribution[];
+  fetchedAt: string;
 }
 
-export const OpenSourceActivity = ({ snapshot }: OpenSourceActivityProps) => {
-  const stats = contributionStats(snapshot);
-  const calendar = calendarLayout(snapshot);
-  const months = monthlyContributions(snapshot);
-  const rows = [
-    {
-      label: OPEN_SOURCE_ACTIVITY_STAT_LABELS.total,
-      value: formatCount(stats.total),
-      unit: OPEN_SOURCE_ACTIVITY_STAT_LABELS.totalUnit,
-    },
-    {
-      label: OPEN_SOURCE_ACTIVITY_STAT_LABELS.active,
-      value: formatCount(stats.activeDays),
-      unit: openSourceActivityDaysLabel(stats.days),
-    },
-    {
-      label: OPEN_SOURCE_ACTIVITY_STAT_LABELS.streak,
-      value: String(stats.longestStreak),
-      unit: openSourceActivityStreakUnit(stats.longestStreak),
-    },
-    {
-      label: OPEN_SOURCE_ACTIVITY_STAT_LABELS.busiest,
-      value: String(stats.busiestCount),
-      unit: formatSnapshotDay(stats.busiestDay),
-    },
-  ];
-  const first = formatSnapshotDay(stats.first);
-  const last = formatSnapshotDay(stats.last);
-  const summary = openSourceActivitySummary(pluralize(stats.total, "contribution"), first, last);
-  const restLabel = openSourceActivitySnapshotLabel(
-    formatSnapshotDay(new Date(`${snapshot.taken}T00:00:00Z`))
+/**
+ * Pull requests and issues opened per month, stacked by current status. Built only from the
+ * committed snapshot: every bar is a count of real entries in the timeline. Each row states its
+ * numbers in text, and the same numbers are in a table.
+ */
+export const OpenSourceActivity = ({ contributions, fetchedAt }: OpenSourceActivityProps) => {
+  const months = monthlyActivity(contributions);
+  if (months.length === 0) return null;
+  const titleId = `${OPEN_SOURCE_ACTIVITY_ID}-title`;
+  const captionId = `${OPEN_SOURCE_ACTIVITY_ID}-caption`;
+  const max = Math.max(...months.map((month) => month.total));
+  const caption = openSourceActivityCaption(
+    months[0].label,
+    months[months.length - 1].label,
+    formatContributionDate(fetchedAt)
   );
 
   return (
-    <section id="activity" aria-labelledby="activity-title">
-      <div className={styles.head}>
-        <SectionHead
-          title={OPEN_SOURCE_ACTIVITY_HEADING}
-          titleId="activity-title"
-          lede={OPEN_SOURCE_ACTIVITY_SNAPSHOT_LEDE}
-        />
-      </div>
-      <dl className={styles.stats}>
-        {rows.map((row) => (
-          <div key={row.label}>
-            <dt className={styles.statLabel}>{row.label}</dt>
-            <dd>{row.value}</dd>
-            <dd className={styles.unit}>{row.unit}</dd>
-          </div>
-        ))}
-      </dl>
-      <OpenSourceActivityGraph calendar={calendar} summary={summary} restLabel={restLabel} />
-      <div className={styles.srOnly}>
-        <table>
-          <caption>{openSourceActivityTableCaption(first, last)}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{OPEN_SOURCE_ACTIVITY_TABLE_HEADERS.month}</th>
-              <th scope="col">{OPEN_SOURCE_ACTIVITY_TABLE_HEADERS.total}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {months.map((month) => (
-              <tr key={month.month}>
-                <th scope="row">{month.month}</th>
-                <td>{formatCount(month.total)}</td>
+    <section id={OPEN_SOURCE_ACTIVITY_ID} aria-labelledby={titleId} className={styles.section}>
+      <SectionHead
+        title={OPEN_SOURCE_ACTIVITY_HEADING}
+        titleId={titleId}
+        lede={OPEN_SOURCE_ACTIVITY_LEDE}
+      />
+      <figure className={styles.figure} aria-labelledby={captionId}>
+        <figcaption className={styles.caption}>
+          <EvidenceBadge kind="measured" source={OPEN_SOURCE_ACTIVITY_EVIDENCE_SOURCE} />
+          <span id={captionId}>{caption}</span>
+        </figcaption>
+        <ul className={styles.legend} aria-hidden="true">
+          {CONTRIBUTION_STATUSES.map((status) => (
+            <li key={status}>
+              <i className={styles.swatch} data-series={status} />
+              {OPEN_SOURCE_ACTIVITY_SERIES_LABELS[status]}
+            </li>
+          ))}
+        </ul>
+        <ol className={styles.rows}>
+          {months.map((month) => (
+            <li key={month.month} className={styles.row}>
+              <span className={styles.month} aria-hidden="true">
+                {formatMonth(month.month, "short")}
+              </span>
+              <span
+                className={styles.bar}
+                style={{ "--share": month.total / max } as CSSProperties}
+                aria-hidden="true"
+              >
+                {CONTRIBUTION_STATUSES.filter((status) => month[status] > 0).map((status) => (
+                  <i
+                    key={status}
+                    className={styles.segment}
+                    data-series={status}
+                    style={{ flexGrow: month[status] }}
+                  />
+                ))}
+              </span>
+              <span className={styles.total}>
+                <span className={styles.srOnly}>
+                  {openSourceActivityRowLabel(month.label, month)}
+                </span>
+                <span aria-hidden="true">
+                  <b>{month.total}</b>
+                  {CONTRIBUTION_STATUSES.filter((status) => month[status] > 0)
+                    .map(
+                      (status) =>
+                        ` · ${month[status]} ${OPEN_SOURCE_ACTIVITY_SERIES_LABELS[status].toLowerCase()}`
+                    )
+                    .join("")}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </figure>
+      <Disclosure summary={OPEN_SOURCE_ACTIVITY_TABLE_SUMMARY} className={styles.tableDisclosure}>
+        {/* On narrow screens the table scrolls sideways, so keyboard users can focus it. */}
+        <div
+          className={styles.tableScroll}
+          role="region"
+          tabIndex={0}
+          aria-label={OPEN_SOURCE_ACTIVITY_TABLE_REGION_LABEL}
+        >
+          <table className={styles.table}>
+            <caption className={styles.srOnly}>{caption}</caption>
+            <thead>
+              <tr>
+                {Object.values(OPEN_SOURCE_ACTIVITY_TABLE_HEADERS).map((header) => (
+                  <th key={header} scope="col">
+                    {header}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {months.map((month) => (
+                <tr key={month.month}>
+                  <th scope="row">{month.label}</th>
+                  <td>{month.merged}</td>
+                  <td>{month.open}</td>
+                  <td>{month.closed}</td>
+                  <td>{month.total}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Disclosure>
     </section>
   );
 };

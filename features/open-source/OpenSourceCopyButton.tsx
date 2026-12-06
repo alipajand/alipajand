@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import styles from "features/open-source/OpenSourceProjects.module.css";
+import { Button } from "components/hairline/Button/Button";
+import { VisuallyHidden } from "components/hairline/VisuallyHidden/VisuallyHidden";
 import {
   OPEN_SOURCE_COPIED_LABEL,
   OPEN_SOURCE_COPY_LABEL,
@@ -67,17 +68,12 @@ export const OpenSourceCopyButton = ({ title, text, targetId }: OpenSourceCopyBu
 
   return (
     <>
-      <button
-        type="button"
-        className={styles.copy}
-        aria-label={openSourceCopyAriaLabel(title)}
-        onClick={onClick}
-      >
+      <Button size="sm" aria-label={openSourceCopyAriaLabel(title)} onClick={onClick}>
         {label}
-      </button>
-      <span className={styles.srOnly} role="status" aria-live="polite">
+      </Button>
+      <VisuallyHidden role="status" aria-live="polite">
         {announcement}
-      </span>
+      </VisuallyHidden>
     </>
   );
 };

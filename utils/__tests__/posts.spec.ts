@@ -2,7 +2,13 @@ import * as fs from "fs";
 import { isPublished } from "utils/publication";
 import { readdirSync } from "fs";
 import { join } from "path";
-import { getAllPosts, getPostBySlug, getPostsForWritingSection, toPostSummary } from "utils/posts";
+import {
+  getAllPosts,
+  getPostBySlug,
+  getPostsForWritingSection,
+  isExperimentHref,
+  toPostSummary,
+} from "utils/posts";
 
 jest.mock("marked", () => ({
   marked: {
@@ -128,6 +134,53 @@ describe("utils/posts", () => {
   });
 });
 
+describe("isExperimentHref", () => {
+  it.each([
+    ["/playground/ai#tools", true],
+    ["/playground/ai", true],
+    ["/playground/unknown#x", false],
+    ["/playground/ai#Not An Anchor", false],
+    ["/playground/ai#a#b", false],
+  ])("should judge %s as %s", (href, expected) => {
+    expect(isExperimentHref(href)).toBe(expected);
+  });
+});
+
+describe("author placeholders", () => {
+  const actual = jest.requireActual("fs");
+  const withPost = (frontmatter: string, body: string) => {
+    jest
+      .mocked(fs.readdirSync)
+      .mockImplementation(((dir: string) =>
+        dir === POSTS_DIR ? ["held.md"] : actual.readdirSync(dir)) as typeof fs.readdirSync);
+    jest
+      .mocked(fs.readFileSync)
+      .mockImplementation(((path: string, ...rest: unknown[]) =>
+        path === join(POSTS_DIR, "held.md")
+          ? `---\n${frontmatter}\n---\n${body}`
+          : actual.readFileSync(path, ...rest)) as typeof fs.readFileSync);
+  };
+  afterEach(() => {
+    jest.mocked(fs.readFileSync).mockImplementation(actual.readFileSync);
+    jest.mocked(fs.readdirSync).mockImplementation(actual.readdirSync);
+  });
+
+  it("should refuse a publishable post that still asks the author a question", () => {
+    withPost('title: "T"\ndate: "2026-01-01"\nexcerpt: "E"', "Body [Ali: which year?]");
+    expect(() => getAllPosts()).toThrow(/held.md: still has an author placeholder/);
+  });
+
+  it("should allow the placeholder while the post is a draft and count its words", () => {
+    withPost(
+      'title: "T"\ndate: "2026-01-01"\nexcerpt: "E"\ndraft: true',
+      "Body [Ali: which year?]"
+    );
+    expect(getAllPosts()).toEqual([
+      expect.objectContaining({ slug: "held", draft: true, wordCount: 4, readingMinutes: 1 }),
+    ]);
+  });
+});
+
 describe("toPostSummary", () => {
   const valid = { title: "T", date: "2026-10-28", excerpt: "E" };
 
@@ -138,6 +191,24 @@ describe("toPostSummary", () => {
     expect(toPostSummary("a", { ...valid, draft: false })).not.toHaveProperty("draft");
   });
 
+  it("should keep sources, contributions and experiments", () => {
+    const summary = toPostSummary("a", {
+      ...valid,
+      sources: [{ title: "PR", url: "https://github.com/vercel/ai/pull/25862" }],
+      contributions: ["vercel/ai#25862"],
+      experiments: [
+        { label: "Streaming", href: "/playground/performance#streaming-payloads" },
+        { label: "Lab", href: "/playground/performance" },
+      ],
+    });
+    expect(summary.sources).toEqual([
+      { title: "PR", url: "https://github.com/vercel/ai/pull/25862" },
+    ]);
+    expect(summary.contributions).toEqual(["vercel/ai#25862"]);
+    expect(summary.experiments).toHaveLength(2);
+    expect(toPostSummary("a", valid)).not.toHaveProperty("sources");
+  });
+
   it.each([
     ["an unquoted date", { date: new Date("2026-10-28") }, /"date" must be a quoted/],
     ["an impossible date", { date: "2026-02-30" }, /"date" must be a quoted/],
@@ -146,6 +217,25 @@ describe("toPostSummary", () => {
     ["updated before date", { updated: "2026-10-27" }, /"updated" is before "date"/],
     ["a string flag", { draft: "true" }, /"draft" must be true or false/],
     ["a draft preview", { draft: true, preview: true }, /a draft cannot also be a preview/],
+    ["an empty source list", { sources: [] }, /"sources" must be a non-empty list/],
+    ["a source without a url", { sources: [{ title: "T" }] }, /"sources\[0\]" needs a title/],
+    [
+      "a plain-http source",
+      { sources: [{ title: "T", url: "http://example.com" }] },
+      /"sources\[0\].url" must be an https URL/,
+    ],
+    [
+      "an unparsable source url",
+      { sources: [{ title: "T", url: "https://" }] },
+      /must be an https URL/,
+    ],
+    ["a loose contribution", { contributions: ["vercel/ai 25862"] }, /owner\/repo#123/],
+    ["an experiment without a label", { experiments: [{ href: "/x" }] }, /needs a label/],
+    [
+      "an experiment outside the playground",
+      { experiments: [{ label: "L", href: "/writing#top" }] },
+      /must point into a playground lab/,
+    ],
   ])("should reject %s, naming the file", (_label, extra, message) => {
     expect(() => toPostSummary("broken", { ...valid, ...extra })).toThrow(message);
     expect(() => toPostSummary("broken", { ...valid, ...extra })).toThrow(

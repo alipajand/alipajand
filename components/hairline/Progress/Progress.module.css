@@ -1,0 +1,72 @@
+.progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  color: var(--tone-fg);
+  background: transparent;
+  border: var(--stroke-hairline) solid var(--tone-rule);
+  border-radius: 0;
+}
+
+.bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.bar::-webkit-progress-value {
+  background: var(--tone-fg);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--tone-fg);
+}
+
+/* Indeterminate: a sweeping segment. Reduced motion stops it and leaves a full, dimmed bar. */
+.bar:indeterminate {
+  background: linear-gradient(90deg, transparent 0 35%, var(--tone-fg) 35% 65%, transparent 65%) 0
+    0 / 300% 100%;
+  animation: sweep 1.2s linear infinite;
+}
+
+.bar:indeterminate::-webkit-progress-bar {
+  background: transparent;
+}
+
+.bar:indeterminate::-moz-progress-bar {
+  background: transparent;
+}
+
+@keyframes sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar:indeterminate {
+    background: var(--tone-rule);
+  }
+}

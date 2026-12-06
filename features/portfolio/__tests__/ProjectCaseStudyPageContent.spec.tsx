@@ -32,17 +32,6 @@ jest.mock("next/link", () => {
   };
 });
 
-jest.mock("next/image", () => ({
-  __esModule: true,
-  default: ({
-    priority,
-    ...props
-  }: React.ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean }) => (
-    // eslint-disable-next-line jsx-a11y/alt-text
-    <img data-priority={priority ? "true" : undefined} {...props} />
-  ),
-}));
-
 const HELD_BACK = /(^|[^\d.])90%/;
 
 const renderCase = (slug: string) => {
@@ -130,7 +119,7 @@ describe.each(PORTFOLIO_CASE_STUDY_ORDER.map((slug) => [slug]))("/portfolio/%s",
     const figures = project.caseStudy.interfaceEvidence ?? [];
     expect(images).toHaveLength(figures.length);
     images.forEach((image, index) => {
-      if (index === 0) expect(image).toHaveAttribute("data-priority", "true");
+      if (index === 0) expect(image).not.toHaveAttribute("loading");
       else expect(image).toHaveAttribute("loading", "lazy");
     });
   });
@@ -218,27 +207,60 @@ describe("case-study screenshots", () => {
     expect(mapbylaw.alt).toMatch(/account name and email in the sidebar are blurred/);
   });
 
-  it("shows TallyFolio's app only as dark redesign concepts with synthetic data", () => {
+  it("leads TallyFolio with its dashboard and labels every screenshot as synthetic data", () => {
     const figures = getProjectBySlug("tallyfolio")!.caseStudy.interfaceEvidence!;
     expect(figures.map((f) => f.src)).toEqual([
-      "/portfolio-media/tallyfolio-landing-concept.png",
-      "/portfolio-media/tallyfolio-dashboard-concept.png",
-      "/portfolio-media/tallyfolio-transactions-concept.png",
-      "/portfolio-media/tallyfolio-drafts-concept.png",
+      "/portfolio-media/tallyfolio-dashboard.png",
+      "/portfolio-media/tallyfolio-landing.png",
+      "/portfolio-media/tallyfolio-transactions.png",
+      "/portfolio-media/tallyfolio-drafts.png",
     ]);
     for (const figure of figures) {
-      expect(figure.provenance).toBe("Redesign concept, synthetic data");
-      expect(figure.captionBody).toMatch(/redesign concept with (a )?synthetic/);
+      expect(figure.provenance).toBe("Synthetic data");
+      expect(figure.captionBody).toMatch(/Shown with (a )?synthetic/);
       expect(figure.alt).toMatch(/synthetic/);
       expect(figure.alt).toMatch(/dark theme/);
+      expect(`${figure.alt} ${figure.captionLead} ${figure.captionBody}`).not.toMatch(
+        /redesign|concept|proposed and not built/i
+      );
     }
+  });
+
+  it("labels Emplifi's screenshots as today's product, without its figures or its AI as my work", () => {
+    const project = getProjectBySlug("emplifi")!;
+    const figures = project.caseStudy.interfaceEvidence!;
+    expect(figures.map((f) => f.src)).toEqual([
+      "/portfolio-media/emplifi-content-performance.png",
+      "/portfolio-media/emplifi-community.png",
+      "/portfolio-media/emplifi-listening.png",
+      "/portfolio-media/emplifi-cross-platform.png",
+    ]);
+    expect(project.caseStudy.interfaceEvidenceIntro).toMatch(/current product/);
+    for (const figure of figures) {
+      expect(figure.provenance).toBe("Current product");
+      expect(figure.captionBody).toMatch(/current product|today/);
+      expect(`${figure.alt} ${figure.captionLead} ${figure.captionBody}`).not.toMatch(/\d/);
+      if (/\bAI\b/.test(figure.captionBody)) {
+        expect(figure.captionBody).toMatch(/AI [^.;]+ came after my time\.$/);
+      }
+    }
+  });
+
+  it("frames Emplifi's product areas above the screenshots", () => {
+    renderCase("emplifi");
+    const evidence = screen.getByRole("region", { name: "Interface evidence" });
+    const intro = within(evidence).getByText(/^Beyond the chart-heavy dashboards/);
+    const [first] = within(evidence).getAllByRole("figure");
+    expect(intro.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(evidence).getAllByRole("figure")).toHaveLength(3);
   });
 
   it("shows the provenance note beside each edited or sample screenshot", () => {
     for (const [slug, note] of [
       ["ledgerguard", "Redesign, fictional data"],
       ["mapbylaw", "Account row blurred"],
-      ["tallyfolio", "Redesign concept, synthetic data"],
+      ["tallyfolio", "Synthetic data"],
+      ["emplifi", "Current product"],
     ] as const) {
       const { unmount } = renderCase(slug);
       const evidence = screen.getByRole("region", { name: "Interface evidence" });
@@ -300,6 +322,81 @@ describe("portfolio index", () => {
   it("lists every case study without the held-back figures", () => {
     const { container } = render(<PortfolioWorks />);
     expect(container.innerHTML).not.toMatch(HELD_BACK);
-    expect(screen.getAllByRole("link")).toHaveLength(getDedicatedCaseStudyProjects().length);
+    expect(
+      screen
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("href")?.startsWith("/portfolio/"))
+    ).toHaveLength(getDedicatedCaseStudyProjects().length);
+  });
+});
+
+describe("case study evidence", () => {
+  it("labels the Emplifi figure as reported and names its source", () => {
+    renderCase("emplifi");
+    const outcome = screen.getByRole("region", { name: "Outcome" });
+    const item = within(outcome)
+      .getByText(/about 80%/)
+      .closest("li")!;
+    expect(item).toHaveTextContent("Reported");
+    expect(item).toHaveTextContent(/no public report of the measurement/);
+  });
+
+  it("lists the alternatives considered under each decision that has them", () => {
+    renderCase("ledgerguard");
+    const decisions = screen.getByRole("region", { name: "Technical decisions" });
+    expect(within(decisions).getAllByText("Alternatives considered")).toHaveLength(3);
+    expect(within(decisions).getByText(/Confirm values automatically/)).toBeVisible();
+  });
+
+  it("shows public code as a focusable, named region with its tagged source", () => {
+    renderCase("agent-tooling");
+    const code = screen.getByRole("region", { name: /^Code: / });
+    expect(code).toHaveAttribute("tabindex", "0");
+    expect(code).toHaveTextContent("function assertSafeRef");
+    expect(
+      screen.getByRole("link", { name: /agent-pr-reviewer-lite v1\.0\.0, src\/git\.ts/ })
+    ).toHaveAttribute("href", expect.stringContaining("/blob/v1.0.0/src/git.ts"));
+  });
+
+  it("draws the architecture diagrams with a text version", () => {
+    renderCase("tallyfolio");
+    const architecture = screen.getByRole("region", { name: "System design" });
+    expect(within(architecture).getAllByRole("figure")).toHaveLength(2);
+    expect(
+      within(architecture).getAllByText("Text version: components and connections")
+    ).toHaveLength(2);
+  });
+});
+
+describe("ci-kit case study", () => {
+  it("renders the simulation, advisories, release evidence and roadmap as sections", () => {
+    renderCase("ci-kit");
+    const simulation = screen.getByRole("region", { name: "Planner simulation" });
+    expect(within(simulation).getAllByText("Simulated").length).toBeGreaterThan(0);
+    expect(within(simulation).getByRole("checkbox", { name: /format-date\.ts/ })).toBeChecked();
+
+    const advisories = screen.getByRole("region", { name: "Security advisories" });
+    expect(within(advisories).getAllByRole("link", { name: /^Read GHSA-/ })).toHaveLength(3);
+    expect(
+      within(advisories).getByRole("link", { name: "Read GHSA-6w26-j475-gv7x on GitHub" })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/alipajand/ci-kit/security/advisories/GHSA-6w26-j475-gv7x"
+    );
+    expect(within(advisories).getByText(/What a passing CI result proves/)).toBeInTheDocument();
+
+    const release = screen.getByRole("region", { name: "Release engineering" });
+    for (const link of within(release).getAllByRole("link")) {
+      expect(link).toHaveAttribute(
+        "href",
+        expect.stringMatching(/ci-kit\/(releases\/tag|blob)\/v1\.7\.0/)
+      );
+    }
+
+    const roadmap = screen.getByRole("region", { name: "Released and planned" });
+    expect(within(roadmap).getByRole("list", { name: "In 1.7.0" })).toBeInTheDocument();
+    expect(within(roadmap).getByRole("list", { name: "Planned, not released" })).toHaveTextContent(
+      /npm package/
+    );
   });
 });

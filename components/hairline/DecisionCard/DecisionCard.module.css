@@ -55,8 +55,21 @@
   line-height: 1.55;
 }
 
-.details > div:last-child dd {
+.details > div:nth-child(3) dd {
   color: var(--color-line);
+}
+
+.details > .alternatives {
+  grid-column: 1 / -1;
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
+  border-right: 0;
+}
+
+.alternatives ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
 }
 
 @media (max-width: 960px) {
@@ -67,6 +80,10 @@
   .details > div {
     border-right: 0;
     border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+  }
+
+  .details > .alternatives {
+    border-top: 0;
   }
 
   .details > div:last-child {

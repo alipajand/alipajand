@@ -1,0 +1,87 @@
+.disclosure {
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
+  border-bottom: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.disclosure + .disclosure {
+  border-top: 0;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A plus that turns into a cross when open: the state is also exposed by the native control. */
+.icon {
+  position: relative;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  transition: rotate var(--duration-component) var(--ease-standard);
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.icon::before {
+  inset: 5px 0 auto;
+  height: var(--stroke-hairline);
+}
+
+.icon::after {
+  inset: 0 auto 0 5px;
+  width: var(--stroke-hairline);
+}
+
+.disclosure[open] .icon {
+  rotate: 45deg;
+}
+
+.body {
+  padding-bottom: var(--space-3);
+}
+
+/*
+ * Opening animates the content's height where the browser can interpolate to `auto`; elsewhere
+ * it opens instantly. The content is in the DOM either way, so find-in-page reaches it.
+ */
+.disclosure::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size var(--duration-component) var(--ease-standard),
+    content-visibility var(--duration-component) allow-discrete;
+}
+
+.disclosure[open]::details-content {
+  block-size: auto;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .disclosure {
+    interpolate-size: allow-keywords;
+  }
+}

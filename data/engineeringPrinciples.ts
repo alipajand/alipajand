@@ -1,3 +1,5 @@
+import { QUALITY_PATH } from "data/quality";
+
 export const ENGINEERING_PRINCIPLES_META_DESCRIPTION =
   "How I set technical direction: product clarity first, explicit trade-offs, standards enforced by tooling, components as APIs, AI as acceleration rather than authority, honest interfaces, and maintainable systems. Ali Pajand.";
 
@@ -68,6 +70,7 @@ export const ENGINEERING_PRINCIPLES_SECTIONS: EngineeringPrinciplesSection[] = [
         label: "Moving deterministic checks into the editor with MCP",
         href: "/writing/why-i-automate-code-review-with-mcp",
       },
+      { label: "How this site is checked", href: QUALITY_PATH },
     ],
   },
   {
@@ -189,10 +192,14 @@ export const ENGINEERING_PRINCIPLES_EVIDENCE_KIND_CASE_STUDY = "Case study";
 
 export const ENGINEERING_PRINCIPLES_EVIDENCE_KIND_WRITING = "Writing";
 
+export const ENGINEERING_PRINCIPLES_EVIDENCE_KIND_SITE = "This site";
+
 export const engineeringPrinciplesEvidenceKind = (href: string): string =>
   href.startsWith("/portfolio")
     ? ENGINEERING_PRINCIPLES_EVIDENCE_KIND_CASE_STUDY
-    : ENGINEERING_PRINCIPLES_EVIDENCE_KIND_WRITING;
+    : href.startsWith("/engineering/")
+      ? ENGINEERING_PRINCIPLES_EVIDENCE_KIND_SITE
+      : ENGINEERING_PRINCIPLES_EVIDENCE_KIND_WRITING;
 
 export const ENGINEERING_PRINCIPLES_REVIEW_LABEL = "In a design review";
 

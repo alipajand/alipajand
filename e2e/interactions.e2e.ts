@@ -9,6 +9,7 @@ const TABLET_LANDSCAPE = { width: 1024, height: 768 };
 const DESKTOP = { width: 1440, height: 900 };
 
 const touchContext = (viewport: { width: number; height: number }) => ({
+  colorScheme: "dark" as const,
   viewport,
   isMobile: viewport.width < 768,
   hasTouch: viewport.width < 1280,
@@ -18,13 +19,14 @@ const touchContext = (viewport: { width: number; height: number }) => ({
 const name = (viewport: { width: number; height: number }) =>
   `${viewport.width}x${viewport.height}`;
 
-const DIALOG_SLUGS = ["ledgerguard", "tallyfolio", "alwaysgeeky", "mapbylaw"] as const;
+const DIALOG_SLUGS = ["ledgerguard", "tallyfolio", "alwaysgeeky", "emplifi", "mapbylaw"] as const;
 
 test("the screenshot list matches the case studies that have screenshots", async ({ page }) => {
   const withShots: string[] = [];
   for (const slug of CASE_STUDY_SLUGS) {
     await page.goto(`/portfolio/${slug}`);
-    if ((await page.locator("button[aria-haspopup='dialog']").count()) > 0) withShots.push(slug);
+    if ((await page.locator("#main-content button[aria-haspopup='dialog']").count()) > 0)
+      withShots.push(slug);
   }
   expect(withShots).toEqual([...DIALOG_SLUGS]);
 });
@@ -39,7 +41,7 @@ test.describe("screenshot dialogs", () => {
         const page = await context.newPage();
         await page.goto(`/portfolio/${slug}`);
         await settle(page);
-        const openers = page.locator("button[aria-haspopup='dialog']");
+        const openers = page.locator("#main-content button[aria-haspopup='dialog']");
         const count = await openers.count();
         expect(count, "every case study has at least one enlargeable screenshot").toBeGreaterThan(
           0
@@ -263,26 +265,45 @@ const auditSticky = (page: Page) =>
     for (const element of stickies) {
       const parent = element.parentElement!;
       const room = parent.getBoundingClientRect().height - element.getBoundingClientRect().height;
-      if (room < 240) {
+      const parentTop = parent.getBoundingClientRect().top + window.scrollY;
+      const lastScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (room < 240 || parentTop + room / 2 > lastScroll) {
         results.push({ element: describe(element), applies: false });
         continue;
       }
-      const offset = parseFloat(getComputedStyle(element).top) || 0;
-      const parentTop = parent.getBoundingClientRect().top + window.scrollY;
+      const style = getComputedStyle(element);
+      // A bar pinned to the bottom of the viewport has top: auto and a bottom offset instead.
+      const fromBottom = style.top === "auto" && style.bottom !== "auto";
+      const offset = parseFloat(fromBottom ? style.bottom : style.top) || 0;
       window.scrollTo(0, parentTop + room / 2);
       await sleep();
       const box = element.getBoundingClientRect();
+      const edge = fromBottom ? window.innerHeight - box.bottom : box.top;
+      // A dock that lets taps through to the page is probed on the control it holds, and only
+      // while that control is showing.
+      const target =
+        style.pointerEvents === "none"
+          ? Array.from(element.querySelectorAll("*")).find(
+              (child) => getComputedStyle(child).pointerEvents !== "none"
+            )
+          : element;
+      if (!target) {
+        results.push({ element: describe(element), applies: false });
+        continue;
+      }
+      const probe = target.getBoundingClientRect();
       const probeY = Math.min(
-        box.top + Math.min(box.height, window.innerHeight - box.top) / 2,
+        probe.top + Math.min(probe.height, window.innerHeight - probe.top) / 2,
         window.innerHeight - 2
       );
-      const hit = document.elementFromPoint(box.left + Math.min(box.width / 2, 40), probeY);
+      const hit = document.elementFromPoint(probe.left + Math.min(probe.width / 2, 40), probeY);
       results.push({
         element: describe(element),
         applies: true,
-        expectedTop: offset,
-        top: Math.round(box.top),
-        pinned: Math.abs(box.top - offset) <= 2,
+        edge: fromBottom ? "bottom" : "top",
+        expectedOffset: offset,
+        offset: Math.round(edge),
+        pinned: Math.abs(edge - offset) <= 2,
         covered: !(hit && (hit === element || element.contains(hit))),
         coveredBy: hit && !element.contains(hit) ? describe(hit) : null,
       });
@@ -294,6 +315,7 @@ const auditSticky = (page: Page) =>
 const STICKY_ROUTES = AUDIT_ROUTES.filter((route) =>
   [
     "case-ledgerguard",
+    "presentation-ledgerguard",
     "post-agent-instructions-are-code",
     "post-agent-readiness-doctor",
     "engineering-principles",

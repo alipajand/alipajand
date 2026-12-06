@@ -33,11 +33,16 @@ const swipe = async (
 };
 
 const openShot = async (page: Page, touch: boolean) => {
-  const opener = page.locator("button[aria-haspopup='dialog']").nth(1);
+  const opener = page.locator("#main-content button[aria-haspopup='dialog']").nth(1);
   await opener.scrollIntoViewIfNeeded();
   if (touch) await opener.tap();
   else await opener.click();
-  await expect(page.locator("dialog[open]")).toBeVisible();
+  const dialog = page.locator("dialog[open]");
+  await expect(dialog).toBeVisible();
+  // The dialog rises into place over --duration-component; measure where it settles.
+  await dialog.evaluate((node) =>
+    Promise.all(node.getAnimations({ subtree: true }).map((animation) => animation.finished))
+  );
   return opener;
 };
 
