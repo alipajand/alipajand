@@ -3,11 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { BackToTop } from "components/hairline/BackToTop/BackToTop";
 import { BACK_TO_TOP_LABEL } from "data/pageChrome";
 import { BACK_TO_TOP_GRACE_MS } from "utils/backToTop";
-import {
-  installManualFrames,
-  installMatchMedia,
-  installObservers,
-} from "utils/motion/testEnvironment";
+import { installManualFrames, installMatchMedia } from "utils/motion/testEnvironment";
 
 const scrollTo = jest.fn();
 let frames: ReturnType<typeof installManualFrames>;
@@ -29,7 +25,6 @@ const renderWithMain = () =>
 
 beforeEach(() => {
   frames = installManualFrames();
-  installObservers();
   installMatchMedia(false);
   scrollTo.mockClear();
   window.scrollTo = scrollTo;
@@ -92,6 +87,19 @@ describe("BackToTop", () => {
     expect(dock()).toHaveAttribute("data-visible");
     act(() => jest.advanceTimersByTime(BACK_TO_TOP_GRACE_MS * 2));
     expect(dock()).toHaveAttribute("data-visible");
+  });
+
+  it("should step away if the page has grown below the reader by the time scrolling stops", () => {
+    fakeTimers();
+    renderWithMain();
+    scrollPage(7200);
+    expect(dock()).toHaveAttribute("data-visible");
+    Object.defineProperty(document.documentElement, "scrollHeight", {
+      configurable: true,
+      value: 9000,
+    });
+    act(() => jest.advanceTimersByTime(BACK_TO_TOP_GRACE_MS));
+    expect(dock()).not.toHaveAttribute("data-visible");
   });
 
   it("should scroll smoothly to the top and move focus to the main landmark", () => {

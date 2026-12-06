@@ -11,7 +11,7 @@ import {
   settleBackToTopState,
 } from "utils/backToTop";
 import { prefersReducedMotion } from "utils/motion/reducedMotion";
-import { requestScrollFrame, subscribeScroll } from "utils/motion/scrollScheduler";
+import { subscribeScroll } from "utils/motion/scrollScheduler";
 
 /**
  * A link to #top at the end of every page. Without JavaScript it is a plain link below the
@@ -27,24 +27,22 @@ export const BackToTop = () => {
     let state: BackToTopState = { visible: false, turnY: window.scrollY };
     let settleTimer = 0;
 
+    // Measured afresh when the timer fires: islands that load near the end can grow the page
+    // after the last scroll, and the link must not stay up where the end used to be.
+    const settle = () => {
+      const { scrollY: y, innerHeight: vh } = window;
+      state = settleBackToTopState({ y, vh, max: document.documentElement.scrollHeight - vh });
+      dock.toggleAttribute("data-visible", state.visible);
+    };
+
     const unsubscribe = subscribeScroll((frame) => {
       state = nextBackToTopState(state, frame);
       dock.toggleAttribute("data-visible", state.visible);
       window.clearTimeout(settleTimer);
-      if (state.visible) {
-        settleTimer = window.setTimeout(() => {
-          state = settleBackToTopState(frame);
-          dock.toggleAttribute("data-visible", state.visible);
-        }, BACK_TO_TOP_GRACE_MS);
-      }
+      if (state.visible) settleTimer = window.setTimeout(settle, BACK_TO_TOP_GRACE_MS);
     });
-    // Islands that load as the reader scrolls change the page height without a scroll, which
-    // can leave the link floating where the end of the page used to be.
-    const pageSize = new ResizeObserver(() => requestScrollFrame());
-    pageSize.observe(document.body);
     return () => {
       unsubscribe();
-      pageSize.disconnect();
       window.clearTimeout(settleTimer);
     };
   }, []);
