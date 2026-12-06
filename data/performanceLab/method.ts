@@ -163,7 +163,7 @@ export const METHOD_REFERENCE = {
   title: "How the measurements work",
   items: [
     "Durations use performance.now(). A render is timed from the state update until the next frame has been produced (a requestAnimationFrame callback, then a posted message), so it includes React's work, style, layout and paint. A keystroke is timed from the event's own timestamp to the start of the frame that shows it.",
-    "Runs use trials: one warm-up that is thrown away (it pays for compiling code and filling caches), then five that count. Results show the median, the p95, and the minimum and maximum, never a single run.",
+    "Experiments that time one update run it as trials: one warm-up that is thrown away (it pays for compiling code and filling caches), then five that count, and show the median, the p95, and the minimum and maximum. Frame and keystroke experiments sample every frame or keystroke of one run instead. The streaming comparison times one full serialization per mode, so its result is a single measurement and its table counts one trial.",
     "Trials run one after another with a pause between them, so the browser can paint and respond to input. Each run has a time limit, any trial slower than two seconds ends it, and a stop button cancels it before the next trial.",
     "One experiment runs at a time. Leaving the page or hiding the tab stops a run, since a hidden tab pauses frames and would skew the numbers.",
     "React's Profiler component is compiled out of production builds, and this page runs the production build, so render counts come from effects in the measured components and durations from timestamps around each update.",
