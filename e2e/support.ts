@@ -183,6 +183,7 @@ export const AUDIT_ROUTES: readonly AuditRoute[] = [
   { name: "playground", path: "/playground", family: "playground" },
   { name: "playground-design-system", path: "/playground/design-system", family: "playground" },
   { name: "playground-architecture", path: "/playground/architecture", family: "playground" },
+  { name: "playground-performance", path: "/playground/performance", family: "playground" },
   { name: "not-found", path: "/this-page-does-not-exist", status: 404, family: "not-found" },
 ];
 

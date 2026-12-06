@@ -68,6 +68,7 @@ const ROUTES = [
   "/playground",
   "/playground/design-system",
   "/playground/architecture",
+  "/playground/performance",
   "/this-page-does-not-exist",
 ];
 
@@ -76,6 +77,7 @@ const LONG_WALKS = new Set([
   "/open-source",
   "/playground/design-system",
   "/playground/architecture",
+  "/playground/performance",
 ]);
 
 const markTabbables = (page: Page) =>
