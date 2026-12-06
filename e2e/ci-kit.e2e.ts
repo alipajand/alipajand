@@ -6,11 +6,29 @@ import { AXE_TAGS } from "./qualityGates";
 
 const PATH = "/portfolio/ci-kit";
 
-const violations = async (page: Page) =>
-  (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map((violation) => ({
-    id: violation.id,
-    targets: violation.nodes.map((node) => node.target.join(" ")),
-  }));
+// The section rail fades its current link in as the simulator scrolls into view; axe has to
+// sample the colours it settles on, not a frame halfway through the transition.
+const violations = async (page: Page) => {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.playState === "running" &&
+            animation.timeline instanceof DocumentTimeline &&
+            animation.effect?.getTiming().iterations !== Infinity
+        )
+        .map((animation) => animation.finished.catch(() => undefined))
+    )
+  );
+  return (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map(
+    (violation) => ({
+      id: violation.id,
+      targets: violation.nodes.map((node) => node.target.join(" ")),
+    })
+  );
+};
 
 const simulation = (page: Page) => page.locator("#simulation");
 const island = (page: Page) => page.locator("[data-island]");
