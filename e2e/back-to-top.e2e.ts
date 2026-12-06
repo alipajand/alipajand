@@ -39,8 +39,19 @@ const scrollToY = async (page: Page, y: number) => {
   await nextFrames(page);
 };
 
-const scrollBy = (page: Page, dy: number) =>
-  page.evaluate(() => window.scrollY).then((y) => scrollToY(page, y + dy));
+/**
+ * Moves from wherever the page is at that moment. An island that loads above the viewport grows
+ * the page and scroll anchoring pushes the position down, so a target worked out beforehand can
+ * turn a step down into a scroll back up, which is exactly what brings the link up.
+ */
+const scrollBy = async (page: Page, dy: number) => {
+  const y = await page.evaluate((top) => {
+    window.scrollBy({ top, behavior: "instant" });
+    return window.scrollY;
+  }, dy);
+  await nextFrames(page);
+  return y;
+};
 
 /** Islands load as they come into view and grow the page, so keep going until it stops growing. */
 const scrollToEnd = (page: Page) =>
@@ -219,8 +230,7 @@ test.describe("back to top", () => {
 
         const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
         const step = Math.round(viewport.height * 0.4);
-        for (let y = 0; y < end; y += step) {
-          await scrollToY(page, y);
+        for (let y = 0, last = -1; y < end && y > last; last = y, y = await scrollBy(page, step)) {
           expect(await coveredContent(page), `covered at scrollY ${y}`).toEqual([]);
         }
 
