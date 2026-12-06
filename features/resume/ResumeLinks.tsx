@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import styles from "features/resume/Resume.module.css";
-import type { ResumeLink } from "utils/resume";
+import { absoluteUrl, type ResumeLink } from "utils/resume";
 
 interface ResumeAnchorProps {
   link: Pick<ResumeLink, "href" | "label">;
@@ -23,11 +23,16 @@ export const ResumeAnchor = ({ link, children, className }: ResumeAnchorProps) =
 
 /**
  * A link that reads as its label on screen and as its address on paper, where it can't be
- * clicked; the PDF keeps it clickable either way.
+ * clicked. The printed copy carries the absolute address: Chromium resolves a relative href
+ * against the page it prints, which would point the PDF at whatever server rendered it.
  */
 export const AddressLink = ({ link, children }: { link: ResumeLink; children?: ReactNode }) => (
-  <ResumeAnchor link={link}>
-    <span className={styles.screenOnly}>{children ?? link.label}</span>
-    <span className={styles.printOnly}>{link.printUrl}</span>
-  </ResumeAnchor>
+  <>
+    <ResumeAnchor link={link} className={styles.screenOnly}>
+      {children ?? link.label}
+    </ResumeAnchor>
+    <a href={absoluteUrl(link.href)} className={styles.printOnly}>
+      {link.printUrl}
+    </a>
+  </>
 );

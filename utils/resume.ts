@@ -115,6 +115,9 @@ export interface Resume {
   walkthroughs: ResumeWalkthrough[];
 }
 
+export const absoluteUrl = (href: string): string =>
+  href.startsWith("/") ? `${CANONICAL_URL}${href === "/" ? "" : href}` : href;
+
 export const printUrl = (href: string): string =>
   href.startsWith("/")
     ? `${new URL(CANONICAL_URL).host}${href === "/" ? "" : href}`

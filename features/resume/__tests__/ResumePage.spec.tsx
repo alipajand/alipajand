@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 
 import ResumePage, { metadata } from "../../../app/resume/page";
 import { HomeStructuredData } from "components/HomeStructuredData/HomeStructuredData";
+import styles from "features/resume/Resume.module.css";
 import { RESUME_HEADINGS, RESUME_META_TITLE, RESUME_PDF_PATH } from "data/resume";
 import { CANONICAL_URL, PERSON_SCHEMA_ID, WEBSITE_SCHEMA_ID } from "data/site";
 import { buildResume } from "utils/resume";
@@ -64,6 +65,24 @@ describe("/resume", () => {
     const bytes = resumePdfSize();
     expect(bytes).not.toBeNull();
     expect(download).toHaveTextContent(`(PDF, ${formatFileSize(bytes!)})`);
+  });
+
+  it("should give every link that prints an absolute public address", () => {
+    const { container } = render(<ResumePage />);
+    const printed = Array.from(container.querySelectorAll("main a[href]")).filter(
+      (anchor) => !anchor.closest(`[data-print="hide"], .${styles.screenOnly}`)
+    );
+    expect(printed.length).toBeGreaterThan(0);
+    for (const anchor of printed) {
+      const href = anchor.getAttribute("href")!;
+      expect(href).toMatch(/^(https:\/\/|mailto:)/);
+      expect(href).not.toMatch(/localhost|127\.0\.0\.1/);
+    }
+    expect(
+      container.querySelector(
+        `a.${styles.printOnly}[href="${CANONICAL_URL}/portfolio/ledgerguard"]`
+      )
+    ).not.toBeNull();
   });
 
   it("should show the last-updated date from the data", () => {

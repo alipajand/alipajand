@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { RESUME_META_TITLE, RESUME_PDF_PATH } from "data/resume";
-import { SITE_NAME } from "data/site";
+import { CANONICAL_URL, SITE_NAME } from "data/site";
 import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { resumeUpdated } from "utils/resume";
 
@@ -105,6 +105,16 @@ describe(`public${RESUME_PDF_PATH}`, () => {
     expect(text).toContain(`/Title ${pdfTextString(RESUME_META_TITLE)}`);
     expect(text).toContain(`/Author ${pdfTextString(SITE_NAME)}`);
     expect(text).toContain(`/ModDate ${pdfDate(resumeUpdated(CONTRIBUTION_SNAPSHOT))}`);
+  });
+
+  it("should link only to public addresses, never to the server it was printed from", () => {
+    const uris = [...text.matchAll(/\/URI\s*\(([^)]*)\)/g)].map((match) => match[1]);
+    expect(uris.length).toBeGreaterThan(0);
+    for (const uri of uris) {
+      expect(uri).toMatch(/^(https:\/\/|mailto:)/);
+      expect(uri).not.toMatch(/localhost|127\.0\.0\.1/);
+    }
+    expect(uris).toContain(`${CANONICAL_URL}/portfolio/ledgerguard`);
   });
 
   it("should embed real fonts rather than glyph procedures", () => {

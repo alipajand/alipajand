@@ -322,7 +322,8 @@
   text-underline-offset: 4px;
 }
 
-.printOnly {
+/* Scoped to .page so the swap outranks layout rules such as `.linkRow a`. */
+.page .printOnly {
   display: none;
 }
 
@@ -374,11 +375,11 @@
   }
 
   .page [data-print="hide"],
-  .screenOnly {
+  .page .screenOnly {
     display: none;
   }
 
-  .printOnly {
+  .page .printOnly {
     display: inline;
   }
 
