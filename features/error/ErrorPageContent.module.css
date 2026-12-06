@@ -1,0 +1,9 @@
+.retry {
+  composes: way from "../not-found/NotFoundWays.module.css";
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}

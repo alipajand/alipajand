@@ -3,7 +3,6 @@
 import { useRef } from "react";
 
 import styles from "features/not-found/NotFoundRoute.module.css";
-import { NOT_FOUND_ROUTE_LABEL } from "data/notFound";
 import { clamp, fitCanvas, tokenFontFamily } from "utils/motion/canvas";
 import { canvasPalette } from "utils/theme/palette";
 import { createEasedPointer } from "utils/motion/easedPointer";
@@ -14,9 +13,10 @@ const SCRAMBLE_STEP_MS = 45;
 
 interface NotFoundRouteProps {
   code: string;
+  label: string;
 }
 
-export const NotFoundRoute = ({ code }: NotFoundRouteProps) => {
+export const NotFoundRoute = ({ code, label: routeLabel }: NotFoundRouteProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
   useMotion(ref, ({ element, reducedMotion, idleMotion, theme }) => {
@@ -27,7 +27,7 @@ export const NotFoundRoute = ({ code }: NotFoundRouteProps) => {
     const canvas: HTMLCanvasElement = canvasEl;
     const codeText: HTMLElement = codeEl;
     const mono = tokenFontFamily("--font-mono", "ui-monospace, monospace");
-    const label = NOT_FOUND_ROUTE_LABEL.toUpperCase();
+    const label = routeLabel.toUpperCase();
 
     function draw() {
       const surface = fitCanvas(canvas);
