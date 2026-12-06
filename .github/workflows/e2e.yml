@@ -32,6 +32,10 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
       options: --ipc=host
+    env:
+      # The container runs as root but $HOME is the runner's /github/home, and Firefox refuses
+      # to start from a home directory another user owns.
+      HOME: /root
 
     steps:
       - name: Checkout repository
