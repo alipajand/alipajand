@@ -9,18 +9,10 @@ import { clearResults, useResults } from "features/playground/performance/measur
 import { resultsToCsv, resultsToJson } from "features/playground/performance/model/results";
 import styles from "features/playground/performance/Performance.module.css";
 import { TableScroll } from "features/playground/performance/viz/Tables";
+import { downloadText } from "utils/downloadText";
 
-const download = (text: string, type: string, extension: string) => {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = RESULTS_COPY.fileName(extension);
-  document.body.append(link);
-  link.click();
-  link.remove();
-  // Revoking at once can cancel the download in some browsers.
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
+const download = (text: string, type: string, extension: string) =>
+  downloadText(text, type, RESULTS_COPY.fileName(extension));
 
 const ResultsLab = () => {
   const results = useResults();

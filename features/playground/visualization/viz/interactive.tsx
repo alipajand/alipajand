@@ -20,6 +20,7 @@ import { sliderStep } from "features/playground/visualization/model/explore";
 import styles from "features/playground/visualization/Visualization.module.css";
 import { LegendSwatch } from "features/playground/visualization/viz/figure";
 import { type CsvValue, toCsv } from "utils/csv";
+import { downloadText } from "utils/downloadText";
 
 export const fractionOf = (event: PointerEvent<HTMLElement>): { x: number; y: number } => {
   const box = event.currentTarget.getBoundingClientRect();
@@ -298,18 +299,6 @@ export const RangeBrush = ({
   );
 };
 
-const download = (text: string, filename: string) => {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  // Revoking at once can cancel the download in some browsers.
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
-
 export const CsvActions = ({
   header,
   rows,
@@ -345,7 +334,7 @@ export const CsvActions = ({
       >
         {copied ? COMMON.copied : COMMON.copyCsv}
       </Button>
-      <Button size="sm" variant="quiet" onClick={() => download(text(), filename)}>
+      <Button size="sm" variant="quiet" onClick={() => downloadText(text(), "text/csv", filename)}>
         {COMMON.downloadCsv}
       </Button>
     </div>
