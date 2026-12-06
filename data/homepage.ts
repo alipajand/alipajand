@@ -67,13 +67,7 @@ export const HOME_STRATA_CAPTION =
 export const HOME_STRATA_DEPTH_LABEL = "Depth";
 
 export type HomeSectionId =
-  | "case-studies"
-  | "experience"
-  | "open-source-work"
-  | "playground"
-  | "principles"
-  | "writing"
-  | "contact";
+  "case-studies" | "experience" | "open-source-work" | "principles" | "writing" | "contact";
 
 export interface HomeSection {
   id: HomeSectionId;
@@ -85,7 +79,6 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
   { id: "case-studies", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "open-source-work", label: "Open source" },
-  { id: "playground", label: "Playground" },
   { id: "principles", label: "Principles" },
   { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
@@ -230,23 +223,6 @@ export const homeOpenSourceCount = (maintained: number, upstream: number): strin
 export const homeOpenSourceMore = (count: number, project: string): string =>
   `${count} more ${project} ${count === 1 ? "item" : "items"}`;
 export const homeOpenSourceReleaseLabel = (tag: string, date: string): string => `${tag} · ${date}`;
-
-export const HOME_PLAYGROUND_HEADING = "Playground";
-export const HOME_PLAYGROUND_LEDE = [
-  "Working labs built from this site's own components and tokens, so the engineering can be checked rather than taken on trust.",
-  "The design-system lab has a workbench with live props and type-checked usage code, a reference for every component in the kit, colour contrast computed for both themes, accessibility examples, and compositions that put the pieces together.",
-  "The architecture lab replays request races, caching, navigation and offline edits on a virtual clock, with a regression test behind each one.",
-  "The performance lab measures list rendering, React re-renders, animation, layout and search in your browser, beside models that predict the results.",
-  "The AI engineering lab plays scripted extraction, human review, streamed answers, tool approvals and evaluation on a virtual clock, with no model behind it.",
-  "The data visualization lab has thirteen charts, from time series to a dependency graph of its own code, each with a keyboard pattern, a data table and a note on where its data comes from.",
-];
-export const HOME_PLAYGROUND_CTA = {
-  label: "Open the design-system lab",
-  href: "/playground/design-system",
-} as const;
-export const HOME_PLAYGROUND_ALL_LABS = { label: "All labs", href: "/playground" } as const;
-export const homePlaygroundCount = (labs: number, components: number, compositions: number) =>
-  `${labs} ${labs === 1 ? "lab" : "labs"} · ${components} components · ${compositions} compositions`;
 
 export const HOME_PRINCIPLES_EYEBROW = "[ Principles ]";
 export const HOME_PRINCIPLES_HEADING = "Engineering principles";

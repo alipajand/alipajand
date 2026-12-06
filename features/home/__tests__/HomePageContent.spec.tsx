@@ -6,9 +6,6 @@ import { HomePageContent } from "features/home/HomePageContent";
 import { HomeSelectedWork } from "features/home/HomeSelectedWork";
 import {
   HOME_OPEN_SOURCE_HEADING,
-  HOME_PLAYGROUND_ALL_LABS,
-  HOME_PLAYGROUND_CTA,
-  HOME_PLAYGROUND_HEADING,
   HOME_SECTION_INDEX_LABEL,
   HOME_SECTIONS,
   HOMEPAGE_CASE_STUDIES_HEADING,
@@ -63,29 +60,11 @@ describe("HomePageContent", () => {
     expect(rendered).toEqual(ids);
   });
 
-  it("places the playground between open source and the principles", () => {
-    const ids = HOME_SECTIONS.map((section) => section.id);
-    expect(ids.slice(ids.indexOf("open-source-work"), ids.indexOf("principles") + 1)).toEqual([
-      "open-source-work",
-      "playground",
-      "principles",
-    ]);
-  });
+  it("leaves the playground labs to their own pages", () => {
+    const { container } = render(<HomePageContent writingFeatured={post} writingRecent={[]} />);
 
-  it("links the playground preview to the design-system lab and the playground index", () => {
-    render(<HomePageContent writingFeatured={null} writingRecent={[]} />);
-
-    const section = screen.getByRole("region", { name: HOME_PLAYGROUND_HEADING });
-    expect(within(section).getByRole("link", { name: HOME_PLAYGROUND_CTA.label })).toHaveAttribute(
-      "href",
-      "/playground/design-system"
-    );
-    expect(
-      within(section).getByRole("link", { name: HOME_PLAYGROUND_ALL_LABS.label })
-    ).toHaveAttribute("href", "/playground");
-    expect(
-      within(section).getByText(/^5 labs · \d+ components · 6 compositions$/)
-    ).toBeInTheDocument();
+    expect(container.querySelector("#playground")).toBeNull();
+    expect(container.querySelector('main a[href^="/playground"]')).toBeNull();
   });
 
   it("has one contact block", () => {

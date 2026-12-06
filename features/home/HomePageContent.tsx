@@ -8,7 +8,6 @@ import type { WritingPost } from "components/Writing/WritingPost";
 import { HomeExperience } from "features/home/HomeExperience";
 import { HomeHero } from "features/home/HomeHero";
 import { HomeOpenSource } from "features/home/HomeOpenSource";
-import { HomePlayground } from "features/home/HomePlayground";
 import { HomePrinciples } from "features/home/HomePrinciples";
 import { HomeSelectedWork } from "features/home/HomeSelectedWork";
 import { HomeWriting } from "features/home/HomeWriting";
@@ -32,7 +31,6 @@ export const HomePageContent = ({ writingFeatured, writingRecent }: HomePageCont
     "case-studies": <HomeSelectedWork />,
     experience: <HomeExperience />,
     "open-source-work": <HomeOpenSource />,
-    playground: <HomePlayground />,
     principles: <HomePrinciples />,
     writing: hasWriting ? (
       <HomeWriting
