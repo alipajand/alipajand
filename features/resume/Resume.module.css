@@ -136,7 +136,7 @@
   text-underline-offset: 4px;
 }
 
-.linkList a svg {
+.linkChev {
   margin-left: var(--space-2);
   vertical-align: middle;
 }

@@ -70,7 +70,7 @@ export const ResumeIntro = ({ resume, pdfSize }: ResumeIntroProps) => (
                   <li key={entry.href}>
                     <ResumeAnchor link={entry}>
                       <strong>{entry.name}</strong> · {entry.title}
-                      <Chev />
+                      <Chev className={styles.linkChev} />
                     </ResumeAnchor>
                   </li>
                 ))}

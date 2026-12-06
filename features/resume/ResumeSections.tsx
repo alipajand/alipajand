@@ -251,7 +251,7 @@ export const ResumeWalkthroughs = ({ resume }: { resume: Resume }) => (
                 <li key={item.href}>
                   <ResumeAnchor link={item}>
                     {resumeWalkthroughLabel(item.name)}
-                    <Chev />
+                    <Chev className={styles.linkChev} />
                   </ResumeAnchor>
                 </li>
               ))}
