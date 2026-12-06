@@ -74,7 +74,10 @@ export const VIEWPORTS = [
  * Waits until no finite animation or transition is running. Contrast checks sample computed
  * colours, so a link caught halfway through its hover or current-state fade reads as a failure.
  * A state change can start a transition a frame or two after the action that caused it, so this
- * looks again after each batch finishes.
+ * keeps looking every other frame until nothing is running.
+ *
+ * It reads play states rather than awaiting `finished`: WebKit can start a transition inside a
+ * closed <details> and never settle its promise, though the play state turns to finished.
  */
 export const finishTransitions = async (page: Page): Promise<void> => {
   await page.evaluate(async () => {
@@ -82,19 +85,18 @@ export const finishTransitions = async (page: Page): Promise<void> => {
       new Promise<void>((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
       );
-    for (let round = 0; round < 5; round += 1) {
-      await frames();
-      const running = document
+    const running = () =>
+      document
         .getAnimations()
-        .filter(
+        .some(
           (animation) =>
             animation.playState === "running" &&
             animation.timeline instanceof DocumentTimeline &&
             animation.effect?.getTiming().iterations !== Infinity
         );
-      if (running.length === 0) return;
-      await Promise.all(running.map((animation) => animation.finished.catch(() => undefined)));
-    }
+    const deadline = performance.now() + 10_000;
+    do await frames();
+    while (running() && performance.now() < deadline);
   });
 };
 
