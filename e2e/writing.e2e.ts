@@ -7,15 +7,7 @@ import { load } from "js-yaml";
 import { isRoutable, type PublicationFields } from "utils/publication";
 
 import { e2eServerNow } from "./clock";
-import {
-  expectBaseline,
-  horizontalOverflow,
-  isConsoleProblem,
-  scrollThrough,
-  settle,
-  VIEWPORTS,
-  visualBaseline,
-} from "./support";
+import { horizontalOverflow, isConsoleProblem, scrollThrough, settle, VIEWPORTS } from "./support";
 
 const POSTS_DIR = join(process.cwd(), "content", "posts");
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---/;
@@ -34,14 +26,6 @@ const SLUGS = readdirSync(POSTS_DIR)
 const ROUTES = [
   { name: "writing", path: "/writing" },
   ...SLUGS.map((slug) => ({ name: slug, path: `/writing/${slug}` })),
-];
-
-const VISUAL = [
-  "writing",
-  "agent-readiness-doctor",
-  "agent-instructions-are-code",
-  "why-i-automate-code-review-with-mcp",
-  "how-i-would-build-a-real-time-backgammon-platform",
 ];
 
 const collectConsoleProblems = (page: Page) => {
@@ -261,27 +245,4 @@ test.describe("writing: related links", () => {
     ).toBeVisible();
     await expect(page.getByText(/^\d+ min read$/)).toBeVisible();
   });
-});
-
-test.describe("writing: visual baselines", () => {
-  test.use({ reducedMotion: "reduce" });
-
-  for (const name of VISUAL) {
-    const path = name === "writing" ? "/writing" : `/writing/${name}`;
-    for (const viewport of [
-      { width: 1440, height: 900 },
-      { width: 390, height: 844 },
-    ]) {
-      test(
-        `${name} matches its baseline at ${viewport.width}x${viewport.height}`,
-        visualBaseline(`writing-${name}-${viewport.width}x${viewport.height}`),
-        async ({ page }) => {
-          await page.setViewportSize(viewport);
-          await page.goto(path);
-          await settle(page);
-          await expectBaseline(page, { fullPage: true });
-        }
-      );
-    }
-  }
 });

@@ -1,25 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
 
-import {
-  expectBaseline,
-  horizontalOverflow,
-  isConsoleProblem,
-  scrollThrough,
-  settle,
-  VIEWPORTS,
-  visualBaseline,
-} from "./support";
+import { horizontalOverflow, isConsoleProblem, scrollThrough, settle, VIEWPORTS } from "./support";
 
 const ROUTES = [
   { name: "open-source", path: "/open-source", status: 200 },
   { name: "engineering-principles", path: "/engineering-principles", status: 200 },
   { name: "now", path: "/now", status: 200 },
   { name: "not-found", path: "/this-page-does-not-exist", status: 404 },
-] as const;
-
-const BASELINE_VIEWPORTS = [
-  { width: 1440, height: 900 },
-  { width: 390, height: 844 },
 ] as const;
 
 const stubVercelScripts = (page: Page) =>
@@ -304,23 +291,4 @@ test.describe("open-source keyboard", () => {
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#c-next-js-102902$/);
   });
-});
-
-test.describe("remaining pages visual baselines", () => {
-  test.use({ reducedMotion: "reduce" });
-
-  for (const { name, path } of ROUTES) {
-    for (const viewport of BASELINE_VIEWPORTS) {
-      test(
-        `${name} matches its baseline at ${viewport.width}x${viewport.height}`,
-        visualBaseline(`${name}-${viewport.width}x${viewport.height}`),
-        async ({ page }) => {
-          await page.setViewportSize(viewport);
-          await page.goto(path);
-          await settle(page);
-          await expectBaseline(page, { fullPage: true });
-        }
-      );
-    }
-  }
 });

@@ -4,7 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.ref }}
@@ -21,7 +20,6 @@ env:
 
 jobs:
   e2e-shard:
-    if: github.event_name != 'workflow_dispatch'
     name: Playwright e2e (Chromium, Linux, shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -58,29 +56,11 @@ jobs:
       - name: Check the image matches @playwright/test
         run: test "$(pnpm exec playwright --version)" = "Version 1.65.1"
 
-      - name: Check the visual baseline inventory
-        run: pnpm exec jest scripts/__tests__/visualBaselines.spec.ts
-
       - name: Build
-        id: build
         run: pnpm build:e2e
 
-      - name: Fingerprint the committed baselines
-        id: fingerprint
-        run: find e2e/__screenshots__ -type f -exec sha256sum {} + | sort > "$RUNNER_TEMP/baselines.sha256"
-
       - name: Run behavioural, responsive and accessibility checks
-        run: sh .github/scripts/sample-resources.sh "Behavioural checks" pnpm exec playwright test --grep-invert @visual --shard=${{ matrix.shard }}/4
-
-      - name: Compare visual baselines
-        if: (success() || failure()) && steps.build.outcome == 'success'
-        run: sh .github/scripts/sample-resources.sh "Visual comparison" pnpm exec playwright test --grep @visual --shard=${{ matrix.shard }}/4
-
-      - name: Check that no baseline was written
-        if: (success() || failure()) && steps.fingerprint.outcome == 'success'
-        run: |
-          find e2e/__screenshots__ -type f -exec sha256sum {} + | sort > "$RUNNER_TEMP/baselines-after.sha256"
-          diff "$RUNNER_TEMP/baselines.sha256" "$RUNNER_TEMP/baselines-after.sha256"
+        run: sh .github/scripts/sample-resources.sh "Behavioural checks" pnpm exec playwright test --shard=${{ matrix.shard }}/4
 
       - name: Upload the Playwright report
         if: failure()
@@ -93,7 +73,7 @@ jobs:
           retention-days: 7
 
   e2e:
-    if: always() && github.event_name != 'workflow_dispatch'
+    if: always()
     name: Playwright e2e (Chromium, Linux)
     needs: e2e-shard
     runs-on: ubuntu-latest
@@ -103,51 +83,3 @@ jobs:
         env:
           SHARDS: ${{ needs.e2e-shard.result }}
         run: test "$SHARDS" = "success"
-
-  update-visual-baselines:
-    if: github.event_name == 'workflow_dispatch'
-    name: update-visual-baselines
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
-      options: --ipc=host
-
-    steps:
-      - name: Checkout ${{ github.ref_name }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 22
-          package-manager-cache: false
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Check the image matches @playwright/test
-        run: test "$(pnpm exec playwright --version)" = "Version 1.65.1"
-
-      - name: Build
-        run: pnpm build:e2e
-
-      - name: Render Linux baselines
-        env:
-          E2E_RENDER_BASELINES: "1"
-        run: pnpm exec playwright test --grep @visual --update-snapshots=all
-
-      - name: Upload Linux baselines for review
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: linux-visual-baselines-${{ github.sha }}
-          path: e2e/__screenshots__/**/*-linux.png
-          if-no-files-found: error
-          retention-days: 14

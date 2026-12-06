@@ -38,10 +38,9 @@ const fixture = (): QualitySnapshot => ({
   e2e: {
     tests: 12,
     specs: [
-      { file: "a11y.e2e.ts", tests: 8, webkit: 4, firefox: 0, visual: 0 },
-      { file: "visual.e2e.ts", tests: 4, webkit: 0, firefox: 1, visual: 2 },
+      { file: "a11y.e2e.ts", tests: 8, webkit: 4, firefox: 0 },
+      { file: "pages.e2e.ts", tests: 4, webkit: 0, firefox: 1 },
     ],
-    baselines: { darwin: 2, linux: 2 },
     axe: { tags: ["wcag2a", "wcag2aa"], disabledRules: 0, knownFindings: 0 },
   },
   vitals: {
@@ -215,7 +214,7 @@ describe("parseQualitySnapshot", () => {
       (s) => void (s.unit.coverage.lines = { covered: 101, total: 100 }),
       /covered cannot exceed/,
     ],
-    ["a negative count", (s) => void (s.e2e.baselines.linux = -1), /baselines\.linux/],
+    ["a negative count", (s) => void (s.e2e.specs[0].webkit = -1), /webkit/],
     ["an e2e total that is not the sum of its specs", (s) => void (s.e2e.tests = 13), /sum/],
     [
       "a spec outside the e2e folder naming",

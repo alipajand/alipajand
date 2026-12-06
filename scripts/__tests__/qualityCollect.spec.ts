@@ -5,7 +5,6 @@ import { join } from "node:path";
 
 import {
   auditSeverities,
-  countBaselines,
   hookCommands,
   inventoryPlaywright,
   isClientModule,
@@ -75,9 +74,9 @@ describe("quality snapshot collection", () => {
           ],
         },
         {
-          title: "visual.e2e.ts",
-          file: "visual.e2e.ts",
-          specs: [spec("home matches its baseline", ["visual"]), spec("runs in Firefox too")],
+          title: "pages.e2e.ts",
+          file: "pages.e2e.ts",
+          specs: [spec("home renders"), spec("runs in Firefox too")],
         },
       ],
     };
@@ -85,18 +84,9 @@ describe("quality snapshot collection", () => {
     expect(inventoryPlaywright(report)).toEqual({
       tests: 5,
       specs: [
-        { file: "a11y.e2e.ts", tests: 3, webkit: 1, firefox: 0, visual: 0 },
-        { file: "visual.e2e.ts", tests: 2, webkit: 0, firefox: 1, visual: 1 },
+        { file: "a11y.e2e.ts", tests: 3, webkit: 1, firefox: 0 },
+        { file: "pages.e2e.ts", tests: 2, webkit: 0, firefox: 1 },
       ],
-    });
-  });
-
-  it("counts visual baselines per platform", () => {
-    expect(
-      countBaselines(["home-1440x900-darwin.png", "home-1440x900-linux.png", "x-linux.png"])
-    ).toEqual({
-      darwin: 1,
-      linux: 2,
     });
   });
 
@@ -127,11 +117,11 @@ jobs:
       - run: |
           echo one
           echo two
-  baselines:
+  report:
     if: github.event_name == 'workflow_dispatch'
     steps:
-      - name: Render
-        run: pnpm exec playwright test --grep @visual
+      - name: Publish
+        run: pnpm data:quality
 `
     );
 
@@ -149,12 +139,12 @@ jobs:
           steps: ["actions/checkout", "Run tests", "echo one"],
         },
         {
-          id: "baselines",
-          name: "baselines",
+          id: "report",
+          name: "report",
           manualOnly: true,
           parallel: 1,
           timeoutMinutes: null,
-          steps: ["Render"],
+          steps: ["Publish"],
         },
       ],
     });

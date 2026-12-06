@@ -90,12 +90,10 @@ export const inventoryPlaywright = (report: unknown): { tests: number; specs: Sp
       const spec = asRecord(item, "Playwright spec");
       const title = [...titles, String(spec.title ?? "")].join(" › ");
       const runs = asArray(spec.tests).length;
-      const tags = asArray(spec.tags).map(String);
-      const entry = specs.get(file) ?? { file, tests: 0, webkit: 0, firefox: 0, visual: 0 };
+      const entry = specs.get(file) ?? { file, tests: 0, webkit: 0, firefox: 0 };
       entry.tests += runs;
       if (WEBKIT.test(title)) entry.webkit += runs;
       else if (FIREFOX.test(title)) entry.firefox += runs;
-      if (tags.includes("visual")) entry.visual += runs;
       specs.set(file, entry);
     }
     for (const child of asArray(suite.suites)) {
@@ -112,11 +110,6 @@ export const inventoryPlaywright = (report: unknown): { tests: number; specs: Sp
   const list = [...specs.values()].sort((a, b) => a.file.localeCompare(b.file));
   return { tests: list.reduce((sum, spec) => sum + spec.tests, 0), specs: list };
 };
-
-export const countBaselines = (files: readonly string[]): { darwin: number; linux: number } => ({
-  darwin: files.filter((file) => file.endsWith("-darwin.png")).length,
-  linux: files.filter((file) => file.endsWith("-linux.png")).length,
-});
 
 /** Workflow expressions read badly on a page: a matrix value becomes "n", anything else its last word. */
 export const readableExpression = (value: string): string =>

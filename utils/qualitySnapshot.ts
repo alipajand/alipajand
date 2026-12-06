@@ -38,13 +38,11 @@ export interface SpecInventory {
   /** Tests that launch WebKit or Firefox themselves; the rest run in Chromium. */
   webkit: number;
   firefox: number;
-  visual: number;
 }
 
 export interface EndToEndInventory {
   tests: number;
   specs: SpecInventory[];
-  baselines: { darwin: number; linux: number };
   axe: { tags: string[]; disabledRules: number; knownFindings: number };
 }
 
@@ -110,7 +108,7 @@ export interface LazyChunks {
 export interface WorkflowJob {
   id: string;
   name: string;
-  /** Runs only when started by hand, such as re-rendering visual baselines. */
+  /** Runs only when started by hand. */
   manualOnly: boolean;
   parallel: number;
   timeoutMinutes: number | null;
@@ -381,9 +379,8 @@ const parseEndToEnd = (value: unknown, path: string): EndToEndInventory => {
       tests: count(spec, "tests", at),
       webkit: count(spec, "webkit", at),
       firefox: count(spec, "firefox", at),
-      visual: count(spec, "visual", at),
     };
-    if (parsed.webkit + parsed.firefox > parsed.tests || parsed.visual > parsed.tests) {
+    if (parsed.webkit + parsed.firefox > parsed.tests) {
       fail(at, "a subset cannot be larger than the spec");
     }
     return parsed;
@@ -393,15 +390,10 @@ const parseEndToEnd = (value: unknown, path: string): EndToEndInventory => {
   if (specs.reduce((sum, spec) => sum + spec.tests, 0) !== tests) {
     fail(`${path}.tests`, "must equal the sum of the specs");
   }
-  const baselines = record(e2e.baselines, `${path}.baselines`);
   const axe = record(e2e.axe, `${path}.axe`);
   return {
     tests,
     specs,
-    baselines: {
-      darwin: count(baselines, "darwin", `${path}.baselines`),
-      linux: count(baselines, "linux", `${path}.baselines`),
-    },
     axe: {
       tags: texts(axe, "tags", `${path}.axe`),
       disabledRules: count(axe, "disabledRules", `${path}.axe`),

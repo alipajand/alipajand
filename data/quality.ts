@@ -127,14 +127,13 @@ export const QUALITY_RELIABILITY = {
     tests: "Tests",
     webkit: "WebKit",
     firefox: "Firefox",
-    visual: "Visual",
   },
 } as const;
 
 export const QUALITY_SPEC_AREAS = {
   accessibility: "Accessibility",
   motion: "Motion and vitals",
-  layout: "Layout and visual",
+  layout: "Layout",
   features: "Pages and features",
 } as const;
 
@@ -152,7 +151,6 @@ export const QUALITY_SPEC_AREA_BY_FILE: Readonly<Record<string, QualitySpecArea>
   "motion.e2e.ts": "motion",
   "vitals.e2e.ts": "motion",
   "responsive.e2e.ts": "layout",
-  "visual.e2e.ts": "layout",
 };
 
 export const QUALITY_PERFORMANCE = {
@@ -261,7 +259,7 @@ export const QUALITY_RELEASE = {
   timeout: (minutes: number) => `${minutes}-minute limit`,
   manual: "Started by hand",
   branchNote:
-    "Pull requests run every workflow on Linux. Visual baselines are rendered by a separate job started by hand, and CI fails if a test run writes one. Deploying is a separate step on Vercel, so this page cannot say which commit production serves.",
+    "Pull requests run every workflow on Linux. Deploying is a separate step on Vercel, so this page cannot say which commit production serves.",
 } as const;
 
 export const QUALITY_HISTORY = {

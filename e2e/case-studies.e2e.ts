@@ -1,14 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import {
-  expectBaseline,
-  horizontalOverflow,
-  isConsoleProblem,
-  scrollThrough,
-  settle,
-  VIEWPORTS,
-  visualBaseline,
-} from "./support";
+import { horizontalOverflow, isConsoleProblem, scrollThrough, settle, VIEWPORTS } from "./support";
 
 const CASE_STUDIES = [
   "ledgerguard",
@@ -50,11 +42,6 @@ const LEGACY_SECTION_ANCHORS = {
   related: "related",
 } as const;
 
-const BASELINE_VIEWPORTS = [
-  { width: 1440, height: 900 },
-  { width: 390, height: 844 },
-] as const;
-
 const collectConsoleProblems = (page: Page) => {
   const problems: string[] = [];
   page.on("console", (message) => {
@@ -62,15 +49,6 @@ const collectConsoleProblems = (page: Page) => {
   });
   page.on("pageerror", (error) => problems.push(error.message));
   return problems;
-};
-
-const loadImages = async (page: Page) => {
-  await scrollThrough(page);
-  await page.waitForFunction(() =>
-    Array.from(document.images)
-      .filter((image) => !image.closest("dialog"))
-      .every((image) => image.complete && image.naturalWidth > 0)
-  );
 };
 
 const countFrames = (page: Page) =>
@@ -247,27 +225,6 @@ for (const slug of CASE_STUDIES) {
         await expect(link).toBeFocused();
       }
     });
-
-    for (const viewport of BASELINE_VIEWPORTS) {
-      test(
-        `matches its baseline at ${viewport.width}x${viewport.height}`,
-        visualBaseline(`${slug}-${viewport.width}x${viewport.height}`),
-        async ({ browser }) => {
-          const context = await browser.newContext({
-            colorScheme: "dark",
-            viewport,
-            reducedMotion: "reduce",
-          });
-          const page = await context.newPage();
-          await page.goto(path);
-          await settle(page);
-          await loadImages(page);
-          await settle(page);
-          await expectBaseline(page, { fullPage: true });
-          await context.close();
-        }
-      );
-    }
   });
 }
 

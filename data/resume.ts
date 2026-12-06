@@ -24,12 +24,6 @@ export const RESUME_META_DESCRIPTION =
 
 export const RESUME_PDF_SUBJECT = "Resume · Senior Software Engineer";
 
-export const RESUME_SPECIALIZATION_LINE =
-  "Frontend architecture · Design systems · Developer experience";
-
-export const RESUME_COMPLEMENTARY_LINE =
-  "Complemented by full-stack product delivery (Node.js, Fastify, PostgreSQL, background jobs) and AI product workflows.";
-
 export const RESUME_UPDATED_PREFIX = "Updated";
 
 export const RESUME_GLANCE_HEADING = "At a glance";

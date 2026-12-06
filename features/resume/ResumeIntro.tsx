@@ -33,10 +33,6 @@ export const ResumeIntro = ({ resume, pdfSize }: ResumeIntroProps) => (
       </p>
       <h1 className={styles.name}>{resume.name}</h1>
       <p className={styles.headline}>{resume.headline}</p>
-      <p className={styles.focus}>
-        <strong>{resume.specializationLine}.</strong>{" "}
-        <span data-print="hide">{resume.complementLine}</span>
-      </p>
       <ul className={styles.contactLine}>
         <li>{resume.location}</li>
         {resume.contact.map((entry) => (
@@ -70,7 +66,7 @@ export const ResumeIntro = ({ resume, pdfSize }: ResumeIntroProps) => (
                   <li key={entry.href}>
                     <ResumeAnchor link={entry}>
                       <strong>{entry.name}</strong> · {entry.title}
-                      <Chev />
+                      <Chev className={styles.linkChev} />
                     </ResumeAnchor>
                   </li>
                 ))}
