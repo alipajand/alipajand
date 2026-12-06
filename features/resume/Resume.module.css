@@ -32,17 +32,6 @@
   line-height: 1.35;
 }
 
-.focus {
-  margin: var(--space-2) 0 0;
-  max-width: 62ch;
-  color: var(--color-mute);
-}
-
-.focus strong {
-  font-weight: 600;
-  color: var(--color-line);
-}
-
 .contactLine {
   display: flex;
   flex-wrap: wrap;
@@ -412,16 +401,6 @@
     margin-top: 3pt;
     font-size: 11pt;
     font-weight: 600;
-  }
-
-  .focus {
-    max-width: none;
-    margin-top: 1pt;
-    color: inherit;
-  }
-
-  .focus strong {
-    font-weight: 400;
   }
 
   .contactLine {

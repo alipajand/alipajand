@@ -9,11 +9,9 @@ import {
   type CaseStudyLineRef,
   RESUME_ACHIEVEMENTS,
   RESUME_COMPLEMENT_CARD,
-  RESUME_COMPLEMENTARY_LINE,
   RESUME_REVIEWED,
   RESUME_ROLE_HIGHLIGHTS,
   RESUME_SPECIALIZATION_CARD,
-  RESUME_SPECIALIZATION_LINE,
   RESUME_STRONGEST_WORK,
   RESUME_SUMMARY_ABOUT_STARTS_WITH,
   RESUME_WALKTHROUGH_THEMES,
@@ -93,8 +91,6 @@ export interface ResumeWalkthrough {
 export interface Resume {
   name: string;
   headline: string;
-  specializationLine: string;
-  complementLine: string;
   location: string;
   availability: string;
   updated: string;
@@ -318,8 +314,6 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
   return {
     name: SITE_NAME,
     headline: TAGLINE,
-    specializationLine: RESUME_SPECIALIZATION_LINE,
-    complementLine: RESUME_COMPLEMENTARY_LINE,
     location: LOCATION,
     availability: CONTACT_AVAILABILITY,
     updated: resumeUpdated(snapshot),
