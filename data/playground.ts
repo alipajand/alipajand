@@ -5,7 +5,7 @@ export const PLAYGROUND_PAGE_LABEL = "Playground";
 export const PLAYGROUND_META_TITLE = "Playground | Ali Pajand";
 
 export const PLAYGROUND_META_DESCRIPTION =
-  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, deterministic simulations of frontend architecture trade-offs, performance experiments measured in your browser, and scripted simulations of the software around a language model.";
+  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, deterministic simulations of frontend architecture trade-offs, performance experiments measured in your browser, scripted simulations of the software around a language model, and accessible charts built with React and d3.";
 
 export const PLAYGROUND_HEADING = "Playground";
 
@@ -85,6 +85,19 @@ export const PLAYGROUND_LABS: readonly PlaygroundLab[] = [
       "Human review: suggestions, corrections, undo and an append-only audit log",
       "Streaming: cancel, reconnect and resume, structured output, screen readers",
       "Tool approval, evaluation against labelled data and untrusted content",
+    ],
+  },
+  {
+    slug: "visualization",
+    href: "/playground/visualization",
+    title: "Data visualization",
+    summary:
+      "Fourteen kinds of chart from React and d3 modules, each with a generated summary, a data table, keyboard exploration and reduced-motion behaviour; some read this site's own source, page routes and contribution snapshot.",
+    covers: [
+      "Time series: cash flow, zoom and brush, candlesticks",
+      "Parts of a whole: stacked area, waterfall, a treemap of this site's source",
+      "Distribution: histogram, scatter with regression, heatmap",
+      "Structure and scale: Sankey, dependency graph, page tree, 250,000-point canvas",
     ],
   },
 ];
