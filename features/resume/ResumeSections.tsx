@@ -270,7 +270,6 @@ export const ResumeContact = () => (
         const external = link.href.startsWith("https://");
         return (
           <li key={link.label}>
-            <span className={styles.compactMeta}>{link.label}</span>{" "}
             <a
               href={link.href}
               {...(external
