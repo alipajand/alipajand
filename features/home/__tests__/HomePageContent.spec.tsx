@@ -84,7 +84,7 @@ describe("HomePageContent", () => {
       within(section).getByRole("link", { name: HOME_PLAYGROUND_ALL_LABS.label })
     ).toHaveAttribute("href", "/playground");
     expect(
-      within(section).getByText(/^1 lab · \d+ components · 6 compositions$/)
+      within(section).getByText(/^2 labs · \d+ components · 6 compositions$/)
     ).toBeInTheDocument();
   });
 

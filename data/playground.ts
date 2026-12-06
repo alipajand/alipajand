@@ -5,7 +5,7 @@ export const PLAYGROUND_PAGE_LABEL = "Playground";
 export const PLAYGROUND_META_TITLE = "Playground | Ali Pajand";
 
 export const PLAYGROUND_META_DESCRIPTION =
-  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, foundations, accessibility examples and compositions.";
+  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, and deterministic simulations of frontend architecture trade-offs.";
 
 export const PLAYGROUND_HEADING = "Playground";
 
@@ -46,6 +46,19 @@ export const PLAYGROUND_LABS: readonly PlaygroundLab[] = [
       "Foundations: colour contrast in both themes, type, spacing, motion",
       "Accessibility lab: focus, names, errors, live regions, RTL",
       "Compositions: settings form, filtering, table, dialog, toasts, dashboard",
+    ],
+  },
+  {
+    slug: "architecture",
+    href: "/playground/architecture",
+    title: "Frontend architecture",
+    summary:
+      "Deterministic simulations of the trade-offs behind product UI, each race and retry backed by a regression test that replays it.",
+    covers: [
+      "State ownership: six wirings of one inbox, with measured render counts",
+      "Requests: lifecycle, out-of-order responses, retries, optimistic updates",
+      "Caching, App Router navigation and rendering strategies",
+      "Component APIs and resilient UI: undo, double submit, stale tabs, offline",
     ],
   },
 ];

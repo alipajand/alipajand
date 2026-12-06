@@ -97,6 +97,14 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   viewport loads it for all. Component docs live in `data/designSystem/components.ts`, typed
   against each component's props; the workbench generates controls and usage code from them
   (`utils/designSystem`), and Jest compiles the generated code against the real components.
+- The architecture lab (`features/playground/architecture`) keeps every simulation in pure
+  modules under `model/`: a virtual-clock scheduler, a seeded server and a deterministic model per
+  experiment (request races, optimistic updates, the query cache, App Router navigation, rendering
+  timelines, double submit, stale tabs, the offline outbox, undoable deletes). The server renders
+  each experiment's default state from the same model, and each experiment is its own lazy chunk
+  (`LabIsland`). Jest replays the races against every guard, including the naive variant that
+  shows the bug, and checks the inbox's measured render counts against `model/renders.ts`. The
+  component-pattern excerpts are the demo files themselves, read and highlighted at build time.
 - The homepage composes existing data rather than restating it: selected work comes from
   `data/projects.ts` plus the per-row framing in `data/homepage.ts`, open-source status from the
   contribution snapshot, principles from `data/engineeringPrinciples.ts`. `HOME_SECTIONS` sets the

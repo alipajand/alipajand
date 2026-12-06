@@ -235,6 +235,7 @@ export const HOME_PLAYGROUND_HEADING = "Playground";
 export const HOME_PLAYGROUND_LEDE = [
   "Working labs built from this site's own components and tokens, so the engineering can be checked rather than taken on trust.",
   "The design-system lab has a workbench with live props and type-checked usage code, a reference for every component in the kit, colour contrast computed for both themes, accessibility examples, and compositions that put the pieces together.",
+  "The architecture lab replays request races, caching, navigation and offline edits on a virtual clock, with a regression test behind each one.",
 ];
 export const HOME_PLAYGROUND_CTA = {
   label: "Open the design-system lab",
