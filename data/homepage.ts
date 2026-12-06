@@ -182,7 +182,7 @@ export const homepageCaseCount = (shown: number, total: number): string =>
 
 export const HOME_OPEN_SOURCE_HEADING = "Open-source engineering";
 export const HOME_OPEN_SOURCE_LEDE =
-  "I maintain ci-kit. My upstream work includes a Next.js cache callback, shared Storybook configuration and a reproduction for a streaming performance issue. The linked pull requests show the review history.";
+  "I build tools for decisions that come up in code review: which tests to run, which instructions are out of date and which changes need a closer look. In the projects I use, I’ve worked on cache callbacks, shared Storybook previews, streaming performance and a CV editor.";
 export const HOME_OPEN_SOURCE_MAINTAINED_LABEL = "Maintained";
 export const HOME_OPEN_SOURCE_UPSTREAM_LABEL = "Upstream";
 export const HOME_OPEN_SOURCE_CTA = {
@@ -190,15 +190,6 @@ export const HOME_OPEN_SOURCE_CTA = {
   href: "/open-source",
 } as const;
 export const HOME_OPEN_SOURCE_UPSTREAM_SHOWN = 3;
-
-/** One line per maintained repository, in display order. */
-export const HOME_MAINTAINED_TOOLS: readonly { repository: MaintainedRepository; line: string }[] =
-  [
-    {
-      repository: "alipajand/ci-kit",
-      line: "Change-aware CI for GitHub Actions that fails closed.",
-    },
-  ];
 
 export const homeOpenSourceCount = (maintained: number, upstream: number): string =>
   `${maintained} maintained · ${upstream} upstream`;

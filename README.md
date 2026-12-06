@@ -2,7 +2,7 @@
 
 Senior Software Engineer · React, TypeScript, Next.js, Node.js, PostgreSQL · Frontend architecture
 
-I’m based in Montreal. I’ve spent 9+ years building web applications. Most of my work has been on shared React components, accessible interfaces and performance on the devices people actually use.
+I’m a software engineer in Montreal with 9+ years building web applications. I’ve worked on shared React components and slow dashboards, mentored engineers, and shipped products where I owned the API, database and deployment.
 
 [Résumé and PDF](https://alipajand.com/resume) · [Portfolio](https://alipajand.com/portfolio) · [LinkedIn](https://www.linkedin.com/in/alipajand/)
 
@@ -16,7 +16,25 @@ I’m based in Montreal. I’ve spent 9+ years building web applications. Most o
 
 ## Open source
 
-I maintain ci-kit, which selects GitHub Actions jobs for each change and runs the full suite when it cannot determine the impact. My upstream work includes a Next.js cache callback, a shared Storybook preview and a reproduction of growing streaming payloads. [ci-kit](https://github.com/alipajand/ci-kit) · [Projects and pull requests](https://alipajand.com/open-source)
+### Tools I maintain
+
+| Project                                                                       | What it does                                                                                                                 |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [ci-kit](https://github.com/alipajand/ci-kit)                                 | Selects GitHub Actions jobs from the files a pull request changes. If it can’t determine the impact, it runs the full suite. |
+| [agent-readiness-kit](https://github.com/alipajand/agent-readiness-kit)       | Checks a repository’s setup, documentation and test commands and reports what’s missing.                                     |
+| [agent-context-doctor](https://github.com/alipajand/agent-context-doctor)     | Finds stale commands, broken references and unsafe settings in repository instruction files.                                 |
+| [agent-readiness-action](https://github.com/alipajand/agent-readiness-action) | Runs both checks on pull requests and shows reviewers what changed from the base branch.                                     |
+| [agent-pr-reviewer-lite](https://github.com/alipajand/agent-pr-reviewer-lite) | Reads a diff and flags changes to authentication, billing, migrations and CI for human review.                               |
+
+### Contributions to other projects
+
+- **Next.js.** I opened a fix for deployment adapters that miss cache notifications when Cache Components is disabled. [Pull request](https://github.com/vercel/next.js/pull/102902)
+- **Storybook.** I worked on keeping a shared preview configuration when a project re-exports it, and on default tags for generated test stories. [Shared previews](https://github.com/storybookjs/storybook/pull/38048) · [Test tags](https://github.com/storybookjs/storybook/pull/37842)
+- **Vercel AI SDK.** I reproduced a streaming issue where an update re-sends earlier data, and added a test that measures how the payload grows. [Reproduction](https://github.com/vercel/ai/pull/25862)
+- **career-ops.** I added a warning for stale web installations and opened a change that lets someone read the job description beside their CV without losing their draft. [Updater fix](https://github.com/career-ops-hq/career-ops/pull/8574) · [CV editor](https://github.com/career-ops-hq/career-ops/pull/8672)
+- **GitBot Library.** I contributed Agent Readiness Doctor, which checks a repository’s instructions against its code and proposes edits for review. [Merged contribution](https://github.com/gitbot-hq/Library/pull/99)
+
+The [open-source page](https://alipajand.com/open-source) tracks releases, pull requests and issues, including my design-reference requests for [LedgerGuard](https://github.com/VoltAgent/awesome-design-md/issues/485) and [this portfolio](https://github.com/VoltAgent/awesome-design-md/issues/486).
 
 ## About this repo
 

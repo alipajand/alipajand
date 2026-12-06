@@ -136,9 +136,6 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
   },
 ];
 
-/** Selected maintenance work. The full list lives at /open-source. */
-export const RESUME_MAINTAINED_REPOSITORIES = ["https://github.com/alipajand/ci-kit"] as const;
-
 /** Case studies whose index outcome reads as an achievement, in resume order. */
 export const RESUME_ACHIEVEMENTS = ["alwaysgeeky", "emplifi", "ledgerguard", "ci-kit"] as const;
 

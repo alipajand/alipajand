@@ -7,7 +7,7 @@ import { ABOUT_PARAGRAPHS } from "data/about";
 import { CONTACT_AVAILABILITY } from "data/contact";
 import { EDUCATION, EXPERIENCE } from "data/experience";
 import { HIRING_FIT_CARDS } from "data/hiringFit";
-import { OPEN_SOURCE_PROJECTS, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
+import { MAINTAINED_TOOL_SUMMARIES, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
 import { RESUME_REVIEWED, type ResumeRoleHighlights } from "data/resume";
 import { SITE_META_DESCRIPTION, TAGLINE } from "data/site";
 import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
@@ -206,19 +206,31 @@ describe("buildResume", () => {
     resume.independent.forEach((project) => expect(roleIds.has(project.id)).toBe(false));
   });
 
+  it("keeps the profile README linked to each maintained repo and each upstream project", () => {
+    const readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
+    for (const repo of CONTRIBUTION_SNAPSHOT.repositories) {
+      if (repo.role === "maintained") {
+        expect(readme).toContain(`](${repo.url})`);
+      } else {
+        const contributions = CONTRIBUTION_SNAPSHOT.contributions.filter(
+          (item) => item.repository === repo.nameWithOwner
+        );
+        expect(contributions.some((item) => readme.includes(`](${item.url})`))).toBe(true);
+      }
+    }
+  });
+
   it("should report open-source status from the snapshot alone", () => {
     const maintained = CONTRIBUTION_SNAPSHOT.repositories.filter(
       (repository) => repository.role === "maintained"
     );
-    expect(resume.maintained.map((project) => project.repository.href)).toEqual([
-      "https://github.com/alipajand/ci-kit",
-    ]);
+    expect(resume.maintained.map((project) => project.repository.href)).toEqual(
+      maintained.map((repository) => repository.url)
+    );
     for (const project of resume.maintained) {
       const repository = maintained.find((entry) => entry.url === project.repository.href);
       expect(project.release?.tag).toBe(repository?.latestRelease?.tag);
-      expect(
-        OPEN_SOURCE_PROJECTS.find((entry) => entry.title === project.title)?.summary
-      ).toContain(project.summary);
+      expect(Object.values(MAINTAINED_TOOL_SUMMARIES)).toContain(project.summary);
     }
     expect(resume.upstream.map((project) => project.title)).toEqual(
       OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) => project.title)

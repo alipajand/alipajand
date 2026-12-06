@@ -43,11 +43,12 @@ export const HERO_PROOF_ROW = [
   { value: "Four product surfaces", label: "shared React/TypeScript design system" },
   {
     value: "Open-source maintainer",
-    label: "ci-kit, plus pull requests to Next.js, Storybook, the Vercel AI SDK and career-ops",
+    label:
+      "GitHub Actions and TypeScript review tools, with pull requests to Next.js, Storybook and career-ops",
   },
   {
     value: "End-to-end ownership",
-    label: "LedgerGuard’s review screen, API and PostgreSQL schema",
+    label: "LedgerGuard’s document pipeline and TallyFolio’s PostgreSQL access rules",
   },
 ] as const;
 

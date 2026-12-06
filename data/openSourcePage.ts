@@ -1,4 +1,4 @@
-import type { UpstreamRepository } from "data/contributionSources";
+import type { MaintainedRepository, UpstreamRepository } from "data/contributionSources";
 
 export interface OpenSourceArticle {
   title: string;
@@ -65,7 +65,7 @@ export const OPEN_SOURCE_META_DESCRIPTION =
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I maintain ci-kit and a set of TypeScript tools for repository checks. I also contribute fixes and reproductions to projects I use, including Next.js and Storybook.";
+  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests cover Next.js, Storybook, the Vercel AI SDK, career-ops and the GitBot Library.";
 export const OPEN_SOURCE_HEADER_INTRO =
   "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. My upstream work includes a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
 
@@ -128,6 +128,19 @@ export const openSourceReleaseHeading = (project: OpenSourceProject): string =>
 
 export const openSourceReleaseLabel = (project: OpenSourceProject): string =>
   project.version ? `v${project.version} · ${project.releasedOn}` : project.releasedOn;
+
+export const MAINTAINED_TOOL_SUMMARIES = {
+  "alipajand/ci-kit":
+    "Selects CI jobs for a pull request and runs the full suite when its impact is unclear.",
+  "alipajand/agent-readiness-action":
+    "Runs readiness and instruction checks on pull requests and reports changes from the base branch.",
+  "alipajand/agent-context-doctor":
+    "Finds stale commands, broken references and unsafe settings in repository instructions.",
+  "alipajand/agent-pr-reviewer-lite":
+    "Flags changes to authentication, billing, migrations and CI for human review.",
+  "alipajand/agent-readiness-kit":
+    "Checks a repository’s setup, documentation and test commands and reports what’s missing.",
+} satisfies Record<MaintainedRepository, string>;
 
 export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   {
@@ -379,8 +392,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     role: "Organization member · first merge November 23, 2026",
     format: "AI job search agent · Next.js web app · MIT license",
     contribution:
-      "I work inside a large codebase I don't own: narrow scope, credit kept for adopted work, tests that prove what stays unchanged, and pull-request descriptions that say what I could not verify.",
-    notes: ["I am also working on other open issues in the project."],
+      "I added a warning when the installed web app falls behind the target release. My CV Studio pull request puts the job description and saved report beside the editor so someone can check a draft without leaving it.",
     articles: [
       {
         title: "career-ops: an AI job search agent that leaves Submit to you",
@@ -396,6 +408,16 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
         linkAriaLabel: "View my pull requests to career-ops on GitHub",
       },
     ],
+  },
+  {
+    title: "GitBot Library",
+    repository: "gitbot-hq/Library",
+    summary:
+      "GitBot publishes community-built tools in its Marketplace. I contributed Agent Readiness Doctor to the Library.",
+    role: "Pull request author · merged October 12, 2026",
+    format: "GitBot Marketplace tool",
+    contribution:
+      "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
   },
 ];
 

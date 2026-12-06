@@ -10,6 +10,7 @@ import {
   HOME_SECTIONS,
   HOMEPAGE_CASE_STUDIES_HEADING,
 } from "data/homepage";
+import { MAINTAINED_REPOSITORIES } from "data/contributionSources";
 import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
 
@@ -159,11 +160,15 @@ describe("HomeOpenSource", () => {
     }
   });
 
-  it("features ci-kit and links to the full open-source history", () => {
+  it("lists each maintained repository and links to the full open-source history", () => {
     render(<HomeOpenSource />);
 
     const maintained = screen.getByRole("list", { name: "Maintained" });
-    expect(within(maintained).getAllByRole("heading", { level: 4 })).toHaveLength(1);
+    expect(
+      within(maintained)
+        .getAllByRole("heading", { level: 4 })
+        .map((heading) => heading.textContent)
+    ).toEqual(MAINTAINED_REPOSITORIES.map((repository) => repository.split("/")[1]));
     expect(within(maintained).getByRole("link", { name: /ci-kit/ })).toHaveAttribute(
       "href",
       "/portfolio/ci-kit"
