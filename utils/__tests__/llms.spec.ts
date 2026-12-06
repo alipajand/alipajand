@@ -41,6 +41,10 @@ describe("buildLlmsTxt", () => {
     expect(text).toContain(`${CANONICAL_URL}/ali-pajand-resume.pdf`);
   });
 
+  it("should list the engineering quality page", () => {
+    expect(text).toContain(`[Engineering quality](${CANONICAL_URL}/engineering/quality)`);
+  });
+
   it("should list the playground and every lab in it", () => {
     expect(text).toContain(`[Playground](${CANONICAL_URL}/playground)`);
     for (const lab of PLAYGROUND_LABS) {

@@ -24,6 +24,8 @@ data; there is no separate `types/` directory.
 | `data/projectArchitecture.ts`                         | Architecture diagram specs (components, connections, boundaries, steps) per case study | `data/projects.ts`                        |
 | `data/now.ts`                                         | `/now` sections and the hand-set `NOW_UPDATED` date                                    | `/now`, sitemap                           |
 | `data/engineeringPrinciples.ts`                       | Principles and their evidence links                                                    | `/engineering-principles`                 |
+| `data/qualitySnapshot.json`                           | Tests, page weight, vitals, CI and dependencies, written by `pnpm data:quality`        | `utils/quality.ts`                        |
+| `data/quality.ts`                                     | `/engineering/quality` copy; every figure on it comes from the snapshot                | `features/quality`, sitemap, llms         |
 | `data/contact.ts`, `data/contactForm.ts`              | Contact section copy, form labels and error messages                                   | `components/Contact`                      |
 | `data/links.ts`                                       | Public profile links (GitHub, LinkedIn, email, booking)                                | Navigation, footer, contact, JSON-LD      |
 | `data/nav.ts`, `data/footer.ts`, `data/pageChrome.ts` | Site shell labels                                                                      | `components/hairline`                     |

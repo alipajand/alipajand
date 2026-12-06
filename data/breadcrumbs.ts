@@ -8,6 +8,8 @@ export const BREADCRUMB_WRITING_LABEL = "Writing";
 
 export const BREADCRUMB_ENGINEERING_PRINCIPLES_LABEL = "Engineering Principles";
 
+export const BREADCRUMB_ENGINEERING_QUALITY_LABEL = "Engineering quality";
+
 export const BREADCRUMB_NOW_LABEL = "Now";
 
 export const BREADCRUMB_OPEN_SOURCE_LABEL = "Open source";
@@ -54,6 +56,11 @@ export const writingPostBreadcrumbs = (postTitle: string): BreadcrumbNavItem[] =
 export const engineeringPrinciplesBreadcrumbs = (): BreadcrumbNavItem[] => [
   { label: BREADCRUMB_HOME_LABEL, href: "/" },
   { label: BREADCRUMB_ENGINEERING_PRINCIPLES_LABEL },
+];
+
+export const engineeringQualityBreadcrumbs = (): BreadcrumbNavItem[] => [
+  { label: BREADCRUMB_HOME_LABEL, href: "/" },
+  { label: BREADCRUMB_ENGINEERING_QUALITY_LABEL },
 ];
 
 export const nowBreadcrumbs = (): BreadcrumbNavItem[] => [

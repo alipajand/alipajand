@@ -17,6 +17,7 @@ from `generateStaticParams`, ƒ rendered per request.
 | `/writing/[slug]`                | `app/writing/[slug]/page.tsx`                | ●         | One article per published post; a scheduled one is a 404 unless it is a preview      |
 | `/now`                           | `app/now/page.tsx`                           | ○         | Current focus, dated by `NOW_UPDATED` in `data/now.ts`                               |
 | `/engineering-principles`        | `app/engineering-principles/page.tsx`        | ○         | Engineering principles                                                               |
+| `/engineering/quality`           | `app/engineering/quality/page.tsx`           | ○         | Tests, budgets, accessibility checks and CI, from `data/qualitySnapshot.json`        |
 | `/playground`                    | `app/playground/page.tsx`                    | ○         | Index of the labs listed in `PLAYGROUND_LABS` (`data/playground.ts`)                 |
 | `/playground/design-system`      | `app/playground/design-system/page.tsx`      | ○         | Design-system lab: workbench, component reference, foundations, a11y, compositions   |
 | `/playground/architecture`       | `app/playground/architecture/page.tsx`       | ○         | Architecture lab: state, requests, caching, routing, component APIs, resilient UI    |

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { ENGINEERING_PRINCIPLES_META_DESCRIPTION } from "data/engineeringPrinciples";
 import { NOW_META_DESCRIPTION, NOW_PAGE_TITLE } from "data/now";
+import { QUALITY_META_DESCRIPTION, QUALITY_META_TITLE, QUALITY_PATH } from "data/quality";
 import { OPEN_SOURCE_META_DESCRIPTION, OPEN_SOURCE_META_TITLE } from "data/openSourcePage";
 import type { Project } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_META_TITLE } from "data/projects";
@@ -296,6 +297,13 @@ const websitePageMetadata = (url: string, title: string, description: string): M
     ...twitterExtras(),
   },
 });
+
+export const buildEngineeringQualityMetadata = (): Metadata =>
+  websitePageMetadata(
+    `${CANONICAL_URL}${QUALITY_PATH}`,
+    QUALITY_META_TITLE,
+    QUALITY_META_DESCRIPTION
+  );
 
 export const buildPlaygroundMetadata = (): Metadata =>
   websitePageMetadata(

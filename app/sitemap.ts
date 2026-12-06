@@ -2,12 +2,14 @@ import type { MetadataRoute } from "next";
 
 import { NOW_UPDATED } from "data/now";
 import { PLAYGROUND_LABS, PLAYGROUND_PATH } from "data/playground";
+import { QUALITY_PATH } from "data/quality";
 import { RESUME_PATH } from "data/resume";
 import { CANONICAL_URL } from "data/site";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
 import { currentTime } from "utils/clock";
 import { getPublishedPosts } from "utils/posts";
 import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
+import { QUALITY_SNAPSHOT } from "utils/quality";
 import { resumeUpdated } from "utils/resume";
 import { modifiedDate } from "utils/publication";
 
@@ -54,6 +56,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${CANONICAL_URL}/engineering-principles`,
       changeFrequency: "monthly",
       priority: 0.75,
+    },
+    {
+      url: `${CANONICAL_URL}${QUALITY_PATH}`,
+      lastModified: QUALITY_SNAPSHOT.collectedAt,
+      changeFrequency: "monthly",
+      priority: 0.65,
     },
     {
       url: `${CANONICAL_URL}/now`,

@@ -9,6 +9,7 @@ import { PLAYGROUND_LABS } from "data/playground";
 import { CANONICAL_URL } from "data/site";
 import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
+import { QUALITY_SNAPSHOT } from "utils/quality";
 import { resumeUpdated } from "utils/resume";
 
 describe("app/sitemap", () => {
@@ -53,7 +54,16 @@ describe("app/sitemap lastmod", () => {
     const dated = sitemap()
       .filter((entry) => entry.lastModified !== undefined)
       .map((entry) => entry.url);
-    expect(dated).toEqual([`${CANONICAL_URL}/resume`, `${CANONICAL_URL}/now`]);
+    expect(dated).toEqual([
+      `${CANONICAL_URL}/resume`,
+      `${CANONICAL_URL}/engineering/quality`,
+      `${CANONICAL_URL}/now`,
+    ]);
+  });
+
+  it("should date the quality page by when its snapshot was collected", () => {
+    const entry = sitemap().find((item) => item.url === `${CANONICAL_URL}/engineering/quality`);
+    expect(entry?.lastModified).toBe(QUALITY_SNAPSHOT.collectedAt);
   });
 
   it("should date the résumé by the later of its review and its open-source snapshot", () => {

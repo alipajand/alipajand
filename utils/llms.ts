@@ -23,6 +23,7 @@ import { EVIDENCE_LABELS } from "data/evidence";
 import type { Project, ProjectOutcome } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION, PORTFOLIO_PROFILE_DETAILS } from "data/projects";
 import { PLAYGROUND_LABS, PLAYGROUND_META_DESCRIPTION, PLAYGROUND_PATH } from "data/playground";
+import { QUALITY_META_DESCRIPTION, QUALITY_PATH } from "data/quality";
 import { RESUME_META_DESCRIPTION, RESUME_PATH, RESUME_PDF_PATH } from "data/resume";
 import {
   CANONICAL_URL,
@@ -99,6 +100,7 @@ export const buildLlmsTxt = ({
     `- [Résumé](${CANONICAL_URL}${RESUME_PATH}): ${RESUME_META_DESCRIPTION} PDF: ${CANONICAL_URL}${RESUME_PDF_PATH}`,
     `- [Open source](${CANONICAL_URL}/open-source): ${OPEN_SOURCE_META_DESCRIPTION}`,
     `- [Engineering principles](${CANONICAL_URL}/engineering-principles): ${ENGINEERING_PRINCIPLES_META_DESCRIPTION}`,
+    `- [Engineering quality](${CANONICAL_URL}${QUALITY_PATH}): ${QUALITY_META_DESCRIPTION}`,
     `- [Writing](${CANONICAL_URL}/writing): ${WRITING_INDEX_DESCRIPTION}`,
     `- [Now](${CANONICAL_URL}/now): ${NOW_META_DESCRIPTION}`,
     `- [Playground](${CANONICAL_URL}${PLAYGROUND_PATH}): ${PLAYGROUND_META_DESCRIPTION}`,

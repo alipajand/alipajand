@@ -144,7 +144,15 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   sanitised against an allowlist during the build (`utils/sanitizePostHtml.ts`).
 - Every page and feed is static. `/open-source` shows GitHub status from a committed snapshot
   (`data/contributionsSnapshot.json`), refreshed with `pnpm data:open-source`; nothing calls
-  GitHub at build or request time. One function
+  GitHub at build or request time. `/engineering/quality` works the same way: it renders
+  `data/qualitySnapshot.json`, which `pnpm data:quality` (`scripts/collect-quality.ts`) collects
+  from a clean commit by running Jest with coverage, a production build, the Playwright inventory
+  and the lab vitals spec, and by reading the workflow files, the GitHub Actions runs for that
+  commit and `pnpm audit`. `utils/qualitySnapshot.ts` rejects a snapshot with the wrong shape,
+  counts that do not add up, or anything that looks like a local path or a secret. The page
+  measurement is shared with CI: `scripts/routeAssets.ts` measures each prerendered page's
+  scripts and stylesheets, and `pnpm budget:css` and `pnpm budget:js` (`scripts/jsBudget.ts`)
+  fail the build when a page is over its budget. One function
   (`utils/publication.ts`) decides which posts are published each time a route renders. The routes
   that list or serve posts re-render hourly (ISR), each one independently, so a scheduled post
   reaches each surface separately: no surface sees it before the first request an hour or more
