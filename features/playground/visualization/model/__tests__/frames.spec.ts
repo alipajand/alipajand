@@ -107,6 +107,15 @@ describe("candle view", () => {
     expect(view.high).toBeGreaterThan(Math.max(...shown.map((candle) => candle.high)));
   });
 
+  it("should keep a moving average that leaves the candles' range inside the domain", () => {
+    const lagging = candles.map((candle, index) => (index < 35 ? null : candle.high * 1.5));
+    const view = candleView(candles, 10, lagging);
+    expect(view.high).toBeGreaterThan(
+      Math.max(...candles.slice(35).map((candle) => candle.high * 1.5))
+    );
+    expect(candleView(candles, 10, []).high).toBe(candleView(candles, 10).high);
+  });
+
   it("should not ask for more sessions than there are", () => {
     expect(candleView(candles, 500).start).toBe(0);
     expect(candleView([], 5)).toEqual({ start: 0, end: 1, low: 0, high: 1, volume: 1 });

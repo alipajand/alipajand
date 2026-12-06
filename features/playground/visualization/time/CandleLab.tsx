@@ -49,8 +49,13 @@ const CandleLab = () => {
   const [settings, setSettings] = useState<CandleSettings>(CANDLE_DEFAULTS);
   const [cursor, setCursor] = useState<number | null>(null);
   const target = useMemo(
-    () => candleView(CANDLES, CANDLE_RANGE_SESSIONS[settings.range]),
-    [settings.range]
+    () =>
+      candleView(
+        CANDLES,
+        CANDLE_RANGE_SESSIONS[settings.range],
+        settings.average ? AVERAGES : undefined
+      ),
+    [settings.range, settings.average]
   );
   const view = useTransition(target, interpolateNumbers);
   const area = plotAreaStyle(width, CANDLE_HEIGHT, CANDLE_MARGIN);

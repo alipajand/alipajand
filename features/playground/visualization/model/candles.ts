@@ -97,14 +97,23 @@ export type CandleView = {
 
 /**
  * The window over the last `sessions` candles with its price and volume domains. The price
- * domain is padded by a twentieth of its height so wicks never touch the frame.
+ * domain is padded by a twentieth of its height so wicks never touch the frame. Pass the moving
+ * average when it is drawn: it lags the price, so after a sharp move it leaves the candles' range
+ * and would otherwise run into the axis label above the plot.
  */
-export const candleView = (candles: readonly Candle[], sessions: number): CandleView => {
+export const candleView = (
+  candles: readonly Candle[],
+  sessions: number,
+  averages: readonly (number | null)[] = []
+): CandleView => {
   const count = Math.min(candles.length, Math.max(1, sessions));
   const shown = candles.slice(candles.length - count);
   if (!shown.length) return { start: 0, end: 1, low: 0, high: 1, volume: 1 };
-  const low = Math.min(...shown.map((candle) => candle.low));
-  const high = Math.max(...shown.map((candle) => candle.high));
+  const lines = averages
+    .slice(candles.length - count, candles.length)
+    .filter((value): value is number => value !== null);
+  const low = Math.min(...shown.map((candle) => candle.low), ...lines);
+  const high = Math.max(...shown.map((candle) => candle.high), ...lines);
   const pad = (high - low || high || 1) / 20;
   return {
     start: candles.length - count,

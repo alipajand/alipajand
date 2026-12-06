@@ -35,6 +35,7 @@ export const TimeSection = () => {
   const points = createDailyEvents(DAILY_DATA.seed, DAILY_DATA);
   const overview = overviewDefaults(points);
   const candles = createCandles(CANDLE_DATA.seed, CANDLE_DATA.start, CANDLE_DATA.sessions);
+  const averages = movingAverage(candles, AVERAGE_WINDOW);
   return (
     <LabSection id={TIME_SECTION.id} title={TIME_SECTION.title} lede={TIME_SECTION.lede}>
       <ExperimentFrame
@@ -71,9 +72,13 @@ export const TimeSection = () => {
       >
         <CandleView
           candles={candles}
-          averages={movingAverage(candles, AVERAGE_WINDOW)}
+          averages={averages}
           settings={CANDLE_DEFAULTS}
-          view={candleView(candles, CANDLE_RANGE_SESSIONS[CANDLE_DEFAULTS.range])}
+          view={candleView(
+            candles,
+            CANDLE_RANGE_SESSIONS[CANDLE_DEFAULTS.range],
+            CANDLE_DEFAULTS.average ? averages : undefined
+          )}
           width={DEFAULT_WIDTH}
         />
       </ExperimentFrame>
