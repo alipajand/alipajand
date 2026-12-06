@@ -35,7 +35,6 @@ import { CSS_BUDGET_BYTES, isLabRoute } from "./cssBudget.ts";
 import { budgetFor, JS_BUDGETS, LAZY_CHUNK_BUDGET_BYTES } from "./jsBudget.ts";
 import {
   auditSeverities,
-  countBaselines,
   hookCommands,
   inventoryPlaywright,
   isClientModule,
@@ -139,10 +138,8 @@ const endToEnd = () => {
     "--reporter=json",
   ]);
   if (result.status !== 0) throw new Error(`playwright --list failed:\n${result.stderr}`);
-  const baselines = filesUnder(at("e2e", "__screenshots__"), (path) => path.endsWith(".png"));
   return {
     ...inventoryPlaywright(JSON.parse(result.stdout)),
-    baselines: countBaselines(baselines),
     axe: {
       tags: [...AXE_TAGS],
       disabledRules: AXE_DISABLED_RULES.length,

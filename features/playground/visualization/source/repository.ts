@@ -12,13 +12,7 @@ const SOURCE_EXTENSIONS = /\.(tsx?|css|mjs|cjs|md)$/;
 
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    if (
-      entry.name.startsWith(".") ||
-      entry.name === "node_modules" ||
-      entry.name === "__screenshots__"
-    ) {
-      return [];
-    }
+    if (entry.name.startsWith(".") || entry.name === "node_modules") return [];
     const path = join(dir, entry.name);
     if (entry.isDirectory()) return walk(path);
     return SOURCE_EXTENSIONS.test(entry.name) ? [path] : [];

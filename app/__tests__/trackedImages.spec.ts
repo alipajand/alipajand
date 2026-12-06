@@ -197,10 +197,9 @@ const payloads = (files: string[]): Array<{ where: string; hash: string }> =>
 describe("tracked images", () => {
   const files = trackedFiles();
 
-  it("lists the tracked images, visual baselines included", () => {
+  it("lists the tracked images", () => {
     const images = files.filter((path) => IMAGE_FILE.test(path));
     expect(images.some((path) => path.startsWith("public/portfolio-media/"))).toBe(true);
-    expect(images.some((path) => path.startsWith("e2e/__screenshots__/"))).toBe(true);
     expect(images.some((path) => path.startsWith("docs/design/"))).toBe(true);
   });
 

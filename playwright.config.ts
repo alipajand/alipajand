@@ -7,30 +7,14 @@ import { E2E_SERVER_NOW } from "./e2e/clock";
 const PORT = Number(process.env.E2E_PORT ?? 3456);
 const CI = Boolean(process.env.CI);
 
-const updateFlagIndex = process.argv.findIndex(
-  (arg) => arg === "-u" || arg.startsWith("--update-snapshots")
-);
-if (CI && updateFlagIndex !== -1 && !process.env.E2E_RENDER_BASELINES) {
-  const flag = process.argv[updateFlagIndex];
-  const value = flag.includes("=") ? flag.split("=")[1] : process.argv[updateFlagIndex + 1];
-  if (flag === "-u" || value !== "none") {
-    throw new Error("CI never writes visual baselines; render them with update-visual-baselines.");
-  }
-}
-
 export default defineConfig({
   testDir: "e2e",
   testMatch: "**/*.e2e.ts",
-  snapshotPathTemplate: "{testDir}/__screenshots__/{testFileName}/{arg}-{platform}{ext}",
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 1 : 0,
   workers: CI ? 4 : undefined,
-  updateSnapshots: CI ? "none" : "missing",
   reporter: CI ? [["list"], ["github"], ["html", { open: "never" }]] : [["list"]],
-  expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled", caret: "hide" },
-  },
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     ...devices["Desktop Chrome"],

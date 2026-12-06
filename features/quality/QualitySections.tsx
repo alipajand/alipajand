@@ -256,7 +256,6 @@ export const QualityReliability = ({ snapshot }: { snapshot: QualitySnapshot }) 
             { header: copy.inventoryHeaders.tests, align: "end" },
             { header: copy.inventoryHeaders.webkit, align: "end" },
             { header: copy.inventoryHeaders.firefox, align: "end" },
-            { header: copy.inventoryHeaders.visual, align: "end" },
           ]}
           rows={specsByArea(e2e).flatMap((group) =>
             group.specs.map((spec) => ({
@@ -267,7 +266,6 @@ export const QualityReliability = ({ snapshot }: { snapshot: QualitySnapshot }) 
                 formatCount(spec.tests),
                 formatCount(spec.webkit),
                 formatCount(spec.firefox),
-                formatCount(spec.visual),
               ],
             }))
           )}

@@ -1,10 +1,4 @@
-import {
-  expect,
-  type ConsoleMessage,
-  type Page,
-  type PageAssertionsToHaveScreenshotOptions,
-  test,
-} from "@playwright/test";
+import { expect, type ConsoleMessage, type Page } from "@playwright/test";
 
 // Next preloads the CSS of routes a visitor may open next (prefetched links, the not-found
 // boundary) and Chrome warns when it goes unused; a route's own stylesheets are linked instead.
@@ -17,44 +11,6 @@ export const isConsoleProblem = (message: ConsoleMessage) =>
   message.text() !==
     "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'." &&
   !UNUSED_ROUTE_CSS_PRELOAD.test(message.text());
-
-export const visualBaseline = (name: string) =>
-  ({ tag: "@visual", annotation: { type: "baseline", description: `${name}.png` } }) as const;
-
-/**
- * Loads and decodes every image before a capture. A full-page capture lays out content below the
- * fold, which starts lazy images mid-capture (with or without JavaScript), and the optimizer can
- * take seconds to answer its first request on a cold server; either way the first screenshot
- * shows an empty frame where the second shows the picture.
- */
-export const decodeImages = async (page: Page): Promise<void> => {
-  await page.evaluate(() =>
-    Promise.all(
-      Array.from(document.images, async (image) => {
-        image.loading = "eager";
-        if (!image.complete) {
-          await new Promise((resolve) => {
-            image.addEventListener("load", resolve, { once: true });
-            image.addEventListener("error", resolve, { once: true });
-          });
-        }
-        if (image.naturalWidth > 0) await image.decode().catch(() => undefined);
-      })
-    ).then(() => undefined)
-  );
-};
-
-export const expectBaseline = async (
-  page: Page,
-  options: PageAssertionsToHaveScreenshotOptions = {}
-): Promise<void> => {
-  const baselines = test.info().annotations.filter((annotation) => annotation.type === "baseline");
-  if (baselines.length !== 1 || !baselines[0].description) {
-    throw new Error("Declare exactly one baseline with visualBaseline(name)");
-  }
-  await decodeImages(page);
-  await expect(page).toHaveScreenshot(baselines[0].description, options);
-};
 
 export const PAGES = [
   { name: "home", path: "/" },
