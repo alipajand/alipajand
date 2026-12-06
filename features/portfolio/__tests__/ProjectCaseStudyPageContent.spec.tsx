@@ -207,19 +207,22 @@ describe("case-study screenshots", () => {
     expect(mapbylaw.alt).toMatch(/account name and email in the sidebar are blurred/);
   });
 
-  it("shows TallyFolio's app only as dark redesign concepts with synthetic data", () => {
+  it("leads TallyFolio with its dashboard and labels every screenshot as synthetic data", () => {
     const figures = getProjectBySlug("tallyfolio")!.caseStudy.interfaceEvidence!;
     expect(figures.map((f) => f.src)).toEqual([
-      "/portfolio-media/tallyfolio-landing-concept.png",
-      "/portfolio-media/tallyfolio-dashboard-concept.png",
-      "/portfolio-media/tallyfolio-transactions-concept.png",
-      "/portfolio-media/tallyfolio-drafts-concept.png",
+      "/portfolio-media/tallyfolio-dashboard.png",
+      "/portfolio-media/tallyfolio-landing.png",
+      "/portfolio-media/tallyfolio-transactions.png",
+      "/portfolio-media/tallyfolio-drafts.png",
     ]);
     for (const figure of figures) {
-      expect(figure.provenance).toBe("Redesign concept, synthetic data");
-      expect(figure.captionBody).toMatch(/redesign concept with (a )?synthetic/);
+      expect(figure.provenance).toBe("Synthetic data");
+      expect(figure.captionBody).toMatch(/Shown with (a )?synthetic/);
       expect(figure.alt).toMatch(/synthetic/);
       expect(figure.alt).toMatch(/dark theme/);
+      expect(`${figure.alt} ${figure.captionLead} ${figure.captionBody}`).not.toMatch(
+        /redesign|concept|proposed and not built/i
+      );
     }
   });
 
@@ -256,7 +259,7 @@ describe("case-study screenshots", () => {
     for (const [slug, note] of [
       ["ledgerguard", "Redesign, fictional data"],
       ["mapbylaw", "Account row blurred"],
-      ["tallyfolio", "Redesign concept, synthetic data"],
+      ["tallyfolio", "Synthetic data"],
       ["emplifi", "Current product"],
     ] as const) {
       const { unmount } = renderCase(slug);
