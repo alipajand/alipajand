@@ -24,9 +24,9 @@ import { RESULTS_COPY } from "../data/performanceLab/results";
 import { SEARCH_COPY } from "../data/performanceLab/search";
 import { STREAMING_COPY, STREAMING_INPUTS } from "../data/performanceLab/streaming";
 import { loadIslands, settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
 const LAB = "/playground/performance";
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const SECTIONS = [
   METHOD_SECTION,
   LIST_SECTION,
@@ -39,7 +39,7 @@ const SECTIONS = [
 ];
 
 const violations = async (page: Page) =>
-  (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map((violation) => ({
+  (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map((violation) => ({
     id: violation.id,
     targets: violation.nodes.map((node) => node.target.join(" ")),
   }));

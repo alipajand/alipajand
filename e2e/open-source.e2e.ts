@@ -3,13 +3,13 @@ import { expect, type Page, test } from "@playwright/test";
 
 import snapshot from "../data/contributionsSnapshot.json";
 import { settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
 /**
  * The contribution timeline on /open-source (Phase 05): filters and search kept in the URL, the
  * technical-summary disclosures, the list without JavaScript, and axe in both themes.
  */
 
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const TOTAL = snapshot.contributions.length;
 const MERGED = snapshot.contributions.filter((item) => item.status === "merged").length;
 const CAREER_OPS = snapshot.contributions.filter(
@@ -164,7 +164,7 @@ test.describe("open-source contributions", () => {
       await page
         .locator("details")
         .evaluateAll((nodes) => nodes.forEach((node) => node.setAttribute("open", "")));
-      const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
       expect(
         results.violations.map(({ id, nodes }) => ({
           id,

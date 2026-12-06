@@ -2,8 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 import { settle } from "./support";
-
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+import { AXE_TAGS } from "./qualityGates";
 
 const SECTIONS = [
   "At a glance",
@@ -51,7 +50,7 @@ for (const colorScheme of ["dark", "light"] as const) {
     const page = await context.newPage();
     await page.goto("/resume");
     await settle(page);
-    const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
     expect(results.violations.map((violation) => violation.id)).toEqual([]);
     await context.close();
   });

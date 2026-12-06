@@ -2,12 +2,12 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 import { settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
 const PATH = "/portfolio/ci-kit";
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 const violations = async (page: Page) =>
-  (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map((violation) => ({
+  (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map((violation) => ({
     id: violation.id,
     targets: violation.nodes.map((node) => node.target.join(" ")),
   }));

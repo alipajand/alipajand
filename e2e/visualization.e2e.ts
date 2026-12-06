@@ -14,9 +14,9 @@ import {
 import { CLOUD_COPY } from "../data/visualizationLab/scale";
 import { GRAPH_COPY, TREE_COPY } from "../data/visualizationLab/structure";
 import { loadIslands, settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
 const LAB = "/playground/visualization";
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const SECTIONS = [
   TIME_SECTION,
   COMPOSITION_SECTION,
@@ -28,7 +28,7 @@ const SECTIONS = [
 const EXPERIMENTS = 13;
 
 const violations = async (page: Page) =>
-  (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map((violation) => ({
+  (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map((violation) => ({
     id: violation.id,
     targets: violation.nodes.map((node) => node.target.join(" ")),
   }));

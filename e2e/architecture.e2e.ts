@@ -13,9 +13,9 @@ import {
 import { LIFECYCLE_EVENT_LABELS } from "../data/architectureLab/requests";
 import { CONFLICT_COPY } from "../data/architectureLab/resilience";
 import { loadIslands, settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
 const LAB = "/playground/architecture";
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const SECTIONS = [
   STATE_SECTION,
   ASYNC_SECTION,
@@ -26,7 +26,7 @@ const SECTIONS = [
 ];
 
 const violations = async (page: Page) =>
-  (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map((violation) => ({
+  (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map((violation) => ({
     id: violation.id,
     targets: violation.nodes.map((node) => node.target.join(" ")),
   }));

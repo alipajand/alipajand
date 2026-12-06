@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 import { AUDIT_ROUTES, settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
 /**
  * Light, dark and system themes (D-03). Every other suite pins the dark reference theme; this
@@ -10,7 +11,6 @@ import { AUDIT_ROUTES, settle } from "./support";
  */
 
 const INK = { dark: "rgb(15, 15, 14)", light: "rgb(243, 243, 238)" } as const;
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 const themeOf = (page: Page) =>
   page.evaluate(() => ({
@@ -152,7 +152,7 @@ test.describe("light theme accessibility", () => {
       expect(response?.status()).toBe(route.status ?? 200);
       expect((await themeOf(page)).theme).toBe("light");
       await settle(page);
-      const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
       expect(
         results.violations.map((violation) => ({
           id: violation.id,

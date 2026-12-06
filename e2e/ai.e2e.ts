@@ -19,9 +19,9 @@ import { REVIEW_COPY } from "../data/aiLab/review";
 import { STREAM_COPY, STREAM_STATUS_LABELS } from "../data/aiLab/streaming";
 import { TOOLS_COPY } from "../data/aiLab/tools";
 import { loadIslands, settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
 const LAB = "/playground/ai";
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const SECTIONS = [
   EXTRACTION_SECTION,
   REVIEW_SECTION,
@@ -33,7 +33,7 @@ const SECTIONS = [
 ];
 
 const violations = async (page: Page) =>
-  (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map((violation) => ({
+  (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map((violation) => ({
     id: violation.id,
     targets: violation.nodes.map((node) => node.target.join(" ")),
   }));

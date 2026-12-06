@@ -6,13 +6,13 @@ import { CONFIRM_COPY } from "../data/designSystem/compositions";
 import { DIALOG_CLOSE_LABEL } from "../data/pageChrome";
 import { PLAYGROUND_LABS } from "../data/playground";
 import { loadIslands, settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
 const INDEX = "/playground";
 const LAB = "/playground/design-system";
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 const violations = async (page: Page, include?: string) => {
-  const builder = new AxeBuilder({ page }).withTags(TAGS);
+  const builder = new AxeBuilder({ page }).withTags(AXE_TAGS);
   if (include) builder.include(include);
   return (await builder.analyze()).violations.map((violation) => ({
     id: violation.id,

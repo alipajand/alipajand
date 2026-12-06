@@ -2,13 +2,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
 import { CASE_STUDY_SLUGS, settle } from "./support";
+import { AXE_TAGS } from "./qualityGates";
 
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const WITH_DIAGRAMS = ["ledgerguard", "tallyfolio", "alwaysgeeky", "emplifi"] as const;
 const DIAGRAM = "System context: a deterministic core and an isolated extraction worker";
 
 const violations = async (page: Page) =>
-  (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map((violation) => ({
+  (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map((violation) => ({
     id: violation.id,
     targets: violation.nodes.map((node) => node.target.join(" ")),
   }));

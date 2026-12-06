@@ -3,6 +3,7 @@ import path from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { record, stubVercelScripts, videoDir } from "./evidence";
+import { VITALS_LIMITS } from "./qualityGates";
 import { AUDIT_ROUTES, FAMILY_ROUTES, settle } from "./support";
 
 const PHONE = { width: 390, height: 844 };
@@ -212,10 +213,10 @@ for (const route of FAMILY_ROUTES) {
         longTasks: vitals.long,
       });
       expect(vitals.lcp, "LCP").toBeGreaterThan(0);
-      expect(vitals.lcp, "LCP").toBeLessThan(2500);
-      expect(vitals.cls, "CLS").toBeLessThan(0.1);
-      expect(vitals.inp, "INP").toBeLessThan(200);
-      expect(vitals.long.filter((duration) => duration >= 250)).toEqual([]);
+      expect(vitals.lcp, "LCP").toBeLessThan(VITALS_LIMITS.lcpMs);
+      expect(vitals.cls, "CLS").toBeLessThan(VITALS_LIMITS.cls);
+      expect(vitals.inp, "INP").toBeLessThan(VITALS_LIMITS.interactionMs);
+      expect(vitals.long.filter((duration) => duration >= VITALS_LIMITS.longTaskMs)).toEqual([]);
       await context.close();
     });
   }

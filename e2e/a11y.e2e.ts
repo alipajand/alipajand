@@ -10,20 +10,12 @@ import {
 
 import { record } from "./evidence";
 import { AUDIT_ROUTES, settle } from "./support";
-
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-const DISABLED_RULES: string[] = [];
-
-interface KnownFinding {
-  id: string;
-  rule: string;
-  within: string;
-  reason: string;
-  owner: string;
-  seenIn: string[];
-}
-
-const KNOWN_FINDINGS: KnownFinding[] = [];
+import {
+  AXE_DISABLED_RULES,
+  AXE_KNOWN_FINDINGS,
+  AXE_TAGS,
+  type KnownFinding,
+} from "./qualityGates";
 
 type BrowserName = "chromium" | "webkit";
 const BROWSERS: readonly BrowserName[] = ["chromium", "webkit"];
@@ -87,7 +79,7 @@ const scan = async (
   page: Page,
   label: string,
   browserName: BrowserName,
-  findings: readonly KnownFinding[] = KNOWN_FINDINGS
+  findings: readonly KnownFinding[] = AXE_KNOWN_FINDINGS
 ) => {
   await page.evaluate(
     () =>
@@ -109,8 +101,8 @@ const scan = async (
     )
   );
   const results = await new AxeBuilder({ page })
-    .withTags(TAGS)
-    .disableRules(DISABLED_RULES)
+    .withTags(AXE_TAGS)
+    .disableRules(AXE_DISABLED_RULES)
     .analyze();
   const summary = results.violations.map((violation) => ({
     id: violation.id,
