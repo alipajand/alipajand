@@ -175,9 +175,16 @@
   outline-offset: -4px;
 }
 
+/* Blank until hydration knows the platform, so the box is fixed and never sized by its text. */
 .shortcut {
-  min-inline-size: 6ch;
+  flex: none;
+  box-sizing: content-box;
+  inline-size: 6ch;
+  block-size: 16px;
+  overflow: hidden;
   padding: 1px 5px;
+  line-height: 16px;
+  white-space: nowrap;
   border: var(--stroke-hairline) solid currentColor;
   font-family: var(--font-mono);
   font-size: 11px;
