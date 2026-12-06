@@ -65,16 +65,6 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
 ];
 
-export const MIGMIG_PROJECT = {
-  id: "migmig",
-  name: "MigMig",
-  role: "Independent project",
-  context:
-    "I built a Next.js app for interview practice that keeps questions and session history in local SQLite.",
-  outcome:
-    "A Python FastAPI service generates speech locally. Replaying the same question with the same voice and speed reuses the audio.",
-} as const;
-
 export const EDUCATION_HEADING = "Education";
 
 export const EDUCATION: EducationEntry[] = [

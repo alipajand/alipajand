@@ -21,7 +21,6 @@ describe("/resume", () => {
     expect(screen.getByText(/Built the first TypeScript API on Lambda/)).toBeVisible();
     expect(screen.getByText(/Deployed a React app on Amazon S3/)).toBeVisible();
     expect(screen.getByText(/Mentored one to two engineers/)).toBeVisible();
-    expect(screen.getByRole("heading", { name: "MigMig" })).toBeVisible();
     expect(
       screen.getByText(/PostgreSQL isolates each user’s drafts/, { selector: "p" })
     ).toBeVisible();

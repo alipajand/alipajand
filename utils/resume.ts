@@ -1,7 +1,7 @@
 import { ABOUT_PARAGRAPHS } from "data/about";
 import { CONTACT_AVAILABILITY } from "data/contact";
 import { MAINTAINED_REPOSITORIES } from "data/contributionSources";
-import { EDUCATION, EXPERIENCE, MIGMIG_PROJECT, type EducationEntry } from "data/experience";
+import { EDUCATION, EXPERIENCE, type EducationEntry } from "data/experience";
 import { HIRING_FIT_CARDS } from "data/hiringFit";
 import { LINKS } from "data/links";
 import { MAINTAINED_TOOL_SUMMARIES, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
@@ -269,8 +269,6 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
       live: entry.liveLinks[0] ? link(entry.liveLinks[0].label, entry.liveLinks[0].href) : null,
       caseStudy: caseStudyLink(entry),
     }));
-
-  independent.push({ ...MIGMIG_PROJECT, live: null, caseStudy: null });
 
   const maintainedRepositories = new Map(
     snapshot.repositories
