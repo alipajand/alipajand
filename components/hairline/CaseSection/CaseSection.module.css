@@ -30,7 +30,6 @@
 
 .title {
   composes: display from "../styles/type.module.css";
-  font-stretch: 120%;
   font-size: var(--text-section);
   line-height: 0.92;
   text-wrap: balance;
