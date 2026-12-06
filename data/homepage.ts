@@ -237,6 +237,7 @@ export const HOME_PLAYGROUND_LEDE = [
   "The design-system lab has a workbench with live props and type-checked usage code, a reference for every component in the kit, colour contrast computed for both themes, accessibility examples, and compositions that put the pieces together.",
   "The architecture lab replays request races, caching, navigation and offline edits on a virtual clock, with a regression test behind each one.",
   "The performance lab measures list rendering, React re-renders, animation, layout and search in your browser, beside models that predict the results.",
+  "The AI engineering lab plays scripted extraction, human review, streamed answers, tool approvals and evaluation on a virtual clock, with no model behind it.",
 ];
 export const HOME_PLAYGROUND_CTA = {
   label: "Open the design-system lab",

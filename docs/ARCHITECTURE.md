@@ -115,6 +115,15 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   experiments never compete for the main thread. Each experiment is a lazy chunk; nothing runs on
   load. Jest checks every model, and checks the rendered boards' commit counts against
   `model/renders.ts`. Search can run in a Web Worker (`search/search.worker.ts`).
+- The AI lab (`features/playground/ai`) runs no model. Each experiment plays a scripted fixture
+  (`data/aiLab`) through a pure model under `model/` on the shared virtual clock: the extraction
+  pipeline with per-stage retries and run tokens, an append-only review log that derives every
+  decision and calculation from reviewed values, a stream session that drops parts from abandoned
+  requests and resumes after the last applied part, a prefix-tolerant JSON parser for structured
+  output, tool calls behind validation and approval, field-level evaluation, and the untrusted
+  content layers. Streamed text is announced by sentence through the lab's announcer and grows a
+  sentence at a time with reduced motion. Jest replays cancel, retry and late-result races
+  against each model.
 - The homepage composes existing data rather than restating it: selected work comes from
   `data/projects.ts` plus the per-row framing in `data/homepage.ts`, open-source status from the
   contribution snapshot, principles from `data/engineeringPrinciples.ts`. `HOME_SECTIONS` sets the

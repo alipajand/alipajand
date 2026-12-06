@@ -5,7 +5,7 @@ export const PLAYGROUND_PAGE_LABEL = "Playground";
 export const PLAYGROUND_META_TITLE = "Playground | Ali Pajand";
 
 export const PLAYGROUND_META_DESCRIPTION =
-  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, deterministic simulations of frontend architecture trade-offs, and performance experiments measured in your browser.";
+  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, deterministic simulations of frontend architecture trade-offs, performance experiments measured in your browser, and scripted simulations of the software around a language model.";
 
 export const PLAYGROUND_HEADING = "Playground";
 
@@ -72,6 +72,19 @@ export const PLAYGROUND_LABS: readonly PlaygroundLab[] = [
       "Lists: full, paged and windowed rendering up to 100,000 rows",
       "React re-renders, animated properties and layout thrashing",
       "Search while typing, streaming payload growth and exportable results",
+    ],
+  },
+  {
+    slug: "ai",
+    href: "/playground/ai",
+    title: "AI engineering",
+    summary:
+      "Scripted, deterministic simulations of the software around a language model, with no model, keys or network calls: extraction, human review, streaming, tool approval, evaluation and untrusted content.",
+    covers: [
+      "Extraction: staged pipeline with timeouts, retries and a review queue",
+      "Human review: suggestions, corrections, undo and an append-only audit log",
+      "Streaming: cancel, reconnect and resume, structured output, screen readers",
+      "Tool approval, evaluation against labelled data and untrusted content",
     ],
   },
 ];

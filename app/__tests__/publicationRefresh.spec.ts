@@ -29,6 +29,7 @@ describe("publication refresh", () => {
       "llms.txt/route.ts",
       "open-source/page.tsx",
       "page.tsx",
+      "playground/ai/page.tsx",
       "portfolio/[slug]/page.tsx",
       "sitemap.ts",
       "writing/[slug]/opengraph-image.tsx",
