@@ -22,13 +22,13 @@ env:
 jobs:
   e2e-shard:
     if: github.event_name != 'workflow_dispatch'
-    name: Playwright e2e (Chromium, Linux, shard ${{ matrix.shard }}/3)
+    name: Playwright e2e (Chromium, Linux, shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
       options: --ipc=host
@@ -70,11 +70,11 @@ jobs:
         run: find e2e/__screenshots__ -type f -exec sha256sum {} + | sort > "$RUNNER_TEMP/baselines.sha256"
 
       - name: Run behavioural, responsive and accessibility checks
-        run: sh .github/scripts/sample-resources.sh "Behavioural checks" pnpm exec playwright test --grep-invert @visual --shard=${{ matrix.shard }}/3
+        run: sh .github/scripts/sample-resources.sh "Behavioural checks" pnpm exec playwright test --grep-invert @visual --shard=${{ matrix.shard }}/4
 
       - name: Compare visual baselines
         if: (success() || failure()) && steps.build.outcome == 'success'
-        run: sh .github/scripts/sample-resources.sh "Visual comparison" pnpm exec playwright test --grep @visual --shard=${{ matrix.shard }}/3
+        run: sh .github/scripts/sample-resources.sh "Visual comparison" pnpm exec playwright test --grep @visual --shard=${{ matrix.shard }}/4
 
       - name: Check that no baseline was written
         if: (success() || failure()) && steps.fingerprint.outcome == 'success'
