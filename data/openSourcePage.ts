@@ -42,7 +42,7 @@ export interface OpenSourceUpstreamProject {
   title: string;
   repository: UpstreamRepository;
   summary: string;
-  /** My role and when it started, e.g. "Contributor · first pull request December 5, 2026". */
+  /** My role and when it started, e.g. "Pull request author · first pull request December 5, 2026". */
   role: string;
   format: string;
   contribution: string;
@@ -317,8 +317,8 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     title: "Next.js",
     repository: "vercel/next.js",
     summary:
-      "The React framework. I contribute fixes to its Adapter API, the contract deployment platforms use to run Next.js applications.",
-    role: "Contributor · first pull request December 5, 2026",
+      "The React framework. I opened a fix to its Adapter API, the contract deployment platforms use to run Next.js applications.",
+    role: "Pull request author · first pull request December 5, 2026",
     format: "React framework · TypeScript monorepo · MIT license",
     contribution:
       "I fix framework behavior at the contract level: match the documented API, leave existing callers' behavior alone, and show the bug on unchanged code before fixing it.",
@@ -336,8 +336,8 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     title: "Storybook",
     repository: "storybookjs/storybook",
     summary:
-      "The open-source workshop for building, documenting, and testing UI components in isolation. I contribute to its core and its Vite builder, starting with how tags apply to tests written with story.test().",
-    role: "Contributor · first pull request November 30, 2026",
+      "The open-source workshop for building, documenting, and testing UI components in isolation. I have opened pull requests against its core and its Vite builder, starting with how tags apply to tests written with story.test().",
+    role: "Pull request author · first pull request November 30, 2026",
     format: "UI component workshop · TypeScript monorepo · MIT license",
     contribution:
       "I propose changes to a widely used framework the way its maintainers can review them: a narrow API, tag precedence spelled out and tested, docs in the same pull request, and limits stated instead of worked around.",
@@ -356,8 +356,8 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     title: "Vercel AI SDK",
     repository: "vercel/ai",
     summary:
-      "Vercel's open-source TypeScript toolkit for building AI applications and agents. I contribute to its streaming and agent internals, starting with how subagent tool output streams to the UI.",
-    role: "Contributor · first pull request December 5, 2026",
+      "Vercel's open-source TypeScript toolkit for building AI applications and agents. I opened a pull request on its streaming and agent internals, starting with how subagent tool output streams to the UI.",
+    role: "Pull request author · first pull request December 5, 2026",
     format: "TypeScript AI toolkit · monorepo · Apache 2.0 license",
     contribution:
       "When the right fix is a design decision for maintainers, I make the problem measurable and the constraints testable instead of pushing my preferred patch.",
@@ -476,7 +476,7 @@ export const openSourceActivityRowLabel = (
 export const OPEN_SOURCE_UPSTREAM_ID = "upstream";
 export const OPEN_SOURCE_UPSTREAM_HEADING = "Upstream projects";
 export const OPEN_SOURCE_UPSTREAM_LEDE =
-  "Projects maintained by others, where I contribute through reviewed pull requests and issues. Status comes from GitHub; the timeline below has each one's technical summary.";
+  "Projects maintained by others, where I contribute through pull requests and issues. Status comes from GitHub; the timeline below has each one's technical summary.";
 export const OPEN_SOURCE_UPSTREAM_ROLE_LABEL = "Role";
 export const openSourceUpstreamListLabel = (projectTitle: string): string =>
   `My ${projectTitle} pull requests and issues`;

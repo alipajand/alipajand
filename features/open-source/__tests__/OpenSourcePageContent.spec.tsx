@@ -224,7 +224,9 @@ describe("OpenSourcePageContent", () => {
 
       const entry = article(title);
       expect(within(entry).getByText("Role")).toBeInTheDocument();
-      expect(within(entry).getByText(/^Contributor · first pull request/)).toBeInTheDocument();
+      expect(
+        within(entry).getByText(/^Pull request author · first pull request/)
+      ).toBeInTheDocument();
       const list = within(entry).getByRole("list", { name: openSourceUpstreamListLabel(title) });
       const view = VIEWS.find((item) => item.number === number);
       const link = within(list).getByRole("link", { name: new RegExp(`#${number}`) });
@@ -519,6 +521,17 @@ describe("app/open-source/page", () => {
     expect(types).toEqual(expect.arrayContaining(["CollectionPage", "BreadcrumbList"]));
     expect(JSON.stringify(blocks)).toContain(OPEN_SOURCE_PROJECTS[0].repositoryUrl);
     expect(screen.getByRole("main")).toBeInTheDocument();
+  });
+
+  it("should not claim to contribute to an upstream project until a pull request is merged there", () => {
+    for (const project of OPEN_SOURCE_UPSTREAM_PROJECTS) {
+      const merged = CONTRIBUTION_SNAPSHOT.contributions.some(
+        (item) => item.repository === project.repository && item.status === "merged"
+      );
+      if (merged) continue;
+      expect(project.role).not.toMatch(/contributor|merge/i);
+      expect(project.summary).not.toMatch(/\bI contribute/);
+    }
   });
 
   it("should claim authorship only of my own projects and mention upstream ones separately", () => {
