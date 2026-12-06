@@ -5,6 +5,7 @@
 }
 
 .side {
+  container-type: inline-size;
   border-right: var(--stroke-hairline) solid var(--tone-rule);
 }
 
@@ -26,9 +27,10 @@
   color: var(--color-mute);
 }
 
+/* A title whose longest word is wider than the column, such as "Accessibility", shrinks to fit it. */
 .title {
   composes: display from "../styles/type.module.css";
-  font-size: var(--text-section);
+  font-size: min(var(--text-section), calc((100cqi - 48px) / var(--longest-word-em, 1)));
   line-height: 0.92;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -134,7 +136,7 @@
   }
 
   .title {
-    font-size: 9cqi;
+    font-size: min(9cqi, calc((100cqi - 32px) / var(--longest-word-em, 1)));
   }
 
   .main > * {
