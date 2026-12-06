@@ -143,6 +143,7 @@ export const HOME_WORK: readonly HomeWorkEntry[] = [
       kind: "employment",
       note: "Employer work with private code. The case study gives the profiling result with its scope, labelled as reported.",
     },
+    preview: "/portfolio-media/emplifi-content-performance.png",
   },
   {
     slug: "ci-kit",
