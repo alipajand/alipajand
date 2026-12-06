@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type KeyboardEvent, useDeferredValue, useEffect, useId, useMemo, useState } from "react";
+import { type KeyboardEvent, useEffect, useId, useMemo, useState } from "react";
 
 import styles from "components/hairline/CommandPalette/CommandPalette.module.css";
 import { Dialog } from "components/hairline/Dialog/Dialog";
@@ -88,7 +88,6 @@ export const CommandPalette = ({ open, onClose }: CommandPaletteProps) => {
   const [recent, setRecent] = useState(readRecentSearches);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const deferredQuery = useDeferredValue(query);
 
   useEffect(() => {
     if (!open) return;
@@ -102,7 +101,9 @@ export const CommandPalette = ({ open, onClose }: CommandPaletteProps) => {
     };
   }, [open]);
 
-  const trimmed = deferredQuery.trim();
+  // Ranking a few hundred entries takes well under a millisecond, so results render with the
+  // keystroke; deferring them let a busy main thread leave the list a query behind the field.
+  const trimmed = query.trim();
   const groups = useMemo(() => {
     if (!entries) return [];
     return trimmed
