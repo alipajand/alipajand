@@ -220,6 +220,56 @@ describe("LazyIsland", () => {
     error.mockRestore();
   });
 
+  it("should keep focus on the matching control when the interactive version replaces it", async () => {
+    const Controls = () => (
+      <>
+        <button type="button">Play</button>
+        <button type="button" id="speed">
+          Speed, interactive
+        </button>
+        <button type="button">Reset, interactive</button>
+      </>
+    );
+    const load = jest.fn(() => Promise.resolve({ default: Controls }));
+    render(
+      <LazyIsland load={load} failedMessage="Failed">
+        <button type="button">Play</button>
+        <button type="button" id="speed">
+          Speed
+        </button>
+        <button type="button">Reset</button>
+      </LazyIsland>
+    );
+    const speed = screen.getByRole("button", { name: "Speed" });
+    speed.focus();
+    await act(async () => {
+      fireEvent.focusIn(speed);
+    });
+    expect(screen.getByRole("button", { name: "Speed, interactive" })).toHaveFocus();
+  });
+
+  it("should fall back to the same tab position when the focused control has no id", async () => {
+    const Controls = () => (
+      <>
+        <a href="#first">First, interactive</a>
+        <input aria-label="Filter, interactive" />
+      </>
+    );
+    const load = jest.fn(() => Promise.resolve({ default: Controls }));
+    render(
+      <LazyIsland load={load} failedMessage="Failed">
+        <a href="#first">First</a>
+        <input aria-label="Filter" />
+      </LazyIsland>
+    );
+    const filter = screen.getByRole("textbox", { name: "Filter" });
+    filter.focus();
+    await act(async () => {
+      fireEvent.focusIn(filter);
+    });
+    expect(screen.getByRole("textbox", { name: "Filter, interactive" })).toHaveFocus();
+  });
+
   it("should load at once where IntersectionObserver is missing", async () => {
     Object.assign(window, { IntersectionObserver: undefined });
     const load = jest.fn(() => Promise.resolve({ default: Interactive }));
