@@ -199,6 +199,11 @@ const RenderLab = () => {
         <Button size="sm" variant="quiet" disabled={busy} onClick={() => reset()}>
           {RENDER_COPY.reset}
         </Button>
+        {run.running ? (
+          <Button size="sm" variant="quiet" onClick={run.stop}>
+            {RUN_LABELS.stop}
+          </Button>
+        ) : null}
       </div>
       {run.blocked ? <p className={styles.note}>{RUN_LABELS.busy}</p> : null}
       <div ref={boardRoot}>

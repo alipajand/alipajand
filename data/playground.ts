@@ -10,8 +10,8 @@ export const PLAYGROUND_META_DESCRIPTION =
 export const PLAYGROUND_HEADING = "Playground";
 
 export const PLAYGROUND_LEDE = [
-  "Change a component prop, send two requests out of order or measure the cost of rendering a long list. These are small versions of problems I’ve worked on in production.",
-  "You control when each experiment starts and can reset it at any point.",
+  "Change a component prop, replay two requests arriving out of order or measure the cost of rendering a long list. These are small versions of problems I’ve worked on in production.",
+  "Nothing runs until you start it, and you can stop a measured run at any point.",
 ];
 
 export const PLAYGROUND_LABS_HEADING = "Labs";

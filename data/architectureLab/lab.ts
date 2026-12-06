@@ -10,7 +10,7 @@ export const ARCHITECTURE_META_DESCRIPTION =
 export const ARCHITECTURE_OVERLINE = "Playground / Lab";
 
 export const ARCHITECTURE_LEDE = [
-  "Send two requests, then make the older response arrive last. This lab lets you change who owns the state and see what the user ends up seeing.",
+  "Replay a request race where the older response arrives last, or change who owns the state, and see what the user ends up seeing.",
   "The server and its clock are simulated. Each request race has a regression test that replays the same sequence.",
 ];
 
