@@ -18,6 +18,8 @@
 
 .options {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: stretch;
   border: var(--stroke-hairline) solid var(--tone-rule);
 }
