@@ -20,6 +20,7 @@ from `generateStaticParams`, ƒ rendered per request.
 | `/playground`                    | `app/playground/page.tsx`                    | ○         | Index of the labs listed in `PLAYGROUND_LABS` (`data/playground.ts`)                 |
 | `/playground/design-system`      | `app/playground/design-system/page.tsx`      | ○         | Design-system lab: workbench, component reference, foundations, a11y, compositions   |
 | `/playground/architecture`       | `app/playground/architecture/page.tsx`       | ○         | Architecture lab: state, requests, caching, routing, component APIs, resilient UI    |
+| `/playground/performance`        | `app/playground/performance/page.tsx`        | ○         | Performance lab: measured experiments beside models, budgets, exportable results     |
 | `*` (not found)                  | `app/not-found.tsx`                          | ○         | 404 page (`noindex`)                                                                 |
 
 A post is a draft, scheduled until 00:00 America/Toronto on its `date`, or published

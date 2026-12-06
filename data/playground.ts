@@ -5,7 +5,7 @@ export const PLAYGROUND_PAGE_LABEL = "Playground";
 export const PLAYGROUND_META_TITLE = "Playground | Ali Pajand";
 
 export const PLAYGROUND_META_DESCRIPTION =
-  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, and deterministic simulations of frontend architecture trade-offs.";
+  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, deterministic simulations of frontend architecture trade-offs, and performance experiments measured in your browser.";
 
 export const PLAYGROUND_HEADING = "Playground";
 
@@ -59,6 +59,19 @@ export const PLAYGROUND_LABS: readonly PlaygroundLab[] = [
       "Requests: lifecycle, out-of-order responses, retries, optimistic updates",
       "Caching, App Router navigation and rendering strategies",
       "Component APIs and resilient UI: undo, double submit, stale tabs, offline",
+    ],
+  },
+  {
+    slug: "performance",
+    href: "/playground/performance",
+    title: "Performance",
+    summary:
+      "Experiments that measure rendering, layout and search cost in your browser, next to the models that predict them, with every number labelled measured or simulated.",
+    covers: [
+      "Method: this device's timing APIs, page vitals and the site's budgets",
+      "Lists: full, paged and windowed rendering up to 100,000 rows",
+      "React re-renders, animated properties and layout thrashing",
+      "Search while typing, streaming payload growth and exportable results",
     ],
   },
 ];

@@ -105,6 +105,14 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   (`LabIsland`). Jest replays the races against every guard, including the naive variant that
   shows the bug, and checks the inbox's measured render counts against `model/renders.ts`. The
   component-pattern excerpts are the demo files themselves, read and highlighted at build time.
+- The performance lab (`features/playground/performance`) pairs browser measurements with pure
+  models under `model/`: trial statistics (nearest-rank percentiles, warm-ups excluded, a time
+  budget), frame analysis, list windowing, predicted React render counts, forced layouts, a
+  typing simulation per search strategy and the streaming byte model. One run at a time holds a
+  page-level lock (`measure/runs.ts`) that stops on unmount or when the tab is hidden, so two
+  experiments never compete for the main thread. Each experiment is a lazy chunk; nothing runs on
+  load. Jest checks every model, and checks the rendered boards' commit counts against
+  `model/renders.ts`. Search can run in a Web Worker (`search/search.worker.ts`).
 - The homepage composes existing data rather than restating it: selected work comes from
   `data/projects.ts` plus the per-row framing in `data/homepage.ts`, open-source status from the
   contribution snapshot, principles from `data/engineeringPrinciples.ts`. `HOME_SECTIONS` sets the
