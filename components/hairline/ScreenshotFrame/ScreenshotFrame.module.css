@@ -106,11 +106,14 @@
   outline-offset: -2px;
 }
 
+/* A small source is shown at its own size rather than stretched past it. */
 .dialogImage img {
   display: block;
   width: 100%;
-  min-width: 900px;
+  min-width: min(900px, var(--natural-width, 900px));
+  max-width: var(--natural-width, none);
   height: auto;
+  margin-inline: auto;
 }
 
 @media (max-width: 960px) {

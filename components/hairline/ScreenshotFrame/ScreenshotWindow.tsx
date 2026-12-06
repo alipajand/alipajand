@@ -164,7 +164,12 @@ export const ScreenshotWindow = ({
         <div className={styles.dialogImage} tabIndex={0}>
           {enlarged ? (
             // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- the same optimized candidates, chosen for the dialog's width
-            <img {...image} sizes={DIALOG_IMAGE_SIZES} loading={undefined} />
+            <img
+              {...image}
+              sizes={DIALOG_IMAGE_SIZES}
+              loading={undefined}
+              style={{ ...image.style, "--natural-width": `${width}px` } as CSSProperties}
+            />
           ) : null}
         </div>
       </Dialog>
