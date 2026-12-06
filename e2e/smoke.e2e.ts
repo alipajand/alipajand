@@ -18,6 +18,7 @@ test("the sitemap lists every page family", async ({ request }) => {
     "/writing/agent-readiness-doctor",
     "/open-source",
     "/engineering-principles",
+    "/engineering/quality",
     "/now",
     "/resume",
     "/playground",

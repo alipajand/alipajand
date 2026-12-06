@@ -129,6 +129,7 @@ export interface AuditRoute {
     | "article"
     | "open-source"
     | "engineering-principles"
+    | "engineering-quality"
     | "now"
     | "resume"
     | "playground"
@@ -178,6 +179,7 @@ export const AUDIT_ROUTES: readonly AuditRoute[] = [
     path: "/engineering-principles",
     family: "engineering-principles",
   },
+  { name: "engineering-quality", path: "/engineering/quality", family: "engineering-quality" },
   { name: "now", path: "/now", family: "now" },
   { name: "resume", path: "/resume", family: "resume" },
   { name: "playground", path: "/playground", family: "playground" },

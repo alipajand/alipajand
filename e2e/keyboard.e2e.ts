@@ -63,6 +63,7 @@ const ROUTES = [
   "/writing/agent-readiness-doctor",
   "/open-source",
   "/engineering-principles",
+  "/engineering/quality",
   "/now",
   "/resume",
   "/playground",
