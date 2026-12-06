@@ -75,6 +75,18 @@ describe("CloudLab", () => {
     expect(screen.getByText(/50,000 of 50,000 points in view at 1\.0×/)).toBeInTheDocument();
   });
 
+  it("should leave Ctrl and Cmd zoom shortcuts to the browser", () => {
+    withAnnouncer(<CloudLab />);
+    const viewer = screen.getByRole("application", { name: CLOUD_COPY.viewer });
+    for (const modifier of [{ ctrlKey: true }, { metaKey: true }]) {
+      for (const key of ["+", "=", "-", "0"]) {
+        expect(fireEvent.keyDown(viewer, { key, ...modifier })).toBe(true);
+      }
+    }
+    expect(screen.getByText(/of 50,000 points in view at 1\.0×/)).toBeInTheDocument();
+    expect(fireEvent.keyDown(viewer, { key: "+" })).toBe(false);
+  });
+
   it("should read the point nearest the centre on Enter", () => {
     withAnnouncer(<CloudLab />);
     fireEvent.keyDown(screen.getByRole("application"), { key: "Enter" });

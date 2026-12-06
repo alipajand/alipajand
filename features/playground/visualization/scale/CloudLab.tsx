@@ -302,6 +302,8 @@ const CloudLab = () => {
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Ctrl, Cmd and Alt combinations belong to the browser: Ctrl/Cmd with +, − and 0 is page zoom.
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     const [cx, cy] = centre();
     const steps: Record<string, () => Viewport> = {
       ArrowLeft: () => panView(view, -KEY_PAN, 0),

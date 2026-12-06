@@ -21,7 +21,7 @@ export const CLOUD_EXPERIMENT: ExperimentCopy = {
       "Canvas 2D at the device's pixel ratio, redrawn in one pass per change and timed with performance.now(). Points are drawn as one-pixel squares when the view is crowded and as cluster-shaped markers when few are in view. Without JavaScript the page shows a density grid rendered on the server.",
     cost: "The points and their quadtree are built once per size. Every redraw is timed and the time is printed under the drawing, so the cost on this device is measured, not claimed. The SVG renderer is limited to 5,000 points.",
     access:
-      "The drawing is one image with a text summary. Keyboard: arrows pan, plus and minus zoom, 0 resets and Enter reads the point nearest the centre. Clusters are named in the readout and summarised in a table; when zoomed in, they differ by marker shape as well as shade.",
+      "The drawing is one image with a text summary. Keyboard: arrows pan, plus and minus zoom, 0 resets and Enter reads the point nearest the centre; with Ctrl or Cmd held, plus, minus and 0 zoom the page as usual. Clusters are named in the readout and summarised in a table; when zoomed in, they differ by marker shape as well as shade.",
     excerpt: { file: "pointCloud.ts", name: "nearestPoint" },
   },
 };
@@ -49,7 +49,7 @@ export const CLOUD_COPY = {
   zoomOut: "Zoom out",
   reset: "Reset view",
   viewer: "Point cloud viewer",
-  keys: "Arrow keys pan, plus and minus zoom, 0 resets the view, Enter reads the point nearest the centre.",
+  keys: "Arrow keys pan, plus and minus zoom, 0 resets the view, Enter reads the point nearest the centre. With Ctrl or Cmd held, plus, minus and 0 zoom the page instead.",
   zoom: (level: number) => `${formatNumber(level, level < 10 ? 1 : 0)}×`,
   draw: (ms: number, points: number, renderer: string) =>
     `Last draw (${renderer}): ${formatNumber(ms, 1)} ms for ${formatNumber(points)} points, measured in this browser.`,
