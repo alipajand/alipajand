@@ -18,6 +18,7 @@
     "data:open-source": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/refresh-contributions.ts",
     "resume:pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/resume-pdf.ts",
     "budget:css": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-css-budget.ts",
+    "budget:js": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-js-budget.ts",
     "prepare": "husky"
   },
   "dependencies": {

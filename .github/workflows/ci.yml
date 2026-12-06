@@ -49,3 +49,6 @@ jobs:
 
       - name: CSS budget
         run: pnpm budget:css
+
+      - name: JavaScript budget
+        run: pnpm budget:js

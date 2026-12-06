@@ -81,6 +81,7 @@ describe("PerformanceLab", () => {
     render(<PerformanceLab />);
     const table = screen.getByRole("table", { name: BUDGETS_REFERENCE.caption });
     expect(within(table).getByText(/pnpm budget:css/)).toBeInTheDocument();
+    expect(within(table).getAllByText(/pnpm budget:js/)).toHaveLength(3);
     expect(within(table).getAllByRole("row").length).toBeGreaterThan(3);
   });
 

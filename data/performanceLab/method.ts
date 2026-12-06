@@ -131,31 +131,31 @@ export interface SiteBudget {
   check: string;
 }
 
-const ENFORCED_IN_CI = "Fails the build in CI (pnpm budget:css)";
-const CHECKED_BY_HAND = "Measured by hand when a change touches the route; no CI check yet";
+const CSS_CHECKED_IN_CI = "Fails the build in CI (pnpm budget:css)";
+const JS_CHECKED_IN_CI = "Fails the build in CI (pnpm budget:js)";
 
 export const JS_BUDGETS: readonly SiteBudget[] = [
   {
     route: "Content pages (home, portfolio, case studies, writing, open source)",
     budget: "Each at most 10 KB over its baseline; home at most 208 KB of JavaScript",
-    check: CHECKED_BY_HAND,
+    check: JS_CHECKED_IN_CI,
   },
   {
     route: "Résumé",
     budget: "At most 190 KB of JavaScript, none of it route-specific",
-    check: CHECKED_BY_HAND,
+    check: JS_CHECKED_IN_CI,
   },
   {
     route: "Playground labs, including this one",
     budget: "At most 230 KB of JavaScript up front; each experiment's chunk at most 80 KB",
-    check: CHECKED_BY_HAND,
+    check: JS_CHECKED_IN_CI,
   },
 ];
 
 export const cssBudgetRow = (kilobytes: number): SiteBudget => ({
   route: "Every page outside the playground",
   budget: `At most ${kilobytes} KB of CSS`,
-  check: ENFORCED_IN_CI,
+  check: CSS_CHECKED_IN_CI,
 });
 
 export const METHOD_REFERENCE = {
