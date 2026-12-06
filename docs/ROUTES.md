@@ -22,6 +22,7 @@ from `generateStaticParams`, ƒ rendered per request.
 | `/playground/architecture`       | `app/playground/architecture/page.tsx`       | ○         | Architecture lab: state, requests, caching, routing, component APIs, resilient UI    |
 | `/playground/performance`        | `app/playground/performance/page.tsx`        | ○         | Performance lab: measured experiments beside models, budgets, exportable results     |
 | `/playground/ai`                 | `app/playground/ai/page.tsx`                 | ○         | AI lab: scripted extraction, review, streaming, tool calls, evaluation, boundaries   |
+| `/playground/visualization`      | `app/playground/visualization/page.tsx`      | ○         | Visualization lab: thirteen charts with keyboard exploration, tables and CSV         |
 | `*` (not found)                  | `app/not-found.tsx`                          | ○         | 404 page (`noindex`)                                                                 |
 
 A post is a draft, scheduled until 00:00 America/Toronto on its `date`, or published

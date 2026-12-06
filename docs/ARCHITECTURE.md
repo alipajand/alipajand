@@ -124,6 +124,15 @@ Resend webhook       ──► app/api/webhooks/resend ──► Resend API (for
   content layers. Streamed text is announced by sentence through the lab's announcer and grows a
   sentence at a time with reduced motion. Jest replays cancel, retry and late-result races
   against each model.
+- The visualization lab (`features/playground/visualization`) splits every chart into a pure
+  model under `model/` (data generation, d3 scales, layouts and statistics), a stateless view
+  that the server renders as the default state, and a client lab, one lazy chunk per chart, that
+  holds state, handles input and runs transitions. d3 submodules are imported only by the models,
+  and a Jest test keeps it that way, so no other route ships d3. Transitions interpolate frames in
+  data units and jump to the end with reduced motion. The treemap, the dependency graph and the
+  page tree are read from the repository at build time (`source/`); the Sankey uses the committed
+  contribution snapshot; everything else is seeded synthetic data labelled as simulated. The
+  250,000-point scatter draws to a canvas and falls back to a server-rendered density grid.
 - The homepage composes existing data rather than restating it: selected work comes from
   `data/projects.ts` plus the per-row framing in `data/homepage.ts`, open-source status from the
   contribution snapshot, principles from `data/engineeringPrinciples.ts`. `HOME_SECTIONS` sets the

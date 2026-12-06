@@ -238,6 +238,7 @@ export const HOME_PLAYGROUND_LEDE = [
   "The architecture lab replays request races, caching, navigation and offline edits on a virtual clock, with a regression test behind each one.",
   "The performance lab measures list rendering, React re-renders, animation, layout and search in your browser, beside models that predict the results.",
   "The AI engineering lab plays scripted extraction, human review, streamed answers, tool approvals and evaluation on a virtual clock, with no model behind it.",
+  "The data visualization lab has thirteen charts, from time series to a dependency graph of its own code, each with a keyboard pattern, a data table and a note on where its data comes from.",
 ];
 export const HOME_PLAYGROUND_CTA = {
   label: "Open the design-system lab",
