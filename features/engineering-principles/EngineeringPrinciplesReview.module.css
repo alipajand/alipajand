@@ -14,9 +14,8 @@
 }
 
 .quote {
-  composes: display from "../../components/hairline/styles/type.module.css";
+  composes: displayCompact from "../../components/hairline/styles/type.module.css";
   padding: 26px 24px 34px;
-  font-stretch: 118%;
   font-size: clamp(30px, 4.6cqi, 80px);
   line-height: 0.94;
   text-wrap: balance;

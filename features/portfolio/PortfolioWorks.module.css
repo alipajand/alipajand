@@ -115,9 +115,10 @@
   border-color: currentColor;
 }
 
+/* A row that composes .body sets --body-gap instead of gap, which would depend on stylesheet order. */
 .body {
   display: grid;
-  gap: 14px;
+  gap: var(--body-gap, 14px);
 }
 
 .outcome {

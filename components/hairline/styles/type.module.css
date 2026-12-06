@@ -17,6 +17,20 @@
   text-transform: uppercase;
 }
 
+/*
+ * Narrower cuts of the display face. A class that composes .display from another file must not
+ * override font-stretch itself: which rule wins would then depend on stylesheet order.
+ */
+.displayCompact {
+  composes: display;
+  font-stretch: 118%;
+}
+
+.displayNarrow {
+  composes: display;
+  font-stretch: 115%;
+}
+
 .pageHead {
   composes: display;
   min-width: 0;

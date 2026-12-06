@@ -23,8 +23,7 @@
 }
 
 .title {
-  composes: display from "../../components/hairline/styles/type.module.css";
-  font-stretch: 118%;
+  composes: displayCompact from "../../components/hairline/styles/type.module.css";
   font-size: clamp(30px, 3.2vw, 52px);
   line-height: 0.92;
   text-wrap: balance;
