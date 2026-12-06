@@ -288,7 +288,7 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
     summary:
       "Adds the Agent Readiness Doctor bot. It finds instruction files and agent config, audits them with agent-context-doctor and agent-readiness-kit when they are installed, verifies each finding, and edits only what the user approves.",
     evidence: [
-      "Tested in GitBot and in headless runs on seven synthetic fixture repositories: no audit wrote into a repository, the clean repository got no edits, and a planted prompt injection was flagged and not followed.",
+      "Tested end to end in GitBot with the final text on one fixture repository, and in headless runs on seven synthetic fixtures, mostly with earlier drafts: no audit wrote into a repository, the clean repository got no edits, and a planted prompt injection was flagged and not followed.",
     ],
   },
 ];
