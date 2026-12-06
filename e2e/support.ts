@@ -6,11 +6,17 @@ import {
   test,
 } from "@playwright/test";
 
+// Next preloads the CSS of routes a visitor may open next (prefetched links, the not-found
+// boundary) and Chrome warns when it goes unused; a route's own stylesheets are linked instead.
+const UNUSED_ROUTE_CSS_PRELOAD =
+  /^The resource \S+\/_next\/static\/chunks\/[\w-]+\.css was preloaded using link preload but not used within a few seconds from the window's load event\./;
+
 // Keep the Topics opt-out for browsers that recognize it.
 export const isConsoleProblem = (message: ConsoleMessage) =>
   (message.type() === "error" || message.type() === "warning") &&
   message.text() !==
-    "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'.";
+    "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'." &&
+  !UNUSED_ROUTE_CSS_PRELOAD.test(message.text());
 
 export const visualBaseline = (name: string) =>
   ({ tag: "@visual", annotation: { type: "baseline", description: `${name}.png` } }) as const;
