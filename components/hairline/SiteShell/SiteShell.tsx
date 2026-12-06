@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { BackToTop } from "components/hairline/BackToTop/BackToTop";
 import { Frame } from "components/hairline/Frame/Frame";
 import { RouteTransition } from "components/hairline/RouteTransition/RouteTransition";
 import { SiteFooter } from "components/hairline/SiteFooter/SiteFooter";
@@ -19,6 +20,7 @@ export const SiteShell = ({ children }: SiteShellProps) => (
       <SiteNavigation />
       <RouteTransition>{children}</RouteTransition>
       <SiteFooter />
+      <BackToTop />
     </Frame>
   </>
 );

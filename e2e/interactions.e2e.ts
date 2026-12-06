@@ -271,21 +271,39 @@ const auditSticky = (page: Page) =>
         results.push({ element: describe(element), applies: false });
         continue;
       }
-      const offset = parseFloat(getComputedStyle(element).top) || 0;
+      const style = getComputedStyle(element);
+      // A bar pinned to the bottom of the viewport has top: auto and a bottom offset instead.
+      const fromBottom = style.top === "auto" && style.bottom !== "auto";
+      const offset = parseFloat(fromBottom ? style.bottom : style.top) || 0;
       window.scrollTo(0, parentTop + room / 2);
       await sleep();
       const box = element.getBoundingClientRect();
+      const edge = fromBottom ? window.innerHeight - box.bottom : box.top;
+      // A dock that lets taps through to the page is probed on the control it holds, and only
+      // while that control is showing.
+      const target =
+        style.pointerEvents === "none"
+          ? Array.from(element.querySelectorAll("*")).find(
+              (child) => getComputedStyle(child).pointerEvents !== "none"
+            )
+          : element;
+      if (!target) {
+        results.push({ element: describe(element), applies: false });
+        continue;
+      }
+      const probe = target.getBoundingClientRect();
       const probeY = Math.min(
-        box.top + Math.min(box.height, window.innerHeight - box.top) / 2,
+        probe.top + Math.min(probe.height, window.innerHeight - probe.top) / 2,
         window.innerHeight - 2
       );
-      const hit = document.elementFromPoint(box.left + Math.min(box.width / 2, 40), probeY);
+      const hit = document.elementFromPoint(probe.left + Math.min(probe.width / 2, 40), probeY);
       results.push({
         element: describe(element),
         applies: true,
-        expectedTop: offset,
-        top: Math.round(box.top),
-        pinned: Math.abs(box.top - offset) <= 2,
+        edge: fromBottom ? "bottom" : "top",
+        expectedOffset: offset,
+        offset: Math.round(edge),
+        pinned: Math.abs(edge - offset) <= 2,
         covered: !(hit && (hit === element || element.contains(hit))),
         coveredBy: hit && !element.contains(hit) ? describe(hit) : null,
       });

@@ -105,6 +105,7 @@ export const ToastRegion = ({
   <section
     className={placement === "inline" ? `${styles.region} ${styles.inline}` : styles.region}
     aria-label={label}
+    data-toast-region={placement}
   >
     <div role="status" aria-live="polite">
       <ol className={styles.list}>
