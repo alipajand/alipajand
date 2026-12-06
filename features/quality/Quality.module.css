@@ -223,7 +223,12 @@
   white-space: nowrap;
 }
 
+/* Rows sit close together, so a link needs a full 24px target rather than the spacing exception. */
 .table a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  min-inline-size: 24px;
   text-underline-offset: 4px;
 }
 
