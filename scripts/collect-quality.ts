@@ -15,7 +15,7 @@ import { cpus, tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { load } from "js-yaml";
+import { loadAll } from "js-yaml";
 import { format, resolveConfig } from "prettier";
 
 import {
@@ -156,7 +156,17 @@ const labVitals = (scratch: string): QualitySnapshot["vitals"] => {
   const result = run(
     "Lab vitals (e2e/vitals.e2e.ts)",
     "pnpm",
-    ["exec", "playwright", "test", "vitals.e2e.ts", "--grep", "web vitals for", "--reporter=dot"],
+    [
+      "exec",
+      "playwright",
+      "test",
+      "vitals.e2e.ts",
+      "--grep",
+      "web vitals for",
+      // One page at a time, so parallel workers do not slow each other's paints.
+      "--workers=1",
+      "--reporter=dot",
+    ],
     { RESPONSIVE_EVIDENCE: evidence, E2E_PORT: VITALS_PORT }
   );
   if (result.status !== 0) log("Some vitals checks failed; their measurements are kept.");
@@ -260,9 +270,10 @@ const dependencies = (): QualitySnapshot["dependencies"] => {
     dependencies?: Record<string, string>;
     devDependencies?: Record<string, string>;
   };
-  const lockfile = load(readFileSync(at("pnpm-lock.yaml"), "utf8")) as {
+  // pnpm 11+ writes the package manager's own install as a first YAML document.
+  const [lockfile] = loadAll(readFileSync(at("pnpm-lock.yaml"), "utf8")).slice(-1) as {
     packages?: Record<string, unknown>;
-  };
+  }[];
   return {
     runtime: Object.keys(manifest.dependencies ?? {}).length,
     development: Object.keys(manifest.devDependencies ?? {}).length,
@@ -407,7 +418,7 @@ try {
   await write(snapshot);
   const { unit, e2e, routes, verification: checks } = snapshot;
   console.log(
-    `Wrote ${relative(ROOT, at(SNAPSHOT)).split(sep).join("/")}: ${unit.passed}/${unit.tests} unit tests passed, ${e2e.tests} Playwright tests listed, ${routes.length} routes measured, ${checks.runs?.length ?? "no"} finished CI runs.`
+    `Wrote ${relative(ROOT, at(SNAPSHOT)).split(sep).join("/")}: ${unit.passed}/${unit.tests} unit tests passed, ${e2e.tests} Playwright tests listed, ${routes.length} routes measured, ${snapshot.vitals?.results.length ?? "no"} vitals results, ${checks.runs?.length ?? "no"} finished CI runs.`
   );
 } catch (error) {
   console.error(`quality snapshot: ${(error as Error).message}`);
