@@ -291,4 +291,73 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
       "Tested end to end in GitBot with the final text on one fixture repository, and in headless runs on seven synthetic fixtures, mostly with earlier drafts: no audit wrote into a repository, the clean repository got no edits, and a planted prompt injection was flagged and not followed.",
     ],
   },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8574,
+    kind: "pr",
+    type: "production-fix",
+    category: "Updater",
+    domain: "Release compatibility",
+    problem:
+      "The core updater could report that an installation was current even when its web app lagged behind.",
+    summary:
+      "Compares the installed web version with the target release and prints a warning in the terminal and JSON output.",
+    evidence: [
+      "An offline fixture reproduces the missing warning on the original version and reports the stale web app with the change.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8672,
+    kind: "pr",
+    type: "feature",
+    category: "CV Studio",
+    domain: "React editor state and accessibility",
+    problem:
+      "Editing a CV against a posting meant leaving the editor to read the job description or saved report.",
+    summary:
+      "Adds keyboard-accessible reference tabs beside the editor. Switching tabs keeps the draft and preview mounted, including on narrow screens.",
+    evidence: [
+      "Production browser tests check draft preservation, page estimates, keyboard navigation and switching without additional requests.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    number: 8674,
+    kind: "pr",
+    type: "production-fix",
+    category: "Bug reports",
+    domain: "HTTP diagnostics",
+    problem:
+      "Bug reports recorded the API path and status but omitted the method, so failures on different operations looked identical.",
+    summary:
+      "Includes the HTTP method and handles URL objects. The log still excludes query strings and request bodies.",
+    evidence: [
+      "The pull request includes tests for method precedence and URL inputs, and reports a passing full test run.",
+    ],
+  },
+  {
+    repository: "VoltAgent/awesome-design-md",
+    number: 485,
+    kind: "issue",
+    type: "documentation",
+    category: "Design reference request",
+    domain: "Financial product interfaces",
+    problem:
+      "The directory accepts requests for public sites whose design conventions could be documented.",
+    summary:
+      "Requested a DESIGN.md for LedgerGuard covering contract review, dashboards and the design system.",
+    evidence: ["The issue identifies ledgerguard.io as the proposed reference."],
+  },
+  {
+    repository: "VoltAgent/awesome-design-md",
+    number: 486,
+    kind: "issue",
+    type: "documentation",
+    category: "Design reference request",
+    domain: "Portfolio design",
+    problem: "The directory accepts requests for examples of personal portfolio design.",
+    summary: "Requested a DESIGN.md for the Ali Pajand portfolio.",
+    evidence: ["The issue identifies alipajand.com as the proposed reference."],
+  },
 ];

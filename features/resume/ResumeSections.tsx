@@ -154,19 +154,21 @@ export const ResumeIndependentProjects = ({ resume }: { resume: Resume }) => (
           <p className={styles.entryText}>
             {project.context} {project.outcome}
           </p>
-          <p className={`${styles.entryLink} ${styles.linkRow}`}>
-            {project.live ? (
-              <>
-                <AddressLink link={project.live} />
+          {project.live || project.caseStudy ? (
+            <p className={`${styles.entryLink} ${styles.linkRow}`}>
+              {project.live ? <AddressLink link={project.live} /> : null}
+              {project.live && project.caseStudy ? (
                 <span className={styles.linkSep} aria-hidden="true">
                   ·
                 </span>
-              </>
-            ) : null}
-            <AddressLink link={project.caseStudy}>
-              {RESUME_CASE_STUDY_LINK_LABEL}: {project.caseStudy.title}
-            </AddressLink>
-          </p>
+              ) : null}
+              {project.caseStudy ? (
+                <AddressLink link={project.caseStudy}>
+                  {RESUME_CASE_STUDY_LINK_LABEL}: {project.caseStudy.title}
+                </AddressLink>
+              ) : null}
+            </p>
+          ) : null}
         </li>
       ))}
     </ul>

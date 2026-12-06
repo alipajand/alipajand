@@ -22,7 +22,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Senior Product Engineer · Independent product",
     period: "2026–Present",
     summary:
-      "Built LedgerGuard from the contract review screen down to its API, PostgreSQL schema and document workers. A reviewer checks each proposed term before it affects a renewal.",
+      "Built the first API on AWS Lambda and API Gateway, then moved to Fastify and Supabase PostgreSQL. The document worker still uses AWS Textract for scanned pages.",
   },
   {
     id: "alwaysgeeky",
@@ -38,7 +38,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Senior Frontend Engineer",
     period: "2022–2023",
     summary:
-      "Built React and D3 dashboards, profiled chart updates in mobile webviews and used Sentry and Hotjar to investigate issues after release. Mentored engineers through Emplifi’s formal program.",
+      "Built React and D3 dashboards, shipped a React app through S3 and CloudFront, and mentored engineers on profiling chart updates in mobile webviews.",
   },
   {
     id: "controltech",
@@ -64,6 +64,16 @@ export const EXPERIENCE: ExperienceEntry[] = [
       "UI/UX design, information architecture, and Vue.js frontend work for Rayvarz's financial accounting software and company website.",
   },
 ];
+
+export const MIGMIG_PROJECT = {
+  id: "migmig",
+  name: "MigMig",
+  role: "Independent project",
+  context:
+    "I built a Next.js app for interview practice that keeps questions and session history in local SQLite.",
+  outcome:
+    "A Python FastAPI service generates speech locally. Replaying the same question with the same voice and speed reuses the audio.",
+} as const;
 
 export const EDUCATION_HEADING = "Education";
 

@@ -39,6 +39,6 @@ export const PORTFOLIO_LOOK_FOR_CARDS: PortfolioLookForCard[] = [
   },
   {
     title: "Ownership past the browser",
-    body: "At ControlTech I agreed on API contracts with backend engineers. For my own products I implemented the API and database too, including the access rules that keep each customer’s records separate.",
+    body: "On LedgerGuard I ran the first API on AWS Lambda and later moved it to Fastify. On TallyFolio I wrote and tested the PostgreSQL policies that let a client propose a transaction while reserving confirmation for the owner.",
   },
 ];

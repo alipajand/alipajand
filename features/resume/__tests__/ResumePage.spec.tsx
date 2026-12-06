@@ -16,6 +16,17 @@ const jsonLd = (container: HTMLElement) =>
 const resume = buildResume();
 
 describe("/resume", () => {
+  it("shows the two AWS delivery stories, mentoring and independent backend work", () => {
+    render(<ResumePage />);
+    expect(screen.getByText(/Built the first TypeScript API on Lambda/)).toBeVisible();
+    expect(screen.getByText(/Deployed a React app on Amazon S3/)).toBeVisible();
+    expect(screen.getByText(/Mentored one to two engineers/)).toBeVisible();
+    expect(screen.getByRole("heading", { name: "MigMig" })).toBeVisible();
+    expect(
+      screen.getByText(/PostgreSQL isolates each user’s drafts/, { selector: "p" })
+    ).toBeVisible();
+  });
+
   it("should own the main landmark with the name as its only h1", () => {
     render(<ResumePage />);
     const main = screen.getByRole("main");

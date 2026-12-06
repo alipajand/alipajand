@@ -9,9 +9,10 @@ I’m based in Montreal. I’ve spent 9+ years building web applications. Most o
 ## Selected work
 
 - **AlwaysGeeky Games.** I maintained the React and TypeScript library behind four product surfaces. When a component API changed, I wrote the proposal and worked with the engineers migrating their screens. [Case study](https://alipajand.com/portfolio/alwaysgeeky)
-- **Emplifi.** I profiled chart updates inside mobile webviews and reduced the work React and D3 did on each update. The dashboard kept the full dataset. [Case study](https://alipajand.com/portfolio/emplifi)
-- **LedgerGuard.** I built the review screen, API and database behind a contract ledger. Reviewers can check a suggested renewal date against the document before it counts as a commitment. [Case study](https://alipajand.com/portfolio/ledgerguard)
+- **Emplifi.** I profiled chart updates inside mobile webviews and reduced the work React and D3 did on each update. I also deployed a React app through S3 and CloudFront and mentored engineers through Emplifi’s formal program. [Case study](https://alipajand.com/portfolio/emplifi)
+- **LedgerGuard.** I built the review screen, API and database behind a contract ledger. I started with Lambda, API Gateway and RDS, then moved to Fastify and Supabase PostgreSQL. A Python worker uses AWS Textract for scanned contract pages. [Case study](https://alipajand.com/portfolio/ledgerguard)
 - **TallyFolio.** I built a personal finance app around manual entry and CSV imports. PostgreSQL enforces access per user, and transactions enter the totals only after review. [Case study](https://alipajand.com/portfolio/tallyfolio)
+- **MigMig.** I built a personal interview practice app with Next.js, local SQLite storage and a Python FastAPI speech service. It reuses generated audio when I replay a question with the same voice and speed.
 
 ## Open source
 

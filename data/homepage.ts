@@ -16,7 +16,7 @@ export const HOMEPAGE_HERO_FOCUS = [
 export const HOMEPAGE_HERO_STACK = "React · TypeScript · Next.js · Node.js · PostgreSQL";
 export const HOMEPAGE_HERO_LOCATION = LOCATION;
 export const HOMEPAGE_HERO_INTRO =
-  "I maintained the React library behind four product surfaces at AlwaysGeeky Games. At Emplifi, I profiled slow charts inside mobile apps. On my own product, LedgerGuard, I built the Next.js review screen, Node.js API and PostgreSQL schema.";
+  "I maintained the React library behind four product surfaces at AlwaysGeeky Games. At Emplifi, I profiled slow charts in mobile apps and mentored engineers on dashboard work. My independent products include LedgerGuard, built with Next.js, Node.js and PostgreSQL, and TallyFolio, where I built the import review and account access rules.";
 export const HOMEPAGE_HERO_PRIMARY_CTA_LABEL = "View engineering work";
 export const HOMEPAGE_HERO_PRIMARY_CTA_HREF = "/portfolio";
 export const HOMEPAGE_HERO_RESUME_CTA_LABEL = "Resume and PDF";
@@ -158,7 +158,7 @@ export const HOME_WORK: readonly HomeWorkEntry[] = [
     slug: "tallyfolio",
     problem: "I wanted to track finances without giving an app access to my bank accounts.",
     contribution:
-      "I built the import review, budget and forecast screens and the database rules behind them.",
+      "I built the Next.js import review and the PostgreSQL policies behind it. I wrote database tests to check that another user cannot read a draft or confirm it.",
     complexity:
       "A CSV import can contain rows the user has already entered. Imported transactions stay in review until the user confirms them.",
     evidence: { kind: "live" },

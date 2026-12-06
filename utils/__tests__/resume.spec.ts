@@ -173,7 +173,7 @@ describe("buildResume", () => {
     const links = [
       ...resume.strongestWork,
       ...resume.achievements.map((achievement) => achievement.caseStudy),
-      ...resume.independent.map((project) => project.caseStudy),
+      ...resume.independent.flatMap((project) => (project.caseStudy ? [project.caseStudy] : [])),
       ...resume.roles.flatMap((role) => (role.caseStudy ? [role.caseStudy] : [])),
     ];
     links.forEach((link) => {

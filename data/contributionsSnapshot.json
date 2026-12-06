@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "login": "alipajand",
-  "fetchedAt": "2026-12-05T18:08:33.705Z",
+  "fetchedAt": "2026-12-06T23:15:48.679Z",
   "source": "GitHub REST API: /search/issues (public, allowlisted repositories), /repos, /releases/latest",
   "repositories": [
     {
@@ -35,6 +35,13 @@
     {
       "nameWithOwner": "gitbot-hq/Library",
       "url": "https://github.com/gitbot-hq/Library",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
+    {
+      "nameWithOwner": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
       "role": "upstream",
       "visibility": "public",
       "latestRelease": null
@@ -317,6 +324,76 @@
       "stateReason": null,
       "createdAt": "2026-12-05T13:32:28Z",
       "updatedAt": "2026-12-05T15:02:35Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8574,
+      "kind": "pr",
+      "title": "fix(update): report stale web installations during check",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8574",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-06T00:59:56Z",
+      "updatedAt": "2026-12-06T09:31:14Z",
+      "closedAt": "2026-12-06T09:25:27Z",
+      "mergedAt": "2026-12-06T09:25:27Z"
+    },
+    {
+      "repository": "VoltAgent/awesome-design-md",
+      "number": 485,
+      "kind": "issue",
+      "title": "DESIGN.md request: LedgerGuard",
+      "url": "https://github.com/VoltAgent/awesome-design-md/issues/485",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-06T11:08:20Z",
+      "updatedAt": "2026-12-06T11:08:20Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "VoltAgent/awesome-design-md",
+      "number": 486,
+      "kind": "issue",
+      "title": "DESIGN.md request: Ali Pajand",
+      "url": "https://github.com/VoltAgent/awesome-design-md/issues/486",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-06T11:08:21Z",
+      "updatedAt": "2026-12-06T11:10:32Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8672,
+      "kind": "pr",
+      "title": "feat(web): show the job description and report beside the CV Studio editor",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8672",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-06T17:18:48Z",
+      "updatedAt": "2026-12-06T17:47:49Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 8674,
+      "kind": "pr",
+      "title": "fix(web): record the HTTP method in the bug reporter's [api] log line",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/8674",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-06T17:32:03Z",
+      "updatedAt": "2026-12-06T20:26:13Z",
       "closedAt": null,
       "mergedAt": null
     }

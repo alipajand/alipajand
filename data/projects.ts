@@ -297,12 +297,13 @@ export const PROJECTS: Project[] = [
       myRole: [
         "Product direction, architecture, implementation, testing, infrastructure, and release, across the whole stack.",
         "Built the Next.js App Router product, the Fastify API, the PostgreSQL data model, authentication and tenant scoping, background-job orchestration, and the Python worker integration.",
+        "Built the first TypeScript API on Lambda and API Gateway, with uploads in S3 and PostgreSQL on RDS. I moved it to Fastify and Supabase to make deployment and debugging simpler.",
         "Kept proposed and confirmed terms separate in PostgreSQL and required a review before a date could enter the renewal ledger.",
       ],
       constraints: [
         "One engineer defining every boundary: tenant scoping, job contracts, API surfaces and the review rule had no other owner.",
         "Financial deadlines next to probabilistic output: a notice date that is wrong but looks settled costs more than one that is missing.",
-        "Managed services only (Supabase, Railway, Vercel), with no Kubernetes or self-run orchestration to absorb complexity.",
+        "In the first AWS version I scoped service access with IAM roles and used CloudWatch to investigate failures. The current deployment uses Supabase, Railway and Vercel, with Textract for scanned documents.",
         "AWS Textract in synchronous mode, so very large scanned documents have to be split before OCR.",
       ],
       architecture: {
@@ -315,6 +316,7 @@ export const PROJECTS: Project[] = [
         "Tenant-aware dashboard navigation and the review surfaces for contract data.",
         "A verification UI that keeps suggested values visually and structurally apart from confirmed ones, with source context attached.",
         "Renewal and portfolio views that stay honest about which records are still incomplete.",
+        "Connected BullMQ to a Python worker that reads PDF text and calls AWS Textract for scanned pages.",
         "Integrated Stripe billing and authentication, and set up the release pipeline for the API and background jobs.",
       ],
       engineeringAreas: [
@@ -738,7 +740,7 @@ export const PROJECTS: Project[] = [
     cardProblem:
       "I built a personal finance app for people who enter transactions by hand or import CSV files. Imports start as drafts, the database isolates each user’s records, and balances use integer arithmetic.",
     indexOutcome:
-      "Live PWA with per-user isolation tested in the database, integer money math, and imported or proposed transactions held as drafts until confirmed.",
+      "PostgreSQL isolates each user’s drafts. A client can propose a transaction, and only the account owner can confirm it and change the balance. Database tests cover both boundaries.",
     role: "Founder · Product Engineer · Designer",
     timeframe: "Independent",
     capabilityTags: ["Full-stack product", "Financial correctness", "Privacy boundaries"],
@@ -1018,7 +1020,7 @@ export const PROJECTS: Project[] = [
         "Evolved the Storybook documentation so components were discoverable enough that reuse was the easier path.",
         "Wrote proposals for component API changes and paired with the engineers migrating each surface.",
         "Mentored engineers on component API design, accessibility, and TypeScript patterns through pairing and code review.",
-        "Shipped marketplace, authentication, product, and account workflows with consistent loading, empty, and error handling.",
+        "Built Next.js marketplace and sign-in flows against GraphQL and .NET services, including expired sessions and failed requests.",
         "Worked on the Cursor and MCP setup so editor feedback lined up with the checks CI already ran.",
       ],
       constraints: [
@@ -1231,7 +1233,8 @@ export const PROJECTS: Project[] = [
         "Profiled and reduced rendering cost in dense views, focusing on the embedded webview path where problems showed up first.",
         "Built and documented accessible components that other engineers could reuse across dashboards.",
         "Used Sentry and Hotjar to understand how the dashboards behaved after release rather than only in local testing.",
-        "Mentored one to two engineers through the company's formal mentoring program.",
+        "Deployed a React app on Amazon S3 behind CloudFront and automated releases with GitHub Actions. I configured HTTPS and caching for the deployed site.",
+        "Mentored one to two engineers through Emplifi’s formal program. We profiled real dashboard tickets together until they could bring their own diagnosis and proposed fix to review.",
       ],
       constraints: [
         "Embedded mobile webviews on mid-range phones, where animation and layout cost showed up long before desktop testing caught it.",

@@ -39,7 +39,13 @@ export const RESUME_CONTACT_LINK_LABEL = "Contact";
 export const RESUME_CONTACT_LINK_HREF = "/#contact";
 
 /** Case studies a recruiter should open first, in this order. */
-export const RESUME_STRONGEST_WORK = ["alwaysgeeky", "emplifi", "ledgerguard", "ci-kit"] as const;
+export const RESUME_STRONGEST_WORK = [
+  "alwaysgeeky",
+  "emplifi",
+  "ledgerguard",
+  "tallyfolio",
+  "ci-kit",
+] as const;
 
 export const RESUME_HEADINGS = {
   summary: "Summary",
@@ -94,7 +100,8 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
       { field: "myRole", startsWith: "Built the Next.js App Router product" },
       { field: "myRole", startsWith: "Kept proposed and confirmed terms separate" },
       { field: "whatIBuilt", startsWith: "Integrated Stripe billing and authentication" },
-      { field: "outcome", startsWith: "Shipped the document upload" },
+      { field: "myRole", startsWith: "Built the first TypeScript API on Lambda" },
+      { field: "whatIBuilt", startsWith: "Connected BullMQ to a Python worker" },
     ],
   },
   {
@@ -104,7 +111,7 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
       { field: "myRole", startsWith: "Owned the React and TypeScript component library" },
       { field: "myRole", startsWith: "Wrote proposals for component API changes" },
       { field: "myRole", startsWith: "Mentored engineers on component API design" },
-      { field: "testingStrategy", startsWith: "Used the same lint, type and test checks" },
+      { field: "myRole", startsWith: "Built Next.js marketplace and sign-in flows" },
     ],
   },
   {
@@ -114,6 +121,7 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
       { field: "myRole", startsWith: "Built dashboard modules in React" },
       { field: "myRole", startsWith: "Profiled and reduced rendering cost in dense views" },
       { field: "myRole", startsWith: "Built and documented accessible components" },
+      { field: "myRole", startsWith: "Deployed a React app on Amazon S3" },
       { field: "myRole", startsWith: "Mentored one to two engineers" },
     ],
   },

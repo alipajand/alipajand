@@ -401,6 +401,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
 
 /** Short names for the repositories in the contribution list and its filter. */
 export const OPEN_SOURCE_REPOSITORY_LABELS: Record<UpstreamRepository, string> = {
+  "VoltAgent/awesome-design-md": "awesome-design-md",
   "vercel/next.js": "Next.js",
   "vercel/ai": "Vercel AI SDK",
   "storybookjs/storybook": "Storybook",

@@ -15,6 +15,7 @@ export const UPSTREAM_REPOSITORIES = [
   "storybookjs/storybook",
   "career-ops-hq/career-ops",
   "gitbot-hq/Library",
+  "VoltAgent/awesome-design-md",
 ] as const;
 
 /** The owner's own repositories: only their visibility and latest release are recorded. */
