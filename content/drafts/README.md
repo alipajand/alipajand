@@ -1,10 +1,10 @@
 # Drafts and editorial backlog
 
-Unpublished work for review. Nothing in this folder is read by the site: not the post loader, the
+Unpublished work in progress. Nothing in this folder is read by the site: not the post loader, the
 sitemap, the feed, `llms.txt` or any listing (`app/__tests__/drafts.spec.ts`).
 
-Article drafts use the normal post frontmatter with `draft: true`. Questions only Ali can answer
-are written inline as `[Ali: …]`; the post loader refuses a post in `content/posts/` that still
+Article drafts use the normal post frontmatter with `draft: true`. Facts I still have to supply
+are marked inline as `[Ali: …]`; the post loader refuses a post in `content/posts/` that still
 has one. To publish a draft: answer or remove every placeholder, check each claim against its
 sources, move the file to `content/posts/`, set the real `date`, and remove `draft: true`.
 
@@ -40,4 +40,5 @@ Ordered by how ready the evidence is. "Open questions" counts the `[Ali: …]` p
 
 ## Other drafts
 
-- `resume-summary.fr.md`: French recruiter summary, unreviewed. Not an article.
+- `resume-summary.fr.md`: French version of the recruiter summary, not yet proofread. Not an
+  article.

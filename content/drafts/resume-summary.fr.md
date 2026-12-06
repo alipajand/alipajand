@@ -5,15 +5,15 @@ reviewed: false
 source: "/resume, data/experience.ts, data/site.ts, data/contact.ts, data/hiringFit.ts"
 ---
 
-> **Unreviewed draft, not published.** A French translation of the English recruiter summary on
-> /resume, prepared for Ali to review. Nothing under content/drafts/ is read by the site. It
-> makes no claim about French proficiency; whether and where to use it is Ali's decision.
+> **Draft, not published.** French version of the English recruiter summary on /resume, not yet
+> proofread. Nothing under content/drafts/ is read by the site. It makes no claim about French
+> proficiency.
 >
-> **Brouillon non relu, non publié.** À valider par Ali avant tout usage.
+> **Brouillon non publié, pas encore relu.**
 
 # Ali Pajand
 
-**Ingénieur logiciel senior | React, TypeScript, Next.js, Node.js, PostgreSQL | Architecture
+**Développeur logiciel senior | React, TypeScript, Next.js, Node.js, PostgreSQL | Architecture
 frontend**
 
 Architecture frontend · Systèmes de design · Expérience développeur
@@ -23,7 +23,7 @@ github.com/alipajand · alipajand.com
 
 ## En bref
 
-Ingénieur logiciel senior basé à Montréal, avec plus de 9 ans d'expérience dans la conception
+Développeur logiciel senior basé à Montréal, avec plus de 9 ans d'expérience dans la conception
 d'applications web en production. Spécialisé en React, TypeScript et Next.js, avec une pratique
 concrète de Node.js, de PostgreSQL et du développement de produits full-stack.
 
@@ -33,7 +33,7 @@ en arrière-plan.
 
 ## Ce que je recherche
 
-Postes d'ingénieur logiciel senior, de développeur full-stack orienté frontend, de développeur
+Postes de développeur logiciel senior, de développeur full-stack orienté frontend, de développeur
 frontend senior ou de « product engineer » au Canada, à temps plein ou en contrat, depuis Montréal
 ou en télétravail.
 
