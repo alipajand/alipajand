@@ -16,8 +16,7 @@ const simulation = (page: Page) => page.locator("#simulation");
 const island = (page: Page) => page.locator("[data-island]");
 const graph = (page: Page) => page.locator("[data-playback]");
 const status = (page: Page) => simulation(page).getByRole("status");
-const file = (page: Page, path: string) =>
-  simulation(page).getByRole("checkbox", { name: new RegExp(path.replace(/\./g, "\\.")) });
+const file = (page: Page, path: string) => simulation(page).getByRole("checkbox", { name: path });
 const control = (page: Page, name: string) =>
   simulation(page).getByRole("button", { name, exact: true });
 
