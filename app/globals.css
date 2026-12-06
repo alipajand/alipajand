@@ -277,7 +277,7 @@ canvas {
 }
 
 /*
- * A page whose main element is marked data-print-document (the résumé) prints as a document:
+ * A page whose main element is marked data-print-document (the resume) prints as a document:
  * black on white whichever theme is on screen, without the site header, footer or skip link.
  */
 @media print {

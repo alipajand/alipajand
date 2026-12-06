@@ -36,8 +36,8 @@ describe("buildLlmsTxt", () => {
     expect(text).toContain(`[Sample post](${CANONICAL_URL}/writing/sample-post): Sample excerpt`);
   });
 
-  it("should list the résumé page and its PDF", () => {
-    expect(text).toContain(`[Résumé](${CANONICAL_URL}/resume)`);
+  it("should list the resume page and its PDF", () => {
+    expect(text).toContain(`[Resume](${CANONICAL_URL}/resume)`);
     expect(text).toContain(`${CANONICAL_URL}/ali-pajand-resume.pdf`);
   });
 

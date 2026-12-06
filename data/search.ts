@@ -44,7 +44,7 @@ export const SEARCH_LOAD_FAILED =
 export const searchEmptyTitle = (query: string): string => `Nothing matches “${query}”`;
 
 export const SEARCH_EMPTY_HINT =
-  "Try a project, technology or page name, such as LedgerGuard, design system or résumé.";
+  "Try a project, technology or page name, such as LedgerGuard, design system or resume.";
 
 export const searchResultCount = (count: number): string =>
   count === 1 ? "1 result" : `${count} results`;
@@ -61,7 +61,7 @@ export const SEARCH_GROUP_LIMIT = 6;
 
 export const SEARCH_CONTACT_TITLE = "Contact";
 
-export const SEARCH_RESUME_PDF_TITLE = "Résumé PDF";
+export const SEARCH_RESUME_PDF_TITLE = "Resume PDF";
 
 /** Other words people use for the site's pages, keyed by path. */
 export const SEARCH_PAGE_KEYWORDS: Record<string, string> = {

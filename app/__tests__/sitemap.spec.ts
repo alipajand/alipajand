@@ -23,7 +23,7 @@ describe("app/sitemap", () => {
     }
   });
 
-  it("should list the résumé page but not its PDF", () => {
+  it("should list the resume page but not its PDF", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain(`${CANONICAL_URL}/resume`);
     expect(urls.some((url) => url.endsWith(".pdf"))).toBe(false);
@@ -66,7 +66,7 @@ describe("app/sitemap lastmod", () => {
     expect(entry?.lastModified).toBe(QUALITY_SNAPSHOT.collectedAt);
   });
 
-  it("should date the résumé by the later of its review and its open-source snapshot", () => {
+  it("should date the resume by the later of its review and its open-source snapshot", () => {
     const entry = sitemap().find((item) => item.url === `${CANONICAL_URL}/resume`);
     expect(entry?.lastModified).toBe(resumeUpdated(CONTRIBUTION_SNAPSHOT));
   });

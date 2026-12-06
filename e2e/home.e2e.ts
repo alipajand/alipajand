@@ -15,7 +15,7 @@ test.describe("home", () => {
   test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
 
-    test("should state the role, link the work and the résumé, and render every section", async ({
+    test("should state the role, link the work and the resume, and render every section", async ({
       page,
     }) => {
       await page.goto("/");
@@ -25,7 +25,7 @@ test.describe("home", () => {
         "href",
         "/portfolio"
       );
-      await expect(page.getByRole("link", { name: "Résumé and PDF" })).toHaveAttribute(
+      await expect(page.getByRole("link", { name: "Resume and PDF" })).toHaveAttribute(
         "href",
         "/resume"
       );

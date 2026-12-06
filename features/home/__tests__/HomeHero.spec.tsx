@@ -53,14 +53,14 @@ describe("HomeHero", () => {
     expect(HOMEPAGE_HERO_INTRO).toMatch(/AI workflows/);
   });
 
-  it("points the calls to action at the portfolio, the résumé and the contact section", () => {
+  it("points the calls to action at the portfolio, the resume and the contact section", () => {
     render(<HomeHero />);
 
     expect(screen.getByRole("link", { name: "View engineering work" })).toHaveAttribute(
       "href",
       "/portfolio"
     );
-    expect(screen.getByRole("link", { name: "Résumé and PDF" })).toHaveAttribute("href", "/resume");
+    expect(screen.getByRole("link", { name: "Resume and PDF" })).toHaveAttribute("href", "/resume");
     expect(screen.getByRole("link", { name: "Contact me" })).toHaveAttribute("href", "/#contact");
   });
 

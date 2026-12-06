@@ -144,13 +144,13 @@ test("serves the PDF the page links to", async ({ page, request }) => {
 test("is linked from the header, the homepage hero and the footer", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Résumé" })
+    page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Resume" })
   ).toHaveAttribute("href", "/resume");
-  await expect(page.getByRole("link", { name: "Résumé and PDF" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Resume and PDF" })).toHaveAttribute(
     "href",
     "/resume"
   );
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Résumé" })).toHaveAttribute(
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Resume" })).toHaveAttribute(
     "href",
     "/resume"
   );

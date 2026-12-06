@@ -33,9 +33,9 @@ const samplePdf = (): Buffer => {
 };
 
 const INFO: PdfInfo = {
-  title: "Résumé — Ali",
+  title: "Resume — Ali",
   author: "Ali Pajand",
-  subject: "Résumé",
+  subject: "Resume",
   keywords: "React, TypeScript",
   creator: "https://alipajand.com/resume",
   date: "2026-12-05",
@@ -101,7 +101,7 @@ describe(`public${RESUME_PDF_PATH}`, () => {
     expect(text).toMatch(/\/Catalog[\s\S]*?\/Lang \(en\)/);
   });
 
-  it("should carry the résumé's title, author and date (run pnpm resume:pdf if this fails)", () => {
+  it("should carry the resume's title, author and date (run pnpm resume:pdf if this fails)", () => {
     expect(text).toContain(`/Title ${pdfTextString(RESUME_META_TITLE)}`);
     expect(text).toContain(`/Author ${pdfTextString(SITE_NAME)}`);
     expect(text).toContain(`/ModDate ${pdfDate(resumeUpdated(CONTRIBUTION_SNAPSHOT))}`);
@@ -130,7 +130,7 @@ describe(`public${RESUME_PDF_PATH}`, () => {
     }
   })();
 
-  (hasPdfToText ? it : it.skip)("should hold the résumé as selectable text", () => {
+  (hasPdfToText ? it : it.skip)("should hold the resume as selectable text", () => {
     const extracted = execFileSync("pdftotext", [join("public", RESUME_PDF_PATH), "-"], {
       encoding: "utf8",
     });

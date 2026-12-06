@@ -139,7 +139,7 @@ export const latestDate = (...dates: string[]): string =>
     .at(-1) ?? RESUME_REVIEWED;
 
 /**
- * The résumé changes when its selections are reviewed or when the open-source snapshot it
+ * The resume changes when its selections are reviewed or when the open-source snapshot it
  * reports from is refreshed, so its date is the later of the two.
  */
 export const resumeUpdated = (snapshot: Pick<ContributionSnapshot, "fetchedAt">): string =>
@@ -166,8 +166,8 @@ const caseStudyLines = (project: Project, field: CaseStudyLineRef["field"]): str
 };
 
 /**
- * Everything the résumé refers to by id or by the start of a line, checked against the public
- * projects. A figure on the résumé would lose the evidence label it carries on its case study,
+ * Everything the resume refers to by id or by the start of a line, checked against the public
+ * projects. A figure on the resume would lose the evidence label it carries on its case study,
  * so a bullet that states one is an error too.
  */
 export const resumeModelErrors = (

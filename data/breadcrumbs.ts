@@ -14,7 +14,7 @@ export const BREADCRUMB_NOW_LABEL = "Now";
 
 export const BREADCRUMB_OPEN_SOURCE_LABEL = "Open source";
 
-export const BREADCRUMB_RESUME_LABEL = "Résumé";
+export const BREADCRUMB_RESUME_LABEL = "Resume";
 
 export type BreadcrumbNavItem = {
   label: string;

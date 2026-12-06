@@ -141,7 +141,7 @@ export const JS_BUDGETS: readonly SiteBudget[] = [
     check: JS_CHECKED_IN_CI,
   },
   {
-    route: "Résumé",
+    route: "Resume",
     budget: "At most 190 KB of JavaScript, none of it route-specific",
     check: JS_CHECKED_IN_CI,
   },

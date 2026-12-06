@@ -25,7 +25,7 @@ describe("/resume", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(resume.name);
   });
 
-  it("should render every résumé section as a labelled region", () => {
+  it("should render every resume section as a labelled region", () => {
     render(<ResumePage />);
     for (const title of [
       RESUME_HEADINGS.summary,
@@ -119,7 +119,7 @@ describe("/resume", () => {
     const breadcrumbs = blocks.find((block) => block["@type"] === "BreadcrumbList");
     expect(breadcrumbs?.itemListElement).toEqual([
       { "@type": "ListItem", position: 1, name: "Home", item: CANONICAL_URL },
-      { "@type": "ListItem", position: 2, name: "Résumé", item: `${CANONICAL_URL}/resume` },
+      { "@type": "ListItem", position: 2, name: "Resume", item: `${CANONICAL_URL}/resume` },
     ]);
   });
 

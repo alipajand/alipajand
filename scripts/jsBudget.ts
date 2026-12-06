@@ -75,7 +75,7 @@ export const JS_BUDGETS: readonly JsBudget[] = [
     matches: exactly("/engineering-principles"),
     maxGzipBytes: grown(182.6),
   },
-  { id: "resume", label: "Résumé", matches: exactly("/resume"), maxGzipBytes: 190 * KB },
+  { id: "resume", label: "Resume", matches: exactly("/resume"), maxGzipBytes: 190 * KB },
   {
     id: "engineering-quality",
     label: "Engineering quality",

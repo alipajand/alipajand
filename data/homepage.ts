@@ -19,7 +19,7 @@ export const HOMEPAGE_HERO_INTRO =
   "I've built production web applications for 9+ years, mostly in React, TypeScript and Next.js: the shared component library four product surfaces were built on at AlwaysGeeky Games, and dense D3.js analytics at Emplifi. On my own products I build past the browser too, with Node.js/Fastify APIs, PostgreSQL, background jobs, and AI workflows where a person confirms what a model extracted.";
 export const HOMEPAGE_HERO_PRIMARY_CTA_LABEL = "View engineering work";
 export const HOMEPAGE_HERO_PRIMARY_CTA_HREF = "/portfolio";
-export const HOMEPAGE_HERO_RESUME_CTA_LABEL = "Résumé and PDF";
+export const HOMEPAGE_HERO_RESUME_CTA_LABEL = "Resume and PDF";
 export const HOMEPAGE_HERO_RESUME_CTA_HREF = "/resume";
 export const HOMEPAGE_HERO_SECONDARY_CTA_LABEL = "Contact me";
 export const HOMEPAGE_HERO_SECONDARY_CTA_HREF = "/#contact";

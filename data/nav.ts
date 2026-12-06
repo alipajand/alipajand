@@ -6,7 +6,7 @@ export const NAV_MENU_CLOSE_LABEL = "Close menu";
 
 export const NAV_PRIMARY_LINKS = [
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/resume", label: "Résumé" },
+  { href: "/resume", label: "Resume" },
   { href: "/open-source", label: "Open Source" },
   { href: "/writing", label: "Writing" },
   { href: "/engineering-principles", label: "Principles" },

@@ -44,7 +44,7 @@ const drafts = readdirSync(DRAFTS_DIR)
     };
   });
 
-/** Article drafts carry post frontmatter (an excerpt); other drafts, like the résumé summary, don't. */
+/** Article drafts carry post frontmatter (an excerpt); other drafts, like the resume summary, don't. */
 const articleDrafts = drafts.filter((draft) => typeof draft.data.excerpt === "string");
 
 const SOURCE_ROOTS = ["app", "components", "data", "features", "utils", "scripts"];

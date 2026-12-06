@@ -3,7 +3,7 @@
  *
  * Builds the site (skip with --no-build), serves it with `next start`, prints the page with
  * Playwright's Chromium in print media, then writes the document information and replaces the
- * committed file atomically. Fails if the résumé no longer fits on two pages. Needs Node 22.18+.
+ * committed file atomically. Fails if the resume no longer fits on two pages. Needs Node 22.18+.
  */
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { rename, writeFile } from "node:fs/promises";
@@ -67,7 +67,7 @@ try {
     const printed = await page.pdf({ format: "Letter", tagged: true, outline: true });
     const pages = countPdfPages(printed);
     if (pages > MAX_PAGES) {
-      throw new Error(`The résumé prints to ${pages} pages; keep it to ${MAX_PAGES}.`);
+      throw new Error(`The resume prints to ${pages} pages; keep it to ${MAX_PAGES}.`);
     }
 
     const pdf = setPdfInfo(printed, {

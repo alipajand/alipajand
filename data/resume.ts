@@ -1,7 +1,7 @@
 /*
- * Résumé framing only. Every fact on /resume comes from the modules it already lives in
+ * Resume framing only. Every fact on /resume comes from the modules it already lives in
  * (experience, about, site, hiring fit, contact, links, projects, open source); this file decides
- * what the résumé shows and in which order, and holds the few lines that exist only here.
+ * what the resume shows and in which order, and holds the few lines that exist only here.
  * utils/resume.ts resolves the references and fails the build when one no longer matches.
  */
 
@@ -9,20 +9,20 @@ export const RESUME_PATH = "/resume";
 
 export const RESUME_PDF_PATH = "/ali-pajand-resume.pdf";
 
-/** Anchor of one role in the résumé's experience section. */
+/** Anchor of one role in the resume's experience section. */
 export const resumeRoleId = (experienceId: string): string => `role-${experienceId}`;
 
 /** The day the selections below were last checked against their sources. */
 export const RESUME_REVIEWED = "2026-12-05";
 
-export const RESUME_PAGE_LABEL = "Résumé";
+export const RESUME_PAGE_LABEL = "Resume";
 
-export const RESUME_META_TITLE = "Résumé — Ali Pajand · Senior Software Engineer";
+export const RESUME_META_TITLE = "Resume — Ali Pajand · Senior Software Engineer";
 
 export const RESUME_META_DESCRIPTION =
-  "Résumé of Ali Pajand, Senior Software Engineer in Montreal: experience, technical competencies, case studies, open source and education, with a printable PDF.";
+  "Resume of Ali Pajand, Senior Software Engineer in Montreal: experience, technical competencies, case studies, open source and education, with a printable PDF.";
 
-export const RESUME_PDF_SUBJECT = "Résumé · Senior Software Engineer";
+export const RESUME_PDF_SUBJECT = "Resume · Senior Software Engineer";
 
 export const RESUME_SPECIALIZATION_LINE =
   "Frontend architecture · Design systems · Developer experience";
@@ -134,7 +134,7 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
   },
 ];
 
-/** Case studies whose index outcome reads as an achievement, in résumé order. */
+/** Case studies whose index outcome reads as an achievement, in resume order. */
 export const RESUME_ACHIEVEMENTS = ["alwaysgeeky", "emplifi", "ledgerguard", "ci-kit"] as const;
 
 export const RESUME_CASE_STUDY_LINK_LABEL = "Case study";

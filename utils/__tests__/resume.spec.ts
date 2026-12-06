@@ -30,7 +30,7 @@ const caseStudyText = (projectName: string): string[] => {
   ];
 };
 
-describe("résumé model", () => {
+describe("resume model", () => {
   it("should resolve every reference it makes", () => {
     expect(resumeModelErrors()).toEqual([]);
   });
@@ -235,7 +235,7 @@ describe("buildResume", () => {
   });
 });
 
-describe("résumé date", () => {
+describe("resume date", () => {
   it("should be the later of the review date and the snapshot date", () => {
     expect(resumeUpdated({ fetchedAt: "2020-01-01T10:00:00.000Z" })).toBe(RESUME_REVIEWED);
     expect(resumeUpdated({ fetchedAt: "2999-03-04T10:00:00.000Z" })).toBe("2999-03-04");

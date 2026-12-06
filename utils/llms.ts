@@ -97,7 +97,7 @@ export const buildLlmsTxt = ({
     "",
     `- [Home](${CANONICAL_URL}/): ${HOMEPAGE_HERO_FOCUS.join(", ")}.`,
     `- [Portfolio](${CANONICAL_URL}/portfolio): ${PORTFOLIO_META_DESCRIPTION}`,
-    `- [Résumé](${CANONICAL_URL}${RESUME_PATH}): ${RESUME_META_DESCRIPTION} PDF: ${CANONICAL_URL}${RESUME_PDF_PATH}`,
+    `- [Resume](${CANONICAL_URL}${RESUME_PATH}): ${RESUME_META_DESCRIPTION} PDF: ${CANONICAL_URL}${RESUME_PDF_PATH}`,
     `- [Open source](${CANONICAL_URL}/open-source): ${OPEN_SOURCE_META_DESCRIPTION}`,
     `- [Engineering principles](${CANONICAL_URL}/engineering-principles): ${ENGINEERING_PRINCIPLES_META_DESCRIPTION}`,
     `- [Engineering quality](${CANONICAL_URL}${QUALITY_PATH}): ${QUALITY_META_DESCRIPTION}`,
