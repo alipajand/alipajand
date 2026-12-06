@@ -218,9 +218,7 @@ const VERSION = /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
 const ROUTE = /^\/[A-Za-z0-9\-_/[\].]*$/;
 const SPEC_FILE = /^[A-Za-z0-9\-_.]+\.e2e\.ts$/;
 const WORKFLOW_FILE = /^[A-Za-z0-9\-_.]+\.ya?ml$/;
-const RUN_URL = new RegExp(
-  `^${QUALITY_REPOSITORY_URL.replace(/[./]/g, "\\$&")}/actions/runs/\\d+$`
-);
+const RUN_URL_PREFIX = `${QUALITY_REPOSITORY_URL}/actions/runs/`;
 
 /** Text that must never be published: local paths, home directories and credentials. */
 const UNSAFE_TEXT: readonly [RegExp, string][] = [
@@ -512,6 +510,12 @@ const parseWorkflow = (value: unknown, path: string): Workflow => {
   };
 };
 
+const runUrl = (source: JsonRecord, path: string): string => {
+  const url = text(source, "url", path);
+  const id = url.startsWith(RUN_URL_PREFIX) ? url.slice(RUN_URL_PREFIX.length) : "";
+  return /^\d+$/.test(id) ? url : fail(`${path}.url`, `expected a run under ${RUN_URL_PREFIX}`);
+};
+
 const parseRun = (value: unknown, path: string): WorkflowRun => {
   const run = record(value, path);
   const startedAt = timestamp(run, "startedAt", path);
@@ -523,7 +527,7 @@ const parseRun = (value: unknown, path: string): WorkflowRun => {
     workflow: text(run, "workflow", path),
     event: text(run, "event", path),
     conclusion: oneOf(RUN_CONCLUSIONS, run, "conclusion", path),
-    url: text(run, "url", path, RUN_URL),
+    url: runUrl(run, path),
     startedAt,
     completedAt,
     jobs: list(run.jobs, `${path}.jobs`).map((item, index) => {

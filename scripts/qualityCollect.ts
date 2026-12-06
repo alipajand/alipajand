@@ -275,5 +275,23 @@ export const mergeHistory = (
   return [...previous.filter((item) => item.sha !== entry.sha), entry].slice(-HISTORY_LIMIT);
 };
 
-export const isClientModule = (source: string): boolean =>
-  /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*["']use client["']/.test(source);
+/** True when the first statement, after whitespace and comments, is the "use client" directive. */
+export const isClientModule = (source: string): boolean => {
+  let index = 0;
+  while (index < source.length) {
+    if (/\s/.test(source[index])) {
+      index += 1;
+    } else if (source.startsWith("//", index)) {
+      const end = source.indexOf("\n", index);
+      if (end === -1) return false;
+      index = end + 1;
+    } else if (source.startsWith("/*", index)) {
+      const end = source.indexOf("*/", index + 2);
+      if (end === -1) return false;
+      index = end + 2;
+    } else {
+      break;
+    }
+  }
+  return source.startsWith('"use client"', index) || source.startsWith("'use client'", index);
+};

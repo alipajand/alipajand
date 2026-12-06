@@ -343,5 +343,15 @@ jobs:
     expect(isClientModule("// Browser only.\n'use client';\n")).toBe(true);
     expect(isClientModule('import x from "y";\n"use client";')).toBe(false);
     expect(isClientModule("const label = 'use client';")).toBe(false);
+    expect(isClientModule("/* note */\n/** more */ 'use client';")).toBe(true);
+    expect(isClientModule("/* never closed 'use client'")).toBe(false);
+  });
+
+  it("scans a pathological run of comment markers in linear time", () => {
+    const source = `/*${"*//*".repeat(50_000)}`;
+    const started = performance.now();
+
+    expect(isClientModule(source)).toBe(false);
+    expect(performance.now() - started).toBeLessThan(500);
   });
 });
