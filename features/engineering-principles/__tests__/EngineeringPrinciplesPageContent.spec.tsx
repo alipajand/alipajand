@@ -8,6 +8,7 @@ import { EngineeringPrinciplesPageContent } from "features/engineering-principle
 import { EngineeringPrinciplesSectionBlock } from "features/engineering-principles/EngineeringPrinciplesSectionBlock";
 import {
   ENGINEERING_PRINCIPLES_CTAS,
+  ENGINEERING_PRINCIPLES_EVIDENCE_KIND_SITE,
   ENGINEERING_PRINCIPLES_LEDE,
   ENGINEERING_PRINCIPLES_META_DESCRIPTION,
   ENGINEERING_PRINCIPLES_PAGE_TITLE,
@@ -18,6 +19,7 @@ import {
   engineeringPrinciplesSettledLabel,
 } from "data/engineeringPrinciples";
 import { PAGE_NEXT_LINKS, PAGE_NEXT_LINKS_ARIA_LABEL } from "data/pageChrome";
+import { QUALITY_PATH } from "data/quality";
 import { CANONICAL_URL } from "data/site";
 import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
@@ -117,14 +119,23 @@ describe("EngineeringPrinciplesPageContent", () => {
     });
   });
 
-  it("should only link to case studies and posts that exist", () => {
+  it("should only link to case studies, posts and site pages that exist", () => {
     const caseStudies = new Set(getDedicatedCaseStudySlugs());
     const posts = new Set(postSlugs);
 
     ENGINEERING_PRINCIPLES_SECTIONS.flatMap((section) => section.evidence).forEach(({ href }) => {
       const [, area, slug] = href.split("/");
-      expect(area === "portfolio" ? caseStudies.has(slug) : posts.has(slug)).toBe(true);
+      if (area === "engineering") expect(href).toBe(QUALITY_PATH);
+      else expect(area === "portfolio" ? caseStudies.has(slug) : posts.has(slug)).toBe(true);
     });
+  });
+
+  it("should link the enforced-standards principle to the quality page as site evidence", () => {
+    const section = ENGINEERING_PRINCIPLES_SECTIONS.find(({ id }) => id === "enforced-standards");
+    expect(section?.evidence.map(({ href }) => href)).toContain(QUALITY_PATH);
+    expect(engineeringPrinciplesEvidenceKind(QUALITY_PATH)).toBe(
+      ENGINEERING_PRINCIPLES_EVIDENCE_KIND_SITE
+    );
   });
 
   it("should omit the evidence row when a principle has no links", () => {
