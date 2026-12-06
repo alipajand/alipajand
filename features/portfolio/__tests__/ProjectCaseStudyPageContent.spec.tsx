@@ -32,17 +32,6 @@ jest.mock("next/link", () => {
   };
 });
 
-jest.mock("next/image", () => ({
-  __esModule: true,
-  default: ({
-    priority,
-    ...props
-  }: React.ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean }) => (
-    // eslint-disable-next-line jsx-a11y/alt-text
-    <img data-priority={priority ? "true" : undefined} {...props} />
-  ),
-}));
-
 const HELD_BACK = /(^|[^\d.])90%/;
 
 const renderCase = (slug: string) => {
@@ -130,7 +119,7 @@ describe.each(PORTFOLIO_CASE_STUDY_ORDER.map((slug) => [slug]))("/portfolio/%s",
     const figures = project.caseStudy.interfaceEvidence ?? [];
     expect(images).toHaveLength(figures.length);
     images.forEach((image, index) => {
-      if (index === 0) expect(image).toHaveAttribute("data-priority", "true");
+      if (index === 0) expect(image).not.toHaveAttribute("loading");
       else expect(image).toHaveAttribute("loading", "lazy");
     });
   });
