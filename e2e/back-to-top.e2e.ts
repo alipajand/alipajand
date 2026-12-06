@@ -10,6 +10,14 @@ const ROUTES = [
   { name: "case study", path: "/portfolio/ledgerguard" },
 ] as const;
 
+const READING_ROUTES = [
+  { name: "long post", path: "/writing/how-i-would-build-a-real-time-backgammon-platform" },
+  { name: "lab", path: "/playground/design-system" },
+  { name: "case study", path: "/portfolio/ledgerguard" },
+] as const;
+
+const GRACE_MS = 2500;
+
 const backToTop = (page: Page) => page.getByRole("link", { name: "Back to top" });
 
 /** Out of sight means transparent and untappable, not removed: it stays in the tab order. */
@@ -18,18 +26,31 @@ const shown = (page: Page) =>
     .locator("a[href='#top']")
     .evaluate((link) => link.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
 
-const scrollToY = async (page: Page, y: number) => {
-  await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
-  await page.evaluate(
+const nextFrames = (page: Page) =>
+  page.evaluate(
     () =>
       new Promise<void>((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
       )
   );
+
+const scrollToY = async (page: Page, y: number) => {
+  await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+  await nextFrames(page);
 };
 
+const scrollBy = (page: Page, dy: number) =>
+  page.evaluate(() => window.scrollY).then((y) => scrollToY(page, y + dy));
+
+/** Islands load as they come into view and grow the page, so keep going until it stops growing. */
 const scrollToEnd = (page: Page) =>
-  page.evaluate(() => document.documentElement.scrollHeight).then((end) => scrollToY(page, end));
+  expect
+    .poll(async () => {
+      await scrollToY(page, await page.evaluate(() => document.documentElement.scrollHeight));
+      await nextFrames(page);
+      return page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY);
+    })
+    .toBeLessThanOrEqual(1);
 
 const box = async (locator: Locator) => {
   const rect = await locator.boundingBox();
@@ -73,13 +94,84 @@ const pinnedBoxes = (page: Page) =>
       });
   });
 
+/**
+ * What the link is drawn over right now: lines of visible text and interactive elements, each
+ * clipped by its scroll containers, so content scrolled out of a code block or table is ignored.
+ * Empty while the link is out of sight.
+ */
+const coveredContent = (page: Page) =>
+  page.locator("a[href='#top']").evaluate((link) => {
+    if (!link.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return [];
+    const dock = link.parentElement!;
+    const target = link.getBoundingClientRect();
+    const viewport = new DOMRect(0, 0, innerWidth, innerHeight);
+    const intersect = (a: DOMRect, b: DOMRect) => {
+      const left = Math.max(a.left, b.left);
+      const top = Math.max(a.top, b.top);
+      return new DOMRect(
+        left,
+        top,
+        Math.max(0, Math.min(a.right, b.right) - left),
+        Math.max(0, Math.min(a.bottom, b.bottom) - top)
+      );
+    };
+    const clipOf = (element: Element) => {
+      let clip = viewport;
+      for (
+        let node = element.parentElement;
+        node && node !== document.body;
+        node = node.parentElement
+      ) {
+        const { overflowX, overflowY } = getComputedStyle(node);
+        if (overflowX !== "visible" || overflowY !== "visible") {
+          clip = intersect(clip, node.getBoundingClientRect());
+        }
+      }
+      return clip;
+    };
+    const covers = (rect: DOMRect, clip: DOMRect) => {
+      const seen = intersect(rect, clip);
+      const hit = intersect(seen, target);
+      return hit.width > 0.5 && hit.height > 0.5;
+    };
+    const found: string[] = [];
+
+    const text = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (text.nextNode()) {
+      const node = text.currentNode;
+      const parent = node.parentElement;
+      if (!parent || !node.textContent?.trim() || dock.contains(parent)) continue;
+      if (!parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const clip = clipOf(parent);
+      if ([...range.getClientRects()].some((rect) => covers(rect, clip))) {
+        found.push(`text "${node.textContent.trim().slice(0, 40)}"`);
+      }
+    }
+
+    const controls = document.querySelectorAll<HTMLElement>(
+      "a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex='-1']), [role='button'], [role='slider'], [role='tab']"
+    );
+    for (const control of controls) {
+      if (dock.contains(control)) continue;
+      if (!control.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      if (covers(control.getBoundingClientRect(), clipOf(control))) {
+        found.push(
+          `${control.tagName.toLowerCase()} "${control.textContent?.trim().slice(0, 40)}"`
+        );
+      }
+    }
+    return found;
+  });
+
 test.describe("back to top", () => {
   for (const viewport of [
     { width: 1440, height: 900 },
     { width: 390, height: 844 },
   ]) {
     for (const route of ROUTES) {
-      test(`appears after a screen of scrolling and returns focus to the top on the ${route.name} at ${viewport.width}px`, async ({
+      test(`comes up when the reader heads back up and returns focus to the top on the ${route.name} at ${viewport.width}px`, async ({
         page,
       }) => {
         await page.setViewportSize(viewport);
@@ -88,14 +180,12 @@ test.describe("back to top", () => {
         const link = backToTop(page);
         await expect.poll(() => shown(page)).toBe(false);
 
-        await scrollToY(page, viewport.height / 2);
+        await scrollToY(page, viewport.height * 2);
         await expect.poll(() => shown(page)).toBe(false);
 
-        await scrollToY(page, viewport.height * 2);
+        await scrollBy(page, -200);
         await expect.poll(() => shown(page)).toBe(true);
-        await link.evaluate((element) =>
-          Promise.all(element.getAnimations().map((animation) => animation.finished))
-        );
+        await link.focus();
         const rect = await box(link);
         expect(rect.width).toBeGreaterThanOrEqual(43.5);
         expect(rect.height).toBeGreaterThanOrEqual(43.5);
@@ -105,7 +195,6 @@ test.describe("back to top", () => {
           expect(overlaps(rect, pinned), `overlaps ${pinned.label}`).toBe(false);
         }
 
-        await link.focus();
         await page.keyboard.press("Enter");
         await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
         await expect(page.locator("#main-content")).toBeFocused();
@@ -114,6 +203,50 @@ test.describe("back to top", () => {
       });
     }
   }
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 320, height: 720 },
+  ]) {
+    for (const route of READING_ROUTES) {
+      test(`never sits over text or controls while the reader reads the ${route.name} at ${viewport.width}px`, async ({
+        page,
+      }) => {
+        test.slow();
+        await page.setViewportSize(viewport);
+        await page.goto(route.path);
+        await settle(page);
+
+        const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+        const step = Math.round(viewport.height * 0.4);
+        for (let y = 0; y < end; y += step) {
+          await scrollToY(page, y);
+          expect(await coveredContent(page), `covered at scrollY ${y}`).toEqual([]);
+        }
+
+        await scrollToY(page, Math.round(end / 2));
+        await scrollBy(page, -step);
+        await expect.poll(() => shown(page)).toBe(true);
+        await expect.poll(() => shown(page), { timeout: GRACE_MS * 3 }).toBe(false);
+        expect(await coveredContent(page), "covered at rest part way down").toEqual([]);
+
+        await scrollToEnd(page);
+        await expect.poll(() => shown(page)).toBe(true);
+        expect(await coveredContent(page), "covered at the end of the page").toEqual([]);
+      });
+    }
+  }
+
+  test("goes again as soon as the reader scrolls down", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/portfolio/ledgerguard");
+    await settle(page);
+    await scrollToY(page, 3000);
+    await scrollBy(page, -120);
+    await expect.poll(() => shown(page)).toBe(true);
+    await scrollBy(page, 40);
+    await expect.poll(() => shown(page)).toBe(false);
+  });
 
   test("shows wherever it takes keyboard focus", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -174,7 +307,7 @@ test.describe("back to top", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/playground/design-system");
     await settle(page);
-    await scrollToY(page, 844 * 2);
+    await scrollToEnd(page);
     await expect.poll(() => shown(page)).toBe(true);
 
     // Every toast in the site today is inline; a fixed region shares the same corner.
@@ -235,8 +368,9 @@ test.describe("back to top", () => {
       await page.goto("/portfolio/ledgerguard");
       await settle(page);
       await scrollToY(page, 2400);
-      await expect.poll(() => shown(page)).toBe(true);
+      await scrollBy(page, -200);
       await backToTop(page).focus();
+      await expect.poll(() => shown(page)).toBe(true);
       const results = await new AxeBuilder({ page })
         .include("a[href='#top']")
         .withTags(AXE_TAGS)

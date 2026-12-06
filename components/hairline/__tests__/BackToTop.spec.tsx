@@ -2,7 +2,12 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 
 import { BackToTop } from "components/hairline/BackToTop/BackToTop";
 import { BACK_TO_TOP_LABEL } from "data/pageChrome";
-import { installManualFrames, installMatchMedia } from "utils/motion/testEnvironment";
+import { BACK_TO_TOP_GRACE_MS } from "utils/backToTop";
+import {
+  installManualFrames,
+  installMatchMedia,
+  installObservers,
+} from "utils/motion/testEnvironment";
 
 const scrollTo = jest.fn();
 let frames: ReturnType<typeof installManualFrames>;
@@ -24,15 +29,27 @@ const renderWithMain = () =>
 
 beforeEach(() => {
   frames = installManualFrames();
+  installObservers();
   installMatchMedia(false);
   scrollTo.mockClear();
   window.scrollTo = scrollTo;
   Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 });
+  Object.defineProperty(document.documentElement, "scrollHeight", {
+    configurable: true,
+    value: 8000,
+  });
 });
 
-afterEach(() => scrollPage(0));
+afterEach(() => {
+  scrollPage(0);
+  jest.useRealTimers();
+});
+
+const fakeTimers = () =>
+  jest.useFakeTimers({ doNotFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
 
 const link = () => screen.getByRole("link", { name: BACK_TO_TOP_LABEL });
+const dock = () => link().parentElement as HTMLElement;
 
 describe("BackToTop", () => {
   it("should be a plain link to the top of the page", () => {
@@ -40,15 +57,41 @@ describe("BackToTop", () => {
     expect(link()).toHaveAttribute("href", "#top");
   });
 
-  it("should show only once the reader is a screen down", () => {
+  it("should stay out of the way while the reader scrolls down", () => {
     renderWithMain();
-    const dock = link().parentElement as HTMLElement;
-    scrollPage(0);
-    expect(dock).not.toHaveAttribute("data-visible");
-    scrollPage(1200);
-    expect(dock).toHaveAttribute("data-visible");
-    scrollPage(300);
-    expect(dock).not.toHaveAttribute("data-visible");
+    for (const y of [0, 1200, 2400, 3600]) {
+      scrollPage(y);
+      expect(dock()).not.toHaveAttribute("data-visible");
+    }
+  });
+
+  it("should come up when the reader heads back up and go when they read on", () => {
+    renderWithMain();
+    scrollPage(3600);
+    scrollPage(3400);
+    expect(dock()).toHaveAttribute("data-visible");
+    scrollPage(3500);
+    expect(dock()).not.toHaveAttribute("data-visible");
+  });
+
+  it("should step away once the reader stops scrolling for a moment", () => {
+    fakeTimers();
+    renderWithMain();
+    scrollPage(3600);
+    scrollPage(3400);
+    act(() => jest.advanceTimersByTime(BACK_TO_TOP_GRACE_MS - 1));
+    expect(dock()).toHaveAttribute("data-visible");
+    act(() => jest.advanceTimersByTime(1));
+    expect(dock()).not.toHaveAttribute("data-visible");
+  });
+
+  it("should stay in its band at the end of the page", () => {
+    fakeTimers();
+    renderWithMain();
+    scrollPage(7200);
+    expect(dock()).toHaveAttribute("data-visible");
+    act(() => jest.advanceTimersByTime(BACK_TO_TOP_GRACE_MS * 2));
+    expect(dock()).toHaveAttribute("data-visible");
   });
 
   it("should scroll smoothly to the top and move focus to the main landmark", () => {

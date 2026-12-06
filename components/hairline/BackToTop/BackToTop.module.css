@@ -1,7 +1,7 @@
 /*
- * The end of the page shell, in its own band below the footer. With scripting it turns sticky:
- * it rides the bottom of the viewport while the reader is further up and rests in that band at
- * the end, so it never sits on the footer. Only the link takes pointer events.
+ * The end of the page shell, in its own band below the footer. With scripting it turns sticky so
+ * it can come up at the bottom of the viewport while the reader heads back up, and it rests in
+ * that band at the end, so it never sits on the footer. Only the link takes pointer events.
  */
 .dock {
   display: flex;
@@ -47,9 +47,9 @@
 }
 
 /*
- * Out of sight until the reader is well down the page, but still a stop at the end of the tab
- * order, so it shows whenever it holds focus. It appears and goes without a fade, so it is never
- * caught half drawn.
+ * Out of sight while the reader reads, so it never sits over the text, but still a stop at the
+ * end of the tab order: it shows whenever it holds focus or the pointer. It appears and goes
+ * without a fade, so it is never caught half drawn.
  */
 @media (scripting: enabled) {
   .dock {
@@ -58,7 +58,7 @@
     z-index: var(--z-sticky);
   }
 
-  .dock:not([data-visible], :focus-within) .link {
+  .dock:not([data-visible], :focus-within, :hover) .link {
     opacity: 0;
     pointer-events: none;
   }

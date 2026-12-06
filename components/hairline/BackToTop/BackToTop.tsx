@@ -4,14 +4,21 @@ import { type MouseEvent, useEffect, useRef } from "react";
 
 import styles from "components/hairline/BackToTop/BackToTop.module.css";
 import { BACK_TO_TOP_LABEL } from "data/pageChrome";
-import { isBackToTopVisible } from "utils/backToTop";
+import {
+  BACK_TO_TOP_GRACE_MS,
+  type BackToTopScroll,
+  initialBackToTopState,
+  isAtPageEnd,
+  nextBackToTopState,
+  settleBackToTopState,
+} from "utils/backToTop";
 import { prefersReducedMotion } from "utils/motion/reducedMotion";
-import { subscribeScroll } from "utils/motion/scrollScheduler";
+import { requestScrollFrame, subscribeScroll } from "utils/motion/scrollScheduler";
 
 /**
  * A link to #top at the end of every page. Without JavaScript it is a plain link below the
- * footer; with it, the link follows the reader once they are well down the page, docks back
- * below the footer at the end, scrolls up and hands focus to the main landmark.
+ * footer; with it, the link also comes up while the reader scrolls back up from well down the
+ * page, scrolls to the top and hands focus to the main landmark.
  */
 export const BackToTop = () => {
   const dockRef = useRef<HTMLDivElement>(null);
@@ -19,9 +26,39 @@ export const BackToTop = () => {
   useEffect(() => {
     const dock = dockRef.current;
     if (!dock) return;
-    return subscribeScroll(({ y, vh }) => {
-      dock.toggleAttribute("data-visible", isBackToTopVisible(y, vh));
+    let state = initialBackToTopState(window.scrollY);
+    let settleTimer = 0;
+    let lastScroll: BackToTopScroll = { y: window.scrollY, vh: window.innerHeight, max: 0 };
+
+    const show = (visible: boolean) => dock.toggleAttribute("data-visible", visible);
+    const settle = () => {
+      settleTimer = 0;
+      state = settleBackToTopState(lastScroll);
+      show(state.visible);
+    };
+
+    const unsubscribe = subscribeScroll(({ y, vh, max }) => {
+      const moved = y !== lastScroll.y;
+      lastScroll = { y, vh, max };
+      state = nextBackToTopState(state, lastScroll);
+      show(state.visible);
+      if (!state.visible || isAtPageEnd(lastScroll)) {
+        window.clearTimeout(settleTimer);
+        settleTimer = 0;
+      } else if (moved || !settleTimer) {
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(settle, BACK_TO_TOP_GRACE_MS);
+      }
     });
+    // Islands that load as the reader scrolls change the page height without a scroll, which
+    // can leave the link floating where the end of the page used to be.
+    const pageSize = new ResizeObserver(() => requestScrollFrame());
+    pageSize.observe(document.body);
+    return () => {
+      unsubscribe();
+      pageSize.disconnect();
+      window.clearTimeout(settleTimer);
+    };
   }, []);
 
   const backToTop = (event: MouseEvent<HTMLAnchorElement>) => {
