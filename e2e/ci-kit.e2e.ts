@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-import { settle } from "./support";
+import { finishTransitions, settle } from "./support";
 import { AXE_TAGS } from "./qualityGates";
 
 const PATH = "/portfolio/ci-kit";
@@ -9,19 +9,7 @@ const PATH = "/portfolio/ci-kit";
 // The section rail fades its current link in as the simulator scrolls into view; axe has to
 // sample the colours it settles on, not a frame halfway through the transition.
 const violations = async (page: Page) => {
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation.playState === "running" &&
-            animation.timeline instanceof DocumentTimeline &&
-            animation.effect?.getTiming().iterations !== Infinity
-        )
-        .map((animation) => animation.finished.catch(() => undefined))
-    )
-  );
+  await finishTransitions(page);
   return (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations.map(
     (violation) => ({
       id: violation.id,

@@ -70,6 +70,34 @@ export const VIEWPORTS = [
   { width: 320, height: 720 },
 ] as const;
 
+/**
+ * Waits until no finite animation or transition is running. Contrast checks sample computed
+ * colours, so a link caught halfway through its hover or current-state fade reads as a failure.
+ * A state change can start a transition a frame or two after the action that caused it, so this
+ * looks again after each batch finishes.
+ */
+export const finishTransitions = async (page: Page): Promise<void> => {
+  await page.evaluate(async () => {
+    const frames = () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      );
+    for (let round = 0; round < 5; round += 1) {
+      await frames();
+      const running = document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.playState === "running" &&
+            animation.timeline instanceof DocumentTimeline &&
+            animation.effect?.getTiming().iterations !== Infinity
+        );
+      if (running.length === 0) return;
+      await Promise.all(running.map((animation) => animation.finished.catch(() => undefined)));
+    }
+  });
+};
+
 export const settle = async (page: Page): Promise<void> => {
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));

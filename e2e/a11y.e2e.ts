@@ -9,7 +9,7 @@ import {
 } from "@playwright/test";
 
 import { record } from "./evidence";
-import { AUDIT_ROUTES, settle } from "./support";
+import { AUDIT_ROUTES, finishTransitions, settle } from "./support";
 import {
   AXE_DISABLED_RULES,
   AXE_KNOWN_FINDINGS,
@@ -81,25 +81,7 @@ const scan = async (
   browserName: BrowserName,
   findings: readonly KnownFinding[] = AXE_KNOWN_FINDINGS
 ) => {
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-      )
-  );
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation.playState === "running" &&
-            animation.timeline instanceof DocumentTimeline &&
-            animation.effect?.getTiming().iterations !== Infinity
-        )
-        .map((animation) => animation.finished.catch(() => undefined))
-    )
-  );
+  await finishTransitions(page);
   const results = await new AxeBuilder({ page })
     .withTags(AXE_TAGS)
     .disableRules(AXE_DISABLED_RULES)
