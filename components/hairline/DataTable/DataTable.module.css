@@ -1,4 +1,6 @@
+/* Visually hidden text in cells is absolutely positioned; this keeps it inside the scroller. */
 .scroller {
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
   border: var(--stroke-hairline) solid var(--tone-rule);
