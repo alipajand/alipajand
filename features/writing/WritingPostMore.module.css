@@ -68,15 +68,6 @@
   color: var(--color-mute-ink);
 }
 
-.row[aria-current] {
-  color: var(--color-mute);
-}
-
-.row[aria-current]:hover,
-.row[aria-current]:focus-visible {
-  color: var(--color-ink);
-}
-
 @media (max-width: 760px) {
   .head {
     padding: 24px 16px 14px;

@@ -8,10 +8,9 @@ import { formatShortDate } from "utils/date";
 
 interface WritingPostMoreProps {
   posts: readonly Pick<WritingListPost, "slug" | "title" | "date">[];
-  currentSlug: string;
 }
 
-export const WritingPostMore = ({ posts, currentSlug }: WritingPostMoreProps) => (
+export const WritingPostMore = ({ posts }: WritingPostMoreProps) => (
   <section className={styles.more} aria-labelledby="more-title">
     <div className={styles.head}>
       <h2 id="more-title" className={styles.title}>
@@ -25,11 +24,7 @@ export const WritingPostMore = ({ posts, currentSlug }: WritingPostMoreProps) =>
     <ol className={styles.list}>
       {posts.map((post) => (
         <li key={post.slug}>
-          <Link
-            className={styles.row}
-            href={`/writing/${post.slug}`}
-            aria-current={post.slug === currentSlug ? "page" : undefined}
-          >
+          <Link className={styles.row} href={`/writing/${post.slug}`}>
             <span className={styles.date}>
               <time dateTime={post.date}>{formatShortDate(post.date)}</time>
             </span>

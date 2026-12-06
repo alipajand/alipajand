@@ -60,7 +60,7 @@ export const WritingPostPageContent = ({ post, related, posts }: WritingPostPage
       <WritingPostSources sources={post.sources} />
     </article>
     <WritingPostRelated related={related} />
-    <WritingPostMore posts={posts} currentSlug={post.slug} />
+    <WritingPostMore posts={posts} />
     <NextLinks label={WRITING_ARTICLE_NEXT_LABEL} links={WRITING_ARTICLE_NEXT_LINKS} />
   </main>
 );

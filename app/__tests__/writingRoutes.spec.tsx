@@ -148,14 +148,19 @@ describe("/writing/[slug]", () => {
     ).toBeInTheDocument();
   });
 
-  it("should list the other posts under More writing and mark the current one", async () => {
+  it("should list five other posts under More writing and link to the full index", async () => {
     const slug = published.find((value) => !WRITING_LAUNCH_ARTICLES.includes(value))!;
     await renderPost(slug);
     const more = screen.getByRole("region", { name: "More writing" });
-    const current = within(more)
-      .getAllByRole("link")
-      .find((link) => link.getAttribute("aria-current") === "page");
-    expect(current).toHaveAttribute("href", `/writing/${slug}`);
+    const hrefs = within(more)
+      .getAllByRole("listitem")
+      .map((item) => within(item).getByRole("link").getAttribute("href"));
+    expect(hrefs).toHaveLength(Math.min(5, published.length - 1));
+    expect(hrefs).not.toContain(`/writing/${slug}`);
+    expect(within(more).getByRole("link", { name: /See all writing/ })).toHaveAttribute(
+      "href",
+      "/writing"
+    );
   });
 });
 

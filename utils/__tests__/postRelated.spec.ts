@@ -1,5 +1,5 @@
 import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
-import { hasRelated, relatedPosts, resolvePostRelated } from "utils/postRelated";
+import { hasRelated, morePosts, relatedPosts, resolvePostRelated } from "utils/postRelated";
 import type { PostSummary } from "utils/posts";
 import { getDedicatedCaseStudyProjects } from "utils/projects";
 
@@ -36,6 +36,29 @@ describe("relatedPosts", () => {
 
   it("should find nothing for an untagged post", () => {
     expect(relatedPosts(POSTS[6], POSTS)).toEqual([]);
+  });
+});
+
+describe("morePosts", () => {
+  it("should rank by shared topics, then fill with the newest of the rest", () => {
+    expect(morePosts(POSTS[0], POSTS).map((candidate) => candidate.slug)).toEqual([
+      "two-shared",
+      "one-shared-new",
+      "one-shared-old",
+      "one-shared-older",
+      "untagged",
+    ]);
+  });
+
+  it("should skip the posts already linked as related", () => {
+    const related = relatedPosts(POSTS[0], POSTS).map((candidate) => candidate.slug);
+    expect(
+      morePosts(POSTS[0], POSTS, { exclude: related }).map((candidate) => candidate.slug)
+    ).toEqual(["one-shared-older", "untagged", "unrelated"]);
+  });
+
+  it("should stop at the limit", () => {
+    expect(morePosts(POSTS[0], POSTS, { limit: 2 })).toHaveLength(2);
   });
 });
 

@@ -20,6 +20,7 @@ export interface PostRelated {
 }
 
 const RELATED_POST_LIMIT = 3;
+const MORE_POST_LIMIT = 5;
 
 const tagKeys = (post: Pick<PostSummary, "tags">): Set<string> =>
   new Set((post.tags ?? []).map((tag) => tag.toLowerCase()));
@@ -38,6 +39,28 @@ export const relatedPosts = (
       shared: [...tagKeys(candidate)].filter((key) => own.has(key)).length,
     }))
     .filter(({ shared }) => shared > 0)
+    .sort((a, b) => b.shared - a.shared || b.candidate.date.localeCompare(a.candidate.date))
+    .slice(0, limit)
+    .map(({ candidate }) => candidate);
+};
+
+/**
+ * The next reads after a post: closest topics first, newest among equals, then the newest of the
+ * rest so the list is always full. Posts already linked under Related are skipped.
+ */
+export const morePosts = (
+  post: Pick<PostSummary, "slug" | "tags">,
+  posts: readonly PostSummary[],
+  { exclude = [], limit = MORE_POST_LIMIT }: { exclude?: readonly string[]; limit?: number } = {}
+): PostSummary[] => {
+  const own = tagKeys(post);
+  const skip = new Set([post.slug, ...exclude]);
+  return posts
+    .filter((candidate) => !skip.has(candidate.slug))
+    .map((candidate) => ({
+      candidate,
+      shared: [...tagKeys(candidate)].filter((key) => own.has(key)).length,
+    }))
     .sort((a, b) => b.shared - a.shared || b.candidate.date.localeCompare(a.candidate.date))
     .slice(0, limit)
     .map(({ candidate }) => candidate);

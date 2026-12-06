@@ -9,7 +9,7 @@ import { CANONICAL_URL } from "data/site";
 import { WRITING_LAUNCH_ARTICLES } from "data/writing";
 import { currentTime } from "utils/clock";
 import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
-import { resolvePostRelated } from "utils/postRelated";
+import { morePosts, relatedPosts, resolvePostRelated } from "utils/postRelated";
 import { getDedicatedCaseStudyProjects } from "utils/projects";
 import { getGeneratedPostSlugs, getPublishedPosts, getRoutablePost } from "utils/posts";
 import { isPreview } from "utils/publication";
@@ -83,11 +83,9 @@ export default async function PostPage({ params }: PageProps) {
         <WritingPostPageContent
           post={article}
           related={related}
-          posts={published.map(({ slug: postSlug, title, date }) => ({
-            slug: postSlug,
-            title,
-            date,
-          }))}
+          posts={morePosts(post, published, {
+            exclude: relatedPosts(post, published).map((candidate) => candidate.slug),
+          }).map(({ slug: postSlug, title, date }) => ({ slug: postSlug, title, date }))}
         />
       )}
     </>
