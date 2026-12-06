@@ -1,7 +1,10 @@
 import {
   hasTopic,
+  matchesWritingFilters,
   pad,
+  parseWritingFilters,
   pickFeatured,
+  serializeWritingFilters,
   timelinePosition,
   timelineRange,
   topicLanes,
@@ -87,5 +90,32 @@ describe("writingModel", () => {
     expect(flow.steps).toHaveLength(3);
     expect(flow.caption).toBe(WRITING_POST_MCP_FIGCAPTION);
     expect(mcpWorkflowFlow("Custom").caption).toBe("Custom");
+  });
+});
+
+describe("writing filters", () => {
+  const lanes = [{ key: "ai" }, { key: "design systems" }];
+
+  it("should read a known topic and the query, and ignore an unknown topic", () => {
+    expect(parseWritingFilters("?topic=design+systems&q=tokens", lanes)).toEqual({
+      topic: "design systems",
+      query: "tokens",
+    });
+    expect(parseWritingFilters("?topic=crypto", lanes)).toEqual({ topic: "all", query: "" });
+    expect(parseWritingFilters(`?q=${"a".repeat(140)}`, lanes).query).toHaveLength(100);
+  });
+
+  it("should write only what differs from the defaults and keep other parameters", () => {
+    expect(serializeWritingFilters({ topic: "all", query: "  " })).toBe("");
+    expect(serializeWritingFilters({ topic: "ai", query: "agents" }, "?ref=feed&q=old")).toBe(
+      "?ref=feed&q=agents&topic=ai"
+    );
+  });
+
+  it("should match a post on topic and on words from its title, excerpt or tags", () => {
+    const post = { title: "Selective CI", excerpt: "Skipped jobs", tags: ["Security"] };
+    expect(matchesWritingFilters(post, { topic: "security", query: "ci jobs" })).toBe(true);
+    expect(matchesWritingFilters(post, { topic: "ai", query: "" })).toBe(false);
+    expect(matchesWritingFilters(post, { topic: "all", query: "storybook" })).toBe(false);
   });
 });

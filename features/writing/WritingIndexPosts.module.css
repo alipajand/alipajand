@@ -2,6 +2,21 @@
   composes: mono from "../../components/hairline/styles/type.module.css";
 }
 
+.controls {
+  display: grid;
+}
+
+@media (scripting: none) {
+  .controls {
+    display: none;
+  }
+}
+
+.search {
+  max-width: 560px;
+  padding: 16px 24px 0;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -92,9 +107,15 @@
   outline-offset: -4px;
 }
 
+.when {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-top: 6px;
+}
+
 .date {
   composes: mono from "../../components/hairline/styles/type.module.css";
-  padding-top: 6px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -184,8 +205,15 @@
     padding: 20px 16px;
   }
 
-  .date {
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     padding-top: 0;
+  }
+
+  .search {
+    padding: 14px 16px 0;
   }
 
   .go {

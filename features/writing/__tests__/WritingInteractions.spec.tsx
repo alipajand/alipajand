@@ -142,6 +142,7 @@ const POSTS: WritingListPost[] = [
     excerpt: "Next",
     tags: ["AI"],
     featured: false,
+    readingMinutes: 4,
   },
   {
     slug: "systems",
@@ -150,6 +151,7 @@ const POSTS: WritingListPost[] = [
     excerpt: "Tokens",
     tags: ["Design systems"],
     featured: true,
+    readingMinutes: 9,
   },
   {
     slug: "agents",
@@ -158,6 +160,7 @@ const POSTS: WritingListPost[] = [
     excerpt: "Checks",
     tags: ["ai", "DX"],
     featured: false,
+    readingMinutes: 4,
   },
 ];
 
@@ -167,6 +170,8 @@ const LANES = [
 ];
 
 describe("WritingPostFilters", () => {
+  afterEach(() => window.history.replaceState(null, "", "/"));
+
   it("should list every post with the right call to action", () => {
     render(<WritingPostFilters posts={POSTS} lanes={LANES} />);
     expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
@@ -206,5 +211,38 @@ describe("WritingPostFilters", () => {
     render(<WritingPostFilters posts={[]} lanes={[]} />);
     expect(screen.getByRole("status")).toHaveTextContent("0 of 0 posts");
     expect(screen.queryAllByRole("heading", { level: 3 })).toHaveLength(0);
+    expect(screen.getByText("No posts yet. Check back soon.")).toBeInTheDocument();
+  });
+
+  it("should show each post's reading time", () => {
+    render(<WritingPostFilters posts={POSTS} lanes={LANES} />);
+    expect(screen.getByRole("link", { name: /Systems/ })).toHaveTextContent("9 min read");
+  });
+
+  it("should search titles, excerpts and topics and keep the search in the URL", () => {
+    render(<WritingPostFilters posts={POSTS} lanes={LANES} />);
+    const search = screen.getByRole("searchbox", { name: "Search articles" });
+    fireEvent.change(search, { target: { value: "tokens" } });
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "Systems",
+    ]);
+    expect(window.location.search).toBe("?q=tokens");
+    expect(screen.getByRole("status")).toHaveTextContent("1 of 3 posts");
+
+    fireEvent.change(search, { target: { value: "nothing like this" } });
+    expect(screen.getByText("No articles match this search and topic.")).toBeInTheDocument();
+  });
+
+  it("should combine the search with a topic and restore both from the URL", () => {
+    window.history.replaceState(null, "", "/writing?topic=ai&q=checks");
+    render(<WritingPostFilters posts={POSTS} lanes={LANES} />);
+    expect(screen.getByRole("searchbox")).toHaveValue("checks");
+    expect(screen.getByRole("button", { name: /AI/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "Agents",
+    ]);
+
+    fireEvent.click(screen.getByRole("button", { name: /All/ }));
+    expect(window.location.search).toBe("?q=checks");
   });
 });
