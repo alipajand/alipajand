@@ -40,7 +40,7 @@ describe("portfolio case-study routes", () => {
       absolute: "LedgerGuard — Independent Full-Stack Engineering · Ali Pajand",
     });
     expect(ledgerguard.description).toBe(
-      "Case study: An independently developed multi-tenant contract-intelligence application across Next.js, Node.js/Fastify, PostgreSQL, Redis/BullMQ jobs, and a Python extraction worker, with human review before any AI-extracted value becomes a confirmed record."
+      "How I built LedgerGuard’s contract review workflow with Next.js, a Node.js API, PostgreSQL and background workers."
     );
     expect(ledgerguard.alternates?.canonical).toBe(`${CANONICAL_URL}/portfolio/ledgerguard`);
     expect(tallyfolio.title).toEqual({

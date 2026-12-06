@@ -10,8 +10,8 @@ export const ARCHITECTURE_META_DESCRIPTION =
 export const ARCHITECTURE_OVERLINE = "Playground / Lab";
 
 export const ARCHITECTURE_LEDE = [
-  "The decisions that decide whether a product UI stays correct under real conditions: who owns state, what happens when responses arrive out of order, what a cache is allowed to show, and how a screen recovers when the network or another tab disagrees with it.",
-  "There is no network here. Every experiment runs against a simulated server on a virtual clock, so the same inputs always give the same result, and each race the page demonstrates has a regression test that replays it. Where a number comes from this browser instead, it says so.",
+  "Send two requests, then make the older response arrive last. This lab lets you change who owns the state and see what the user ends up seeing.",
+  "The server and its clock are simulated. Each request race has a regression test that replays the same sequence.",
 ];
 
 export const STATE_SECTION = {

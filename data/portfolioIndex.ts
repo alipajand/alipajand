@@ -26,11 +26,11 @@ export const PORTFOLIO_PRINCIPLE_TICKER = [
   "Explicit async, error, and empty states",
   "Accessible by default",
   "Tests and CI as guardrails",
-  "AI as acceleration, not authority",
+  "Review before confirmation",
 ] as const;
 
 export const PORTFOLIO_BAND_EYEBROW = "[ How to read this index ]";
-export const PORTFOLIO_BAND_HEADING = "Ordered by how much each one shows";
+export const PORTFOLIO_BAND_HEADING = "Inside the projects";
 
 export const PORTFOLIO_STACK_WORDS = [
   "React",
@@ -40,8 +40,9 @@ export const PORTFOLIO_STACK_WORDS = [
   "PostgreSQL",
 ] as const;
 
-export const PORTFOLIO_QUOTE = "AI as acceleration, not authority.";
-export const PORTFOLIO_QUOTE_CITE = "Operating principle";
+export const PORTFOLIO_QUOTE =
+  "Before I change a shared component, I want to know which screens rely on its current behaviour.";
+export const PORTFOLIO_QUOTE_CITE = "On component API changes";
 
 export const PORTFOLIO_CLASSIFICATION_LABELS: Record<ProjectClassification, string> = {
   employment: "Employment",

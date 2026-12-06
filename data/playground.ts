@@ -5,13 +5,13 @@ export const PLAYGROUND_PAGE_LABEL = "Playground";
 export const PLAYGROUND_META_TITLE = "Playground | Ali Pajand";
 
 export const PLAYGROUND_META_DESCRIPTION =
-  "Working labs built from the site's own components and tokens: a design-system workbench with generated code, deterministic simulations of frontend architecture trade-offs, performance experiments measured in your browser, scripted simulations of the software around a language model, and accessible charts built with React and d3.";
+  "Interactive labs on React component APIs, request races, browser performance and accessible charts. Each experiment includes its code or measurement method.";
 
 export const PLAYGROUND_HEADING = "Playground";
 
 export const PLAYGROUND_LEDE = [
-  "Labs that run the site's real code instead of describing it. Each one renders its explanation on the server, loads its interactive part only when you reach it, and labels every number with how it was produced.",
-  "Nothing here starts on its own, and every experiment has a reset.",
+  "Change a component prop, send two requests out of order or measure the cost of rendering a long list. These are small versions of problems I’ve worked on in production.",
+  "You control when each experiment starts and can reset it at any point.",
 ];
 
 export const PLAYGROUND_LABS_HEADING = "Labs";
@@ -86,7 +86,7 @@ export const PLAYGROUND_LABS: readonly PlaygroundLab[] = [
     href: "/playground/ai",
     title: "AI engineering",
     summary:
-      "Scripted, deterministic simulations of the software around a language model, with no model, keys or network calls: extraction, human review, streaming, tool approval, evaluation and untrusted content.",
+      "Cancel a streaming response, retry an extraction job or correct a suggested field. The lab uses local fixtures so each failure is repeatable.",
     covers: [
       "Extraction: staged pipeline with timeouts, retries and a review queue",
       "Human review: suggestions, corrections, undo and an append-only audit log",

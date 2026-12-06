@@ -1,9 +1,9 @@
 ---
 title: "How I structure a frontend that owns almost no truth"
 date: "2026-06-29"
-excerpt: "Frontend architecture is not a folder layout or a state library. It is deciding which kind of state each piece of data is, giving it exactly one owner, and making the second owner hard to create."
+excerpt: "A filter stored in component state worked until people needed to share the view. Moving it into the URL changed how refresh, browser history and deep links behaved."
 seoTitle: "How I structure a frontend that owns almost no truth — Ali Pajand"
-seoDescription: "A senior approach to frontend structure in React and Next.js: single-owner state, URL as the home for shareable UI state, server and client boundaries, component tiers, props as contracts, and what those boundaries cost."
+seoDescription: "How I choose between URL, server and component state in React and Next.js, starting with a filter that people needed to share."
 featured: true
 tags:
   - Frontend Architecture
@@ -13,11 +13,7 @@ tags:
   - Product engineering
 ---
 
-Most frontend architecture conversations start in the wrong place. Which state library. How to split the folders. Whether to colocate. Those are consequences, not decisions.
-
-The decision underneath is that a frontend owns almost nothing. The server owns the data. The URL owns where the user is. The browser owns focus, history, and scroll. What is genuinely the frontend's to own is small: what is selected right now, what is being typed, what is open. Everything else is borrowed, and the failures come from forgetting which is which.
-
-So the claim I want to defend: **every piece of state needs exactly one owner, and structure is what makes a second owner expensive to create.**
+When I decide where state belongs, I start with what should survive a refresh. A half-written note, a filter someone wants to share and a saved record have different lifetimes. Giving them all a place in the same store makes those differences easy to miss.
 
 ## The bug that made this concrete
 

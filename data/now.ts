@@ -7,7 +7,7 @@ export const NOW_META_DESCRIPTION =
   "Current work: what has shipped, pull requests in review and recently merged, writing, and the stack in use.";
 
 export const NOW_LEDE =
-  "Snapshot of active work, updated when priorities shift. Pull request status is GitHub's on the date above.";
+  "What I’ve shipped and what’s in review. Pull request statuses are from the date shown here.";
 
 export interface NowSection {
   id: string;
@@ -22,7 +22,7 @@ export const NOW_SECTIONS: NowSection[] = [
     title: "Shipped",
     items: [
       "ci-kit v1.7.0, released December 5, 2026: change-aware CI for GitHub Actions that plans jobs from what a pull request affects and runs everything when it can't decide.",
-      "LedgerGuard, live at ledgerguard.io: AI-extracted contract values stay suggestions until a person confirms them against the source.",
+      "LedgerGuard is live at ledgerguard.io. Reviewers can check a proposed renewal date against the contract before it enters the ledger.",
     ],
     footer: { href: "/portfolio/ci-kit", label: "ci-kit case study" },
   },
@@ -50,8 +50,8 @@ export const NOW_SECTIONS: NowSection[] = [
     id: "writing",
     title: "Writing",
     items: [
-      "Latest: career-ops: an AI job search agent that leaves Submit to you (November 29, 2026).",
-      "Before that: how to prepare integrations for the Anthropic and Cursor directories (October 28, 2026).",
+      "My frontend architecture article follows a filter from component state into the URL so people can share a view and return to it.",
+      "In “Design systems that stick,” I write about the error states and usage examples that make a shared component worth adopting.",
     ],
     footer: { href: "/writing", label: "Writing archive" },
   },

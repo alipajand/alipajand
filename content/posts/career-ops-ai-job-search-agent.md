@@ -2,7 +2,7 @@
 title: "career-ops: an AI job search agent that leaves Submit to you"
 date: "2026-11-29"
 updated: "2026-11-30"
-excerpt: "What career-ops is, why its human-in-the-loop design matters, how to use it in a real search, and the work I do on it as a member of the career-ops-hq organization."
+excerpt: "How the terminal dashboard and web app share a file format, where a person reviews an application, and what I contributed upstream."
 seoTitle: "career-ops: an open-source AI job search agent — Ali Pajand"
 seoDescription: "An introduction to career-ops, the open-source AI job search agent: what it does, what it refuses to do, how to use it day to day, and my contributions as an organization member."
 tags:
@@ -11,22 +11,11 @@ tags:
   - Product engineering
 ---
 
-Most AI tools in hiring point one way: they help companies filter candidates. [career-ops](https://github.com/career-ops-hq/career-ops)
-points the other way. It is an open-source job search agent that runs on your machine, scores each role against your CV
-before you spend an evening on it, and drafts the materials for the ones worth applying to. It is designed never to
-submit an application: you press Submit.
+I contribute to [career-ops](https://github.com/career-ops-hq/career-ops), an open-source job tracker.
+It keeps postings, application drafts and decisions in local files. The terminal dashboard and web app read those same files.
+That makes a small change to an import format or report a compatibility decision for both interfaces.
 
-I am a member of the [career-ops-hq](https://github.com/career-ops-hq) organization and contribute to the project
-through reviewed pull requests. This post covers what the tool does, why its design is worth studying, how I would use
-it in a real search, and what I have worked on.
-
-<figure>
-  <video controls muted loop playsinline preload="none" width="800" height="520" poster="/writing/career-ops-demo-poster.webp" aria-label="career-ops demo: the terminal dashboard lists scored job listings, grouped by status, then opens the full evaluation report for one role">
-    <source src="/writing/career-ops-demo.mp4" type="video/mp4" />
-    <a href="https://github.com/career-ops-hq/career-ops/blob/main/docs/demo.gif">Watch the career-ops demo on GitHub</a>
-  </video>
-  <figcaption>The career-ops creator's own search in the terminal dashboard, with the UI in Spanish: listings scored out of 5 and grouped by status, then a full evaluation report for one role. The 15-second clip is converted from the project's <a href="https://github.com/career-ops-hq/career-ops/blob/main/docs/demo.gif">demo GIF</a>, copyright 2026 Santiago Fernández de Valderrama, under the <a href="/writing/career-ops-demo-LICENSE.txt">MIT license</a>, and plays only when you start it.</figcaption>
-</figure>
+I’m a member of the [career-ops-hq](https://github.com/career-ops-hq) organization. Below I describe how the project works and which parts I’ve contributed to.
 
 ## What career-ops is
 
@@ -46,7 +35,7 @@ The everyday loop is short: paste a job URL or a job description. career-ops the
 
 Around that loop sit modes you ask for by name: `scan` to check configured company boards for new postings, `pipeline`
 to work through the inbox, `apply` to fill an application form with you field by field, `tracker` to see where every
-application stands, and `followup` for applications that are due a nudge. The terminal dashboard in the clip above
+application stands, and `followup` for applications that are due a nudge. The terminal dashboard
 browses the whole pipeline, and an experimental web UI reads the same files.
 
 ## What it refuses to do

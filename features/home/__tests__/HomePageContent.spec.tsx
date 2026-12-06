@@ -159,11 +159,11 @@ describe("HomeOpenSource", () => {
     }
   });
 
-  it("links every maintained tool and the full open-source page", () => {
+  it("features ci-kit and links to the full open-source history", () => {
     render(<HomeOpenSource />);
 
     const maintained = screen.getByRole("list", { name: "Maintained" });
-    expect(within(maintained).getAllByRole("heading", { level: 4 })).toHaveLength(5);
+    expect(within(maintained).getAllByRole("heading", { level: 4 })).toHaveLength(1);
     expect(within(maintained).getByRole("link", { name: /ci-kit/ })).toHaveAttribute(
       "href",
       "/portfolio/ci-kit"

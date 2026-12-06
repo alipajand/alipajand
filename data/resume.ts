@@ -13,14 +13,14 @@ export const RESUME_PDF_PATH = "/ali-pajand-resume.pdf";
 export const resumeRoleId = (experienceId: string): string => `role-${experienceId}`;
 
 /** The day the selections below were last checked against their sources. */
-export const RESUME_REVIEWED = "2026-12-05";
+export const RESUME_REVIEWED = "2026-12-06";
 
 export const RESUME_PAGE_LABEL = "Resume";
 
 export const RESUME_META_TITLE = "Resume — Ali Pajand · Senior Software Engineer";
 
 export const RESUME_META_DESCRIPTION =
-  "Resume of Ali Pajand, Senior Software Engineer in Montreal: experience, technical competencies, case studies, open source and education, with a printable PDF.";
+  "Ali Pajand’s résumé, including React design systems, dashboard performance and full-stack work with Next.js, Node.js and PostgreSQL. Available as a two-page PDF.";
 
 export const RESUME_PDF_SUBJECT = "Resume · Senior Software Engineer";
 
@@ -39,7 +39,7 @@ export const RESUME_CONTACT_LINK_LABEL = "Contact";
 export const RESUME_CONTACT_LINK_HREF = "/#contact";
 
 /** Case studies a recruiter should open first, in this order. */
-export const RESUME_STRONGEST_WORK = ["ledgerguard", "alwaysgeeky", "emplifi", "ci-kit"] as const;
+export const RESUME_STRONGEST_WORK = ["alwaysgeeky", "emplifi", "ledgerguard", "ci-kit"] as const;
 
 export const RESUME_HEADINGS = {
   summary: "Summary",
@@ -57,7 +57,7 @@ export const RESUME_HEADINGS = {
 } as const;
 
 /** The summary is the site description followed by the about paragraph starting with these words. */
-export const RESUME_SUMMARY_ABOUT_STARTS_WITH = "Frontend architecture is still";
+export const RESUME_SUMMARY_ABOUT_STARTS_WITH = "At AlwaysGeeky Games,";
 
 /** Hiring-fit cards: the first is the specialization, the second the complementary depth. */
 export const RESUME_SPECIALIZATION_CARD = "frontend-engineering";
@@ -92,9 +92,9 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
     project: "ledgerguard",
     lines: [
       { field: "myRole", startsWith: "Built the Next.js App Router product" },
-      { field: "myRole", startsWith: "Set the rule the rest of the product follows" },
-      { field: "whatIBuilt", startsWith: "API contracts, authentication, Stripe billing" },
-      { field: "outcome", startsWith: "Shipped a working end-to-end product" },
+      { field: "myRole", startsWith: "Kept proposed and confirmed terms separate" },
+      { field: "whatIBuilt", startsWith: "Integrated Stripe billing and authentication" },
+      { field: "outcome", startsWith: "Shipped the document upload" },
     ],
   },
   {
@@ -102,9 +102,9 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
     project: "alwaysgeeky",
     lines: [
       { field: "myRole", startsWith: "Owned the React and TypeScript component library" },
-      { field: "myRole", startsWith: "Wrote the design docs for library and convention changes" },
+      { field: "myRole", startsWith: "Wrote proposals for component API changes" },
       { field: "myRole", startsWith: "Mentored engineers on component API design" },
-      { field: "testingStrategy", startsWith: "CI quality gates held the library" },
+      { field: "testingStrategy", startsWith: "Used the same lint, type and test checks" },
     ],
   },
   {
@@ -113,7 +113,7 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
     lines: [
       { field: "myRole", startsWith: "Built dashboard modules in React" },
       { field: "myRole", startsWith: "Profiled and reduced rendering cost in dense views" },
-      { field: "myRole", startsWith: "Built the reusable, accessible components" },
+      { field: "myRole", startsWith: "Built and documented accessible components" },
       { field: "myRole", startsWith: "Mentored one to two engineers" },
     ],
   },
@@ -122,11 +122,14 @@ export const RESUME_ROLE_HIGHLIGHTS: readonly ResumeRoleHighlights[] = [
     project: "controltech",
     lines: [
       { field: "myRole", startsWith: "Built PWAs, dashboards, and form-heavy interfaces" },
-      { field: "whatIBuilt", startsWith: "Workflow-heavy interfaces with validation" },
+      { field: "whatIBuilt", startsWith: "Built multi-step forms with validation" },
       { field: "whatIBuilt", startsWith: "Automated coverage of the critical paths" },
     ],
   },
 ];
+
+/** Selected maintenance work. The full list lives at /open-source. */
+export const RESUME_MAINTAINED_REPOSITORIES = ["https://github.com/alipajand/ci-kit"] as const;
 
 /** Case studies whose index outcome reads as an achievement, in resume order. */
 export const RESUME_ACHIEVEMENTS = ["alwaysgeeky", "emplifi", "ledgerguard", "ci-kit"] as const;
@@ -153,7 +156,7 @@ export interface ResumeWalkthroughTheme {
 }
 
 export const RESUME_WALKTHROUGHS_LEDE =
-  "Each case study has a step-by-step presentation view for interviews: problem, architecture, decisions, implementation and outcome. Grouped here by the topic an interviewer is likely to ask about.";
+  "Pick a topic to see the decisions behind it. The Emplifi walkthrough covers chart rendering in a mobile webview. AlwaysGeeky covers changing a component API while four product surfaces depend on it.";
 
 export const RESUME_WALKTHROUGH_THEMES: readonly ResumeWalkthroughTheme[] = [
   {
@@ -179,4 +182,4 @@ export const RESUME_WALKTHROUGH_THEMES: readonly ResumeWalkthroughTheme[] = [
 export const resumeWalkthroughLabel = (projectName: string): string =>
   `${projectName} presentation`;
 
-export const RESUME_CONTACT_FORM_LABEL = "Send context through the contact form";
+export const RESUME_CONTACT_FORM_LABEL = "Contact Ali";

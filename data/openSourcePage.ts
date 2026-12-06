@@ -60,14 +60,14 @@ export interface OpenSourcePrinciple {
 export const OPEN_SOURCE_META_TITLE =
   "Open Source & Developer Tooling — Ali Pajand · Senior Software Engineer";
 export const OPEN_SOURCE_META_DESCRIPTION =
-  "Open-source CLIs, GitHub Actions, an MCP server, a skill, and plugins for change-aware CI, repository readiness, and pull-request review, plus GitBot, career-ops, Storybook, Next.js, and Vercel AI SDK contributions.";
+  "Ali Pajand’s maintained GitHub Actions and TypeScript tools, with upstream pull requests covering Next.js, Storybook and streaming performance.";
 
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I build open-source tools for CI, repository readiness, and code review, contributed Agent Readiness Doctor to the GitBot Library, contribute to career-ops as an organization member, and have pull requests open on Storybook, Next.js, and the Vercel AI SDK.";
+  "I maintain ci-kit and a set of TypeScript tools for repository checks. I also contribute fixes and reproductions to projects I use, including Next.js and Storybook.";
 export const OPEN_SOURCE_HEADER_INTRO =
-  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests. ci-kit plans CI jobs from what a change affects and runs everything when it cannot decide. On Storybook, Next.js, and the Vercel AI SDK, my pull requests cover Storybook's test API and Vite builder, the Next.js Adapter API, and AI SDK subagent streaming.";
+  "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. My upstream work includes a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
 
 export const OPEN_SOURCE_PROJECTS_HEADING = "Projects";
 export const OPEN_SOURCE_PROJECTS_LEDE =

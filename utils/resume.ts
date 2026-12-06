@@ -9,6 +9,7 @@ import {
   type CaseStudyLineRef,
   RESUME_ACHIEVEMENTS,
   RESUME_COMPLEMENT_CARD,
+  RESUME_MAINTAINED_REPOSITORIES,
   RESUME_REVIEWED,
   RESUME_ROLE_HIGHLIGHTS,
   RESUME_SPECIALIZATION_CARD,
@@ -278,7 +279,8 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
   );
   const maintained = OPEN_SOURCE_PROJECTS.flatMap((entry): ResumeMaintainedProject[] => {
     const repository = maintainedRepositories.get(entry.repositoryUrl);
-    if (!repository) return [];
+    if (!repository || !RESUME_MAINTAINED_REPOSITORIES.some((url) => url === entry.repositoryUrl))
+      return [];
     const release = repository.latestRelease;
     return [
       {

@@ -1,12 +1,12 @@
 export const CONTACT_SECTION_HEADING = "Open to new work";
 
-export const CONTACT_FORM_SECTION_HEADING = "Send context";
+export const CONTACT_FORM_SECTION_HEADING = "Get in touch";
 
 export const CONTACT_SECTION_BODY =
-  "Use this for a role, contract work, or a specific technical problem you want a second opinion on. Hiring managers and technical interviewers: happy to go deep on any case study here.";
+  "For a role or referral, tell me about the team and the engineering problem. I’m happy to walk through a component migration, a slow dashboard or the design behind LedgerGuard.";
 
 export const CONTACT_AVAILABILITY =
-  "Open to Senior Software Engineer, frontend-focused Full Stack, Senior Frontend, and Product Engineer roles in Canada, full-time or contract, from Montreal or remote.";
+  "Based in Montreal. Open to full-time or contract software engineering roles in Canada, including remote work.";
 
 export const CONTACT_NOW_LEAD = "See";
 export const CONTACT_NOW_LINK_LABEL = "what I'm working on now";

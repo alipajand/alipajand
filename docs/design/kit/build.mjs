@@ -235,7 +235,7 @@ for (const page of ["home", "portfolio", "open-source"]) {
 }
 
 write("writing.html", fill("writing.src.html", { POSTS_JSON: json(posts.map(({ body, ...summary }) => summary)) }));
-write("agent-readiness-doctor.html", fill("post.src.html", { POSTER: dataUri(join(ROOT, "public/writing/agent-readiness-doctor-poster.png"), "image/png") }));
+write("agent-readiness-doctor.html", fill("post.src.html"));
 write("engineering-principles.html", fill("principles.src.html", { PRINCIPLES_JSON: json(ENGINEERING_PRINCIPLES_SECTIONS) }));
 
 const cases = PORTFOLIO_CASE_STUDY_ORDER.map((slug) => PROJECTS.find((p) => p.slug === slug));

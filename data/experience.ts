@@ -22,7 +22,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Senior Product Engineer · Independent product",
     period: "2026–Present",
     summary:
-      "Designed and built a multi-tenant AI contract-intelligence SaaS alone: Next.js App Router frontend, Node.js/Fastify API, PostgreSQL, Redis/BullMQ jobs, and a Python extraction worker, with human review before any extracted value becomes confirmed data.",
+      "Built LedgerGuard from the contract review screen down to its API, PostgreSQL schema and document workers. A reviewer checks each proposed term before it affects a renewal.",
   },
   {
     id: "alwaysgeeky",
@@ -30,7 +30,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Senior Frontend Engineer",
     period: "2024–2026",
     summary:
-      "Built and owned the shared React and TypeScript design system four product surfaces were built on, wrote the design docs for its changes, drove adoption with the engineers building those surfaces, mentored through pairing and code review, and shipped marketplace and authentication flows in Next.js.",
+      "Maintained the React and TypeScript library used across four product surfaces. Wrote design proposals, paired with engineers adopting changes and shipped marketplace and sign-in flows in Next.js.",
   },
   {
     id: "emplifi",
@@ -38,7 +38,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Senior Frontend Engineer",
     period: "2022–2023",
     summary:
-      "Built React, TypeScript, and D3.js analytics dashboards for desktop, embedded, and mobile-webview contexts, profiled and reduced rendering cost on the mobile-webview path, traced production issues with Sentry and Hotjar, and mentored one to two engineers through the formal mentoring program.",
+      "Built React and D3 dashboards, profiled chart updates in mobile webviews and used Sentry and Hotjar to investigate issues after release. Mentored engineers through Emplifi’s formal program.",
   },
   {
     id: "controltech",
@@ -46,7 +46,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Frontend Engineer",
     period: "2018–2022",
     summary:
-      "Delivered PWAs, dashboards, and workflow-heavy interfaces across concurrent startup products from MVP to production, worked through API contracts with backend engineers, and protected core flows with Jest, React Testing Library, Cypress, Playwright, and CI checks.",
+      "Shipped PWAs and dashboards from MVP to production. Worked with backend engineers on API contracts and added browser tests for core workflows.",
   },
   {
     id: "freelance",

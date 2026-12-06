@@ -236,8 +236,8 @@ export const PORTFOLIO_PAGE_HEADER_TITLE = "Portfolio";
 export const PORTFOLIO_PAGE_HEADING = "Selected Engineering Work";
 
 export const PORTFOLIO_PAGE_INTRO = [
-  "Production frontend engineering, shared design systems, performance optimization, and independently developed full-stack products. Each case study explains the problem, my responsibilities, the technical decisions, and the evidence behind the result.",
-  "My professional background is strongest in React, TypeScript, Next.js, and frontend architecture. My independent product work extends across Node.js APIs, PostgreSQL, authentication, asynchronous processing, and developer tooling.",
+  "At AlwaysGeeky Games I maintained the React library behind four product surfaces. At Emplifi I worked on analytics dashboards that also had to run inside mobile apps.",
+  "My independent work goes further into the backend. LedgerGuard follows a contract term through a queue, a review screen and a PostgreSQL ledger.",
 ] as const;
 
 export const PORTFOLIO_PROFILE_DETAILS =
@@ -268,14 +268,14 @@ export const PROJECTS: Project[] = [
     caseStudyTitle: "Independent Full-Stack Engineering",
     caseStudyMetaTitle: "LedgerGuard — Independent Full-Stack Engineering · Ali Pajand",
     caseStudyMetaDescription:
-      "Case study: An independently developed multi-tenant contract-intelligence application across Next.js, Node.js/Fastify, PostgreSQL, Redis/BullMQ jobs, and a Python extraction worker, with human review before any AI-extracted value becomes a confirmed record.",
+      "How I built LedgerGuard’s contract review workflow with Next.js, a Node.js API, PostgreSQL and background workers.",
     classification: "independent-product",
     employerContext:
       "Independently developed contract-intelligence application for renewals, commitments, notice windows, and financial exposure.",
     cardProblem:
-      "Designed and developed a multi-tenant contract-intelligence application across Next.js, Node.js/Fastify, PostgreSQL, and queue-backed processing. Built the document ingestion and review workflow so AI-extracted information remains unconfirmed until a person reviews its source evidence.",
+      "A contract can contain several dates. I built the Next.js review screen and Node.js/Fastify API so a reviewer can check the source before a worker’s suggestion becomes a confirmed renewal date.",
     indexOutcome:
-      "Live at ledgerguard.io. AI-extracted values stay suggestions until a person confirms them against the source, enforced in the schema, the API and the UI.",
+      "Reviewers can trace a proposed term to its source. Only confirmed terms count toward renewals and commitments.",
     role: "Senior Product Engineer",
     timeframe: "2026–Present",
     capabilityTags: [
@@ -289,15 +289,15 @@ export const PROJECTS: Project[] = [
     ],
     caseStudy: {
       overview:
-        "LedgerGuard is an independently developed contract-intelligence application that connects document ingestion, extraction, review, and financial commitments. I designed and implemented its Next.js frontend, Node.js/Fastify API, PostgreSQL data model, and asynchronous processing infrastructure. The central technical challenge was ensuring AI-generated suggestions never became confirmed financial records without explicit human review.",
+        "I built LedgerGuard for people tracking renewals across vendor contracts. A reviewer sees a proposed term beside the passage it came from. I designed the Next.js interface, Fastify API and PostgreSQL records around that review.",
       context:
-        "A Next.js App Router application sits in front of a Node.js/Fastify API, Supabase PostgreSQL/Auth/Storage, Redis/BullMQ orchestration, and a Python worker that uses AWS Textract for OCR and OpenAI models for structured extraction. Every tenant boundary, job contract, and API surface in that list is one I had to define, because there was nobody else to define them.",
+        "The Next.js app calls a Fastify API. PostgreSQL holds contract records, BullMQ schedules extraction, and a Python worker uses Textract and OpenAI to read the documents. I defined the tenant and job boundaries between them.",
       problem:
         "Extraction output is useless if the interface makes it look settled. Someone deciding whether to exercise a notice window needs to know whether a date came out of a model or out of a person confirming it against the document. The workflow had to carry that distinction from the database through to the screen, and stay legible while extraction was still running, partially done, or failed.",
       myRole: [
         "Product direction, architecture, implementation, testing, infrastructure, and release, across the whole stack.",
         "Built the Next.js App Router product, the Fastify API, the PostgreSQL data model, authentication and tenant scoping, background-job orchestration, and the Python worker integration.",
-        "Set the rule the rest of the product follows: suggested values and confirmed values are stored differently, rendered differently, and only cross the boundary through explicit review.",
+        "Kept proposed and confirmed terms separate in PostgreSQL and required a review before a date could enter the renewal ledger.",
       ],
       constraints: [
         "One engineer defining every boundary: tenant scoping, job contracts, API surfaces and the review rule had no other owner.",
@@ -315,7 +315,7 @@ export const PROJECTS: Project[] = [
         "Tenant-aware dashboard navigation and the review surfaces for contract data.",
         "A verification UI that keeps suggested values visually and structurally apart from confirmed ones, with source context attached.",
         "Renewal and portfolio views that stay honest about which records are still incomplete.",
-        "API contracts, authentication, Stripe billing, job orchestration, deployment configuration, and the CI/CD pipeline.",
+        "Integrated Stripe billing and authentication, and set up the release pipeline for the API and background jobs.",
       ],
       engineeringAreas: [
         {
@@ -671,7 +671,7 @@ export const PROJECTS: Project[] = [
         ],
       },
       outcome: [
-        "Shipped a working end-to-end product: ingestion, extraction review, and contract visibility, live at ledgerguard.io.",
+        "Shipped the document upload and review workflow at ledgerguard.io.",
         "Reached 90% unit-test coverage on the web application.",
         "Held the boundary between suggested and confirmed contract data across the schema, the API, and the UI rather than only in the interface layer.",
       ],
@@ -736,7 +736,7 @@ export const PROJECTS: Project[] = [
     employerContext:
       "Independently developed, manual-first personal finance PWA. No bank connections.",
     cardProblem:
-      "An independently developed personal finance product where correctness comes first: money stored as integer minor units and calculated in pure, tested modules, per-user data access enforced by PostgreSQL row-level security and checked by database tests, and imported or proposed transactions held for review before they count. There are no bank integrations; data enters through CSV import or by hand.",
+      "I built a personal finance app for people who enter transactions by hand or import CSV files. Imports start as drafts, the database isolates each user’s records, and balances use integer arithmetic.",
     indexOutcome:
       "Live PWA with per-user isolation tested in the database, integer money math, and imported or proposed transactions held as drafts until confirmed.",
     role: "Founder · Product Engineer · Designer",
@@ -744,7 +744,7 @@ export const PROJECTS: Project[] = [
     capabilityTags: ["Full-stack product", "Financial correctness", "Privacy boundaries"],
     caseStudy: {
       overview:
-        "TallyFolio is a personal finance PWA I develop independently on Next.js, TypeScript, and Supabase PostgreSQL. The engineering focus is correctness and data boundaries: integer money math in pure domain modules, per-user access enforced by row-level security, and transactions that pass through review before they reach any total. It does not connect to banks.",
+        "I built TallyFolio for people who want to track their finances without connecting a bank account. CSV imports create drafts. PostgreSQL keeps each user’s records separate, and the calculations use integer amounts so rounding stays predictable.",
       context:
         "TallyFolio is a manual-first personal finance product built around privacy, deterministic calculations, and everyday workflows that do not depend on bank aggregation. The product needed modern import, reporting, and forecasting UX without losing user control over the data model.",
       problem:
@@ -1001,7 +1001,7 @@ export const PROJECTS: Project[] = [
     cardProblem:
       "Owned a React and TypeScript component library used across four product surfaces. Built shared component APIs, documented conventions, supported adoption across engineering teams, and maintained quality through code review, accessibility standards, and CI checks.",
     indexOutcome:
-      "A component baseline four product surfaces were built on, kept aligned by Storybook conventions and CI gates.",
+      "Marketplace, sign-in, product and account screens shipped on one React library with shared Storybook examples and CI checks.",
     role: "Senior Frontend Engineer",
     timeframe: "2024–2026",
     capabilityTags: ["React", "Next.js", "TypeScript", "Storybook", "GraphQL", "Accessibility"],
@@ -1016,7 +1016,7 @@ export const PROJECTS: Project[] = [
         "Owned the React and TypeScript component library used across all four surfaces.",
         "Established the frontend conventions the surfaces were built to: component API shape, accessibility expectations, TypeScript rules, and what reviewers were expected to push back on.",
         "Evolved the Storybook documentation so components were discoverable enough that reuse was the easier path.",
-        "Wrote the design docs for library and convention changes, and drove their adoption across the teams building the four surfaces.",
+        "Wrote proposals for component API changes and paired with the engineers migrating each surface.",
         "Mentored engineers on component API design, accessibility, and TypeScript patterns through pairing and code review.",
         "Shipped marketplace, authentication, product, and account workflows with consistent loading, empty, and error handling.",
         "Worked on the Cursor and MCP setup so editor feedback lined up with the checks CI already ran.",
@@ -1113,7 +1113,7 @@ export const PROJECTS: Project[] = [
         },
       ],
       testingStrategy: [
-        "CI quality gates held the library and the four surfaces to the same lint, type and test baseline.",
+        "Used the same lint, type and test checks across the component library and its consumers.",
         "The same commands ran in the editor through MCP tooling, so assisted changes met the checks before review.",
       ],
       outcome: [
@@ -1207,7 +1207,7 @@ export const PROJECTS: Project[] = [
     cardProblem:
       "Developed React and TypeScript analytics interfaces with D3.js for desktop and embedded environments. Profiled the mobile-webview path to cut unnecessary re-renders and chart-update paint cost on lower-powered devices, alongside reusable accessible components and engineering mentorship.",
     indexOutcome:
-      "Reduced unnecessary re-rendering and chart-update paint cost on lower-powered mobile webviews, and left reusable accessible components behind.",
+      "Cut redundant React renders and reduced chart painting in mobile webviews while keeping the full dataset on screen.",
     role: "Senior Frontend Engineer",
     timeframe: "2022–2023",
     capabilityTags: [
@@ -1229,7 +1229,7 @@ export const PROJECTS: Project[] = [
       myRole: [
         "Built dashboard modules in React, TypeScript, and D3.js.",
         "Profiled and reduced rendering cost in dense views, focusing on the embedded webview path where problems showed up first.",
-        "Built the reusable, accessible components the dashboard modules were assembled from, and wrote the documentation that let other engineers use them without asking.",
+        "Built and documented accessible components that other engineers could reuse across dashboards.",
         "Used Sentry and Hotjar to understand how the dashboards behaved after release rather than only in local testing.",
         "Mentored one to two engineers through the company's formal mentoring program.",
       ],
@@ -1408,13 +1408,13 @@ export const PROJECTS: Project[] = [
     cardProblem:
       "Four years across multiple early-stage SaaS products, dashboards, and PWAs, taken from MVP to production. Workflow-heavy interfaces built around multi-step processes, validation, async state, API integration, and the Playwright, Cypress, and Jest coverage that made repeated releases survivable.",
     indexOutcome:
-      "Several early-stage products taken from MVP to production, with automated coverage of the workflows each release depended on.",
+      "Shipped PWAs and dashboards from MVP to production with automated tests for the workflows each release depended on.",
     role: "Frontend Engineer",
     timeframe: "2018–2022",
     capabilityTags: ["React", "TypeScript", "PWA", "Testing", "CI/CD"],
     caseStudy: {
       overview:
-        "A startup studio, so the work spanned several early-stage products rather than one flagship app. This is where the habits came from: turning vague requirements into something shippable, and building it so the next product could reuse the parts.",
+        "At ControlTech I built interfaces for several early-stage products. A recurring problem was a multi-step form on an unreliable connection. I worked out the API behaviour with backend engineers and wrote browser tests for the flows we depended on at release.",
       context:
         "The products differed, but the constraints repeated: small teams, moving scope, unreliable networks in the field, and release cycles short enough that a regression in a core flow was expensive within days. I worked across the frontend/backend boundary where API integration required it.",
       problem:
@@ -1425,7 +1425,7 @@ export const PROJECTS: Project[] = [
         "Added the test automation and CI/CD checks that covered core workflows.",
       ],
       whatIBuilt: [
-        "Workflow-heavy interfaces with validation, multi-step processes, and async state handling.",
+        "Built multi-step forms with validation and recovery from failed requests.",
         "PWAs for products that had to keep working on unreliable connections.",
         "Automated coverage of the critical paths with Jest, React Testing Library, Playwright, and Cypress.",
         "API integrations, and the reusable frontend patterns that carried between products.",
@@ -1552,7 +1552,7 @@ export const PROJECTS: Project[] = [
     cardProblem:
       "Running every CI job on every pull request wastes job-minutes, but skipping jobs is risky: GitHub counts a skipped required job as passing. ci-kit plans jobs from the components a change affects, runs everything when it can't decide, and fails one required check, CI result, unless every job the plan needed succeeded.",
     indexOutcome:
-      "Released on GitHub with signed tags, a reproducible tarball, an SBOM and build provenance, and three published security advisories against its own releases, each with a fix and regression tests.",
+      "Published signed releases and reproducible builds. Each of the three published security advisories links to a fix and regression tests.",
     role: "Maintainer",
     timeframe: "2026–Present",
     capabilityTags: [
@@ -1856,7 +1856,7 @@ export const PROJECTS: Project[] = [
     slug: "agent-tooling",
     hasDedicatedCaseStudy: true,
     name: "Agent Engineering Tools",
-    caseStudyTitle: "Deterministic AI-Agent Developer Tools",
+    caseStudyTitle: "Repository checks and pull request review",
     caseStudyMetaTitle: "Agent Engineering Tools — Developer Experience Projects · Ali Pajand",
     caseStudyMetaDescription:
       "Deterministic repository audits through TypeScript CLIs, GitHub Actions, MCP, and editor skills and plugins, with human review in charge.",
@@ -1864,7 +1864,7 @@ export const PROJECTS: Project[] = [
     employerContext:
       "Independent tooling experiments for AI-assisted development and developer experience.",
     cardProblem:
-      "Three TypeScript CLIs and a GitHub Action built out of the same frustration: teams adopt AI-assisted development before their conventions, agent settings, and review process can carry it. The tools make repository readiness, instruction and settings quality, and pull-request risk into things you can check in CI rather than assume. The work now includes Action v1.2.0 and integrations v0.1.2: an MCP server, a portable skill, and editor plugins.",
+      "I built TypeScript tools that flag stale repository instructions, inconsistent settings and changes that need closer review. The same checks run locally and in GitHub Actions.",
     indexOutcome:
       "Three CLIs, a GitHub Action and MCP, skill and plugin integrations, released from public repositories with deterministic output that is safe to run on untrusted pull requests.",
     role: "Independent / Ongoing",
@@ -2096,17 +2096,17 @@ export const PROJECTS: Project[] = [
     slug: "mapbylaw",
     hasDedicatedCaseStudy: true,
     name: "MapBylaw",
-    caseStudyTitle: "AI-Assisted Zoning Exploration",
-    caseStudyMetaTitle: "MapBylaw — AI-Assisted Zoning Exploration · Ali Pajand",
+    caseStudyTitle: "Map-Based Zoning Exploration",
+    caseStudyMetaTitle: "MapBylaw — Map-Based Zoning Exploration · Ali Pajand",
     caseStudyMetaDescription:
       "Case study: An independent, experimental zoning and property-feasibility product for Montreal. Map-led information architecture, plus AI recommendations built as a typed contract shared by a Fastify API, React dashboard, and React-PDF report. Ali Pajand.",
     classification: "independent-product",
     employerContext:
       "Independent, experimental zoning and property-feasibility product for Montreal.",
     cardProblem:
-      "An independent zoning and property-feasibility experiment for Montreal. Beyond the map-led exploration UI, the hard part was AI recommendations: one typed contract shared by the Fastify API, the React dashboard, and the React-PDF report, fed only inputs the product had already verified, with out-of-schema output rejected instead of cleaned up.",
+      "The dashboard and the PDF report need to agree about the same property. I used one typed response for both and validated recommendations against the verified inputs.",
     indexOutcome:
-      "An experiment that turns zoning detail into a guided, map-led path, with AI recommendations tied to verified inputs.",
+      "The map, dashboard and PDF report share one typed contract for recommendations based on verified property inputs.",
     role: "Independent / Product experiment",
     capabilityTags: [
       "AI product UI",
@@ -2117,7 +2117,7 @@ export const PROJECTS: Project[] = [
     ],
     caseStudy: {
       overview:
-        "MapBylaw is an independent experiment in making zoning and property-feasibility information easier to explore, with AI recommendations that have to stay grounded in the same verified data as the rest of the product. The work emphasizes navigation, filtering, and an honest recommendation contract rather than claims about complete municipal coverage or planning authority.",
+        "I built MapBylaw to explore how someone could move from a Montreal property on a map to the zoning details that matter for that lot. The React dashboard and the PDF report use the same typed response from the API.",
       context:
         "Zoning information is dense, technical, and easy to present in ways that overwhelm people quickly. The experiment focused on information architecture, progressive disclosure, and a more legible path through property-related questions.",
       problem:

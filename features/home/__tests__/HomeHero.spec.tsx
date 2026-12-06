@@ -46,11 +46,10 @@ describe("HomeHero", () => {
     expect(screen.getByText(HOMEPAGE_HERO_INTRO)).toBeInTheDocument();
   });
 
-  it("keeps the full-stack and AI work in the introduction", () => {
-    expect(HOMEPAGE_HERO_INTRO).toMatch(/Node\.js\/Fastify/);
-    expect(HOMEPAGE_HERO_INTRO).toMatch(/PostgreSQL/);
-    expect(HOMEPAGE_HERO_INTRO).toMatch(/background jobs/);
-    expect(HOMEPAGE_HERO_INTRO).toMatch(/AI workflows/);
+  it("connects frontend and full-stack work to named projects", () => {
+    expect(HOMEPAGE_HERO_INTRO).toMatch(/React.*AlwaysGeeky Games/);
+    expect(HOMEPAGE_HERO_INTRO).toMatch(/Emplifi.*charts/);
+    expect(HOMEPAGE_HERO_INTRO).toMatch(/LedgerGuard.*Next\.js.*Node\.js.*PostgreSQL/);
   });
 
   it("points the calls to action at the portfolio, the resume and the contact section", () => {

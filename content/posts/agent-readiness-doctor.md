@@ -100,9 +100,3 @@ My [open-source page](/open-source) brings the bot contribution and related tool
 
 For the packaging and acceptance work behind those integrations,
 read [How to prepare integrations for the Anthropic and Cursor directories](/writing/preparing-integrations-for-anthropic-and-cursor-directories).
-
-<figure class="article-launch-poster">
-  <a href="https://gitbot.codeongrass.com/bots/agent-readiness-doctor/" rel="nofollow">
-    <img src="/writing/agent-readiness-doctor-poster.png" width="1080" height="1080" alt="Agent Readiness Doctor launch poster from GitBot" loading="lazy" decoding="async" />
-  </a>
-</figure>

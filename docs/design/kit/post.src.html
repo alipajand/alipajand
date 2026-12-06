@@ -85,9 +85,6 @@
   .prose ul li { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 12px 16px; border-bottom: 1px solid var(--rule); }
   .prose ul li:last-child { border-bottom: 0; }
   .prose ul li::before { content: "?"; font-family: var(--mono); color: var(--mute); }
-  .poster { margin: 2em 0 0; max-width: 520px; border: 1px solid var(--rule); }
-  .poster a { display: block; }
-  .poster img { display: block; width: 100%; height: auto; }
   .back { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--rule); text-decoration: none; transition: background .25s, color .25s; }
   .back:hover, .back:focus-visible { background: var(--line); color: var(--ink); }
   .back:focus-visible { outline-offset: -4px; outline-color: var(--ink); }
@@ -228,11 +225,6 @@
           <p>For the deterministic checks behind this work, read <a href="https://alipajand.com/writing/agent-instructions-are-code">Agent instruction files are code. Lint them like code.</a>. My <a href="@@U_OS@@">open-source page</a> brings the bot contribution and related tools together.</p>
           <p>For the packaging and acceptance work behind those integrations, read <a href="https://alipajand.com/writing/preparing-integrations-for-anthropic-and-cursor-directories">How to prepare integrations for the Anthropic and Cursor directories</a>.</p>
 
-          <figure class="poster">
-            <a href="https://gitbot.codeongrass.com/bots/agent-readiness-doctor/" rel="nofollow">
-              <img src="@@POSTER@@" width="1080" height="1080" alt="Agent Readiness Doctor launch poster from GitBot" loading="lazy" decoding="async">
-            </a>
-          </figure>
         </div>
       </div>
     </article>

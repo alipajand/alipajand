@@ -26,7 +26,7 @@ export const KEYWORDS = [
 export const CANONICAL_URL = "https://alipajand.com";
 
 export const SITE_META_DESCRIPTION =
-  "Senior Software Engineer in Montreal with 9+ years building production web applications, specializing in React, TypeScript, and Next.js, plus hands-on Node.js, PostgreSQL, and full-stack product development.";
+  "I’m a Senior Software Engineer in Montreal with 9+ years building web applications. I design React component APIs and work on the rendering cost of data-heavy screens.";
 
 export const HOME_OPEN_GRAPH_DESCRIPTION = SITE_META_DESCRIPTION;
 
@@ -36,7 +36,7 @@ export const PERSON_SCHEMA_ID = `${CANONICAL_URL}/#person`;
 
 export const WEBSITE_SCHEMA_ID = `${CANONICAL_URL}/#website`;
 
-export const CONTACT_FORM_LEDE = "Share enough context to make the conversation useful.";
+export const CONTACT_FORM_LEDE = "What’s the team working on?";
 
 export const HERO_PROOF_ROW = [
   { value: "9+ years", label: "production web engineering" },
@@ -47,7 +47,7 @@ export const HERO_PROOF_ROW = [
   },
   {
     value: "End-to-end ownership",
-    label: "APIs, data models, background jobs, and frontend",
+    label: "LedgerGuard’s review screen, API and PostgreSQL schema",
   },
 ] as const;
 

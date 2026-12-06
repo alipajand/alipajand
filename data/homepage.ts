@@ -16,7 +16,7 @@ export const HOMEPAGE_HERO_FOCUS = [
 export const HOMEPAGE_HERO_STACK = "React · TypeScript · Next.js · Node.js · PostgreSQL";
 export const HOMEPAGE_HERO_LOCATION = LOCATION;
 export const HOMEPAGE_HERO_INTRO =
-  "I've built production web applications for 9+ years, mostly in React, TypeScript and Next.js: the shared component library four product surfaces were built on at AlwaysGeeky Games, and dense D3.js analytics at Emplifi. On my own products I build past the browser too, with Node.js/Fastify APIs, PostgreSQL, background jobs, and AI workflows where a person confirms what a model extracted.";
+  "I maintained the React library behind four product surfaces at AlwaysGeeky Games. At Emplifi, I profiled slow charts inside mobile apps. On my own product, LedgerGuard, I built the Next.js review screen, Node.js API and PostgreSQL schema.";
 export const HOMEPAGE_HERO_PRIMARY_CTA_LABEL = "View engineering work";
 export const HOMEPAGE_HERO_PRIMARY_CTA_HREF = "/portfolio";
 export const HOMEPAGE_HERO_RESUME_CTA_LABEL = "Resume and PDF";
@@ -103,45 +103,44 @@ export interface HomeWorkEntry {
 
 export const HOMEPAGE_CASE_STUDIES_HEADING = "Selected engineering work";
 export const HOMEPAGE_CASE_STUDIES_LEDE =
-  "Employment, independent products and open source. Each entry names the problem, my part in it, what made it hard, and how the result can be checked.";
+  "A shared component library, a slow dashboard and a contract date someone needs to trust. These are projects where I can walk through the decision and the code behind it.";
 
 export const HOME_WORK: readonly HomeWorkEntry[] = [
   {
     slug: "ledgerguard",
-    problem:
-      "AI-extracted contract dates look settled on screen even when nobody has checked them against the document.",
+    problem: "A renewal date can look final on screen before anyone has checked the contract.",
     contribution:
-      "Built the whole product alone: the Next.js frontend, the Fastify API, the PostgreSQL schema, tenant scoping, queue-backed jobs and the Python extraction worker.",
+      "I built the Next.js review screen, Fastify API and PostgreSQL schema, and connected them to a document worker.",
     complexity:
-      "Suggested and confirmed values are stored, served and rendered differently, and extraction runs asynchronously and can fail part-way.",
+      "A document can arrive in pieces or need a retry. Until a reviewer confirms a date, it stays out of the renewal record.",
     evidence: { kind: "live" },
     preview: "/portfolio-media/ledgerguard-landing.png",
   },
   {
     slug: "alwaysgeeky",
     problem:
-      "Four product surfaces on one component library drift into one-off screens whenever shipping fast beats the shared contract.",
+      "Marketplace, sign-in and account screens needed the same components, even as the teams shipped features on different schedules.",
     contribution:
-      "Owned the React and TypeScript library, wrote the design docs for its changes, and drove adoption with the engineers building each surface.",
+      "I maintained the library, documented proposed API changes and paired with the engineers adopting them.",
     complexity:
-      "Every API change multiplied across marketplace, authentication, product and account flows, and conventions had to hold without relying on reviewers' memory.",
+      "A change to a shared component could affect four surfaces. Storybook examples and CI checks gave each team a way to check its usage.",
     evidence: {
       kind: "employment",
-      note: "Employer work with private code that shipped a marketplace and sign-in.",
+      note: "Marketplace and sign-in screenshots in the case study.",
     },
     preview: "/portfolio-media/alwaysgeeky-marketplace.png",
   },
   {
     slug: "emplifi",
     problem:
-      "Dense D3.js dashboards slowed down in embedded mobile webviews on mid-range phones, and cutting the data would have broken the product.",
+      "Charts that ran smoothly on desktop slowed down inside mobile apps. Customers still needed the full dataset.",
     contribution:
-      "Built dashboard modules in React, TypeScript and D3.js, profiled the mobile-webview rendering path, and built the accessible components the modules were assembled from.",
+      "I profiled chart updates in the mobile webview, cut unnecessary React renders and reduced the work D3 did on each update.",
     complexity:
-      "Chart rendering and React composition had to be tuned together, in a host where problems showed up long before desktop testing caught them.",
+      "React and D3 both did work on the same interaction. Profiling the webview showed which changes actually helped.",
     evidence: {
       kind: "employment",
-      note: "Employer work with private code. The case study gives the profiling result with its scope, labelled as reported.",
+      note: "The case study describes the before-and-after profiling on mobile webviews.",
     },
     preview: "/portfolio-media/emplifi-content-performance.png",
   },
@@ -150,18 +149,18 @@ export const HOME_WORK: readonly HomeWorkEntry[] = [
     problem:
       "GitHub counts a skipped required job as passing, so CI that skips work can pass a change it never verified.",
     contribution:
-      "Sole maintainer: the planner, the judge, the GitHub Actions, the CLI, the workflow linter and the release pipeline.",
+      "I maintain the job planner, the required check, the CLI and the release process.",
     complexity:
       "The pull request controls the checkout, so anything read from the change is untrusted, and a plan that can't decide must run more jobs, never fewer.",
     evidence: { kind: "release", repository: "alipajand/ci-kit" },
   },
   {
     slug: "tallyfolio",
-    problem: "Personal finance apps make you choose between bank aggregation and spreadsheets.",
+    problem: "I wanted to track finances without giving an app access to my bank accounts.",
     contribution:
-      "Product, UX, frontend architecture, backend and data model, across imports, budgets, forecasts, subscriptions, investments and assets.",
+      "I built the import review, budget and forecast screens and the database rules behind them.",
     complexity:
-      "With no bank connections, import review has to stand in for aggregation, and the same inputs must always produce the same totals and forecasts.",
+      "A CSV import can contain rows the user has already entered. Imported transactions stay in review until the user confirms them.",
     evidence: { kind: "live" },
     preview: "/portfolio-media/tallyfolio-dashboard.png",
   },
@@ -183,7 +182,7 @@ export const homepageCaseCount = (shown: number, total: number): string =>
 
 export const HOME_OPEN_SOURCE_HEADING = "Open-source engineering";
 export const HOME_OPEN_SOURCE_LEDE =
-  "I maintain CI and code-review tooling built on deterministic rules, contribute upstream to career-ops, and have pull requests open on Next.js, Storybook and the Vercel AI SDK.";
+  "I maintain ci-kit. My upstream work includes a Next.js cache callback, shared Storybook configuration and a reproduction for a streaming performance issue. The linked pull requests show the review history.";
 export const HOME_OPEN_SOURCE_MAINTAINED_LABEL = "Maintained";
 export const HOME_OPEN_SOURCE_UPSTREAM_LABEL = "Upstream";
 export const HOME_OPEN_SOURCE_CTA = {
@@ -199,22 +198,6 @@ export const HOME_MAINTAINED_TOOLS: readonly { repository: MaintainedRepository;
       repository: "alipajand/ci-kit",
       line: "Change-aware CI for GitHub Actions that fails closed.",
     },
-    {
-      repository: "alipajand/agent-readiness-action",
-      line: "Runs the readiness and agent-context audits in CI and reports on pull requests.",
-    },
-    {
-      repository: "alipajand/agent-context-doctor",
-      line: "Audits AGENTS.md, CLAUDE.md, editor rules and committed agent settings.",
-    },
-    {
-      repository: "alipajand/agent-pr-reviewer-lite",
-      line: "A deterministic risk pre-screen that points reviewers at the files that matter.",
-    },
-    {
-      repository: "alipajand/agent-readiness-kit",
-      line: "Scores how ready a repository is for AI coding agents.",
-    },
   ];
 
 export const homeOpenSourceCount = (maintained: number, upstream: number): string =>
@@ -226,7 +209,7 @@ export const homeOpenSourceReleaseLabel = (tag: string, date: string): string =>
 export const HOME_PRINCIPLES_EYEBROW = "[ Principles ]";
 export const HOME_PRINCIPLES_HEADING = "Engineering principles";
 export const HOME_PRINCIPLES_LEDE =
-  "How I make technical decisions, and what I will argue for in a design review.";
+  "How I plan a shared component change, investigate a slow screen and decide which checks belong in CI.";
 export const HOME_PRINCIPLES_CTA = {
   label: "Read the principles",
   href: "/engineering-principles",

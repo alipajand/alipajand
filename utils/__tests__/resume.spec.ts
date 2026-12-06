@@ -210,7 +210,9 @@ describe("buildResume", () => {
     const maintained = CONTRIBUTION_SNAPSHOT.repositories.filter(
       (repository) => repository.role === "maintained"
     );
-    expect(resume.maintained).toHaveLength(maintained.length);
+    expect(resume.maintained.map((project) => project.repository.href)).toEqual([
+      "https://github.com/alipajand/ci-kit",
+    ]);
     for (const project of resume.maintained) {
       const repository = maintained.find((entry) => entry.url === project.repository.href);
       expect(project.release?.tag).toBe(repository?.latestRelease?.tag);
