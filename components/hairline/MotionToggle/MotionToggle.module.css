@@ -50,12 +50,12 @@
   border-inline: 2px solid currentColor;
 }
 
+/* Same box as the running mark: a border triangle rounds its half-pixel borders down, so the
+   footer would lose a pixel on pause and nudge the scroll position at the end of the page. */
 .mark[data-state="paused"] {
   border: 0;
-  border-left: 8px solid currentColor;
-  border-block: 4.5px solid transparent;
-  width: 0;
-  height: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
 .mark[data-state="off"] {
