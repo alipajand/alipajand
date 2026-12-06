@@ -31,7 +31,7 @@ import {
   matchesFilters,
   parseFilters,
   serializeFilters,
-} from "utils/contributions";
+} from "utils/contributionFilters";
 import {
   readLocationSearch,
   readServerLocationSearch,

@@ -6,20 +6,22 @@ import { CURATED_CONTRIBUTIONS, type CuratedContribution } from "data/contributi
 import { OPEN_SOURCE_PROJECTS } from "data/openSourcePage";
 import { type ContributionSnapshot, contributionKey } from "utils/contributionSnapshot";
 import {
+  EMPTY_FILTERS,
+  hasActiveFilters,
+  matchesFilters,
+  parseFilters,
+  serializeFilters,
+} from "utils/contributionFilters";
+import {
   buildContributionViews,
   CONTRIBUTION_SNAPSHOT,
   contributionAnchor,
   dateLine,
-  EMPTY_FILTERS,
   filterContributions,
   filterOptions,
   formatSnapshotTime,
   groupByMonth,
-  hasActiveFilters,
-  matchesFilters,
   monthlyActivity,
-  parseFilters,
-  serializeFilters,
   statusLabel,
 } from "utils/contributions";
 
