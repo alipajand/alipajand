@@ -18,8 +18,9 @@ afterEach(() => {
 });
 
 describe("app/error", () => {
-  it("should explain the failure in the main region and move focus there", () => {
+  it("should explain the failure in the main region and move focus there", async () => {
     render(<ErrorPage error={new Error("boom")} reset={jest.fn()} />);
+    await screen.findByText(ERROR_DESCRIPTION);
 
     const main = screen.getByRole("main");
     expect(main).toHaveAttribute("id", "main-content");
@@ -30,11 +31,11 @@ describe("app/error", () => {
     expect(screen.queryByText("boom")).not.toBeInTheDocument();
   });
 
-  it("should retry the segment or lead home", () => {
+  it("should retry the segment or lead home", async () => {
     const reset = jest.fn();
     render(<ErrorPage error={new Error("boom")} reset={reset} />);
 
-    const ways = screen.getByRole("navigation", { name: NOT_FOUND_WAYS_ARIA_LABEL });
+    const ways = await screen.findByRole("navigation", { name: NOT_FOUND_WAYS_ARIA_LABEL });
     fireEvent.click(within(ways).getByRole("button", { name: new RegExp(ERROR_RETRY_LABEL) }));
     expect(reset).toHaveBeenCalledTimes(1);
     expect(within(ways).getByRole("link", { name: /Home/ })).toHaveAttribute("href", "/");
