@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "collectedAt": "2026-12-06T08:36:27.025Z",
+  "collectedAt": "2026-12-06T13:55:34.120Z",
   "commit": {
-    "sha": "601f1160bde21255cf4840b72297bfb535da969d",
-    "committedAt": "2026-12-06T08:12:27.000Z"
+    "sha": "1db672345d86f8ee5e6551b7cbaf2b05f0a0751e",
+    "committedAt": "2026-12-06T13:30:24.000Z"
   },
   "toolchain": {
     "node": "v24.22.1",
@@ -15,30 +15,31 @@
   },
   "machine": { "platform": "darwin", "arch": "arm64", "cpus": 12 },
   "unit": {
-    "suites": 175,
-    "tests": 2009,
-    "passed": 2009,
+    "suites": 184,
+    "tests": 2088,
+    "passed": 2088,
     "failed": 0,
     "skipped": 0,
     "coverage": {
-      "files": 612,
-      "lines": { "covered": 61643, "total": 69221 },
-      "statements": { "covered": 61643, "total": 69221 },
-      "functions": { "covered": 2215, "total": 2678 },
-      "branches": { "covered": 8597, "total": 9574 }
+      "files": 631,
+      "lines": { "covered": 62918, "total": 70500 },
+      "statements": { "covered": 62918, "total": 70500 },
+      "functions": { "covered": 2286, "total": 2750 },
+      "branches": { "covered": 8862, "total": 9879 }
     }
   },
   "e2e": {
-    "tests": 1874,
+    "tests": 1918,
     "specs": [
-      { "file": "a11y.e2e.ts", "tests": 162, "webkit": 81, "firefox": 0, "visual": 0 },
+      { "file": "a11y.e2e.ts", "tests": 164, "webkit": 82, "firefox": 0, "visual": 0 },
       { "file": "ai.e2e.ts", "tests": 8, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "architecture.e2e.ts", "tests": 6, "webkit": 0, "firefox": 0, "visual": 0 },
-      { "file": "case-studies.e2e.ts", "tests": 168, "webkit": 0, "firefox": 0, "visual": 14 },
+      { "file": "back-to-top.e2e.ts", "tests": 22, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "case-studies.e2e.ts", "tests": 170, "webkit": 0, "firefox": 0, "visual": 16 },
       { "file": "ci-kit.e2e.ts", "tests": 8, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "contrast-pixels.e2e.ts", "tests": 44, "webkit": 22, "firefox": 0, "visual": 0 },
       { "file": "history.e2e.ts", "tests": 44, "webkit": 20, "firefox": 0, "visual": 0 },
-      { "file": "home.e2e.ts", "tests": 12, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "home.e2e.ts", "tests": 16, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "interactions.e2e.ts", "tests": 50, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "keyboard.e2e.ts", "tests": 176, "webkit": 88, "firefox": 0, "visual": 0 },
       { "file": "motion.e2e.ts", "tests": 24, "webkit": 0, "firefox": 0, "visual": 0 },
@@ -58,8 +59,8 @@
       },
       { "file": "quality.e2e.ts", "tests": 5, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "remaining-pages.e2e.ts", "tests": 93, "webkit": 0, "firefox": 0, "visual": 8 },
-      { "file": "responsive.e2e.ts", "tests": 478, "webkit": 0, "firefox": 0, "visual": 0 },
-      { "file": "resume.e2e.ts", "tests": 8, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "responsive.e2e.ts", "tests": 479, "webkit": 0, "firefox": 0, "visual": 0 },
+      { "file": "resume.e2e.ts", "tests": 9, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "scene-contrast.e2e.ts", "tests": 18, "webkit": 9, "firefox": 0, "visual": 0 },
       {
         "file": "screenshot-dialog-resolution.e2e.ts",
@@ -70,6 +71,7 @@
       },
       { "file": "screenshot-dialog.e2e.ts", "tests": 22, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "scroll-regions.e2e.ts", "tests": 15, "webkit": 5, "firefox": 0, "visual": 0 },
+      { "file": "search.e2e.ts", "tests": 12, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "smoke.e2e.ts", "tests": 19, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "theme.e2e.ts", "tests": 42, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "touch-targets.e2e.ts", "tests": 11, "webkit": 0, "firefox": 0, "visual": 0 },
@@ -78,7 +80,7 @@
       { "file": "vitals.e2e.ts", "tests": 73, "webkit": 0, "firefox": 0, "visual": 0 },
       { "file": "writing.e2e.ts", "tests": 235, "webkit": 0, "firefox": 0, "visual": 10 }
     ],
-    "baselines": { "darwin": 46, "linux": 46 },
+    "baselines": { "darwin": 48, "linux": 48 },
     "axe": {
       "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
       "disabledRules": 0,
@@ -89,100 +91,100 @@
     "limits": { "lcpMs": 2500, "cls": 0.1, "longTaskMs": 250 },
     "results": [
       { "route": "/", "viewport": 390, "lcpMs": 84, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/", "viewport": 1440, "lcpMs": 736, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/", "viewport": 1440, "lcpMs": 1140, "cls": 0, "longestTaskMs": 0 },
       {
         "route": "/engineering-principles",
         "viewport": 390,
-        "lcpMs": 28,
-        "cls": 0,
-        "longestTaskMs": 0
-      },
-      {
-        "route": "/engineering-principles",
-        "viewport": 1440,
-        "lcpMs": 32,
-        "cls": 0,
-        "longestTaskMs": 0
-      },
-      {
-        "route": "/engineering/quality",
-        "viewport": 390,
-        "lcpMs": 32,
-        "cls": 0,
-        "longestTaskMs": 0
-      },
-      {
-        "route": "/engineering/quality",
-        "viewport": 1440,
         "lcpMs": 36,
         "cls": 0,
         "longestTaskMs": 0
       },
-      { "route": "/now", "viewport": 390, "lcpMs": 28, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/now", "viewport": 1440, "lcpMs": 28, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/open-source", "viewport": 390, "lcpMs": 60, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/open-source", "viewport": 1440, "lcpMs": 60, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/playground", "viewport": 390, "lcpMs": 24, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/playground", "viewport": 1440, "lcpMs": 24, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/portfolio", "viewport": 390, "lcpMs": 36, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/portfolio", "viewport": 1440, "lcpMs": 36, "cls": 0, "longestTaskMs": 0 },
       {
-        "route": "/portfolio/ledgerguard",
-        "viewport": 390,
-        "lcpMs": 48,
-        "cls": 0,
-        "longestTaskMs": 0
-      },
-      {
-        "route": "/portfolio/ledgerguard",
+        "route": "/engineering-principles",
         "viewport": 1440,
-        "lcpMs": 52,
+        "lcpMs": 744,
         "cls": 0,
         "longestTaskMs": 0
       },
       {
-        "route": "/portfolio/ledgerguard/presentation",
+        "route": "/engineering/quality",
         "viewport": 390,
         "lcpMs": 40,
         "cls": 0,
         "longestTaskMs": 0
       },
       {
+        "route": "/engineering/quality",
+        "viewport": 1440,
+        "lcpMs": 48,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      { "route": "/now", "viewport": 390, "lcpMs": 28, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/now", "viewport": 1440, "lcpMs": 40, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/open-source", "viewport": 390, "lcpMs": 64, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/open-source", "viewport": 1440, "lcpMs": 56, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/playground", "viewport": 390, "lcpMs": 32, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/playground", "viewport": 1440, "lcpMs": 36, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/portfolio", "viewport": 390, "lcpMs": 40, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/portfolio", "viewport": 1440, "lcpMs": 704, "cls": 0, "longestTaskMs": 0 },
+      {
+        "route": "/portfolio/ledgerguard",
+        "viewport": 390,
+        "lcpMs": 56,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "route": "/portfolio/ledgerguard",
+        "viewport": 1440,
+        "lcpMs": 64,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "route": "/portfolio/ledgerguard/presentation",
+        "viewport": 390,
+        "lcpMs": 64,
+        "cls": 0,
+        "longestTaskMs": 0
+      },
+      {
         "route": "/portfolio/ledgerguard/presentation",
         "viewport": 1440,
-        "lcpMs": 56,
+        "lcpMs": 44,
         "cls": 0.0135,
         "longestTaskMs": 0
       },
-      { "route": "/resume", "viewport": 390, "lcpMs": 28, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/resume", "viewport": 1440, "lcpMs": 32, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/resume", "viewport": 390, "lcpMs": 32, "cls": 0, "longestTaskMs": 0 },
+      { "route": "/resume", "viewport": 1440, "lcpMs": 40, "cls": 0, "longestTaskMs": 0 },
       {
         "route": "/this-page-does-not-exist",
         "viewport": 390,
-        "lcpMs": 28,
+        "lcpMs": 36,
         "cls": 0,
         "longestTaskMs": 0
       },
       {
         "route": "/this-page-does-not-exist",
         "viewport": 1440,
-        "lcpMs": 28,
+        "lcpMs": 36,
         "cls": 0.0381,
         "longestTaskMs": 0
       },
       { "route": "/writing", "viewport": 390, "lcpMs": 32, "cls": 0, "longestTaskMs": 0 },
-      { "route": "/writing", "viewport": 1440, "lcpMs": 36, "cls": 0.0001, "longestTaskMs": 0 },
+      { "route": "/writing", "viewport": 1440, "lcpMs": 40, "cls": 0.0001, "longestTaskMs": 0 },
       {
         "route": "/writing/agent-readiness-doctor",
         "viewport": 390,
-        "lcpMs": 28,
+        "lcpMs": 32,
         "cls": 0,
         "longestTaskMs": 0
       },
       {
         "route": "/writing/agent-readiness-doctor",
         "viewport": 1440,
-        "lcpMs": 32,
+        "lcpMs": 36,
         "cls": 0,
         "longestTaskMs": 0
       }
@@ -196,9 +198,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "home",
       "cssBudgeted": true,
-      "htmlBytes": 147226,
-      "js": { "files": 11, "gzipBytes": 206186 },
-      "css": { "files": 20, "gzipBytes": 21991 }
+      "htmlBytes": 133512,
+      "js": { "files": 13, "gzipBytes": 209032 },
+      "css": { "files": 19, "gzipBytes": 23354 }
     },
     {
       "path": "/_global-error",
@@ -208,7 +210,7 @@
       "budgetId": "global-error",
       "cssBudgeted": true,
       "htmlBytes": 9189,
-      "js": { "files": 7, "gzipBytes": 174974 },
+      "js": { "files": 7, "gzipBytes": 174979 },
       "css": { "files": 0, "gzipBytes": 0 }
     },
     {
@@ -218,9 +220,9 @@
       "revalidateSeconds": null,
       "budgetId": "not-found",
       "cssBudgeted": true,
-      "htmlBytes": 35399,
-      "js": { "files": 9, "gzipBytes": 185716 },
-      "css": { "files": 9, "gzipBytes": 10388 }
+      "htmlBytes": 35455,
+      "js": { "files": 11, "gzipBytes": 187541 },
+      "css": { "files": 7, "gzipBytes": 10597 }
     },
     {
       "path": "/engineering-principles",
@@ -229,9 +231,9 @@
       "revalidateSeconds": null,
       "budgetId": "engineering-principles",
       "cssBudgeted": true,
-      "htmlBytes": 103948,
-      "js": { "files": 10, "gzipBytes": 189709 },
-      "css": { "files": 14, "gzipBytes": 13797 }
+      "htmlBytes": 104715,
+      "js": { "files": 12, "gzipBytes": 191534 },
+      "css": { "files": 12, "gzipBytes": 13994 }
     },
     {
       "path": "/engineering/quality",
@@ -240,9 +242,9 @@
       "revalidateSeconds": null,
       "budgetId": "engineering-quality",
       "cssBudgeted": true,
-      "htmlBytes": 212285,
-      "js": { "files": 9, "gzipBytes": 185716 },
-      "css": { "files": 13, "gzipBytes": 13715 }
+      "htmlBytes": 227357,
+      "js": { "files": 11, "gzipBytes": 187541 },
+      "css": { "files": 11, "gzipBytes": 13722 }
     },
     {
       "path": "/now",
@@ -251,9 +253,9 @@
       "revalidateSeconds": null,
       "budgetId": "now",
       "cssBudgeted": true,
-      "htmlBytes": 66217,
-      "js": { "files": 10, "gzipBytes": 189514 },
-      "css": { "files": 15, "gzipBytes": 14264 }
+      "htmlBytes": 66818,
+      "js": { "files": 12, "gzipBytes": 191339 },
+      "css": { "files": 14, "gzipBytes": 14445 }
     },
     {
       "path": "/open-source",
@@ -262,9 +264,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "open-source",
       "cssBudgeted": true,
-      "htmlBytes": 305606,
-      "js": { "files": 11, "gzipBytes": 198806 },
-      "css": { "files": 19, "gzipBytes": 20069 }
+      "htmlBytes": 306313,
+      "js": { "files": 13, "gzipBytes": 197188 },
+      "css": { "files": 17, "gzipBytes": 20022 }
     },
     {
       "path": "/playground",
@@ -273,9 +275,9 @@
       "revalidateSeconds": null,
       "budgetId": "playground",
       "cssBudgeted": false,
-      "htmlBytes": 57178,
-      "js": { "files": 9, "gzipBytes": 185716 },
-      "css": { "files": 11, "gzipBytes": 12008 }
+      "htmlBytes": 57406,
+      "js": { "files": 11, "gzipBytes": 187541 },
+      "css": { "files": 9, "gzipBytes": 12217 }
     },
     {
       "path": "/playground/ai",
@@ -284,9 +286,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "playground",
       "cssBudgeted": false,
-      "htmlBytes": 202809,
-      "js": { "files": 10, "gzipBytes": 188680 },
-      "css": { "files": 13, "gzipBytes": 14872 }
+      "htmlBytes": 203058,
+      "js": { "files": 12, "gzipBytes": 190894 },
+      "css": { "files": 11, "gzipBytes": 14855 }
     },
     {
       "path": "/playground/architecture",
@@ -295,9 +297,9 @@
       "revalidateSeconds": null,
       "budgetId": "playground",
       "cssBudgeted": false,
-      "htmlBytes": 388303,
-      "js": { "files": 10, "gzipBytes": 188911 },
-      "css": { "files": 14, "gzipBytes": 16674 }
+      "htmlBytes": 388552,
+      "js": { "files": 12, "gzipBytes": 191130 },
+      "css": { "files": 12, "gzipBytes": 16657 }
     },
     {
       "path": "/playground/design-system",
@@ -306,9 +308,9 @@
       "revalidateSeconds": null,
       "budgetId": "playground",
       "cssBudgeted": false,
-      "htmlBytes": 394744,
-      "js": { "files": 10, "gzipBytes": 188330 },
-      "css": { "files": 13, "gzipBytes": 14570 }
+      "htmlBytes": 394244,
+      "js": { "files": 12, "gzipBytes": 190548 },
+      "css": { "files": 11, "gzipBytes": 14543 }
     },
     {
       "path": "/playground/performance",
@@ -317,9 +319,9 @@
       "revalidateSeconds": null,
       "budgetId": "playground",
       "cssBudgeted": false,
-      "htmlBytes": 345256,
-      "js": { "files": 10, "gzipBytes": 188784 },
-      "css": { "files": 14, "gzipBytes": 17251 }
+      "htmlBytes": 345961,
+      "js": { "files": 12, "gzipBytes": 190999 },
+      "css": { "files": 12, "gzipBytes": 17234 }
     },
     {
       "path": "/playground/visualization",
@@ -328,9 +330,9 @@
       "revalidateSeconds": null,
       "budgetId": "playground",
       "cssBudgeted": false,
-      "htmlBytes": 1497731,
-      "js": { "files": 10, "gzipBytes": 189039 },
-      "css": { "files": 13, "gzipBytes": 15866 }
+      "htmlBytes": 1501866,
+      "js": { "files": 12, "gzipBytes": 191252 },
+      "css": { "files": 11, "gzipBytes": 15849 }
     },
     {
       "path": "/portfolio",
@@ -339,9 +341,9 @@
       "revalidateSeconds": null,
       "budgetId": "portfolio",
       "cssBudgeted": true,
-      "htmlBytes": 109515,
-      "js": { "files": 10, "gzipBytes": 192311 },
-      "css": { "files": 18, "gzipBytes": 17946 }
+      "htmlBytes": 109508,
+      "js": { "files": 12, "gzipBytes": 194136 },
+      "css": { "files": 16, "gzipBytes": 18112 }
     },
     {
       "path": "/portfolio/agent-tooling",
@@ -350,9 +352,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "case-study",
       "cssBudgeted": true,
-      "htmlBytes": 121952,
-      "js": { "files": 11, "gzipBytes": 204454 },
-      "css": { "files": 24, "gzipBytes": 26878 }
+      "htmlBytes": 122245,
+      "js": { "files": 13, "gzipBytes": 201323 },
+      "css": { "files": 22, "gzipBytes": 25916 }
     },
     {
       "path": "/portfolio/agent-tooling/presentation",
@@ -361,9 +363,9 @@
       "revalidateSeconds": null,
       "budgetId": "presentation",
       "cssBudgeted": true,
-      "htmlBytes": 63564,
-      "js": { "files": 10, "gzipBytes": 194626 },
-      "css": { "files": 16, "gzipBytes": 18547 }
+      "htmlBytes": 64143,
+      "js": { "files": 12, "gzipBytes": 196451 },
+      "css": { "files": 15, "gzipBytes": 19129 }
     },
     {
       "path": "/portfolio/alwaysgeeky",
@@ -372,9 +374,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "case-study",
       "cssBudgeted": true,
-      "htmlBytes": 149440,
-      "js": { "files": 11, "gzipBytes": 204454 },
-      "css": { "files": 24, "gzipBytes": 26878 }
+      "htmlBytes": 150597,
+      "js": { "files": 13, "gzipBytes": 201323 },
+      "css": { "files": 22, "gzipBytes": 25916 }
     },
     {
       "path": "/portfolio/alwaysgeeky/presentation",
@@ -383,9 +385,9 @@
       "revalidateSeconds": null,
       "budgetId": "presentation",
       "cssBudgeted": true,
-      "htmlBytes": 90126,
-      "js": { "files": 10, "gzipBytes": 194626 },
-      "css": { "files": 16, "gzipBytes": 18547 }
+      "htmlBytes": 90713,
+      "js": { "files": 12, "gzipBytes": 196451 },
+      "css": { "files": 15, "gzipBytes": 19129 }
     },
     {
       "path": "/portfolio/ci-kit",
@@ -394,9 +396,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "ci-kit",
       "cssBudgeted": true,
-      "htmlBytes": 238608,
-      "js": { "files": 11, "gzipBytes": 204454 },
-      "css": { "files": 24, "gzipBytes": 26878 }
+      "htmlBytes": 238908,
+      "js": { "files": 13, "gzipBytes": 201323 },
+      "css": { "files": 22, "gzipBytes": 25916 }
     },
     {
       "path": "/portfolio/ci-kit/presentation",
@@ -405,9 +407,9 @@
       "revalidateSeconds": null,
       "budgetId": "presentation",
       "cssBudgeted": true,
-      "htmlBytes": 88646,
-      "js": { "files": 10, "gzipBytes": 194626 },
-      "css": { "files": 16, "gzipBytes": 18547 }
+      "htmlBytes": 89233,
+      "js": { "files": 12, "gzipBytes": 196451 },
+      "css": { "files": 15, "gzipBytes": 19129 }
     },
     {
       "path": "/portfolio/controltech",
@@ -416,9 +418,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "case-study",
       "cssBudgeted": true,
-      "htmlBytes": 90311,
-      "js": { "files": 11, "gzipBytes": 204454 },
-      "css": { "files": 24, "gzipBytes": 26878 }
+      "htmlBytes": 90604,
+      "js": { "files": 13, "gzipBytes": 201323 },
+      "css": { "files": 22, "gzipBytes": 25916 }
     },
     {
       "path": "/portfolio/controltech/presentation",
@@ -427,9 +429,9 @@
       "revalidateSeconds": null,
       "budgetId": "presentation",
       "cssBudgeted": true,
-      "htmlBytes": 53208,
-      "js": { "files": 10, "gzipBytes": 194626 },
-      "css": { "files": 16, "gzipBytes": 18547 }
+      "htmlBytes": 53787,
+      "js": { "files": 12, "gzipBytes": 196451 },
+      "css": { "files": 15, "gzipBytes": 19129 }
     },
     {
       "path": "/portfolio/emplifi",
@@ -438,9 +440,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "case-study",
       "cssBudgeted": true,
-      "htmlBytes": 125239,
-      "js": { "files": 11, "gzipBytes": 204454 },
-      "css": { "files": 24, "gzipBytes": 26878 }
+      "htmlBytes": 125545,
+      "js": { "files": 13, "gzipBytes": 201323 },
+      "css": { "files": 22, "gzipBytes": 25916 }
     },
     {
       "path": "/portfolio/emplifi/presentation",
@@ -449,9 +451,9 @@
       "revalidateSeconds": null,
       "budgetId": "presentation",
       "cssBudgeted": true,
-      "htmlBytes": 85379,
-      "js": { "files": 10, "gzipBytes": 194626 },
-      "css": { "files": 16, "gzipBytes": 18547 }
+      "htmlBytes": 85966,
+      "js": { "files": 12, "gzipBytes": 196451 },
+      "css": { "files": 15, "gzipBytes": 19129 }
     },
     {
       "path": "/portfolio/ledgerguard",
@@ -460,9 +462,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "case-study",
       "cssBudgeted": true,
-      "htmlBytes": 192588,
-      "js": { "files": 11, "gzipBytes": 204454 },
-      "css": { "files": 24, "gzipBytes": 26878 }
+      "htmlBytes": 192551,
+      "js": { "files": 13, "gzipBytes": 201323 },
+      "css": { "files": 22, "gzipBytes": 25916 }
     },
     {
       "path": "/portfolio/ledgerguard/presentation",
@@ -471,9 +473,9 @@
       "revalidateSeconds": null,
       "budgetId": "presentation",
       "cssBudgeted": true,
-      "htmlBytes": 101901,
-      "js": { "files": 10, "gzipBytes": 194626 },
-      "css": { "files": 16, "gzipBytes": 18547 }
+      "htmlBytes": 102488,
+      "js": { "files": 12, "gzipBytes": 196451 },
+      "css": { "files": 15, "gzipBytes": 19129 }
     },
     {
       "path": "/portfolio/mapbylaw",
@@ -482,9 +484,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "case-study",
       "cssBudgeted": true,
-      "htmlBytes": 108115,
-      "js": { "files": 11, "gzipBytes": 204454 },
-      "css": { "files": 24, "gzipBytes": 26878 }
+      "htmlBytes": 108779,
+      "js": { "files": 13, "gzipBytes": 201323 },
+      "css": { "files": 22, "gzipBytes": 25916 }
     },
     {
       "path": "/portfolio/mapbylaw/presentation",
@@ -493,9 +495,9 @@
       "revalidateSeconds": null,
       "budgetId": "presentation",
       "cssBudgeted": true,
-      "htmlBytes": 57351,
-      "js": { "files": 10, "gzipBytes": 194626 },
-      "css": { "files": 16, "gzipBytes": 18547 }
+      "htmlBytes": 57930,
+      "js": { "files": 12, "gzipBytes": 196451 },
+      "css": { "files": 15, "gzipBytes": 19129 }
     },
     {
       "path": "/portfolio/tallyfolio",
@@ -504,9 +506,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "case-study",
       "cssBudgeted": true,
-      "htmlBytes": 172572,
-      "js": { "files": 11, "gzipBytes": 204454 },
-      "css": { "files": 24, "gzipBytes": 26878 }
+      "htmlBytes": 172136,
+      "js": { "files": 13, "gzipBytes": 201323 },
+      "css": { "files": 22, "gzipBytes": 25916 }
     },
     {
       "path": "/portfolio/tallyfolio/presentation",
@@ -515,9 +517,9 @@
       "revalidateSeconds": null,
       "budgetId": "presentation",
       "cssBudgeted": true,
-      "htmlBytes": 103915,
-      "js": { "files": 10, "gzipBytes": 194626 },
-      "css": { "files": 16, "gzipBytes": 18547 }
+      "htmlBytes": 104502,
+      "js": { "files": 12, "gzipBytes": 196451 },
+      "css": { "files": 15, "gzipBytes": 19129 }
     },
     {
       "path": "/resume",
@@ -526,9 +528,9 @@
       "revalidateSeconds": null,
       "budgetId": "resume",
       "cssBudgeted": true,
-      "htmlBytes": 105607,
-      "js": { "files": 9, "gzipBytes": 185716 },
-      "css": { "files": 10, "gzipBytes": 12069 }
+      "htmlBytes": 106008,
+      "js": { "files": 11, "gzipBytes": 187541 },
+      "css": { "files": 8, "gzipBytes": 12285 }
     },
     {
       "path": "/writing",
@@ -537,9 +539,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "writing",
       "cssBudgeted": true,
-      "htmlBytes": 106472,
-      "js": { "files": 10, "gzipBytes": 192426 },
-      "css": { "files": 16, "gzipBytes": 15545 }
+      "htmlBytes": 106735,
+      "js": { "files": 12, "gzipBytes": 194268 },
+      "css": { "files": 14, "gzipBytes": 15737 }
     },
     {
       "path": "/writing/agent-instructions-are-code",
@@ -548,9 +550,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 119400,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 118985,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/agent-readiness-doctor",
@@ -559,9 +561,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 70793,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 70371,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/building-tools-that-dont-fight-you",
@@ -570,9 +572,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 100728,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 100313,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/career-ops-ai-job-search-agent",
@@ -581,9 +583,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 105553,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 105131,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/ci-tools-for-untrusted-pull-requests",
@@ -592,9 +594,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 119049,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 118634,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/design-systems-that-stick",
@@ -603,9 +605,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 119916,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 119508,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/designing-a-small-library-for-logs-too-big-to-hold",
@@ -614,9 +616,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 130694,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 130279,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/deterministic-review-triage-for-agent-prs",
@@ -625,9 +627,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 114241,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 113833,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/how-i-approach-senior-frontend-architecture",
@@ -636,9 +638,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 122836,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 122428,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/how-i-structure-a-frontend-that-owns-almost-no-truth",
@@ -647,9 +649,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 122043,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 121628,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/how-i-use-ai-in-my-frontend-engineering-workflow",
@@ -658,9 +660,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 119914,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 119499,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/how-i-would-build-a-real-time-backgammon-platform",
@@ -669,9 +671,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 177286,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 176878,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/how-i-would-design-a-document-review-workspace",
@@ -680,9 +682,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 139716,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 139308,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/ledgerguard-truth-between-extraction-and-finance",
@@ -691,9 +693,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 125594,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 125186,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/mapbylaw-ai-recommendations",
@@ -702,9 +704,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 123323,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 122908,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/preparing-integrations-for-anthropic-and-cursor-directories",
@@ -713,9 +715,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 105845,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 105423,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     },
     {
       "path": "/writing/why-i-automate-code-review-with-mcp",
@@ -724,9 +726,9 @@
       "revalidateSeconds": 3600,
       "budgetId": "article",
       "cssBudgeted": true,
-      "htmlBytes": 118730,
-      "js": { "files": 10, "gzipBytes": 190906 },
-      "css": { "files": 17, "gzipBytes": 21551 }
+      "htmlBytes": 118315,
+      "js": { "files": 12, "gzipBytes": 192749 },
+      "css": { "files": 13, "gzipBytes": 18414 }
     }
   ],
   "budgets": {
@@ -741,7 +743,7 @@
       { "id": "article", "label": "Articles", "jsGzipBytes": 198861 },
       { "id": "now", "label": "Now", "jsGzipBytes": 197018 },
       { "id": "engineering-principles", "label": "Engineering principles", "jsGzipBytes": 197222 },
-      { "id": "resume", "label": "Résumé", "jsGzipBytes": 194560 },
+      { "id": "resume", "label": "Resume", "jsGzipBytes": 194560 },
       { "id": "engineering-quality", "label": "Engineering quality", "jsGzipBytes": 194560 },
       { "id": "playground", "label": "Playground and labs", "jsGzipBytes": 235520 },
       { "id": "not-found", "label": "Not found", "jsGzipBytes": null },
@@ -750,13 +752,13 @@
     "cssGzipBytes": 30720,
     "lazyChunkGzipBytes": 81920
   },
-  "lazyChunks": { "count": 59, "totalGzipBytes": 444644, "largestGzipBytes": 18079 },
+  "lazyChunks": { "count": 61, "totalGzipBytes": 452330, "largestGzipBytes": 18079 },
   "architecture": {
     "pageRoutes": 19,
     "handlers": ["/api/contact", "/api/webhooks/resend"],
-    "modules": 468,
-    "clientModules": 122,
-    "sharedComponents": 52,
+    "modules": 473,
+    "clientModules": 127,
+    "sharedComponents": 54,
     "strictTypeScript": true
   },
   "verification": {
@@ -865,34 +867,34 @@
         "workflow": "Agent readiness",
         "event": "pull_request",
         "conclusion": "success",
-        "url": "https://github.com/alipajand/alipajand/actions/runs/47626714833",
-        "startedAt": "2026-12-06T08:13:01Z",
-        "completedAt": "2026-12-06T08:13:22Z",
+        "url": "https://github.com/alipajand/alipajand/actions/runs/47655438396",
+        "startedAt": "2026-12-06T13:31:06Z",
+        "completedAt": "2026-12-06T13:31:31Z",
         "jobs": [{ "name": "Agent readiness audit", "conclusion": "success" }]
       },
       {
         "workflow": "CI",
         "event": "pull_request",
         "conclusion": "success",
-        "url": "https://github.com/alipajand/alipajand/actions/runs/47626714870",
-        "startedAt": "2026-12-06T08:13:01Z",
-        "completedAt": "2026-12-06T08:14:46Z",
+        "url": "https://github.com/alipajand/alipajand/actions/runs/47655438480",
+        "startedAt": "2026-12-06T13:31:06Z",
+        "completedAt": "2026-12-06T13:33:10Z",
         "jobs": [{ "name": "Lint, typecheck, test, build", "conclusion": "success" }]
       },
       {
         "workflow": "E2E",
         "event": "pull_request",
-        "conclusion": "failure",
-        "url": "https://github.com/alipajand/alipajand/actions/runs/47626714824",
-        "startedAt": "2026-12-06T08:13:01Z",
-        "completedAt": "2026-12-06T08:34:35Z",
+        "conclusion": "success",
+        "url": "https://github.com/alipajand/alipajand/actions/runs/47655438447",
+        "startedAt": "2026-12-06T13:31:06Z",
+        "completedAt": "2026-12-06T13:53:41Z",
         "jobs": [
+          { "name": "Playwright e2e (Chromium, Linux, shard 4/4)", "conclusion": "success" },
           { "name": "Playwright e2e (Chromium, Linux, shard 1/4)", "conclusion": "success" },
           { "name": "Playwright e2e (Chromium, Linux, shard 3/4)", "conclusion": "success" },
-          { "name": "Playwright e2e (Chromium, Linux, shard 4/4)", "conclusion": "success" },
-          { "name": "Playwright e2e (Chromium, Linux, shard 2/4)", "conclusion": "failure" },
+          { "name": "Playwright e2e (Chromium, Linux, shard 2/4)", "conclusion": "success" },
           { "name": "update-visual-baselines", "conclusion": "skipped" },
-          { "name": "Playwright e2e (Chromium, Linux)", "conclusion": "failure" }
+          { "name": "Playwright e2e (Chromium, Linux)", "conclusion": "success" }
         ]
       }
     ]
@@ -903,7 +905,7 @@
     "installed": 754,
     "audit": {
       "production": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0 },
-      "all": { "critical": 1, "high": 4, "moderate": 5, "low": 0, "info": 0 }
+      "all": { "critical": 0, "high": 1, "moderate": 3, "low": 0, "info": 0 }
     }
   },
   "history": [
@@ -922,6 +924,14 @@
       "e2eTests": 1874,
       "lineCoverage": { "covered": 61643, "total": 69221 },
       "homeJsGzipBytes": 206186
+    },
+    {
+      "sha": "1db672345d86f8ee5e6551b7cbaf2b05f0a0751e",
+      "collectedAt": "2026-12-06T13:55:34.120Z",
+      "unitTests": 2088,
+      "e2eTests": 1918,
+      "lineCoverage": { "covered": 62918, "total": 70500 },
+      "homeJsGzipBytes": 209032
     }
   ]
 }
