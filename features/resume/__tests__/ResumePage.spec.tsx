@@ -75,7 +75,7 @@ describe("/resume", () => {
     expect(printed.length).toBeGreaterThan(0);
     for (const anchor of printed) {
       const href = anchor.getAttribute("href")!;
-      expect(href).toMatch(/^(https:\/\/|mailto:)/);
+      expect(href).toMatch(/^https:\/\//);
       expect(href).not.toMatch(/localhost|127\.0\.0\.1/);
     }
     expect(

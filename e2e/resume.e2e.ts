@@ -128,7 +128,7 @@ test("links printed addresses to the public site, not the server that printed th
   const pdf = (await page.pdf({ format: "Letter" })).toString("latin1");
   const uris = [...pdf.matchAll(/\/URI\s*\(([^)]*)\)/g)].map((match) => match[1]);
   expect(uris).toContain("https://alipajand.com/portfolio/ledgerguard");
-  expect(uris.filter((uri) => !/^(https:\/\/|mailto:)/.test(uri))).toEqual([]);
+  expect(uris.filter((uri) => !uri.startsWith("https://"))).toEqual([]);
 });
 
 test("serves the PDF the page links to", async ({ page, request }) => {

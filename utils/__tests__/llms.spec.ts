@@ -52,6 +52,15 @@ describe("buildLlmsTxt", () => {
     }
   });
 
+  it("should offer LinkedIn, GitHub, booking and the contact form, and no email address", () => {
+    const contact = text.slice(text.indexOf("## Contact"), text.indexOf("## Optional"));
+    expect(contact).toContain("https://linkedin.com/in/alipajand");
+    expect(contact).toContain("https://github.com/alipajand");
+    expect(contact).toContain("https://calendly.com/alipajand/intro");
+    expect(contact).toContain(`${CANONICAL_URL}/#contact`);
+    expect(text).not.toMatch(/mailto:|@gmail\.com/);
+  });
+
   it("should point to the full-text export", () => {
     expect(text).toContain(`${CANONICAL_URL}${LLMS_FULL_TXT_PATH}`);
   });

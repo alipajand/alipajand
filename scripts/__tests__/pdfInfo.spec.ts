@@ -111,7 +111,7 @@ describe(`public${RESUME_PDF_PATH}`, () => {
     const uris = [...text.matchAll(/\/URI\s*\(([^)]*)\)/g)].map((match) => match[1]);
     expect(uris.length).toBeGreaterThan(0);
     for (const uri of uris) {
-      expect(uri).toMatch(/^(https:\/\/|mailto:)/);
+      expect(uri).toMatch(/^https:\/\//);
       expect(uri).not.toMatch(/localhost|127\.0\.0\.1/);
     }
     expect(uris).toContain(`${CANONICAL_URL}/portfolio/ledgerguard`);

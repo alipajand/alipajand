@@ -24,11 +24,13 @@ describe("Contact", () => {
       render(<Contact />);
 
       const links = within(screen.getByRole("list", { name: CONTACT_LINKS_ARIA_LABEL }));
-      expect(links.getByRole("link", { name: /email/i })).toHaveAttribute(
-        "href",
-        "mailto:alipajand@gmail.com"
-      );
-      expect(links.getByRole("link", { name: /book a call/i })).toBeInTheDocument();
+      expect(links.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+        "https://calendly.com/alipajand/intro",
+        "https://linkedin.com/in/alipajand",
+        "https://github.com/alipajand",
+      ]);
+      expect(screen.queryByRole("link", { name: /email/i })).toBeNull();
+      expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
       expect(screen.getByRole("link", { name: /what i'm working on now/i })).toHaveAttribute(
         "href",
         "/now"

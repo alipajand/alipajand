@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ContactForm } from "components/Contact/ContactForm";
 import {
   CONTACT_FORM_ERROR_GENERIC,
+  CONTACT_FORM_ERROR_NETWORK,
   CONTACT_FORM_ERROR_SUMMARY_HEADING,
   CONTACT_FORM_SUCCESS_MESSAGE,
   CONTACT_VALIDATION_EMAIL_REQUIRED,
@@ -150,9 +151,7 @@ describe("ContactForm", () => {
     fillForm("Jane", "jane@example.com", "Hello");
     fireEvent.click(screen.getByRole("button", { name: /send message/i }));
     await waitFor(() => {
-      expect(
-        screen.getByText(/Failed to send. Please try again or email directly./i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(CONTACT_FORM_ERROR_NETWORK)).toBeInTheDocument();
     });
   });
 

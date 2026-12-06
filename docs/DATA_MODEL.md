@@ -27,7 +27,7 @@ data; there is no separate `types/` directory.
 | `data/qualitySnapshot.json`                           | Tests, page weight, vitals, CI and dependencies, written by `pnpm data:quality`        | `utils/quality.ts`                        |
 | `data/quality.ts`                                     | `/engineering/quality` copy; every figure on it comes from the snapshot                | `features/quality`, sitemap, llms         |
 | `data/contact.ts`, `data/contactForm.ts`              | Contact section copy, form labels and error messages                                   | `components/Contact`                      |
-| `data/links.ts`                                       | Public profile links (GitHub, LinkedIn, email, booking)                                | Navigation, footer, contact, JSON-LD      |
+| `data/links.ts`                                       | Public profile links (GitHub, LinkedIn, booking)                                       | Navigation, footer, contact, JSON-LD      |
 | `data/nav.ts`, `data/footer.ts`, `data/pageChrome.ts` | Site shell labels                                                                      | `components/hairline`                     |
 | `data/breadcrumbs.ts`                                 | Breadcrumb trails per route                                                            | Breadcrumb components and BreadcrumbList  |
 | `data/notFound.ts`                                    | 404 copy                                                                               | `app/not-found.tsx`, `features/not-found` |

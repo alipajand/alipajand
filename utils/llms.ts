@@ -6,6 +6,7 @@ import {
   ENGINEERING_PRINCIPLES_SECTIONS,
 } from "data/engineeringPrinciples";
 import { HOMEPAGE_HERO_FOCUS, HOMEPAGE_HERO_INTRO } from "data/homepage";
+import { CONTACT_FORM_LABEL, CONTACT_FORM_PATH } from "data/contact";
 import { LINKS } from "data/links";
 import { NOW_META_DESCRIPTION, NOW_SECTIONS, NOW_UPDATED } from "data/now";
 import {
@@ -55,7 +56,11 @@ const caseStudyUrl = (project: Project): string => `${CANONICAL_URL}/portfolio/$
 
 const postUrl = (post: PostMeta): string => `${CANONICAL_URL}/writing/${post.slug}`;
 
-const contactLines = (): string => LINKS.map((link) => `- ${link.label}: ${link.href}`).join("\n");
+const contactLines = (): string =>
+  [
+    ...LINKS.map((link) => `- ${link.label}: ${link.href}`),
+    `- ${CONTACT_FORM_LABEL}: ${CANONICAL_URL}${CONTACT_FORM_PATH}`,
+  ].join("\n");
 
 export const buildLlmsTxt = ({
   projects,

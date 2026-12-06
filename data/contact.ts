@@ -12,4 +12,7 @@ export const CONTACT_NOW_LEAD = "See";
 export const CONTACT_NOW_LINK_LABEL = "what I'm working on now";
 export const CONTACT_NOW_HREF = "/now";
 
-export const CONTACT_LINKS_ARIA_LABEL = "Email, booking, and profiles";
+export const CONTACT_FORM_LABEL = "Contact form";
+export const CONTACT_FORM_PATH = "/#contact";
+
+export const CONTACT_LINKS_ARIA_LABEL = "Booking and profiles";

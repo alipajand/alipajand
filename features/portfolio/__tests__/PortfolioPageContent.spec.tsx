@@ -49,7 +49,7 @@ describe("PortfolioPageContent", () => {
     }
   });
 
-  it("should show GitHub, LinkedIn, and email links in the hero", () => {
+  it("should show GitHub, LinkedIn, and booking links in the hero", () => {
     render(<PortfolioPageContent />);
 
     const hero = screen.getByRole("region", { name: "Selected Engineering Work" });
@@ -61,11 +61,11 @@ describe("PortfolioPageContent", () => {
     ).toEqual([
       "https://github.com/alipajand",
       "https://linkedin.com/in/alipajand",
-      "mailto:alipajand@gmail.com",
+      "https://calendly.com/alipajand/intro",
     ]);
   });
 
-  it("should render email, GitHub, LinkedIn, and booking links in the profile list", () => {
+  it("should render GitHub, LinkedIn, and booking links in the profile list", () => {
     render(<PortfolioPageContent />);
 
     const profileLinks = screen.getByRole("list", { name: PORTFOLIO_PROFILE_LINKS_ARIA_LABEL });
@@ -73,7 +73,6 @@ describe("PortfolioPageContent", () => {
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual([
-      "mailto:alipajand@gmail.com",
       "https://github.com/alipajand",
       "https://linkedin.com/in/alipajand",
       "https://calendly.com/alipajand/intro",

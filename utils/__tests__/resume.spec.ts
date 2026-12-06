@@ -251,6 +251,5 @@ describe("printUrl", () => {
   it("should print site paths on the canonical host and drop the scheme elsewhere", () => {
     expect(printUrl("/portfolio/emplifi")).toBe("alipajand.com/portfolio/emplifi");
     expect(printUrl("https://ledgerguard.io/")).toBe("ledgerguard.io");
-    expect(printUrl("mailto:someone@example.com")).toBe("someone@example.com");
   });
 });

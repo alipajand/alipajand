@@ -74,7 +74,7 @@ export const SEARCH_PAGE_KEYWORDS: Record<string, string> = {
   "/engineering/quality": "tests coverage ci budgets accessibility checks",
   "/now": "current focus status",
   "/playground": "labs experiments demos",
-  "/#contact": "email hire message get in touch book a call",
+  "/#contact": "hire message get in touch book a call",
 };
 
 export const searchLabDetail = (labTitle: string): string => `${labTitle} lab`;

@@ -40,8 +40,9 @@ export const CONTACT_FORM_SUBMIT_LOADING = "Sending…";
 export const CONTACT_FORM_SUCCESS_MESSAGE = "Message sent. Thanks for reaching out.";
 
 export const CONTACT_FORM_ERROR_GENERIC = "Something went wrong. Please try again.";
-export const CONTACT_FORM_ERROR_NETWORK = "Failed to send. Please try again or email directly.";
+export const CONTACT_FORM_ERROR_NETWORK =
+  "Failed to send. Please try again, or reach me on LinkedIn.";
 export const CONTACT_FORM_ERROR_RATE_LIMITED =
-  "Too many messages in a short time. Please wait a few minutes or email directly.";
+  "Too many messages in a short time. Please wait a few minutes, or reach me on LinkedIn.";
 
 export const CONTACT_FORM_ERROR_SUMMARY_HEADING = "Please fix the following before sending:";

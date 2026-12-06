@@ -121,7 +121,7 @@ export const absoluteUrl = (href: string): string =>
 export const printUrl = (href: string): string =>
   href.startsWith("/")
     ? `${new URL(CANONICAL_URL).host}${href === "/" ? "" : href}`
-    : href.replace(/^(https?:\/\/|mailto:)/, "").replace(/\/$/, "");
+    : href.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 const link = (label: string, href: string): ResumeLink => ({
   label,
@@ -311,9 +311,9 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
 
   const specialization = hiringCard(RESUME_SPECIALIZATION_CARD);
   const complement = hiringCard(RESUME_COMPLEMENT_CARD);
-  const email = contactLink("Email");
   const linkedIn = contactLink("LinkedIn");
   const gitHub = contactLink("GitHub");
+  const booking = contactLink("Book a call");
 
   return {
     name: SITE_NAME,
@@ -324,7 +324,7 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
     availability: CONTACT_AVAILABILITY,
     updated: resumeUpdated(snapshot),
     site: link(new URL(CANONICAL_URL).host, CANONICAL_URL),
-    contact: [email, linkedIn, gitHub]
+    contact: [linkedIn, gitHub, booking]
       .filter((entry): entry is (typeof LINKS)[number] => Boolean(entry))
       .map((entry) => ({ label: entry.label, href: entry.href, printUrl: entry.value })),
     summary: [

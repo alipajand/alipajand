@@ -64,7 +64,7 @@ describe("HomeHero", () => {
     expect(screen.getByRole("link", { name: "Contact me" })).toHaveAttribute("href", "/#contact");
   });
 
-  it("shows GitHub, LinkedIn, and email links in the first screen", () => {
+  it("shows GitHub, LinkedIn, and booking links in the first screen", () => {
     render(<HomeHero />);
 
     const profileLinks = screen.getByRole("list", { name: HERO_PROFILE_LINKS_ARIA_LABEL });
@@ -75,7 +75,7 @@ describe("HomeHero", () => {
     ).toEqual([
       "https://github.com/alipajand",
       "https://linkedin.com/in/alipajand",
-      "mailto:alipajand@gmail.com",
+      "https://calendly.com/alipajand/intro",
     ]);
   });
 
