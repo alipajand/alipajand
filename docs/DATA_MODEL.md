@@ -51,14 +51,37 @@ seoDescription: string # Optional page/OG/Twitter description override
 featured: boolean # Optional; pins the post on the homepage and writing index
 tags: string[] # Topic tags (optional)
 preview: boolean # Optional; serve a scheduled post at its URL, noindex and unlisted
-draft: boolean # Optional; never served. Drafts belong outside this public repository
+draft: boolean # Optional; never served or listed
+sources: # Optional; listed under "Sources" and as Article citation
+  - title: string
+    url: string # https only
+contributions: string[] # Optional; "owner/repo#123", resolved against the contribution snapshot
+experiments: # Optional; links into a playground lab, e.g. /playground/performance#streaming-payloads
+  - label: string
+    href: string
 ---
 ```
 
 The slug is the filename without `.md`. Slugs must be stable: renaming a file breaks existing
-URLs. `toPostSummary` rejects a malformed `date` or `updated`, a non-boolean flag and a draft
-that is also a preview, so a typo fails the build. Publication states are in
-`utils/publication.ts` and [ROUTES.md](ROUTES.md#page-routes).
+URLs. `toPostSummary` rejects a malformed `date` or `updated`, a non-boolean flag, a draft that is
+also a preview, a non-https source, a malformed contribution reference and an experiment outside
+the registered labs, so a typo fails the build. Publication states are in `utils/publication.ts`
+and [ROUTES.md](ROUTES.md#page-routes).
+
+Reading time is computed from the prose at 230 words a minute; fenced code and diagram blocks are
+not counted. Related links on a post are derived, not listed: case studies whose `relatedWriting`
+names the post, its `contributions` and `experiments`, and up to three published posts that share
+the most tags. Math is written with inline `<sup>`/`<sub>`, which the sanitiser keeps.
+
+### Drafts
+
+Unpublished articles live in `content/drafts/` with the same frontmatter and `draft: true`.
+Nothing reads that folder: not the post loader, the sitemap, the feed, `llms.txt` or any listing
+(`app/__tests__/drafts.spec.ts` checks this, including that no site code references the path).
+A question only the author can answer is written inline as `[Ali: …]`; the loader refuses a post
+in `content/posts/` that still contains one unless it is a draft. To publish, resolve every
+placeholder, move the file to `content/posts/`, set the real `date` and remove `draft: true`.
+`content/drafts/README.md` is the editorial backlog.
 
 ## Key TypeScript types
 
@@ -76,6 +99,11 @@ interface Post {
   tags?: string[];
   draft?: true;
   preview?: true;
+  sources?: { title: string; url: string }[];
+  contributions?: string[];
+  experiments?: { label: string; href: string }[];
+  wordCount: number;
+  readingMinutes: number;
   contentHtml: string;
   headings: PostHeading[];
   diagrams: DiagramSpec[];
