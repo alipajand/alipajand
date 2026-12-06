@@ -22,6 +22,7 @@ import {
   parseContributionSnapshot,
   type SnapshotContribution,
 } from "utils/contributionSnapshot";
+import { matchesAllWords } from "utils/searchText";
 
 /** The committed snapshot, validated. A malformed or non-public snapshot fails the build here. */
 export const CONTRIBUTION_SNAPSHOT: ContributionSnapshot = parseContributionSnapshot(snapshotJson);
@@ -277,8 +278,6 @@ export interface FilterableContribution {
   text: string;
 }
 
-const normalize = (value: string) => value.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
-
 /** Every search word must appear somewhere in the entry; facets must match exactly. */
 export const matchesFilters = (
   contribution: FilterableContribution,
@@ -287,10 +286,7 @@ export const matchesFilters = (
   if (filters.repository && contribution.repository !== filters.repository) return false;
   if (filters.type && contribution.type !== filters.type) return false;
   if (filters.status && contribution.status !== filters.status) return false;
-  const words = normalize(filters.query).split(/\s+/).filter(Boolean);
-  if (words.length === 0) return true;
-  const text = normalize(contribution.text);
-  return words.every((word) => text.includes(word));
+  return matchesAllWords(contribution.text, filters.query);
 };
 
 /** The text a search runs over, for tests and server-side use; the browser reads the DOM. */

@@ -32,6 +32,12 @@ import {
   parseFilters,
   serializeFilters,
 } from "utils/contributions";
+import {
+  readLocationSearch,
+  readServerLocationSearch,
+  replaceLocationSearch,
+  subscribeToLocationSearch,
+} from "utils/locationSearch";
 
 interface FilterOption<V extends string> {
   value: V;
@@ -46,30 +52,8 @@ interface OpenSourceContributionFiltersProps {
   children: ReactNode;
 }
 
-const URL_CHANGE_EVENT = "open-source:filters";
-
-const subscribeToUrl = (onChange: () => void) => {
-  window.addEventListener("popstate", onChange);
-  window.addEventListener(URL_CHANGE_EVENT, onChange);
-  return () => {
-    window.removeEventListener("popstate", onChange);
-    window.removeEventListener(URL_CHANGE_EVENT, onChange);
-  };
-};
-
-const readSearch = () => window.location.search;
-const readServerSearch = () => "";
-
-/** Keep the filters in the address bar (replace, not push: filtering is not navigation). */
-const writeFilters = (filters: ContributionFilters) => {
-  const { pathname, search, hash } = window.location;
-  window.history.replaceState(
-    window.history.state,
-    "",
-    `${pathname}${serializeFilters(filters, search)}${hash}`
-  );
-  window.dispatchEvent(new Event(URL_CHANGE_EVENT));
-};
+const writeFilters = (filters: ContributionFilters) =>
+  replaceLocationSearch(serializeFilters(filters, window.location.search));
 
 type StatusChoice = ContributionStatus | "all";
 
@@ -135,7 +119,11 @@ export const OpenSourceContributionFilters = ({
 }: OpenSourceContributionFiltersProps) => {
   const id = useId();
   const listRef = useRef<HTMLDivElement>(null);
-  const search = useSyncExternalStore(subscribeToUrl, readSearch, readServerSearch);
+  const search = useSyncExternalStore(
+    subscribeToLocationSearch,
+    readLocationSearch,
+    readServerLocationSearch
+  );
   const filters = parseFilters(search);
   const [draftQuery, setDraftQuery] = useState<string | null>(null);
   const query = draftQuery ?? filters.query;
