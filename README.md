@@ -4,7 +4,7 @@ Senior Software Engineer · React, TypeScript, Next.js, Node.js, PostgreSQL · F
 
 I’m a software engineer in Montreal with 9+ years building web applications. I’ve worked on shared React components and slow dashboards, mentored engineers, and shipped products where I owned the API, database and deployment.
 
-[Résumé and PDF](https://alipajand.com/resume) · [Portfolio](https://alipajand.com/portfolio) · [LinkedIn](https://www.linkedin.com/in/alipajand/)
+[Resume and PDF](https://alipajand.com/resume) · [Portfolio](https://alipajand.com/portfolio) · [LinkedIn](https://www.linkedin.com/in/alipajand/)
 
 ## Selected work
 

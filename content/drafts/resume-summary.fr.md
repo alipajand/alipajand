@@ -1,12 +1,12 @@
 ---
-title: "Résumé pour recruteurs (français)"
+title: "Resume pour recruteurs (français)"
 status: "draft"
 reviewed: false
 source: "/resume, data/experience.ts, data/site.ts, data/contact.ts, data/hiringFit.ts"
 ---
 
 > **Draft, not published.** French version of the English recruiter summary on /resume, not yet
-> proofread. Nothing under content/drafts/ is read by the site. It makes no claim about French
+> proofread. The site reads nothing under content/drafts/. It makes no claim about French
 > proficiency.
 >
 > **Brouillon non publié, pas encore relu.**
@@ -61,5 +61,5 @@ ou en télétravail.
 
 ## Liens
 
-- Résumé complet (en anglais) : alipajand.com/resume
+- Resume complet (en anglais) : alipajand.com/resume
 - Études de cas : alipajand.com/portfolio

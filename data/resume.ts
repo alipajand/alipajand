@@ -20,7 +20,7 @@ export const RESUME_PAGE_LABEL = "Resume";
 export const RESUME_META_TITLE = "Resume — Ali Pajand · Senior Software Engineer";
 
 export const RESUME_META_DESCRIPTION =
-  "Ali Pajand’s résumé, including React design systems, dashboard performance and full-stack work with Next.js, Node.js and PostgreSQL. Available as a two-page PDF.";
+  "Ali Pajand’s resume, including React design systems, dashboard performance and full-stack work with Next.js, Node.js and PostgreSQL. Available as a two-page PDF.";
 
 export const RESUME_PDF_SUBJECT = "Resume · Senior Software Engineer";
 

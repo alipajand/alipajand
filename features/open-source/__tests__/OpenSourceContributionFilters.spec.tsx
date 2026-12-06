@@ -29,7 +29,7 @@ const ENTRIES = [
     repository: "career-ops-hq/career-ops",
     type: "",
     status: "closed",
-    text: "Café parser #7959",
+    text: "Cafe parser #7959",
   },
 ];
 
