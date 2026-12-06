@@ -41,12 +41,10 @@
 
 .formColumn {
   padding: 24px;
-  background: var(--color-line);
 }
 
 .formColumn form {
   margin-top: 0;
-  background: var(--color-ink);
 }
 
 @media (max-width: 760px) {
