@@ -6,9 +6,7 @@ import styles from "components/hairline/BackToTop/BackToTop.module.css";
 import { BACK_TO_TOP_LABEL } from "data/pageChrome";
 import {
   BACK_TO_TOP_GRACE_MS,
-  type BackToTopScroll,
-  initialBackToTopState,
-  isAtPageEnd,
+  type BackToTopState,
   nextBackToTopState,
   settleBackToTopState,
 } from "utils/backToTop";
@@ -26,28 +24,18 @@ export const BackToTop = () => {
   useEffect(() => {
     const dock = dockRef.current;
     if (!dock) return;
-    let state = initialBackToTopState(window.scrollY);
+    let state: BackToTopState = { visible: false, turnY: window.scrollY };
     let settleTimer = 0;
-    let lastScroll: BackToTopScroll = { y: window.scrollY, vh: window.innerHeight, max: 0 };
 
-    const show = (visible: boolean) => dock.toggleAttribute("data-visible", visible);
-    const settle = () => {
-      settleTimer = 0;
-      state = settleBackToTopState(lastScroll);
-      show(state.visible);
-    };
-
-    const unsubscribe = subscribeScroll(({ y, vh, max }) => {
-      const moved = y !== lastScroll.y;
-      lastScroll = { y, vh, max };
-      state = nextBackToTopState(state, lastScroll);
-      show(state.visible);
-      if (!state.visible || isAtPageEnd(lastScroll)) {
-        window.clearTimeout(settleTimer);
-        settleTimer = 0;
-      } else if (moved || !settleTimer) {
-        window.clearTimeout(settleTimer);
-        settleTimer = window.setTimeout(settle, BACK_TO_TOP_GRACE_MS);
+    const unsubscribe = subscribeScroll((frame) => {
+      state = nextBackToTopState(state, frame);
+      dock.toggleAttribute("data-visible", state.visible);
+      window.clearTimeout(settleTimer);
+      if (state.visible) {
+        settleTimer = window.setTimeout(() => {
+          state = settleBackToTopState(frame);
+          dock.toggleAttribute("data-visible", state.visible);
+        }, BACK_TO_TOP_GRACE_MS);
       }
     });
     // Islands that load as the reader scrolls change the page height without a scroll, which

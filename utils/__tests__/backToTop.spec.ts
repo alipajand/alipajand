@@ -3,7 +3,6 @@ import {
   BACK_TO_TOP_MIN_SCROLL,
   BACK_TO_TOP_REVEAL_DISTANCE,
   type BackToTopState,
-  initialBackToTopState,
   nextBackToTopState,
   settleBackToTopState,
 } from "utils/backToTop";
@@ -11,7 +10,10 @@ import {
 const VH = 800;
 const MAX = 6000;
 
-const scrollThrough = (positions: number[], from = initialBackToTopState(positions[0])) =>
+const scrollThrough = (
+  positions: number[],
+  from: BackToTopState = { visible: false, turnY: positions[0] }
+) =>
   positions.reduce<BackToTopState>(
     (state, y) => nextBackToTopState(state, { y, vh: VH, max: MAX }),
     from
@@ -57,7 +59,7 @@ describe("nextBackToTopState", () => {
   it("should not appear within the first screen, or the first 600px on short viewports", () => {
     expect(scrollThrough([3000, 2000, VH - 1]).visible).toBe(false);
     const short = (y: number) => ({ y, vh: 320, max: MAX });
-    const deep = nextBackToTopState(initialBackToTopState(1500), short(1500));
+    const deep = nextBackToTopState({ visible: false, turnY: 1500 }, short(1500));
     expect(nextBackToTopState(deep, short(BACK_TO_TOP_MIN_SCROLL - 1)).visible).toBe(false);
     expect(nextBackToTopState(deep, short(BACK_TO_TOP_MIN_SCROLL)).visible).toBe(true);
   });

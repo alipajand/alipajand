@@ -28,38 +28,23 @@ export interface BackToTopState {
   turnY: number;
 }
 
-export const initialBackToTopState = (y: number): BackToTopState => ({ visible: false, turnY: y });
-
-export const isAtPageEnd = ({ y, max }: BackToTopScroll): boolean => max - y <= END_TOLERANCE;
-
-const isFarEnough = ({ y, vh }: BackToTopScroll): boolean =>
-  y >= Math.max(vh, BACK_TO_TOP_MIN_SCROLL);
-
 /**
  * Shown while the reader scrolls back up from well down the page, hidden again as soon as they
  * scroll down, and always shown at the very end, where it no longer floats over the page.
  */
 export const nextBackToTopState = (
-  state: BackToTopState,
-  scroll: BackToTopScroll
+  { visible, turnY }: BackToTopState,
+  { y, vh, max }: BackToTopScroll
 ): BackToTopState => {
-  const { y } = scroll;
-  if (isAtPageEnd(scroll)) return { visible: true, turnY: y };
-  if (!isFarEnough(scroll)) return { visible: false, turnY: y };
-  if (!state.visible) {
-    const deepest = Math.max(state.turnY, y);
-    return deepest - y >= BACK_TO_TOP_REVEAL_DISTANCE
-      ? { visible: true, turnY: y }
-      : { visible: false, turnY: deepest };
-  }
-  const highest = Math.min(state.turnY, y);
-  return y - highest >= BACK_TO_TOP_HIDE_DISTANCE
-    ? { visible: false, turnY: y }
-    : { visible: true, turnY: highest };
+  if (max - y <= END_TOLERANCE) return { visible: true, turnY: y };
+  if (y < Math.max(vh, BACK_TO_TOP_MIN_SCROLL)) return { visible: false, turnY: y };
+  const turn = visible ? Math.min(turnY, y) : Math.max(turnY, y);
+  const flip = visible
+    ? y - turn >= BACK_TO_TOP_HIDE_DISTANCE
+    : turn - y >= BACK_TO_TOP_REVEAL_DISTANCE;
+  return flip ? { visible: !visible, turnY: y } : { visible, turnY: turn };
 };
 
 /** Once scrolling has stopped for the grace period the link steps away, except at the end. */
-export const settleBackToTopState = (scroll: BackToTopScroll): BackToTopState => ({
-  visible: isAtPageEnd(scroll),
-  turnY: scroll.y,
-});
+export const settleBackToTopState = (scroll: BackToTopScroll): BackToTopState =>
+  nextBackToTopState({ visible: false, turnY: scroll.y }, scroll);
