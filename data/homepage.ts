@@ -191,7 +191,7 @@ export const HOME_EXPERIENCE_CTA = { label: "Full résumé", href: "/resume" } a
 
 export const HOME_OPEN_SOURCE_HEADING = "Open-source engineering";
 export const HOME_OPEN_SOURCE_LEDE =
-  "I maintain CI and code-review tooling built on deterministic rules, and contribute upstream to Next.js, Storybook, the Vercel AI SDK and career-ops.";
+  "I maintain CI and code-review tooling built on deterministic rules, contribute upstream to career-ops, and have pull requests open on Next.js, Storybook and the Vercel AI SDK.";
 export const HOME_OPEN_SOURCE_MAINTAINED_LABEL = "Maintained";
 export const HOME_OPEN_SOURCE_UPSTREAM_LABEL = "Upstream";
 export const HOME_OPEN_SOURCE_CTA = {

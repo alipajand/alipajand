@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import OpenSourcePage, { metadata } from "../../../app/open-source/page";
 import { OpenSourcePageContent } from "features/open-source/OpenSourcePageContent";
 import { CURATED_CONTRIBUTIONS } from "data/contributions";
+import { HOME_OPEN_SOURCE_LEDE } from "data/homepage";
 import {
   OPEN_SOURCE_ACTIVITY_HEADING,
   OPEN_SOURCE_ACTIVITY_LEDE,
@@ -18,6 +19,7 @@ import {
   OPEN_SOURCE_CTA_SECONDARY_LABEL,
   OPEN_SOURCE_EXTERNAL_REFERENCES_LABEL,
   OPEN_SOURCE_HEADER_HEADING,
+  OPEN_SOURCE_HEADER_LEDE,
   OPEN_SOURCE_HERO_PROJECTS_CTA_LABEL,
   OPEN_SOURCE_INSTALL_NOTE,
   OPEN_SOURCE_META_DESCRIPTION,
@@ -531,6 +533,10 @@ describe("app/open-source/page", () => {
       if (merged) continue;
       expect(project.role).not.toMatch(/contributor|merge/i);
       expect(project.summary).not.toMatch(/\bI contribute/);
+      for (const lede of [OPEN_SOURCE_HEADER_LEDE, HOME_OPEN_SOURCE_LEDE]) {
+        const claims = lede.split(/,\s*/).filter((clause) => /\bcontribute/.test(clause));
+        expect(claims.join(", ")).not.toContain(project.title);
+      }
     }
   });
 
