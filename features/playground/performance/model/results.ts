@@ -1,4 +1,5 @@
 import type { Summary } from "features/playground/performance/model/stats";
+import { csvCell } from "utils/csv";
 
 export interface BenchmarkEnvironment {
   browser: string;
@@ -42,12 +43,6 @@ const CSV_COLUMNS = [
   "finished_at",
   "note",
 ] as const;
-
-/** RFC 4180 quoting: wrap in quotes when the value has a comma, quote or line break. */
-export const csvCell = (value: string | number | null | undefined): string => {
-  const text = value === null || value === undefined ? "" : String(value);
-  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-};
 
 const round = (value: number | undefined) =>
   value === undefined ? "" : String(Math.round(value * 100) / 100);

@@ -2,9 +2,9 @@
  * @jest-environment node
  */
 import { createRandom } from "utils/random";
+import { csvCell } from "utils/csv";
 import {
   type BenchmarkResult,
-  csvCell,
   resultsToCsv,
   resultsToJson,
 } from "features/playground/performance/model/results";
