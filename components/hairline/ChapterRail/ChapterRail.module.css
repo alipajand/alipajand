@@ -1,3 +1,8 @@
+/* Focus moves and jumps to a chapter stop below the stuck rail instead of under it. */
+:global(html):has(.rail) {
+  scroll-padding-top: 50px;
+}
+
 .rail {
   position: sticky;
   top: 0;

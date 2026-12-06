@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
-  scroll-margin-top: 50px;
 }
 
 .side {
@@ -12,7 +11,6 @@
 .legacyAnchor {
   display: block;
   height: 0;
-  scroll-margin-top: 50px;
 }
 
 .stick {
