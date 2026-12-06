@@ -17,6 +17,14 @@ That makes a small change to an import format or report a compatibility decision
 
 I’m a member of the [career-ops-hq](https://github.com/career-ops-hq) organization. Below I describe how the project works and which parts I’ve contributed to.
 
+<figure>
+  <video controls muted loop playsinline preload="none" width="800" height="520" poster="/writing/career-ops-demo-poster.webp" aria-label="career-ops demo: the terminal dashboard lists scored job listings, grouped by status, then opens the full evaluation report for one role">
+    <source src="/writing/career-ops-demo.mp4" type="video/mp4" />
+    <a href="https://github.com/career-ops-hq/career-ops/blob/main/docs/demo.gif">Watch the career-ops demo on GitHub</a>
+  </video>
+  <figcaption>The career-ops creator's own search in the terminal dashboard, with the UI in Spanish: listings scored out of 5 and grouped by status, then a full evaluation report for one role. The 15-second clip is converted from the project's <a href="https://github.com/career-ops-hq/career-ops/blob/main/docs/demo.gif">demo GIF</a>, copyright 2026 Santiago Fernández de Valderrama, under the <a href="/writing/career-ops-demo-LICENSE.txt">MIT license</a>, and plays only when you start it.</figcaption>
+</figure>
+
 ## What career-ops is
 
 career-ops is a set of modes, scripts, and instructions that your AI coding CLI runs. It works in Claude Code, Codex,
@@ -35,7 +43,7 @@ The everyday loop is short: paste a job URL or a job description. career-ops the
 
 Around that loop sit modes you ask for by name: `scan` to check configured company boards for new postings, `pipeline`
 to work through the inbox, `apply` to fill an application form with you field by field, `tracker` to see where every
-application stands, and `followup` for applications that are due a nudge. The terminal dashboard
+application stands, and `followup` for applications that are due a nudge. The terminal dashboard in the clip above
 browses the whole pipeline, and an experimental web UI reads the same files.
 
 ## What it refuses to do
