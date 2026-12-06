@@ -20,7 +20,10 @@ describe("QualityPageContent", () => {
   it("should title the page and link the measured commit", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1, name: QUALITY_TITLE })).toBeInTheDocument();
-    const commit = screen.getByRole("link", { name: shortSha(QUALITY_SNAPSHOT.commit.sha) });
+    const header = document.querySelector("main > header") as HTMLElement;
+    const commit = within(header).getByRole("link", {
+      name: shortSha(QUALITY_SNAPSHOT.commit.sha),
+    });
     expect(commit).toHaveAttribute(
       "href",
       `https://github.com/alipajand/alipajand/commit/${QUALITY_SNAPSHOT.commit.sha}`
