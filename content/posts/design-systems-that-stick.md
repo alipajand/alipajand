@@ -1,19 +1,17 @@
 ---
 title: "Design systems that stick"
 date: "2026-01-20"
-excerpt: "How to get adoption and keep a design system useful with better component contracts, practical documentation, and lightweight governance."
+excerpt: "What happens when a shared component covers the happy path and the product team needs to ship an error state."
 seoTitle: "Design systems that stick — Ali Pajand"
-seoDescription: "How to get adoption and keep a design system useful with better component contracts, practical documentation, and lightweight governance."
+seoDescription: "What happens when a shared component covers the happy path and the product team needs to ship an error state."
 tags:
   - Design systems
   - Documentation
 ---
 
-A design system that looks polished in Figma but gets bypassed in product code is not established. It is decoration.
+A sign-in form is a good test of a design system. The default field and button might look right in Storybook. What does the user see when the request times out? Where does keyboard focus go after an error?
 
-This article combines patterns I have encountered while working with shared component systems with the approach I now use when evolving them.
-
-A common adoption failure is not ideological resistance to consistency. It is delivery pressure meeting a shared system that does not yet make the right path easy enough.
+If the engineer shipping sign-in has to answer those questions alone, a local component starts to look like the cheaper option. These are the gaps I look for when a shared library is getting bypassed.
 
 ## When product work bypasses the system
 

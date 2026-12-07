@@ -26,7 +26,7 @@ export const KEYWORDS = [
 export const CANONICAL_URL = "https://alipajand.com";
 
 export const SITE_META_DESCRIPTION =
-  "Senior Software Engineer in Montreal with 9+ years building production web applications, specializing in React, TypeScript, and Next.js, plus hands-on Node.js, PostgreSQL, and full-stack product development.";
+  "I’m a Senior Software Engineer in Montreal with 9+ years building web applications. I design React component APIs and work on the rendering cost of data-heavy screens.";
 
 export const HOME_OPEN_GRAPH_DESCRIPTION = SITE_META_DESCRIPTION;
 
@@ -36,18 +36,19 @@ export const PERSON_SCHEMA_ID = `${CANONICAL_URL}/#person`;
 
 export const WEBSITE_SCHEMA_ID = `${CANONICAL_URL}/#website`;
 
-export const CONTACT_FORM_LEDE = "Share enough context to make the conversation useful.";
+export const CONTACT_FORM_LEDE = "What’s the team working on?";
 
 export const HERO_PROOF_ROW = [
   { value: "9+ years", label: "production web engineering" },
   { value: "Four product surfaces", label: "shared React/TypeScript design system" },
   {
     value: "Open-source maintainer",
-    label: "ci-kit, plus pull requests to Next.js, Storybook, the Vercel AI SDK and career-ops",
+    label:
+      "GitHub Actions and TypeScript review tools, with pull requests to Next.js, Storybook and career-ops",
   },
   {
     value: "End-to-end ownership",
-    label: "APIs, data models, background jobs, and frontend",
+    label: "LedgerGuard’s document pipeline and TallyFolio’s PostgreSQL access rules",
   },
 ] as const;
 

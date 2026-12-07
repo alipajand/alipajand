@@ -34,7 +34,7 @@ describe("utils/projects", () => {
     expect(firstProject.slug).toBe("ledgerguard");
     expect(firstProject.caseStudyTitle).toBe("Independent Full-Stack Engineering");
     expect(firstProject.cardProblem).toContain("Node.js/Fastify");
-    expect(firstProject.cardProblem).toContain("queue-backed processing");
+    expect(firstProject.cardProblem).toContain("confirmed renewal date");
     expect(firstProject.caseStudy.engineeringAreas?.map((area) => area.title)).toEqual([
       "Application architecture and system boundaries",
       "API design and authentication",

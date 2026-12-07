@@ -13,8 +13,8 @@ export const AI_META_DESCRIPTION =
 export const AI_OVERLINE = "Playground / Lab";
 
 export const AI_LEDE = [
-  "The engineering around a model rather than the model: how extracted values stay suggestions until a person confirms them, how a streamed answer survives cancel and reconnect, how tool calls are validated and approved, how output is scored, and how untrusted text is kept from steering any of it.",
-  "No model runs on this page. Every response, extraction and tool call is scripted in the page's source and played on a virtual clock, so the same choices always give the same result. There are no API keys and no network calls, nothing you type leaves the page, and each experiment is labelled simulated or illustrative.",
+  "What should the screen show when someone cancels a stream, a worker retries or an extracted value needs a correction? Try each case and inspect the event history.",
+  "Each response and tool call is scripted on a virtual clock. Runs are repeatable, and everything you enter stays in this browser.",
 ];
 
 export const SCRIPTED_SOURCE = "scripted fixture on a virtual clock, no model";

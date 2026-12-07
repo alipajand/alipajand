@@ -1,4 +1,4 @@
-import type { UpstreamRepository } from "data/contributionSources";
+import type { MaintainedRepository, UpstreamRepository } from "data/contributionSources";
 
 export interface OpenSourceArticle {
   title: string;
@@ -60,14 +60,14 @@ export interface OpenSourcePrinciple {
 export const OPEN_SOURCE_META_TITLE =
   "Open Source & Developer Tooling — Ali Pajand · Senior Software Engineer";
 export const OPEN_SOURCE_META_DESCRIPTION =
-  "Open-source CLIs, GitHub Actions, an MCP server, a skill, and plugins for change-aware CI, repository readiness, and pull-request review, plus GitBot, career-ops, Storybook, Next.js, and Vercel AI SDK contributions.";
+  "Ali Pajand’s maintained GitHub Actions and TypeScript tools, with upstream pull requests covering Next.js, Storybook and streaming performance.";
 
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I build open-source tools for CI, repository readiness, and code review, contributed Agent Readiness Doctor to the GitBot Library, contribute to career-ops as an organization member, and have pull requests open on Storybook, Next.js, and the Vercel AI SDK.";
+  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests cover Next.js, Storybook, the Vercel AI SDK, career-ops and the GitBot Library.";
 export const OPEN_SOURCE_HEADER_INTRO =
-  "The audit engines use deterministic checks without LLM scoring. The integration scanner is read-only and offline; a host client may send reports or files it reads to its model provider. The GitBot contribution adds a review workflow for instruction maintenance. On career-ops, I work on the web app, job-board providers, and agent docs through reviewed pull requests. ci-kit plans CI jobs from what a change affects and runs everything when it cannot decide. On Storybook, Next.js, and the Vercel AI SDK, my pull requests cover Storybook's test API and Vite builder, the Next.js Adapter API, and AI SDK subagent streaming.";
+  "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. My upstream work includes a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
 
 export const OPEN_SOURCE_PROJECTS_HEADING = "Projects";
 export const OPEN_SOURCE_PROJECTS_LEDE =
@@ -128,6 +128,19 @@ export const openSourceReleaseHeading = (project: OpenSourceProject): string =>
 
 export const openSourceReleaseLabel = (project: OpenSourceProject): string =>
   project.version ? `v${project.version} · ${project.releasedOn}` : project.releasedOn;
+
+export const MAINTAINED_TOOL_SUMMARIES = {
+  "alipajand/ci-kit":
+    "Selects CI jobs for a pull request and runs the full suite when its impact is unclear.",
+  "alipajand/agent-readiness-action":
+    "Runs readiness and instruction checks on pull requests and reports changes from the base branch.",
+  "alipajand/agent-context-doctor":
+    "Finds stale commands, broken references and unsafe settings in repository instructions.",
+  "alipajand/agent-pr-reviewer-lite":
+    "Flags changes to authentication, billing, migrations and CI for human review.",
+  "alipajand/agent-readiness-kit":
+    "Checks a repository’s setup, documentation and test commands and reports what’s missing.",
+} satisfies Record<MaintainedRepository, string>;
 
 export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   {
@@ -379,8 +392,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     role: "Organization member · first merge November 23, 2026",
     format: "AI job search agent · Next.js web app · MIT license",
     contribution:
-      "I work inside a large codebase I don't own: narrow scope, credit kept for adopted work, tests that prove what stays unchanged, and pull-request descriptions that say what I could not verify.",
-    notes: ["I am also working on other open issues in the project."],
+      "I added a warning when the installed web app falls behind the target release. My CV Studio pull request puts the job description and saved report beside the editor so someone can check a draft without leaving it.",
     articles: [
       {
         title: "career-ops: an AI job search agent that leaves Submit to you",
@@ -397,10 +409,21 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
       },
     ],
   },
+  {
+    title: "GitBot Library",
+    repository: "gitbot-hq/Library",
+    summary:
+      "GitBot publishes community-built tools in its Marketplace. I contributed Agent Readiness Doctor to the Library.",
+    role: "Pull request author · merged October 12, 2026",
+    format: "GitBot Marketplace tool",
+    contribution:
+      "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
+  },
 ];
 
 /** Short names for the repositories in the contribution list and its filter. */
 export const OPEN_SOURCE_REPOSITORY_LABELS: Record<UpstreamRepository, string> = {
+  "VoltAgent/awesome-design-md": "awesome-design-md",
   "vercel/next.js": "Next.js",
   "vercel/ai": "Vercel AI SDK",
   "storybookjs/storybook": "Storybook",

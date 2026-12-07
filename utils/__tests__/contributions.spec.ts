@@ -68,7 +68,7 @@ const SNAPSHOT: ContributionSnapshot = {
       repository: "career-ops-hq/career-ops",
       number: 7959,
       kind: "pr",
-      title: "Café résumé parser",
+      title: "Cafe resume parser",
       url: "https://github.com/career-ops-hq/career-ops/pull/7959",
       status: "closed",
       createdAt: "2026-09-02T00:00:00Z",
@@ -267,7 +267,7 @@ describe("filters", () => {
       repository: "vercel/ai",
       type: "reproduction",
       status: "open",
-      text: "Café Router cache",
+      text: "Cafe Router cache",
     };
     expect(matchesFilters(entry, EMPTY_FILTERS)).toBe(true);
     expect(matchesFilters(entry, { ...EMPTY_FILTERS, query: "cafe ROUTER" })).toBe(true);

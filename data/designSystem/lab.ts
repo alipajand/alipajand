@@ -12,8 +12,8 @@ export const DESIGN_SYSTEM_META_DESCRIPTION =
 export const DESIGN_SYSTEM_OVERLINE = "Playground / Lab";
 
 export const DESIGN_SYSTEM_LEDE = [
-  "The components and tokens this site runs on, documented from the same typed metadata that drives the controls. Nothing here is a copy: every preview imports the real component, and the usage code is compiled against it in the test suite.",
-  "Example content is made up and says so. Contrast ratios are computed from the token values in the stylesheet, which a test keeps in step with the JavaScript mirror.",
+  "Change a component’s props, switch themes or narrow the viewport. Each preview uses the component shipped on this site, and the tests compile its usage example.",
+  "Preview content is fictional. The contrast figures come from the same colour tokens as the stylesheet.",
 ];
 
 export const WORKBENCH_SECTION = {

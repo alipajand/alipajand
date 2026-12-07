@@ -1,14 +1,14 @@
 import { QUALITY_PATH } from "data/quality";
 
 export const ENGINEERING_PRINCIPLES_META_DESCRIPTION =
-  "How I set technical direction: product clarity first, explicit trade-offs, standards enforced by tooling, components as APIs, AI as acceleration rather than authority, honest interfaces, and maintainable systems. Ali Pajand.";
+  "Ali Pajand on component API design, migrations, accessibility, profiling and the engineering decisions behind his case studies.";
 
 export const ENGINEERING_PRINCIPLES_PAGE_TITLE = "Engineering Principles";
 
 export const ENGINEERING_PRINCIPLES_HEADER_OVERLINE = "Principles";
 
 export const ENGINEERING_PRINCIPLES_LEDE =
-  "How I set technical direction and make decisions across SaaS products, enterprise dashboards, AI-assisted workflows, and startup delivery. The first half is about the systems and standards other engineers build on; the second is about the interface quality I hold those systems to. They're also a fair preview of what I'll argue for in a design review.";
+  "At AlwaysGeeky Games, four product surfaces depended on the same React library. At Emplifi, a chart had to stay usable inside a phone’s webview. Those constraints shaped how I review a design.";
 
 export const ENGINEERING_PRINCIPLES_EVIDENCE_LABEL = "Where this shows up";
 
@@ -29,10 +29,10 @@ export interface EngineeringPrinciplesSection {
 export const ENGINEERING_PRINCIPLES_SECTIONS: EngineeringPrinciplesSection[] = [
   {
     id: "product-clarity",
-    title: "Start from product clarity, not code volume",
+    title: "Start with the decision someone has to make",
     paragraphs: [
-      "Before choosing an architecture, I want to know what decision the user is making and what the product must never get wrong. In LedgerGuard, that was whether a contract date came from a model or from a person confirming it against the document. That one distinction shaped the data model, the API, and the UI.",
-      "Code written before that question is answered tends to be confident in the wrong places.",
+      "On LedgerGuard, a reviewer has to decide whether a renewal date matches the contract. That decision shaped the review screen, the API and the database schema.",
+      "A date can appear on screen as a suggestion. It only enters the renewal ledger after someone confirms it.",
     ],
     evidence: [
       { label: "LedgerGuard case study", href: "/portfolio/ledgerguard" },
@@ -87,10 +87,10 @@ export const ENGINEERING_PRINCIPLES_SECTIONS: EngineeringPrinciplesSection[] = [
   },
   {
     id: "ai-as-acceleration",
-    title: "AI accelerates the work; it doesn't own the decisions",
+    title: "Give reviewers a change they can verify",
     paragraphs: [
-      "I use AI coding agents for planning, implementation, testing, and investigation, in structured stages and anchored to the project's real checks. Architecture, security, product judgment, and final review stay with me, because AI can generate options but it cannot own the consequences.",
-      "The same rule shapes the tooling I build: deterministic checks that make weak agent context and risky changes visible, rather than claims of autonomous review.",
+      "When I review a patch, I start with who depends on the behaviour. For a shared component, I look at its callers and ask which interaction would break if our assumption were wrong.",
+      "The tools I maintain use repeatable checks to direct attention to risky files. The reviewer can see why a file was flagged and inspect the change.",
     ],
     evidence: [
       {
@@ -102,10 +102,10 @@ export const ENGINEERING_PRINCIPLES_SECTIONS: EngineeringPrinciplesSection[] = [
   },
   {
     id: "honest-interfaces",
-    title: "Build honest interfaces, especially around AI",
+    title: "Show what the user can rely on",
     paragraphs: [
-      "The UI should make the state of the system legible instead of smoothing over uncertainty. When data is partial, stale, or inferred, the interface should say so plainly rather than borrowing confidence from the design.",
-      "AI-assisted features need an explicit boundary between suggested output and confirmed truth: review flows where people can inspect the source, correct the result, and see what remains uncertain.",
+      "When a request fails halfway through a review, the screen should show which edits were saved and which still need attention.",
+      "In LedgerGuard, a reviewer can inspect the source passage, correct a term and see whether it has been confirmed.",
     ],
     evidence: [
       { label: "LedgerGuard case study", href: "/portfolio/ledgerguard" },
@@ -204,4 +204,4 @@ export const engineeringPrinciplesEvidenceKind = (href: string): string =>
 export const ENGINEERING_PRINCIPLES_REVIEW_LABEL = "In a design review";
 
 export const ENGINEERING_PRINCIPLES_REVIEW_QUOTE =
-  "They're also a fair preview of what I'll argue for in a design review.";
+  "For a shared component change, show me one screen that already uses it and how that screen will migrate.";

@@ -39,7 +39,7 @@ describe("Contact", () => {
 
     it("should render reasons list and form jump CTA", () => {
       render(<Contact />);
-      expect(screen.getByRole("heading", { name: /send context/i })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /get in touch/i })).toBeInTheDocument();
     });
 
     it("should render the updated hiring paragraph", () => {

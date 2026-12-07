@@ -12,8 +12,8 @@ export const PERFORMANCE_META_DESCRIPTION =
 export const PERFORMANCE_OVERLINE = "Playground / Lab";
 
 export const PERFORMANCE_LEDE = [
-  "Experiments on the work that makes an interface feel slow: rendering too many rows, re-rendering too much React, forcing layout, blocking input with search, and streaming more bytes than the content needs.",
-  "Two kinds of number appear here, and each is labelled. Measured numbers come from your browser on this device during this visit, with the sample count and spread shown; they will differ on another machine. Simulated numbers come from a stated model and say so. Nothing runs until you start it, every run has a time limit and a stop button, and nothing here touches other pages.",
+  "Profile a long list, a React update or a search that blocks typing. Change one thing and run the same interaction again.",
+  "Browser measurements include the sample count and spread. The streaming experiment labels estimates from its model. You can stop any run.",
 ];
 
 export const METHOD_SECTION = {

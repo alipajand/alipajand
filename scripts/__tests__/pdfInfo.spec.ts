@@ -98,7 +98,7 @@ describe(`public${RESUME_PDF_PATH}`, () => {
   it("should be tagged and in English, so readers and parsers get the reading order", () => {
     expect(text).toMatch(/\/MarkInfo\s*<<[^>]*\/Marked true/);
     expect(text).toContain("/StructTreeRoot");
-    expect(text).toMatch(/\/Catalog[\s\S]*?\/Lang \(en\)/);
+    expect(text).toMatch(/\/Catalog[\s\S]*?\/Lang\s*\(en(?:-[A-Z]{2})?\)/);
   });
 
   it("should carry the resume's title, author and date (run pnpm resume:pdf if this fails)", () => {

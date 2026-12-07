@@ -10,8 +10,8 @@ export const VISUALIZATION_META_DESCRIPTION =
 export const VISUALIZATION_OVERLINE = "Playground / Lab";
 
 export const VISUALIZATION_LEDE = [
-  "Charts as interface code: d3 modules do the arithmetic (scales, stacks, bins, layouts) and React owns every element on the page, so a chart renders on the server, hydrates without a second owner of the DOM, and follows the site's themes and motion settings.",
-  "Each chart states where its data comes from. The treemap, the Sankey, the dependency graph and the page tree read this site's own source, contribution snapshot and sitemap when the page is built. Every other dataset is generated from a fixed seed and labelled simulated: the financial figures belong to a fictional studio, and the prices to a ticker that does not exist.",
+  "I use D3 to calculate scales and layouts and React to render the charts. Try the same chart with a keyboard or read its underlying values in the table.",
+  "The treemap, contribution flows, dependency graph and page tree use data from this repository. The financial and market examples use fictional, repeatable datasets.",
 ];
 
 export const TIME_SECTION = {

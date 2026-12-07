@@ -1,10 +1,10 @@
 import type { NextLink } from "components/hairline/NextLinks/NextLinks";
 
 export const WRITING_SECTION_LEDE =
-  "Notes on frontend architecture, design systems, trustworthy AI interfaces, developer experience, and shipping software that holds up.";
+  "Notes from building shared React components, debugging slow dashboards and keeping screen state in step with the server.";
 
 export const WRITING_WHY_IT_MATTERS =
-  "These are the closest thing to watching me think: how I reason about architecture, product constraints, data integrity, performance, and where automated systems should stop and a person should decide.";
+  "I write about decisions I’ve had to revisit: where a filter belongs, what a component should promise and how to tell whether a performance fix helped.";
 
 export const WRITING_FEATURED_LABEL = "Featured";
 
@@ -14,7 +14,7 @@ export const WRITING_INDEX_TITLE =
   "Writing — Ali Pajand · Frontend Architecture & Product Engineering";
 
 export const WRITING_INDEX_DESCRIPTION =
-  "Notes on frontend architecture, design systems, trustworthy AI interfaces, developer experience, data integrity, performance, and reliable software delivery.";
+  "Articles by Ali Pajand on React architecture, design systems, browser performance and developer tooling.";
 
 export const WRITING_SECTION_HEADING = "Writing";
 

@@ -1,44 +1,39 @@
 # Ali Pajand
 
-Senior Software Engineer | React · TypeScript · Next.js · Node.js · PostgreSQL
+Senior Software Engineer · React, TypeScript, Next.js, Node.js, PostgreSQL · Frontend architecture
 
-I'm a software engineer based in Montreal, Canada, with 9+ years building production web applications. My strongest background is frontend architecture, React, TypeScript, Next.js, and design systems. I also build full-stack products independently, including Node.js APIs, PostgreSQL data models, authentication, and asynchronous processing.
+I’m a software engineer in Montreal with 9+ years building web applications. I’ve worked on shared React components and slow dashboards, mentored engineers, and shipped products where I owned the API, database and deployment.
 
-## Engineering experience
-
-- **AlwaysGeeky Games:** Owned a React/TypeScript component library shared across four product surfaces, with architecture documentation, accessibility standards, mentoring, and CI quality checks.
-- **Emplifi:** Built enterprise analytics interfaces with React, TypeScript, and D3.js, including performance optimization for constrained mobile webviews.
-- **LedgerGuard:** Independently developed a contract-intelligence application across Next.js, Fastify, PostgreSQL, and queue-backed document processing.
+[Resume and PDF](https://alipajand.com/resume) · [Portfolio](https://alipajand.com/portfolio) · [LinkedIn](https://www.linkedin.com/in/alipajand/)
 
 ## Selected work
 
-- [LedgerGuard](https://alipajand.com/portfolio/ledgerguard) — Independent full-stack product development
-- [AlwaysGeeky Games](https://alipajand.com/portfolio/alwaysgeeky) — Shared frontend architecture and engineering standards
-- [Emplifi](https://alipajand.com/portfolio/emplifi) — Enterprise analytics and performance engineering
-- [TallyFolio](https://alipajand.com/portfolio/tallyfolio) — Personal finance product engineering
+- **AlwaysGeeky Games.** I maintained the React and TypeScript library behind four product surfaces. When a component API changed, I wrote the proposal and worked with the engineers migrating their screens. [Case study](https://alipajand.com/portfolio/alwaysgeeky)
+- **Emplifi.** I profiled chart updates inside mobile webviews and reduced the work React and D3 did on each update. I also deployed a React app through S3 and CloudFront and mentored engineers through Emplifi’s formal program. [Case study](https://alipajand.com/portfolio/emplifi)
+- **LedgerGuard.** I built the review screen, API and database behind a contract ledger. I started with Lambda, API Gateway and RDS, then moved to Fastify and Supabase PostgreSQL. A Python worker uses AWS Textract for scanned contract pages. [Case study](https://alipajand.com/portfolio/ledgerguard)
+- **TallyFolio.** I built a personal finance app around manual entry and CSV imports. PostgreSQL enforces access per user, and transactions enter the totals only after review. [Case study](https://alipajand.com/portfolio/tallyfolio)
 
-## Developer tools
+## Open source
 
-TypeScript CLIs, a GitHub Action, and MCP and editor integrations I build and maintain as developer-experience engineering: deterministic checks for repositories that use AI coding agents, with no LLM in the loop.
+### Tools I maintain
 
-- [**agent-context-doctor**](https://github.com/alipajand/agent-context-doctor): audits `AGENTS.md`, `CLAUDE.md`, Cursor and Copilot rules, and committed Claude Code and MCP settings for contradictions, stale commands, secrets, and risky permissions
-- [**agent-pr-reviewer-lite**](https://github.com/alipajand/agent-pr-reviewer-lite): deterministic pre-screen that flags the files in a pull request that need human review before merge
-- [**agent-readiness-kit**](https://github.com/alipajand/agent-readiness-kit): scores how ready a repository is for AI coding agents across 13 categories and scaffolds the missing files
-- [**agent-readiness-action**](https://github.com/alipajand/agent-readiness-action): GitHub Action that runs agent-readiness-kit and agent-context-doctor on pull requests; its integrations work was [selected for the XERJ Corpus Hub](https://hub.xerj.org/contributors/alipajand) as an attributed reference
-- [**Agent Readiness MCP, skill, and plugins**](https://github.com/alipajand/agent-readiness-action/tree/main/integrations/mcp-package): the same audit engines as a local MCP server (`@alipajand/agent-readiness-mcp`), a portable skill, and Claude Code and Cursor plugins
+| Project                                                                       | What it does                                                                                                                 |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [ci-kit](https://github.com/alipajand/ci-kit)                                 | Selects GitHub Actions jobs from the files a pull request changes. If it can’t determine the impact, it runs the full suite. |
+| [agent-readiness-kit](https://github.com/alipajand/agent-readiness-kit)       | Checks a repository’s setup, documentation and test commands and reports what’s missing.                                     |
+| [agent-context-doctor](https://github.com/alipajand/agent-context-doctor)     | Finds stale commands, broken references and unsafe settings in repository instruction files.                                 |
+| [agent-readiness-action](https://github.com/alipajand/agent-readiness-action) | Runs both checks on pull requests and shows reviewers what changed from the base branch.                                     |
+| [agent-pr-reviewer-lite](https://github.com/alipajand/agent-pr-reviewer-lite) | Reads a diff and flags changes to authentication, billing, migrations and CI for human review.                               |
 
-## Open-source contributions
+### Contributions to other projects
 
-- [**career-ops**](https://github.com/career-ops-hq/career-ops): member of the career-ops-hq organization; contributions to the web app, job-board providers, and agent docs ([pull requests](https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand))
-- [**Agent Readiness Doctor**](https://github.com/gitbot-hq/Library/tree/main/bots/agent-readiness-doctor): a GitBot Library bot that checks repository instructions against the code and proposes fixes for review
+- **Next.js.** I opened a fix for deployment adapters that miss cache notifications when Cache Components is disabled. [Pull request](https://github.com/vercel/next.js/pull/102902)
+- **Storybook.** I worked on keeping a shared preview configuration when a project re-exports it, and on default tags for generated test stories. [Shared previews](https://github.com/storybookjs/storybook/pull/38048) · [Test tags](https://github.com/storybookjs/storybook/pull/37842)
+- **Vercel AI SDK.** I reproduced a streaming issue where an update re-sends earlier data, and added a test that measures how the payload grows. [Reproduction](https://github.com/vercel/ai/pull/25862)
+- **career-ops.** I added a warning for stale web installations and opened a change that lets someone read the job description beside their CV without losing their draft. [Updater fix](https://github.com/career-ops-hq/career-ops/pull/8574) · [CV editor](https://github.com/career-ops-hq/career-ops/pull/8672)
+- **GitBot Library.** I contributed Agent Readiness Doctor, which checks a repository’s instructions against its code and proposes edits for review. [Merged contribution](https://github.com/gitbot-hq/Library/pull/99)
 
-More in the [agent tooling case study](https://alipajand.com/portfolio/agent-tooling) and on [/open-source](https://alipajand.com/open-source).
-
-## Links
-
-- Website: [alipajand.com](https://alipajand.com)
-- Portfolio: [alipajand.com/portfolio](https://alipajand.com/portfolio)
-- LinkedIn: [linkedin.com/in/alipajand](https://www.linkedin.com/in/alipajand/)
+The [open-source page](https://alipajand.com/open-source) tracks releases, pull requests and issues, including my design-reference requests for [LedgerGuard](https://github.com/VoltAgent/awesome-design-md/issues/485) and [this portfolio](https://github.com/VoltAgent/awesome-design-md/issues/486).
 
 ## About this repo
 

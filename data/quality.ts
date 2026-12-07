@@ -18,8 +18,8 @@ export const QUALITY_PAGE_LABEL = "Engineering quality";
 export const QUALITY_TITLE = "How this site is checked";
 
 export const QUALITY_LEDE = [
-  "What this site's own checks report: unit and browser tests, JavaScript and CSS budgets, accessibility scans, and the CI that runs them before a change merges.",
-  "Every figure comes from one snapshot that pnpm data:quality collects from a clean commit and that is committed with the code. Nothing is typed in by hand and nothing is fetched when the page loads. Each figure is labelled measured (taken from the build or a test run) or reported (read from configuration or from GitHub).",
+  "I check this site with unit tests, browser tests, accessibility scans and page-weight budgets. The commit below identifies the version that was checked.",
+  "The snapshot records build and test measurements alongside values read from configuration or GitHub. Each figure names its source.",
 ];
 
 export const QUALITY_COMMIT_LABEL = "Measured at";

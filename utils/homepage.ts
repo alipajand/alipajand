@@ -1,7 +1,6 @@
-import type { MaintainedRepository } from "data/contributionSources";
+import { MAINTAINED_REPOSITORIES, type MaintainedRepository } from "data/contributionSources";
 import {
   type CaseStudySlug,
-  HOME_MAINTAINED_TOOLS,
   HOME_OPEN_SOURCE_UPSTREAM_SHOWN,
   HOME_STRATA_LAYERS,
   HOME_WORK,
@@ -9,7 +8,11 @@ import {
   homeWorkLiveEvidence,
   homeWorkReleaseEvidence,
 } from "data/homepage";
-import { OPEN_SOURCE_PROJECTS, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
+import {
+  MAINTAINED_TOOL_SUMMARIES,
+  OPEN_SOURCE_PROJECTS,
+  OPEN_SOURCE_UPSTREAM_PROJECTS,
+} from "data/openSourcePage";
 import type { Project, ProjectFigure } from "data/projects";
 import { type ContributionView, formatContributionDate } from "utils/contributions";
 import type { ContributionSnapshot, SnapshotRelease } from "utils/contributionSnapshot";
@@ -95,14 +98,14 @@ export const homeWorkViews = (snapshot: ContributionSnapshot): HomeWorkView[] =>
   });
 
 export const maintainedToolViews = (snapshot: ContributionSnapshot): MaintainedToolView[] =>
-  HOME_MAINTAINED_TOOLS.map(({ repository, line }) => {
+  MAINTAINED_REPOSITORIES.map((repository) => {
     const url = `https://github.com/${repository}`;
     const project = OPEN_SOURCE_PROJECTS.find((entry) => entry.repositoryUrl === url);
     if (!project) throw new Error(`Homepage: ${repository} is not listed on /open-source`);
     return {
       repository,
       title: project.title,
-      line,
+      line: MAINTAINED_TOOL_SUMMARIES[repository],
       href: project.caseStudyHref ?? url,
       release: releaseFor(snapshot, repository),
     };

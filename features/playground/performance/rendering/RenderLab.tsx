@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, type Ref, useRef, useState } from "react";
+import { memo, type Ref, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { Button } from "components/hairline/Button/Button";
@@ -88,6 +88,9 @@ const RenderLab = () => {
   const handle = useRef<BoardHandle>(null);
   const boardRoot = useRef<HTMLDivElement>(null);
   const nextItem = useRef(0);
+  const actionButtons = useRef(new Map<RenderAction, HTMLButtonElement>());
+  const lastStarted = useRef<RenderAction>(RENDER_ACTIONS[0]);
+  const stopHadFocus = useRef(false);
   const iterations = RENDER_WORK.find((option) => option.value === work)?.iterations ?? 0;
 
   const reset = (next: RenderVariant = variant) => {
@@ -100,6 +103,7 @@ const RenderLab = () => {
   const act = async (action: RenderAction) => {
     const signal = run.start();
     if (!signal) return;
+    lastStarted.current = action;
     const counter = session.counter;
     let measured: RenderPrediction = { board: 0, cells: 0, summary: 0 };
     try {
@@ -132,10 +136,12 @@ const RenderLab = () => {
         RENDER_ACTION_LABELS[action]
       );
       setLast({ variant, action, measured, predicted, trials });
-      setTotals((current) => [
-        ...current.filter((entry) => entry.label !== label),
-        { label, total: renderTotal(measured) },
-      ]);
+      if (trials.all.length > 0) {
+        setTotals((current) => [
+          ...current.filter((entry) => entry.label !== label),
+          { label, total: renderTotal(measured) },
+        ]);
+      }
       addResult({
         experiment: RENDER_EXPERIMENT.title,
         label,
@@ -165,6 +171,20 @@ const RenderLab = () => {
 
   const busy = run.running || run.blocked;
 
+  // Stop unmounts when the run ends; send its focus back to the action that started the run.
+  useEffect(() => {
+    if (run.running || !stopHadFocus.current) return;
+    stopHadFocus.current = false;
+    actionButtons.current.get(lastStarted.current)?.focus();
+  }, [run.running]);
+
+  const stopRef = (node: HTMLButtonElement | null) => {
+    if (!node) return;
+    return () => {
+      stopHadFocus.current = document.activeElement === node;
+    };
+  };
+
   return (
     <div className={styles.stack}>
       <div className={styles.controlRow}>
@@ -188,6 +208,10 @@ const RenderLab = () => {
         {RENDER_ACTIONS.map((action) => (
           <Button
             key={action}
+            ref={(node) => {
+              if (node) actionButtons.current.set(action, node);
+              else actionButtons.current.delete(action);
+            }}
             size="sm"
             variant={action === "item" ? "solid" : "outline"}
             disabled={busy}
@@ -199,6 +223,11 @@ const RenderLab = () => {
         <Button size="sm" variant="quiet" disabled={busy} onClick={() => reset()}>
           {RENDER_COPY.reset}
         </Button>
+        {run.running ? (
+          <Button ref={stopRef} size="sm" variant="quiet" onClick={run.stop}>
+            {RUN_LABELS.stop}
+          </Button>
+        ) : null}
       </div>
       {run.blocked ? <p className={styles.note}>{RUN_LABELS.busy}</p> : null}
       <div ref={boardRoot}>

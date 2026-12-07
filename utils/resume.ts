@@ -1,9 +1,10 @@
 import { ABOUT_PARAGRAPHS } from "data/about";
 import { CONTACT_AVAILABILITY } from "data/contact";
+import { MAINTAINED_REPOSITORIES } from "data/contributionSources";
 import { EDUCATION, EXPERIENCE, type EducationEntry } from "data/experience";
 import { HIRING_FIT_CARDS } from "data/hiringFit";
 import { LINKS } from "data/links";
-import { OPEN_SOURCE_PROJECTS, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
+import { MAINTAINED_TOOL_SUMMARIES, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
 import type { Project } from "data/projects";
 import {
   type CaseStudyLineRef,
@@ -64,7 +65,7 @@ export interface ResumeIndependentProject {
   context: string;
   outcome: string;
   live: ResumeLink | null;
-  caseStudy: ResumeCaseStudyLink;
+  caseStudy: ResumeCaseStudyLink | null;
 }
 
 export interface ResumeMaintainedProject {
@@ -124,8 +125,6 @@ const link = (label: string, href: string): ResumeLink => ({
   href,
   printUrl: printUrl(href),
 });
-
-const firstSentence = (text: string): string => text.split(/(?<=\.)\s+(?=[A-Z])/)[0];
 
 /** The later of two ISO dates or timestamps, as a calendar date. */
 export const latestDate = (...dates: string[]): string =>
@@ -276,15 +275,16 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
       .filter((repository) => repository.role === "maintained")
       .map((repository) => [repository.url, repository])
   );
-  const maintained = OPEN_SOURCE_PROJECTS.flatMap((entry): ResumeMaintainedProject[] => {
-    const repository = maintainedRepositories.get(entry.repositoryUrl);
+  const maintained = MAINTAINED_REPOSITORIES.flatMap((name): ResumeMaintainedProject[] => {
+    const repository = maintainedRepositories.get(`https://github.com/${name}`);
     if (!repository) return [];
+    const title = name.split("/")[1];
     const release = repository.latestRelease;
     return [
       {
-        title: entry.title,
-        summary: firstSentence(entry.summary),
-        repository: link(`${entry.title} on GitHub`, repository.url),
+        title,
+        summary: MAINTAINED_TOOL_SUMMARIES[name],
+        repository: link(`${title} on GitHub`, repository.url),
         release: release
           ? { tag: release.tag, date: release.publishedAt.slice(0, 10), href: release.url }
           : null,
