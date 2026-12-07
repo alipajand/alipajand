@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 import { ABOUT_PARAGRAPHS } from "data/about";
 import { CONTACT_AVAILABILITY } from "data/contact";
+import { OPEN_SOURCE_LOGIN } from "data/contributionSources";
 import { EDUCATION, EXPERIENCE } from "data/experience";
 import { HIRING_FIT_CARDS } from "data/hiringFit";
 import { MAINTAINED_TOOL_SUMMARIES, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
@@ -206,16 +207,20 @@ describe("buildResume", () => {
     resume.independent.forEach((project) => expect(roleIds.has(project.id)).toBe(false));
   });
 
-  it("keeps the profile README linked to each maintained repo and each upstream project", () => {
+  it("keeps the profile README linked to each maintained repo and each upstream project with pull requests", () => {
     const readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
     for (const repo of CONTRIBUTION_SNAPSHOT.repositories) {
       if (repo.role === "maintained") {
-        expect(readme).toContain(`](${repo.url})`);
-      } else {
-        const contributions = CONTRIBUTION_SNAPSHOT.contributions.filter(
-          (item) => item.repository === repo.nameWithOwner
+        expect(readme).toContain(`href="${repo.url}"`);
+        continue;
+      }
+      const opened = CONTRIBUTION_SNAPSHOT.contributions.some(
+        (item) => item.repository === repo.nameWithOwner && item.kind === "pr"
+      );
+      if (opened) {
+        expect(readme).toContain(
+          `href="${repo.url}/pulls?q=is%3Apr+author%3A${OPEN_SOURCE_LOGIN}"`
         );
-        expect(contributions.some((item) => readme.includes(`](${item.url})`))).toBe(true);
       }
     }
   });
