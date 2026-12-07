@@ -355,7 +355,7 @@
     --font-mono: var(--font-sans);
     page: document;
     font-family: var(--font-sans);
-    font-size: 9.5pt;
+    font-size: 9.25pt;
     line-height: 1.3;
   }
 
