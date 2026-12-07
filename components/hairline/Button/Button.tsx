@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, MouseEvent, ReactNode, Ref } from "react";
 
 import styles from "components/hairline/Button/Button.module.css";
 import { VisuallyHidden } from "components/hairline/VisuallyHidden/VisuallyHidden";
@@ -41,6 +41,7 @@ export interface ButtonProps
   /** Work in progress: sets aria-busy, ignores clicks, and appends `loadingLabel` for screen readers. */
   loading?: boolean;
   loadingLabel?: string;
+  ref?: Ref<HTMLButtonElement>;
 }
 
 /** The kit's button. Defaults to type="button" so it never submits a form by accident. */
