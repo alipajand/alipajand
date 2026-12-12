@@ -125,7 +125,8 @@ jobs:
           if gh api "repos/$GH_REPO/contents/$SNAPSHOT?ref=$BRANCH" \
             -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/pending.json" 2>/dev/null &&
             normalize < "$RUNNER_TEMP/pending.json" | cmp -s - <(normalize < "$new") &&
-            [ "$(gh api "repos/$GH_REPO/compare/$GITHUB_SHA...$BRANCH" --jq '[.files[].filename] | join(" ")')" = "$SNAPSHOT" ]; then
+            [ "$(gh api "repos/$GH_REPO/compare/$GITHUB_SHA...$BRANCH" \
+              --jq '.status + " " + ([.files[].filename] | join(" "))')" = "ahead $SNAPSHOT" ]; then
             echo "The automation branch already has this content and nothing else."
             exit 0
           fi
