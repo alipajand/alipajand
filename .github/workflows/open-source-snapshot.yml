@@ -12,6 +12,10 @@ concurrency:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 env:
   BRANCH: automation/open-source-snapshot
   SNAPSHOT: data/contributionsSnapshot.json
@@ -68,6 +72,29 @@ jobs:
           path: ${{ runner.temp }}/snapshot
           retention-days: 1
 
+  withdraw:
+    name: Close an outdated snapshot pull request
+    needs: collect
+    if: needs.collect.outputs.changed == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+
+    steps:
+      - name: Close the pull request if main already has the current snapshot
+        run: |
+          pr=$(gh pr list --head "$BRANCH" --base "$BASE_BRANCH" --state open \
+            --json number,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr close "$pr" --comment "Closing: \`$BASE_BRANCH\` already matches the latest open-source snapshot."
+          fi
+
   publish:
     name: Publish the snapshot pull request
     needs: collect
@@ -97,8 +124,9 @@ jobs:
 
           if gh api "repos/$GH_REPO/contents/$SNAPSHOT?ref=$BRANCH" \
             -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/pending.json" 2>/dev/null &&
-            normalize < "$RUNNER_TEMP/pending.json" | cmp -s - <(normalize < "$new"); then
-            echo "The automation branch already has this content."
+            normalize < "$RUNNER_TEMP/pending.json" | cmp -s - <(normalize < "$new") &&
+            [ "$(gh api "repos/$GH_REPO/compare/$GITHUB_SHA...$BRANCH" --jq '[.files[].filename] | join(" ")')" = "$SNAPSHOT" ]; then
+            echo "The automation branch already has this content and nothing else."
             exit 0
           fi
 
