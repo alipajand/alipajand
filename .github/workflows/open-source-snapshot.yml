@@ -23,7 +23,7 @@ env:
 jobs:
   collect:
     name: Collect open-source contributions
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -185,7 +185,8 @@ jobs:
         run: |
           head=$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq .object.sha)
           for workflow in ci.yml e2e.yml; do
-            runs=$(gh run list --workflow "$workflow" --commit "$head" --json databaseId --jq length)
+            runs=$(gh run list --workflow "$workflow" --commit "$head" --json conclusion \
+              --jq '[.[] | select(.conclusion != "cancelled")] | length')
             if [ "$runs" -eq 0 ]; then
               gh workflow run "$workflow" --ref "$BRANCH"
             else
