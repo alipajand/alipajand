@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
-import { reloadWithoutStaleCache, settle } from "./support";
+import { disableStaleCache, reloadWithoutStaleCache, settle } from "./support";
 
 const PAUSE = "Pause automatic motion";
 const RESUME = "Resume automatic motion";
@@ -498,6 +498,7 @@ test.describe("navigation lifecycle", () => {
     await page.waitForTimeout(500);
     const home = await snapshot(page);
 
+    await disableStaleCache(page);
     await page.goto(NOT_FOUND);
     await settle(page);
     await page.locator("main a[href='/']").first().click();
