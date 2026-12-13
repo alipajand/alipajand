@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "login": "alipajand",
-  "fetchedAt": "2026-12-06T23:15:48.679Z",
+  "fetchedAt": "2026-12-13T16:22:17.109Z",
   "source": "GitHub REST API: /search/issues (public, allowlisted repositories), /repos, /releases/latest",
   "repositories": [
     {
@@ -239,7 +239,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-11-30T01:49:47Z",
-      "updatedAt": "2026-12-01T14:03:39Z",
+      "updatedAt": "2026-12-12T01:40:55Z",
       "closedAt": null,
       "mergedAt": null
     },
@@ -267,7 +267,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-04T23:14:24Z",
-      "updatedAt": "2026-12-04T23:48:05Z",
+      "updatedAt": "2026-12-13T00:36:32Z",
       "closedAt": null,
       "mergedAt": null
     },
@@ -281,7 +281,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-04T23:58:01Z",
-      "updatedAt": "2026-12-05T01:13:44Z",
+      "updatedAt": "2026-12-07T18:50:53Z",
       "closedAt": null,
       "mergedAt": null
     },
@@ -375,13 +375,13 @@
       "kind": "pr",
       "title": "feat(web): show the job description and report beside the CV Studio editor",
       "url": "https://github.com/career-ops-hq/career-ops/pull/8672",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-06T17:18:48Z",
-      "updatedAt": "2026-12-06T17:47:49Z",
-      "closedAt": null,
-      "mergedAt": null
+      "updatedAt": "2026-12-07T11:43:08Z",
+      "closedAt": "2026-12-07T11:40:04Z",
+      "mergedAt": "2026-12-07T11:40:03Z"
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -389,13 +389,55 @@
       "kind": "pr",
       "title": "fix(web): record the HTTP method in the bug reporter's [api] log line",
       "url": "https://github.com/career-ops-hq/career-ops/pull/8674",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-06T17:32:03Z",
-      "updatedAt": "2026-12-06T20:26:13Z",
+      "updatedAt": "2026-12-12T19:42:46Z",
+      "closedAt": "2026-12-12T19:39:49Z",
+      "mergedAt": "2026-12-12T19:39:49Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 9038,
+      "kind": "pr",
+      "title": "feat(pdf): verify each rendered PDF before it is indexed (#1926)",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/9038",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-11T22:05:52Z",
+      "updatedAt": "2026-12-12T02:31:17Z",
       "closedAt": null,
       "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 9100,
+      "kind": "pr",
+      "title": "fix(web): fence Gemini CLI workers with a per-run policy file",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/9100",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-12T16:45:58Z",
+      "updatedAt": "2026-12-13T15:38:15Z",
+      "closedAt": "2026-12-13T15:34:45Z",
+      "mergedAt": "2026-12-13T15:34:45Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 9116,
+      "kind": "pr",
+      "title": "fix(liveness): say a verdict is about the posting, not the candidacy",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/9116",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-13T01:41:41Z",
+      "updatedAt": "2026-12-13T13:00:31Z",
+      "closedAt": "2026-12-13T12:56:33Z",
+      "mergedAt": "2026-12-13T12:56:33Z"
     }
   ]
 }
