@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
+import { CURATED_CONTRIBUTIONS } from "../data/contributions";
 import snapshot from "../data/contributionsSnapshot.json";
+import { contributionKey } from "../utils/contributionSnapshot";
 import { settle } from "./support";
 import { AXE_TAGS } from "./qualityGates";
 
@@ -12,6 +14,12 @@ import { AXE_TAGS } from "./qualityGates";
 
 const TOTAL = snapshot.contributions.length;
 const MERGED = snapshot.contributions.filter((item) => item.status === "merged").length;
+// New items arrive with the weekly refresh before their summary is written; only those with
+// one get a disclosure.
+const CURATED_KEYS = new Set(CURATED_CONTRIBUTIONS.map(contributionKey));
+const WITH_SUMMARY = snapshot.contributions.filter((item) =>
+  CURATED_KEYS.has(contributionKey(item))
+).length;
 const CAREER_OPS = snapshot.contributions.filter(
   (item) => item.repository === "career-ops-hq/career-ops"
 ).length;
@@ -106,8 +114,19 @@ test.describe("open-source contributions", () => {
     await page.keyboard.press("ArrowRight");
     await expect(filters(page).getByRole("radio", { name: "Open" })).toBeChecked();
     await expect(page).toHaveURL(/status=open/);
+    await expect(visibleEntries(page)).toHaveCount(
+      snapshot.contributions.filter(
+        (item) => item.repository === "storybookjs/storybook" && item.status === "open"
+      ).length
+    );
+    // Statuses move with each weekly refresh, so open the summary under "All".
+    await page.keyboard.press("ArrowLeft");
+    await expect(filters(page).getByRole("radio", { name: "All" })).toBeChecked();
+    await expect(page).not.toHaveURL(/status=/);
 
-    const first = visibleEntries(page).first();
+    const first = visibleEntries(page)
+      .filter({ has: page.locator("details") })
+      .first();
     const summary = first.locator("summary");
     await summary.focus();
     await page.keyboard.press("Enter");
@@ -118,7 +137,7 @@ test.describe("open-source contributions", () => {
   test("should open each technical summary as a native disclosure", async ({ page }) => {
     await page.goto("/open-source");
     const details = timeline(page).locator("details");
-    await expect(details).toHaveCount(TOTAL);
+    await expect(details).toHaveCount(WITH_SUMMARY);
     const disclosure = timeline(page).locator("#c-next-js-102902 details");
     await expect(disclosure.getByText("Verification", { exact: true })).toBeHidden();
     await disclosure.locator("summary").click();

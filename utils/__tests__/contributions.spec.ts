@@ -304,9 +304,23 @@ describe("committed contribution data", () => {
   const snapshotKeys = CONTRIBUTION_SNAPSHOT.contributions.map(contributionKey);
   const curatedKeys = CURATED_CONTRIBUTIONS.map(contributionKey);
 
-  it("should have a hand-written record for every snapshot item, and no orphans", () => {
-    expect([...curatedKeys].sort()).toEqual([...snapshotKeys].sort());
+  // The weekly refresh adds new items before anyone writes their context, so a snapshot item
+  // may have no record yet; a record must still point at an item the snapshot holds.
+  it("should match every hand-written record to a snapshot item, once", () => {
+    expect(curatedKeys.filter((key) => !snapshotKeys.includes(key))).toEqual([]);
     expect(new Set(curatedKeys).size).toBe(curatedKeys.length);
+  });
+
+  it("should still show snapshot items that have no record yet, with GitHub's facts", () => {
+    const views = buildContributionViews(CONTRIBUTION_SNAPSHOT);
+    expect(views.map((view) => view.key).sort()).toEqual([...snapshotKeys].sort());
+    views
+      .filter((view) => !curatedKeys.includes(view.key))
+      .forEach((view) => {
+        expect(view.curated).toBeNull();
+        expect(view.title.trim()).not.toBe("");
+        expect(view.url).toMatch(/^https:\/\/github\.com\//);
+      });
   });
 
   it("should agree with the snapshot on each item's kind", () => {
