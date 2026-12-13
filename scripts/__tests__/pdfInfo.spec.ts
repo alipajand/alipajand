@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { RESUME_META_TITLE, RESUME_PDF_PATH } from "data/resume";
+import { RESUME_META_TITLE, RESUME_PDF_PATH, RESUME_REVIEWED } from "data/resume";
 import { CANONICAL_URL, SITE_NAME } from "data/site";
 import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { resumeUpdated } from "utils/resume";
@@ -101,10 +101,19 @@ describe(`public${RESUME_PDF_PATH}`, () => {
     expect(text).toMatch(/\/Catalog[\s\S]*?\/Lang\s*\(en(?:-[A-Z]{2})?\)/);
   });
 
-  it("should carry the resume's title, author and date (run pnpm resume:pdf if this fails)", () => {
+  it("should carry the resume's title and author (run pnpm resume:pdf if this fails)", () => {
     expect(text).toContain(`/Title ${pdfTextString(RESUME_META_TITLE)}`);
     expect(text).toContain(`/Author ${pdfTextString(SITE_NAME)}`);
-    expect(text).toContain(`/ModDate ${pdfDate(resumeUpdated(CONTRIBUTION_SNAPSHOT))}`);
+  });
+
+  // A review of the resume needs a new print. The weekly snapshot refresh moves the page's
+  // date without one, so the printed date may trail the page but never pass it.
+  it("should be printed since the last review, and not after the page's date (run pnpm resume:pdf if this fails)", () => {
+    const printed = /\/ModDate \(D:(\d{4})(\d{2})(\d{2})/.exec(text);
+    expect(printed).not.toBeNull();
+    const date = printed!.slice(1, 4).join("-");
+    expect(date >= RESUME_REVIEWED).toBe(true);
+    expect(date <= resumeUpdated(CONTRIBUTION_SNAPSHOT)).toBe(true);
   });
 
   it("should link only to public addresses, never to the server it was printed from", () => {
