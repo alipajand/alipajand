@@ -133,6 +133,19 @@ describe("buildContributionViews", () => {
     expect(issue.curated).toBeNull();
   });
 
+  it("should show an item with no record yet with GitHub's facts", () => {
+    const item = SNAPSHOT.contributions[0];
+    expect(CURATED.map(contributionKey)).not.toContain(contributionKey(item));
+    expect(views.find((view) => view.key === contributionKey(item))).toMatchObject({
+      curated: null,
+      type: null,
+      title: item.title,
+      url: item.url,
+      status: item.status,
+      statusLabel: "Open",
+    });
+  });
+
   it("should carry GitHub's status, never a stronger one", () => {
     expect(views.map((view) => view.statusLabel)).toEqual([
       "Open",
