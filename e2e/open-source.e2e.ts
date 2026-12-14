@@ -38,7 +38,11 @@ test.describe("open-source contributions", () => {
     await expect(entries(page)).toHaveCount(TOTAL);
     await expect(count(page)).toHaveText(`${TOTAL} contributions`);
     for (const item of snapshot.contributions) {
-      await expect(timeline(page).locator(`a[href="${item.url}"]`)).toHaveCount(1);
+      const link = timeline(page).locator(`a[href="${item.url}"]`);
+      await expect(link).toHaveCount(1);
+      const box = await link.boundingBox();
+      expect(box?.width, item.url).toBeGreaterThanOrEqual(24);
+      expect(box?.height, item.url).toBeGreaterThanOrEqual(24);
     }
     await expect(timeline(page).locator("time[datetime]").first()).toBeVisible();
     await expect(timeline(page).getByText(/^Status from GitHub as of /)).toBeVisible();
