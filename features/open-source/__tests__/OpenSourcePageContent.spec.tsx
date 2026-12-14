@@ -244,9 +244,9 @@ describe("OpenSourcePageContent", () => {
 
     const ciKit = article("ci-kit");
     expect(within(ciKit).getByText(OPEN_SOURCE_RELEASE_LABEL)).toBeInTheDocument();
-    expect(within(ciKit).getByText("v1.7.0")).toBeInTheDocument();
+    expect(within(ciKit).getByText("v1.8.0")).toBeInTheDocument();
     expect(
-      within(ciKit).getByText(/December 5, 2026 · first release November 20, 2026$/)
+      within(ciKit).getByText(/December 14, 2026 · first release November 20, 2026$/)
     ).toBeInTheDocument();
     expect(within(ciKit).getByText(/^Six GitHub Actions and a CLI/)).toBeInTheDocument();
     expect(
@@ -564,7 +564,7 @@ describe("app/open-source/page", () => {
     const named = (name: string) => authored.find((item: { name: string }) => item.name === name);
     expect(named("ci-kit")).toMatchObject({
       programmingLanguage: "JavaScript",
-      softwareVersion: "1.7.0",
+      softwareVersion: "1.8.0",
     });
     expect(named("Agent Readiness skill and plugins")).not.toHaveProperty("programmingLanguage");
 

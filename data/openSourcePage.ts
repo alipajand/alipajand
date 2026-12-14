@@ -148,10 +148,10 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/ci-kit",
     summary:
       "Change-aware CI for GitHub Actions. It plans which jobs a pull request needs, then checks that every job ran as planned, so one required check, CI result, cannot pass a job that was skipped by mistake.",
-    version: "1.7.0",
-    releasedOn: "December 5, 2026 · first release November 20, 2026",
+    version: "1.8.0",
+    releasedOn: "December 14, 2026 · first release November 20, 2026",
     format: "Six GitHub Actions and a CLI · Node.js 22+ · no runtime dependencies · MIT license",
-    install: "npx --yes --allow-git=all github:alipajand/ci-kit#v1.7.0 lint",
+    install: "npx --yes --allow-git=all github:alipajand/ci-kit#v1.8.0 lint",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Skipping unaffected jobs makes CI faster, but GitHub counts a skipped required job as passing. ci-kit plans jobs from the workspaces and components a change affects, then fails CI result unless every job the plan needed succeeded.",
