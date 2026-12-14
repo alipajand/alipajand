@@ -107,6 +107,38 @@ const fakeGitHub = (overrides: Record<string, Handler> = {}) => {
   return { fetch, calls };
 };
 
+const fakeSplitSearch = (hits: ReturnType<typeof searchItem>[]) => {
+  const windows: { start: number; end: number }[] = [];
+  const fetch: FetchLike = async (url) => {
+    const next = new URL(url);
+    const params = next.searchParams;
+    const query = params.get("q") ?? "";
+    const page = Number(params.get("page") ?? 1);
+    const perPage = Number(params.get("per_page") ?? 30);
+    const range = query.split(" ").find((term) => term.startsWith("created:"));
+    let group = hits;
+    if (range) {
+      const [start, end] = range.slice("created:".length).split("..").map(Date.parse);
+      if (page === 1) windows.push({ start, end });
+      group = hits.filter(({ created_at }) => {
+        const created = Date.parse(created_at);
+        return start <= created && created <= end;
+      });
+    }
+    next.searchParams.set("page", String(page + 1));
+    return json(
+      {
+        total_count: group.length,
+        incomplete_results: false,
+        items: group.slice((page - 1) * perPage, page * perPage),
+      },
+      200,
+      page * perPage < Math.min(group.length, 1000) ? { link: `<${next}>; rel="next"` } : {}
+    );
+  };
+  return { fetch, windows };
+};
+
 const OLD_SNAPSHOT = '{ "old": true }\n';
 
 describe("refreshContributionSnapshot", () => {
@@ -334,34 +366,29 @@ describe("refreshContributionSnapshot", () => {
   });
 
   it("splits oversized searches into adjacent creation windows", async () => {
-    const hits = Array.from({ length: 1001 }, (_, i) => searchItem("example/project", i + 1));
-    const windows: string[] = [];
-    const fetch: FetchLike = async (url) => {
-      const params = new URL(url).searchParams;
-      const query = params.get("q") ?? "";
-      if (!query.includes("created:"))
-        return json({ total_count: 1001, incomplete_results: false, items: hits.slice(0, 100) });
-      const page = Number(params.get("page") ?? 1);
-      if (page === 1) windows.push(query);
-      const group = query === windows[0] ? hits.slice(0, 500) : hits.slice(500);
-      const next = new URL(url);
-      next.searchParams.set("page", String(page + 1));
-      return json(
-        {
-          total_count: group.length,
-          incomplete_results: false,
-          items: group.slice((page - 1) * 100, page * 100),
-        },
-        200,
-        page * 100 < group.length ? { link: `<${next}>; rel="next"` } : {}
-      );
-    };
-    const items = await searchAll("author:me", { token: "test", fetch, now: () => NOW });
+    const now = () => new Date(3000);
+    const hits = Array.from({ length: 1001 }, (_, i) =>
+      searchItem("example/project", i + 1, {
+        created_at: new Date(Math.floor(i / 251) * 1000).toISOString(),
+      })
+    );
+    const { fetch, windows } = fakeSplitSearch(hits);
+    const items = await searchAll("author:me", { token: "test", fetch, now });
     expect(items).toEqual(hits);
     expect(windows).toHaveLength(2);
-    const firstEnd = windows[0].split("..")[1];
-    const secondStart = windows[1].split("created:")[1].split("..")[0];
-    expect(Date.parse(secondStart) - Date.parse(firstEnd)).toBe(1000);
+    expect(windows[1].start - windows[0].end).toBe(1000);
+  });
+
+  it("rejects 1,001 hits created within one second", async () => {
+    const now = () => new Date(3000);
+    const hits = Array.from({ length: 1001 }, (_, i) =>
+      searchItem("example/project", i + 1, { created_at: now().toISOString() })
+    );
+    const { fetch } = fakeSplitSearch(hits);
+
+    await expect(searchAll("author:me", { token: "test", fetch, now })).rejects.toThrow(
+      "too many results for author:me created:1970-01-01T00:00:03Z..1970-01-01T00:00:03Z"
+    );
   });
 
   it.each([
