@@ -12,10 +12,10 @@ const ENTRIES = [
   },
   {
     month: "2026-12",
-    repository: "vercel/ai",
+    repository: "tt-a1i/archify",
     type: "reproduction",
     status: "open",
-    text: "Stream growth #25862",
+    text: "Workspace imports #1825",
   },
   {
     month: "2026-11",
@@ -60,7 +60,7 @@ const renderFilters = () =>
     <OpenSourceContributionFilters
       repositories={[
         { value: "vercel/next.js", label: "Next.js" },
-        { value: "vercel/ai", label: "Vercel AI SDK" },
+        { value: "tt-a1i/archify", label: "tt-a1i/archify" },
         { value: "career-ops-hq/career-ops", label: "career-ops" },
       ]}
       types={[
@@ -88,7 +88,7 @@ describe("OpenSourceContributionFilters", () => {
 
   it("should show every entry and the total before any filter is set", () => {
     renderFilters();
-    expect(shown()).toEqual(["102902", "25862", "8038", "7959"]);
+    expect(shown()).toEqual(["102902", "1825", "8038", "7959"]);
     expect(status()).toHaveTextContent("4 contributions");
     expect(screen.getByRole("search", { name: "Filter contributions" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Clear filters" })).toHaveAttribute(
@@ -139,12 +139,12 @@ describe("OpenSourceContributionFilters", () => {
     window.history.replaceState(
       null,
       "",
-      "/open-source?status=open&repo=vercel/ai&type=hack#contributions"
+      "/open-source?status=open&repo=tt-a1i/archify&type=hack#contributions"
     );
     renderFilters();
 
-    expect(shown()).toEqual(["25862"]);
-    expect(screen.getByLabelText("Repository")).toHaveValue("vercel/ai");
+    expect(shown()).toEqual(["1825"]);
+    expect(screen.getByLabelText("Repository")).toHaveValue("tt-a1i/archify");
     expect(screen.getByLabelText("Contribution type")).toHaveValue("");
     expect(status()).toHaveTextContent("1 of 4 contributions");
   });

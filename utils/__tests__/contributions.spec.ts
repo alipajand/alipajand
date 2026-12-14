@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { MAINTAINED_REPOSITORIES, UPSTREAM_REPOSITORIES } from "data/contributionSources";
+import { CURATED_UPSTREAM_REPOSITORIES, MAINTAINED_REPOSITORIES } from "data/contributionSources";
 import { CURATED_CONTRIBUTIONS, type CuratedContribution } from "data/contributions";
 import { OPEN_SOURCE_PROJECTS } from "data/openSourcePage";
 import { type ContributionSnapshot, contributionKey } from "utils/contributionSnapshot";
@@ -238,17 +238,19 @@ describe("monthlyActivity", () => {
 
 describe("filters", () => {
   it("should parse known values and ignore anything else", () => {
-    expect(parseFilters("?repo=vercel/ai&type=feature&status=merged&q=router")).toEqual({
+    expect(
+      parseFilters("?repo=vercel/ai&type=feature&status=merged&q=router", ["vercel/ai"])
+    ).toEqual({
       repository: "vercel/ai",
       type: "feature",
       status: "merged",
       query: "router",
     });
-    expect(parseFilters("?repo=someone/private-app&type=hack&status=approved")).toEqual(
-      EMPTY_FILTERS
-    );
-    expect(parseFilters(`?q=${"x".repeat(300)}`).query).toHaveLength(100);
-    expect(parseFilters("")).toEqual(EMPTY_FILTERS);
+    expect(
+      parseFilters("?repo=someone/private-app&type=hack&status=approved", ["vercel/ai"])
+    ).toEqual(EMPTY_FILTERS);
+    expect(parseFilters(`?q=${"x".repeat(300)}`, []).query).toHaveLength(100);
+    expect(parseFilters("", [])).toEqual(EMPTY_FILTERS);
   });
 
   it("should serialize only active filters and keep unrelated parameters", () => {
@@ -266,7 +268,7 @@ describe("filters", () => {
       status: "merged",
       query: "a",
     } as const;
-    expect(parseFilters(serializeFilters(filters))).toEqual(filters);
+    expect(parseFilters(serializeFilters(filters), [filters.repository])).toEqual(filters);
   });
 
   it("should know when any filter is active", () => {
@@ -301,6 +303,26 @@ describe("filters", () => {
     expect(numbers({ query: "#102902" })).toEqual([102902]);
     expect(numbers({ query: "resume" })).toEqual([7959]);
     expect(numbers({ query: "nothing matches this" })).toEqual([]);
+  });
+
+  it("includes newly discovered repositories in filters and distinguishes namesakes", () => {
+    const views = buildContributionViews({
+      ...SNAPSHOT,
+      contributions: ["example/archify", "tt-a1i/archify"].map((repository) => ({
+        ...SNAPSHOT.contributions[0],
+        repository,
+      })),
+    });
+    expect(views[0].anchor).not.toBe(views[1].anchor);
+    const { repositories } = filterOptions(views);
+    expect(repositories).toContainEqual({ value: "tt-a1i/archify", label: "tt-a1i/archify" });
+    const filters = parseFilters(
+      "?repo=tt-a1i%2Farchify",
+      repositories.map(({ value }) => value)
+    );
+    expect(filterContributions(views, filters).map(({ repository }) => repository)).toEqual([
+      "tt-a1i/archify",
+    ]);
   });
 
   it("should offer only the repositories and types that occur", () => {
@@ -353,7 +375,7 @@ describe("committed contribution data", () => {
       expect(entry.problem.trim()).not.toBe("");
       expect(entry.summary.trim()).not.toBe("");
       expect(entry.evidence.length).toBeGreaterThan(0);
-      expect(UPSTREAM_REPOSITORIES).toContain(entry.repository);
+      expect(CURATED_UPSTREAM_REPOSITORIES).toContain(entry.repository);
       // Status comes from the snapshot; the hand-written text must not claim one.
       expect(`${entry.problem} ${entry.summary} ${entry.evidence.join(" ")}`).not.toMatch(
         /\b(was|been|got) merged\b|\bmerged (on|in)\b/i
@@ -385,9 +407,15 @@ describe("committed contribution data", () => {
       });
   });
 
-  it("should name only allowlisted public repositories anywhere in the file", () => {
+  it("should link only to declared public upstream and maintained repositories", () => {
     const raw = readFileSync(join(process.cwd(), "data/contributionsSnapshot.json"), "utf8");
-    const allowed = new Set<string>([...UPSTREAM_REPOSITORIES, ...MAINTAINED_REPOSITORIES]);
+    const upstream = CONTRIBUTION_SNAPSHOT.repositories
+      .filter((repo) => repo.role === "upstream")
+      .map((repo) => repo.nameWithOwner);
+    expect(new Set(upstream)).toEqual(
+      new Set(CONTRIBUTION_SNAPSHOT.contributions.map((item) => item.repository))
+    );
+    const allowed = new Set<string>([...upstream, ...MAINTAINED_REPOSITORIES]);
     const named = [...raw.matchAll(/github\.com\/([^/"]+\/[^/"#]+)/g)].map((match) => match[1]);
     expect(named.length).toBeGreaterThan(0);
     expect(named.filter((name) => !allowed.has(name))).toEqual([]);

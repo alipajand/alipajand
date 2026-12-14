@@ -16,8 +16,8 @@ data; there is no separate `types/` directory.
 | `data/projectsDisplay.ts`, `data/projectsUi.ts`       | Case-study display names and UI labels                                                 | `features/portfolio`                      |
 | `data/portfolioIndex.ts`, `data/portfolioFit.ts`      | Portfolio index copy                                                                   | `features/portfolio`                      |
 | `data/openSourcePage.ts`                              | Open-source page copy, maintained and upstream projects                                | `features/open-source`, `features/home`   |
-| `data/contributionSources.ts`                         | Allowlisted public repositories: upstream ones I contribute to, and ones I maintain    | Snapshot validator, refresh script        |
-| `data/contributionsSnapshot.json`                     | GitHub facts (status, dates, latest releases), written by `pnpm data:open-source`      | `utils/contributions.ts`                  |
+| `data/contributionSources.ts`                         | GitHub login, curated upstream project keys and maintained release sources             | Snapshot validator, refresh script        |
+| `data/contributionsSnapshot.json`                     | Public external PRs and issues plus maintained releases from `pnpm data:open-source`   | `utils/contributions.ts`                  |
 | `data/contributions.ts`                               | Hand-written problem, summary and verification per contribution; never status          | `features/open-source`, llms              |
 | `data/writing.ts`                                     | Writing labels and index copy                                                          | Writing routes, home writing section      |
 | `data/diagrams.ts`                                    | Labels for the MCP workflow diagram and the architecture diagrams                      | `features/writing`, `components/hairline` |

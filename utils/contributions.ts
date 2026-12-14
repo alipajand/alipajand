@@ -1,4 +1,4 @@
-import { UPSTREAM_REPOSITORIES, type UpstreamRepository } from "data/contributionSources";
+import { CURATED_UPSTREAM_REPOSITORIES, type UpstreamRepository } from "data/contributionSources";
 import {
   CONTRIBUTION_TYPE_LABELS,
   CONTRIBUTION_TYPES,
@@ -66,10 +66,13 @@ export const contributionAnchor = ({
   repository,
   number,
 }: Pick<SnapshotContribution, "repository" | "number">): string =>
-  `c-${repository
-    .split("/")[1]
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")}-${number}`;
+  // Preserve existing links. Discovered repositories can share a name and issue number.
+  CURATED_UPSTREAM_REPOSITORIES.some((name) => name === repository)
+    ? `c-${repository
+        .split("/")[1]
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")}-${number}`
+    : `c-${repository.replace("/", ":")}-${number}`;
 
 export const statusLabel = ({
   status,
@@ -244,11 +247,18 @@ export const filterContributions = (
   );
 
 /** The repositories and types that actually occur, in display order, for the filter menus. */
-export const filterOptions = (views: readonly ContributionView[]) => ({
-  repositories: UPSTREAM_REPOSITORIES.filter((repository) =>
-    views.some((view) => view.repository === repository)
-  ).map((repository) => ({ value: repository, label: repositoryLabel(repository) })),
-  types: CONTRIBUTION_TYPES.filter((type) => views.some((view) => view.type === type)).map(
-    (type) => ({ value: type, label: CONTRIBUTION_TYPE_LABELS[type] })
-  ),
-});
+export const filterOptions = (views: readonly ContributionView[]) => {
+  const repositories = new Set(views.map((view) => view.repository));
+  const ordered = new Set([...CURATED_UPSTREAM_REPOSITORIES, ...Array.from(repositories).sort()]);
+  return {
+    repositories: Array.from(ordered)
+      .filter((name) => repositories.has(name))
+      .map((repository) => ({
+        value: repository,
+        label: repositoryLabel(repository),
+      })),
+    types: CONTRIBUTION_TYPES.filter((type) => views.some((view) => view.type === type)).map(
+      (type) => ({ value: type, label: CONTRIBUTION_TYPE_LABELS[type] })
+    ),
+  };
+};

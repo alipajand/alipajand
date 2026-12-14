@@ -4,11 +4,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import {
-  MAINTAINED_REPOSITORIES,
-  OPEN_SOURCE_LOGIN,
-  UPSTREAM_REPOSITORIES,
-} from "data/contributionSources";
+import { MAINTAINED_REPOSITORIES, OPEN_SOURCE_LOGIN } from "data/contributionSources";
 import { parseContributionSnapshot } from "utils/contributionSnapshot";
 
 import {
@@ -20,7 +16,7 @@ import {
   refreshContributionSnapshot,
   resolveToken,
   serializeSnapshot,
-  upstreamQuery,
+  searchAll,
 } from "../contributionsRefresh";
 
 const API = "https://api.github.com";
@@ -70,7 +66,7 @@ delete (issueItem as Record<string, unknown>).pull_request;
 
 type Handler = (url: string) => Response | Promise<Response>;
 
-/** A fake GitHub: answers every allowlisted repository and a two-page search. */
+/** A fake GitHub: answers repository lookups and a two-page search. */
 const fakeGitHub = (overrides: Record<string, Handler> = {}) => {
   const calls: string[] = [];
   const fetch: FetchLike = async (url) => {
@@ -96,19 +92,6 @@ const fakeGitHub = (overrides: Record<string, Handler> = {}) => {
       return json({ total_count: 3, incomplete_results: false, items: [issueItem] });
     }
     if (url.startsWith(`${API}/search/issues`)) {
-      const query = new URL(url).searchParams.get("q") ?? "";
-      if (query.includes("-user:")) {
-        return json({
-          total_count: 2,
-          incomplete_results: false,
-          items: [
-            searchItem("vercel/ai", 1),
-            searchItem("someone/else", 7, {
-              html_url: "https://github.com/someone/else/pull/7",
-            }),
-          ],
-        });
-      }
       return json(
         {
           total_count: 3,
@@ -163,9 +146,7 @@ describe("refreshContributionSnapshot", () => {
       status: "open",
       url: "https://github.com/career-ops-hq/career-ops/issues/3",
     });
-    expect(written.repositories).toHaveLength(
-      UPSTREAM_REPOSITORIES.length + MAINTAINED_REPOSITORIES.length
-    );
+    expect(written.repositories).toHaveLength(3 + MAINTAINED_REPOSITORIES.length);
     expect(
       written.repositories.find(
         (entry: { nameWithOwner: string }) =>
@@ -173,12 +154,11 @@ describe("refreshContributionSnapshot", () => {
       ).latestRelease
     ).toBeNull();
     expect(github.calls).toContain(PAGE_TWO);
-    expect(result.unlisted).toEqual(["someone/else#7 (pr, merged): Change 7"]);
     expect(result.changed).toBe(true);
     expect(await readFile(path, "utf8")).toBe(serializeSnapshot(result.snapshot));
   });
 
-  it("should send the token only in the Authorization header and search public allowlisted repositories", async () => {
+  it("should send the token only in the Authorization header and search public external repositories", async () => {
     const inits: RequestInit[] = [];
     const github = fakeGitHub();
     await run((url, init) => {
@@ -188,9 +168,8 @@ describe("refreshContributionSnapshot", () => {
 
     const search = github.calls.find((url) => url.includes("/search/issues?"));
     expect(new URL(search ?? "").searchParams.get("q")).toBe(
-      upstreamQuery(OPEN_SOURCE_LOGIN, UPSTREAM_REPOSITORIES)
+      `author:${OPEN_SOURCE_LOGIN} is:public -user:${OPEN_SOURCE_LOGIN}`
     );
-    expect(upstreamQuery("me", ["a/b", "c/d"])).toBe("author:me is:public repo:a/b repo:c/d");
     expect(github.calls.every((url) => !url.includes("test-token"))).toBe(true);
     expect((inits[0].headers as Record<string, string>).Authorization).toBe("Bearer test-token");
     expect(await readFile(path, "utf8")).not.toContain("test-token");
@@ -254,10 +233,10 @@ describe("refreshContributionSnapshot", () => {
       () => Promise.reject(new TypeError("fetch failed")),
     ];
     const github = fakeGitHub({
-      [`${API}/repos/storybookjs/storybook`]: () =>
+      [`${API}/repos/vercel/next.js`]: () =>
         failures.length
           ? (failures.shift() as Handler)("")
-          : json(repositoryBody("storybookjs/storybook")),
+          : json(repositoryBody("vercel/next.js")),
     });
     const sleep = jest.fn().mockResolvedValue(undefined);
 
@@ -292,7 +271,7 @@ describe("refreshContributionSnapshot", () => {
       });
 
       await expect(run(github.fetch)).rejects.toThrow(RefusedRepositoryError);
-      expect(github.calls.some((url) => url.includes("/search/"))).toBe(false);
+      expect(github.calls).toContain(`${API}/repos/career-ops-hq/career-ops`);
       expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
     }
   );
@@ -305,29 +284,92 @@ describe("refreshContributionSnapshot", () => {
     await expect(run(github.fetch)).rejects.toThrow(/now calls it vercel\/ai-sdk/);
   });
 
-  it("should refuse a search hit outside the allowlist", async () => {
+  it("discovers external repositories and verifies each one only once", async () => {
     const github = fakeGitHub({
-      [`${API}/search/issues?q=author`]: (url) =>
-        new URL(url).searchParams.get("q")?.includes("-user:")
-          ? json({ total_count: 0, incomplete_results: false, items: [] })
-          : json({
-              total_count: 1,
-              incomplete_results: false,
-              items: [
-                searchItem("private-org/secret", 9, {
-                  html_url: "https://github.com/private-org/secret/pull/9",
-                }),
-              ],
+      [`${API}/search/issues`]: () =>
+        json({
+          total_count: 2,
+          incomplete_results: false,
+          items: [
+            searchItem("tt-a1i/archify", 1825),
+            searchItem("tt-a1i/archify", 1827, {
+              state: "open",
+              closed_at: null,
+              pull_request: { merged_at: null },
             }),
+          ],
+        }),
     });
-
-    await expect(run(github.fetch)).rejects.toThrow(
-      /private-org\/secret, which is not allowlisted/
-    );
-    expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+    const { snapshot } = await run(github.fetch);
+    expect(github.calls.filter((url) => url === `${API}/repos/tt-a1i/archify`)).toHaveLength(1);
+    expect(snapshot.repositories.filter((repo) => repo.role === "upstream")).toEqual([
+      expect.objectContaining({ nameWithOwner: "tt-a1i/archify", visibility: "public" }),
+    ]);
+    expect(snapshot.contributions.map(({ number }) => number)).toEqual([1825, 1827]);
   });
 
   it.each([
+    ["an owned repository", searchItem("AliPajand/example", 1), /owned by someone else/],
+    [
+      "another author",
+      searchItem("someone/project", 1, { user: { login: "other" } }),
+      /not opened/,
+    ],
+    ["a malformed path", searchItem("someone/..", 1), /owned by someone else/],
+    [
+      "a foreign URL",
+      searchItem("someone/project", 1, {
+        repository_url: "https://example.org/repos/someone/project",
+      }),
+      /owned by someone else/,
+    ],
+  ] as const)("rejects %s before looking up the repository", async (_label, item, message) => {
+    const github = fakeGitHub({
+      [`${API}/search/issues`]: () =>
+        json({ total_count: 1, incomplete_results: false, items: [item] }),
+    });
+    await expect(run(github.fetch)).rejects.toThrow(message);
+    expect(github.calls).toHaveLength(1);
+    expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+  });
+
+  it("splits oversized searches into adjacent creation windows", async () => {
+    const hits = Array.from({ length: 1001 }, (_, i) => searchItem("example/project", i + 1));
+    const windows: string[] = [];
+    const fetch: FetchLike = async (url) => {
+      const params = new URL(url).searchParams;
+      const query = params.get("q") ?? "";
+      if (!query.includes("created:"))
+        return json({ total_count: 1001, incomplete_results: false, items: hits.slice(0, 100) });
+      const page = Number(params.get("page") ?? 1);
+      if (page === 1) windows.push(query);
+      const group = query === windows[0] ? hits.slice(0, 500) : hits.slice(500);
+      const next = new URL(url);
+      next.searchParams.set("page", String(page + 1));
+      return json(
+        {
+          total_count: group.length,
+          incomplete_results: false,
+          items: group.slice((page - 1) * 100, page * 100),
+        },
+        200,
+        page * 100 < group.length ? { link: `<${next}>; rel="next"` } : {}
+      );
+    };
+    const items = await searchAll("author:me", { token: "test", fetch, now: () => NOW });
+    expect(items).toEqual(hits);
+    expect(windows).toHaveLength(2);
+    const firstEnd = windows[0].split("..")[1];
+    const secondStart = windows[1].split("created:")[1].split("..")[0];
+    expect(Date.parse(secondStart) - Date.parse(firstEnd)).toBe(1000);
+  });
+
+  it.each([
+    [
+      "truncated results",
+      { total_count: 2, incomplete_results: false, items: [] },
+      /expected 2 results/,
+    ],
     ["incomplete results", { total_count: 1, incomplete_results: true, items: [] }, /incomplete/],
     [
       "a malformed item",
@@ -344,14 +386,12 @@ describe("refreshContributionSnapshot", () => {
 
   it("should refuse a snapshot the validator rejects", async () => {
     const github = fakeGitHub({
-      [`${API}/search/issues?q=author`]: (url) =>
-        new URL(url).searchParams.get("q")?.includes("-user:")
-          ? json({ total_count: 0, incomplete_results: false, items: [] })
-          : json({
-              total_count: 1,
-              incomplete_results: false,
-              items: [searchItem("vercel/ai", 1, { created_at: "2027-01-01T00:00:00Z" })],
-            }),
+      [`${API}/search/issues?q=author`]: () =>
+        json({
+          total_count: 1,
+          incomplete_results: false,
+          items: [searchItem("vercel/ai", 1, { created_at: "2027-01-01T00:00:00Z" })],
+        }),
     });
 
     await expect(run(github.fetch)).rejects.toThrow(/fetchedAt/);

@@ -244,9 +244,9 @@ describe("OpenSourcePageContent", () => {
 
     const ciKit = article("ci-kit");
     expect(within(ciKit).getByText(OPEN_SOURCE_RELEASE_LABEL)).toBeInTheDocument();
-    expect(within(ciKit).getByText("v1.7.0")).toBeInTheDocument();
+    expect(within(ciKit).getByText("v1.8.0")).toBeInTheDocument();
     expect(
-      within(ciKit).getByText(/December 5, 2026 · first release November 20, 2026$/)
+      within(ciKit).getByText(/December 14, 2026 · first release November 20, 2026$/)
     ).toBeInTheDocument();
     expect(within(ciKit).getByText(/^Six GitHub Actions and a CLI/)).toBeInTheDocument();
     expect(
@@ -353,6 +353,10 @@ describe("OpenSourcePageContent", () => {
     expect(figure).toHaveAccessibleName(/^Pull requests and issues opened per month/);
     expect(within(section).getByText(OPEN_SOURCE_ACTIVITY_TABLE_SUMMARY)).toBeInTheDocument();
     const table = within(section).getByRole("table");
+    const activeMonths = new Set(
+      CONTRIBUTION_SNAPSHOT.contributions.map(({ createdAt }) => createdAt.slice(0, 7))
+    );
+    expect(figure.querySelectorAll("ol > li")).toHaveLength(activeMonths.size);
     const totals = within(table)
       .getAllByRole("row")
       .slice(1)
@@ -564,7 +568,7 @@ describe("app/open-source/page", () => {
     const named = (name: string) => authored.find((item: { name: string }) => item.name === name);
     expect(named("ci-kit")).toMatchObject({
       programmingLanguage: "JavaScript",
-      softwareVersion: "1.7.0",
+      softwareVersion: "1.8.0",
     });
     expect(named("Agent Readiness skill and plugins")).not.toHaveProperty("programmingLanguage");
 

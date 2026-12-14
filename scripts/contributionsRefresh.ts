@@ -1,27 +1,24 @@
 /**
  * Refreshes data/contributionsSnapshot.json from GitHub's REST API: the owner's pull requests and
- * issues in the public upstream allowlist, and the latest release of each maintained repository.
+ * issues in public external repositories, and the latest release of each maintained repository.
  * Run locally with `pnpm data:open-source`; the site never calls GitHub.
  *
- * Every repository is checked to be public before it is read, the search is limited to the
- * allowlist and to public repositories, and the result goes through the same validator the page
- * uses before anything is written. Any failure leaves the committed snapshot as it was.
+ * Each discovered repository must independently pass a public visibility check before its
+ * contributions are written. The site and refresh script use the same snapshot validator.
+ * Any failure leaves the committed snapshot as it was.
  *
  * Relative imports only: Node runs this file directly with type stripping.
  */
 import { randomBytes } from "node:crypto";
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
 
-import {
-  MAINTAINED_REPOSITORIES,
-  OPEN_SOURCE_LOGIN,
-  UPSTREAM_REPOSITORIES,
-} from "../data/contributionSources.ts";
+import { MAINTAINED_REPOSITORIES, OPEN_SOURCE_LOGIN } from "../data/contributionSources.ts";
 import {
   type ContributionSnapshot,
   type ContributionStatus,
   ISSUE_STATE_REASONS,
   type IssueStateReason,
+  isExternalRepository,
   isIsoTimestamp,
   isRecord,
   parseContributionSnapshot,
@@ -34,7 +31,7 @@ import {
 
 export const GITHUB_API = "https://api.github.com";
 export const SNAPSHOT_SOURCE =
-  "GitHub REST API: /search/issues (public, allowlisted repositories), /repos, /releases/latest";
+  "GitHub REST API: /search/issues (public external repositories), /repos, /releases/latest";
 
 const API_VERSION = "2022-11-28";
 const PER_PAGE = 100;
@@ -65,7 +62,7 @@ export class GitHubRequestError extends Error {
   }
 }
 
-/** A repository that is private, internal, renamed, or otherwise not the public one allowlisted. */
+/** A repository that is private, internal, renamed, or otherwise unexpected. */
 export class RefusedRepositoryError extends Error {
   constructor(message: string) {
     super(message);
@@ -265,10 +262,13 @@ const isSearchPage = (value: unknown): value is SearchPage =>
 
 const REPOSITORY_API_PREFIX = `${GITHUB_API}/repos/`;
 
-const repositoryOf = (item: SearchItem): string =>
-  item.repository_url.startsWith(REPOSITORY_API_PREFIX)
-    ? item.repository_url.slice(REPOSITORY_API_PREFIX.length)
-    : item.repository_url;
+const repositoryOf = (item: SearchItem): string => {
+  const name = item.repository_url.slice(REPOSITORY_API_PREFIX.length);
+  if (!item.repository_url.startsWith(REPOSITORY_API_PREFIX) || !isExternalRepository(name)) {
+    throw new RefusedRepositoryError("expected a GitHub repository owned by someone else");
+  }
+  return name;
+};
 
 /** Map one search hit to the snapshot's shape. GitHub's status is taken as is. */
 export const toSnapshotContribution = (item: SearchItem): SnapshotContribution => {
@@ -314,7 +314,7 @@ const readRepository = async (
   }
   if (body.full_name.toLowerCase() !== nameWithOwner.toLowerCase()) {
     throw new RefusedRepositoryError(
-      `refusing ${nameWithOwner}: GitHub now calls it ${body.full_name}; update the allowlist`
+      `refusing ${nameWithOwner}: GitHub now calls it ${body.full_name}`
     );
   }
 
@@ -354,9 +354,21 @@ const searchUrl = (query: string) =>
     order: "asc",
   })}`;
 
-/** Every hit of a search, following Link headers; refuses partial results. */
-export const searchAll = async (query: string, options: RefreshOptions): Promise<SearchItem[]> => {
+const searchTime = (seconds: number) =>
+  new Date(seconds * 1000).toISOString().replace(".000Z", "Z");
+
+// GitHub search exposes at most 1,000 hits. Split oversized searches into disjoint creation
+// windows at second precision, and verify the total before replacing the previous snapshot.
+export const searchAll = async (
+  base: string,
+  options: RefreshOptions,
+  range?: { start: number; end: number }
+): Promise<SearchItem[]> => {
+  const query = range
+    ? `${base} created:${searchTime(range.start)}..${searchTime(range.end)}`
+    : base;
   const items: SearchItem[] = [];
+  let expected = 0;
   let url: string | null = searchUrl(query);
   for (let page = 1; url !== null; page += 1) {
     if (page > MAX_PAGES) throw new GitHubRequestError(`more than ${MAX_PAGES} pages for ${query}`);
@@ -367,6 +379,16 @@ export const searchAll = async (query: string, options: RefreshOptions): Promise
     if (body.incomplete_results) {
       throw new GitHubRequestError(`GitHub returned incomplete results for ${query}`);
     }
+    if (page === 1) expected = body.total_count;
+    if (expected > PER_PAGE * MAX_PAGES) {
+      const start = range?.start ?? 0;
+      const end = range?.end ?? Math.floor(settingsFrom(options).now().getTime() / 1000);
+      if (start >= end) throw new GitHubRequestError(`too many results for ${query}`);
+      const middle = Math.floor((start + end) / 2);
+      items.push(...(await searchAll(base, options, { start, end: middle })));
+      items.push(...(await searchAll(base, options, { start: middle + 1, end })));
+      break;
+    }
     body.items.forEach((item, index) => {
       if (!isSearchItem(item)) {
         throw new GitHubRequestError(`unexpected search item ${index} on page ${page}`);
@@ -374,50 +396,51 @@ export const searchAll = async (query: string, options: RefreshOptions): Promise
       items.push(item);
     });
     url = result?.next ?? null;
+    if (url && !url.startsWith(`${GITHUB_API}/search/issues?`)) {
+      throw new GitHubRequestError("unexpected search pagination URL");
+    }
+  }
+  if (items.length !== expected) {
+    throw new GitHubRequestError(
+      `expected ${expected} results for ${query}, received ${items.length}`
+    );
   }
   return items;
 };
 
-export const upstreamQuery = (login: string, repositories: readonly string[]): string =>
-  [`author:${login}`, "is:public", ...repositories.map((name) => `repo:${name}`)].join(" ");
-
 export interface RefreshResult {
   snapshot: ContributionSnapshot;
-  /** Public hits outside the allowlist, for the owner to review; never written. */
-  unlisted: string[];
 }
 
 export const fetchContributionSnapshot = async (
   options: RefreshOptions
 ): Promise<RefreshResult> => {
-  const settings = settingsFrom(options);
-  const repositories: SnapshotRepository[] = [];
-  for (const name of UPSTREAM_REPOSITORIES) {
-    repositories.push(await readRepository(name, "upstream", options));
+  const hits = await searchAll(
+    `author:${OPEN_SOURCE_LOGIN} is:public -user:${OPEN_SOURCE_LOGIN}`,
+    options
+  );
+  const upstream = new Map<string, SnapshotRepository>();
+  const contributions: SnapshotContribution[] = [];
+  for (const item of hits) {
+    if (item.user.login.toLowerCase() !== OPEN_SOURCE_LOGIN.toLowerCase()) {
+      throw new GitHubRequestError(`search hit was not opened by ${OPEN_SOURCE_LOGIN}`);
+    }
+    const contribution = toSnapshotContribution(item);
+    const key = contribution.repository.toLowerCase();
+    let repository = upstream.get(key);
+    if (!repository) {
+      repository = await readRepository(contribution.repository, "upstream", options);
+      upstream.set(key, repository);
+    }
+    contributions.push({ ...contribution, repository: repository.nameWithOwner });
   }
+
+  const repositories = [...upstream.values()].sort((a, b) =>
+    a.nameWithOwner.localeCompare(b.nameWithOwner)
+  );
   for (const name of MAINTAINED_REPOSITORIES) {
     repositories.push(await readRepository(name, "maintained", options));
   }
-
-  const allowed = new Set<string>(UPSTREAM_REPOSITORIES.map((name) => name.toLowerCase()));
-  const hits = await searchAll(upstreamQuery(OPEN_SOURCE_LOGIN, UPSTREAM_REPOSITORIES), options);
-  const contributions = hits.map((item) => {
-    const contribution = toSnapshotContribution(item);
-    if (!allowed.has(contribution.repository.toLowerCase())) {
-      throw new RefusedRepositoryError(
-        `refusing a search hit in ${contribution.repository}, which is not allowlisted`
-      );
-    }
-    if (item.user.login.toLowerCase() !== OPEN_SOURCE_LOGIN.toLowerCase()) {
-      throw new GitHubRequestError(
-        `search hit ${item.html_url} was not opened by ${OPEN_SOURCE_LOGIN}`
-      );
-    }
-    const canonical = UPSTREAM_REPOSITORIES.find(
-      (name) => name.toLowerCase() === contribution.repository.toLowerCase()
-    ) as string;
-    return { ...contribution, repository: canonical };
-  });
   contributions.sort(
     (a, b) =>
       a.createdAt.localeCompare(b.createdAt) ||
@@ -425,26 +448,15 @@ export const fetchContributionSnapshot = async (
       a.number - b.number
   );
 
-  const discovery = await searchAll(
-    `author:${OPEN_SOURCE_LOGIN} is:public -user:${OPEN_SOURCE_LOGIN}`,
-    options
-  );
-  const unlisted = discovery
-    .map(toSnapshotContribution)
-    .filter((item) => !allowed.has(item.repository.toLowerCase()))
-    .map(
-      (item) => `${item.repository}#${item.number} (${item.kind}, ${item.status}): ${item.title}`
-    );
-
   const snapshot = parseContributionSnapshot({
     schemaVersion: SNAPSHOT_SCHEMA_VERSION,
     login: OPEN_SOURCE_LOGIN,
-    fetchedAt: settings.now().toISOString(),
+    fetchedAt: settingsFrom(options).now().toISOString(),
     source: SNAPSHOT_SOURCE,
     repositories,
     contributions,
   });
-  return { snapshot, unlisted };
+  return { snapshot };
 };
 
 export const serializeSnapshot = (snapshot: ContributionSnapshot): string =>

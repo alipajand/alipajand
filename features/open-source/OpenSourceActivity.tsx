@@ -34,7 +34,8 @@ export const OpenSourceActivity = ({ contributions, fetchedAt }: OpenSourceActiv
   if (months.length === 0) return null;
   const titleId = `${OPEN_SOURCE_ACTIVITY_ID}-title`;
   const captionId = `${OPEN_SOURCE_ACTIVITY_ID}-caption`;
-  const max = Math.max(...months.map((month) => month.total));
+  const activeMonths = months.filter((month) => month.total > 0);
+  const max = Math.max(...activeMonths.map((month) => month.total));
   const caption = openSourceActivityCaption(
     months[0].label,
     months[months.length - 1].label,
@@ -62,7 +63,7 @@ export const OpenSourceActivity = ({ contributions, fetchedAt }: OpenSourceActiv
           ))}
         </ul>
         <ol className={styles.rows}>
-          {months.map((month) => (
+          {activeMonths.map((month) => (
             <li key={month.month} className={styles.row}>
               <span className={styles.month} aria-hidden="true">
                 {formatMonth(month.month, "short")}

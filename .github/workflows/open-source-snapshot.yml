@@ -161,7 +161,7 @@ jobs:
           {
             echo "Weekly refresh of \`$SNAPSHOT\` from the GitHub API."
             echo
-            echo "Review the changes before merging. Contributions outside the allowlist are listed below and are not written to the snapshot."
+            echo "Review the changes before merging. The snapshot includes public pull requests and issues opened in external repositories, plus releases from maintained projects."
             echo
             echo '```text'
             cat "$RUNNER_TEMP/snapshot/refresh.log"
