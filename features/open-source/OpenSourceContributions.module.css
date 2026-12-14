@@ -310,6 +310,9 @@
 }
 
 .itemTitle a {
+  display: inline-block;
+  min-inline-size: 24px;
+  min-block-size: 24px;
   text-decoration: none;
 }
 

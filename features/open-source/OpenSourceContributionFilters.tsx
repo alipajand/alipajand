@@ -124,7 +124,10 @@ export const OpenSourceContributionFilters = ({
     readLocationSearch,
     readServerLocationSearch
   );
-  const filters = parseFilters(search);
+  const filters = parseFilters(
+    search,
+    repositories.map(({ value }) => value)
+  );
   const [draftQuery, setDraftQuery] = useState<string | null>(null);
   const query = draftQuery ?? filters.query;
   const [countStore] = useState(() => createCountStore(total));

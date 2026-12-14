@@ -6,7 +6,7 @@
  *
  * Relative imports only: Node runs the refresh script directly with type stripping.
  */
-import { MAINTAINED_REPOSITORIES, UPSTREAM_REPOSITORIES } from "../data/contributionSources.ts";
+import { MAINTAINED_REPOSITORIES, OPEN_SOURCE_LOGIN } from "../data/contributionSources.ts";
 
 export const SNAPSHOT_SCHEMA_VERSION = 1;
 
@@ -89,7 +89,10 @@ export const isIsoTimestamp = (value: unknown): value is string =>
   typeof value === "string" && ISO_TIMESTAMP.test(value) && !Number.isNaN(Date.parse(value));
 
 export const isNameWithOwner = (value: unknown): value is string =>
-  typeof value === "string" && NAME_WITH_OWNER.test(value);
+  typeof value === "string" && NAME_WITH_OWNER.test(value) && !/\/\.{1,2}$/.test(value);
+
+export const isExternalRepository = (name: string): boolean =>
+  isNameWithOwner(name) && name.split("/")[0].toLowerCase() !== OPEN_SOURCE_LOGIN.toLowerCase();
 
 const isOneOf = <T extends string>(values: readonly T[], value: unknown): value is T =>
   typeof value === "string" && (values as readonly string[]).includes(value);
@@ -133,11 +136,6 @@ const githubUrl = (source: JsonRecord, key: string, path: string, expected?: str
   return value;
 };
 
-const ALLOWED: Record<RepositoryRole, readonly string[]> = {
-  upstream: UPSTREAM_REPOSITORIES,
-  maintained: MAINTAINED_REPOSITORIES,
-};
-
 const parseRelease = (value: unknown, repository: string, path: string): SnapshotRelease | null => {
   if (value === null) return null;
   const release = record(value, path);
@@ -157,7 +155,10 @@ const parseRepository = (value: unknown, path: string): SnapshotRepository => {
     fail(`${path}.visibility`, `refusing ${nameWithOwner}: only public repositories may be shown`);
   }
   const role = oneOf(REPOSITORY_ROLES, repository, "role", path);
-  if (!ALLOWED[role].includes(nameWithOwner)) {
+  if (role === "upstream" && !isExternalRepository(nameWithOwner)) {
+    fail(`${path}.nameWithOwner`, "expected an external repository");
+  }
+  if (role === "maintained" && !MAINTAINED_REPOSITORIES.some((name) => name === nameWithOwner)) {
     fail(`${path}.nameWithOwner`, `${nameWithOwner} is not in the ${role} allowlist`);
   }
   return {
@@ -249,7 +250,7 @@ const parseContribution = (
 /**
  * Check an unknown value against the snapshot schema and return a clean copy (unknown keys are
  * dropped). Throws SnapshotValidationError on the first problem: a missing or malformed field,
- * a repository outside the allowlist or not public, a contribution in a repository the snapshot
+ * an invalid or non-public repository, a contribution in a repository the snapshot
  * does not list, an impossible status/date combination, or a duplicate.
  */
 export const parseContributionSnapshot = (value: unknown): ContributionSnapshot => {
@@ -258,6 +259,7 @@ export const parseContributionSnapshot = (value: unknown): ContributionSnapshot 
     fail("snapshot.schemaVersion", `expected ${SNAPSHOT_SCHEMA_VERSION}`);
   }
   const login = text(snapshot, "login", "snapshot");
+  if (login !== OPEN_SOURCE_LOGIN) fail("snapshot.login", `expected ${OPEN_SOURCE_LOGIN}`);
   const fetchedAt = timestamp(snapshot, "fetchedAt", "snapshot");
   const source = text(snapshot, "source", "snapshot");
 
@@ -267,10 +269,11 @@ export const parseContributionSnapshot = (value: unknown): ContributionSnapshot 
   );
   const names = new Set<string>();
   repositories.forEach((repository, index) => {
-    if (names.has(repository.nameWithOwner)) {
+    const key = repository.nameWithOwner.toLowerCase();
+    if (names.has(key)) {
       fail(`repositories[${index}]`, `${repository.nameWithOwner} is listed twice`);
     }
-    names.add(repository.nameWithOwner);
+    names.add(key);
   });
   const upstream = new Set(
     repositories.filter((entry) => entry.role === "upstream").map((entry) => entry.nameWithOwner)

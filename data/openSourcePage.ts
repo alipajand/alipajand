@@ -148,10 +148,10 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/ci-kit",
     summary:
       "Change-aware CI for GitHub Actions. It plans which jobs a pull request needs, then checks that every job ran as planned, so one required check, CI result, cannot pass a job that was skipped by mistake.",
-    version: "1.7.0",
-    releasedOn: "December 5, 2026 · first release November 20, 2026",
+    version: "1.8.0",
+    releasedOn: "December 14, 2026 · first release November 20, 2026",
     format: "Six GitHub Actions and a CLI · Node.js 22+ · no runtime dependencies · MIT license",
-    install: "npx --yes --allow-git=all github:alipajand/ci-kit#v1.7.0 lint",
+    install: "npx --yes --allow-git=all github:alipajand/ci-kit#v1.8.0 lint",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Skipping unaffected jobs makes CI faster, but GitHub counts a skipped required job as passing. ci-kit plans jobs from the workspaces and components a change affects, then fails CI result unless every job the plan needed succeeded.",
@@ -472,7 +472,7 @@ export const OPEN_SOURCE_TECHNOLOGY_BADGES = [
 export const OPEN_SOURCE_ACTIVITY_HEADING = "Activity by month";
 export const OPEN_SOURCE_ACTIVITY_ID = "activity";
 export const OPEN_SOURCE_ACTIVITY_LEDE =
-  "Pull requests and issues I opened each month on the projects above, by their status on GitHub. It counts items, not their size or quality, and leaves out my own repositories.";
+  "The chart shows months when I opened pull requests or issues in public repositories owned by others. The table includes quiet months too.";
 export const OPEN_SOURCE_ACTIVITY_SERIES_LABELS = {
   merged: "Merged",
   open: "Open",
@@ -499,7 +499,7 @@ export const openSourceActivityRowLabel = (
 export const OPEN_SOURCE_UPSTREAM_ID = "upstream";
 export const OPEN_SOURCE_UPSTREAM_HEADING = "Upstream projects";
 export const OPEN_SOURCE_UPSTREAM_LEDE =
-  "Projects maintained by others, where I contribute through pull requests and issues. Status comes from GitHub; the timeline below has each one's technical summary.";
+  "A selection of projects I contribute to. The timeline below includes my work in other public repositories too.";
 export const OPEN_SOURCE_UPSTREAM_ROLE_LABEL = "Role";
 export const openSourceUpstreamListLabel = (projectTitle: string): string =>
   `My ${projectTitle} pull requests and issues`;
@@ -507,7 +507,7 @@ export const openSourceUpstreamListLabel = (projectTitle: string): string =>
 export const OPEN_SOURCE_TIMELINE_ID = "contributions";
 export const OPEN_SOURCE_TIMELINE_HEADING = "Pull requests and issues";
 export const OPEN_SOURCE_TIMELINE_LEDE =
-  "Every public pull request and issue I have opened on these projects, newest first. GitHub supplies the title, status and dates; the technical summaries are mine, written from each pull request.";
+  "Public pull requests and issues I opened outside my own repositories, newest first. GitHub supplies the titles, statuses and dates. I wrote the technical summaries where shown.";
 export const openSourceFreshnessLabel = (date: string): string =>
   `Status from GitHub as of ${date}`;
 

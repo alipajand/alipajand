@@ -52,7 +52,7 @@ export const SANKEY_COPY = {
   meta: (fetched: string) => ({
     source: `The contribution snapshot committed to this site's repository (data/contributionsSnapshot.json), fetched from the GitHub REST API on ${fetched}.`,
     units: "Contributions: one pull request or issue each.",
-    range: "Everything in the snapshot: public repositories on its allowlist only.",
+    range: "All pull requests and issues in the snapshot from public repositories owned by others.",
     aggregation: "Counts per repository and kind, and per kind and status.",
     limitations:
       "The middle column merges repositories, so a ribbon from kind to status cannot be traced back to one repository; the table can. Private work does not appear.",

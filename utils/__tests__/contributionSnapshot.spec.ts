@@ -118,10 +118,19 @@ describe("parseContributionSnapshot", () => {
     }
   );
 
-  it("should refuse a repository outside the allowlist, even if public", () => {
+  it("accepts newly discovered public repositories and enforces ownership by role", () => {
+    const external = repository("someone/project", "upstream");
+    expect(
+      parseContributionSnapshot(valid({ repositories: [external], contributions: [] })).repositories
+    ).toEqual([external]);
     expectRejection(
-      valid({ repositories: [repository("someone/secret", "upstream")], contributions: [] }),
-      /not in the upstream allowlist/
+      valid({ repositories: [repository("AliPajand/project", "upstream")], contributions: [] }),
+      /external repository/
+    );
+    expectRejection(valid({ login: "someone" }), /snapshot.login/);
+    expectRejection(
+      valid({ repositories: [external, repository("Someone/Project", "upstream")] }),
+      /listed twice/
     );
     expectRejection(
       valid({ repositories: [repository("vercel/next.js", "maintained")], contributions: [] }),

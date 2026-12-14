@@ -43,12 +43,6 @@ try {
   console.log(
     result.changed ? "Content changed since the last snapshot." : "No change apart from the date."
   );
-  if (result.unlisted.length) {
-    console.log(
-      "Public contributions outside the allowlist (not written; review and add if relevant):"
-    );
-    result.unlisted.forEach((line) => console.log(`  - ${line}`));
-  }
 } catch (error) {
   console.error(`open-source snapshot: ${(error as Error).message}`);
   console.error(`${SNAPSHOT_PATH} was left unchanged.`);

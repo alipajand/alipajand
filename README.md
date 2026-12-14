@@ -72,7 +72,7 @@ I’m a software engineer in Montreal with 9+ years building web applications. I
 
 ### Contributions to other projects
 
-Each project links to all my pull requests there, open and closed.
+These selected projects link to my open and closed pull requests.
 
 <table>
   <thead>
@@ -102,10 +102,14 @@ Each project links to all my pull requests there, open and closed.
       <td nowrap><a href="https://github.com/gitbot-hq/Library/pulls?q=is%3Apr+author%3Aalipajand">GitBot Library</a></td>
       <td>Agent Readiness Doctor, a bot that checks repository instructions against the code.</td>
     </tr>
+    <tr>
+      <td nowrap><a href="https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand">Archify</a></td>
+      <td>Resolving workspace imports and comparing changes to compiled package output.</td>
+    </tr>
   </tbody>
 </table>
 
-The [open-source page](https://alipajand.com/open-source) tracks releases, pull requests and issues in one place.
+The [open-source page](https://alipajand.com/open-source) tracks releases and lists [all my public pull requests and issues in other repositories](https://alipajand.com/open-source#contributions).
 
 ## About this repo
 

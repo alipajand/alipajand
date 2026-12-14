@@ -207,22 +207,18 @@ describe("buildResume", () => {
     resume.independent.forEach((project) => expect(roleIds.has(project.id)).toBe(false));
   });
 
-  it("keeps the profile README linked to each maintained repo and each upstream project with pull requests", () => {
+  it("links the profile README to maintained and featured projects and the full timeline", () => {
     const readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
     for (const repo of CONTRIBUTION_SNAPSHOT.repositories) {
-      if (repo.role === "maintained") {
-        expect(readme).toContain(`href="${repo.url}"`);
-        continue;
-      }
-      const opened = CONTRIBUTION_SNAPSHOT.contributions.some(
-        (item) => item.repository === repo.nameWithOwner && item.kind === "pr"
-      );
-      if (opened) {
-        expect(readme).toContain(
-          `href="${repo.url}/pulls?q=is%3Apr+author%3A${OPEN_SOURCE_LOGIN}"`
-        );
-      }
+      if (repo.role === "maintained") expect(readme).toContain(`href="${repo.url}"`);
     }
+    // The weekly refresh can discover new repositories without editing the profile.
+    for (const project of OPEN_SOURCE_UPSTREAM_PROJECTS) {
+      expect(readme).toContain(
+        `href="https://github.com/${project.repository}/pulls?q=is%3Apr+author%3A${OPEN_SOURCE_LOGIN}"`
+      );
+    }
+    expect(readme).toContain("(https://alipajand.com/open-source#contributions)");
   });
 
   it("should report open-source status from the snapshot alone", () => {

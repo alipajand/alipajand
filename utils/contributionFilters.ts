@@ -1,4 +1,3 @@
-import { UPSTREAM_REPOSITORIES } from "data/contributionSources";
 import { CONTRIBUTION_TYPES, type ContributionType } from "data/contributions";
 import { CONTRIBUTION_STATUSES, type ContributionStatus } from "utils/contributionSnapshot";
 import { matchesAllWords } from "utils/searchText";
@@ -28,10 +27,13 @@ const oneOf = <T extends string>(values: readonly T[], value: string | null): T 
   value !== null && (values as readonly string[]).includes(value) ? (value as T) : null;
 
 /** Read filters from a query string; unknown or invalid values are ignored, never trusted. */
-export const parseFilters = (search: string): ContributionFilters => {
+export const parseFilters = (
+  search: string,
+  repositories: readonly string[]
+): ContributionFilters => {
   const params = new URLSearchParams(search);
   return {
-    repository: oneOf(UPSTREAM_REPOSITORIES, params.get(FILTER_PARAMS.repository)),
+    repository: oneOf(repositories, params.get(FILTER_PARAMS.repository)),
     type: oneOf(CONTRIBUTION_TYPES, params.get(FILTER_PARAMS.type)),
     status: oneOf(CONTRIBUTION_STATUSES, params.get(FILTER_PARAMS.status)),
     query: (params.get(FILTER_PARAMS.query) ?? "").slice(0, 100),
