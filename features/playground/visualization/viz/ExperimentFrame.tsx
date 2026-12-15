@@ -17,11 +17,9 @@ interface ExperimentFrameProps<K extends VisualizationIslandId> {
   evidenceSource: string;
   island: K;
   props?: IslandProps<K>;
-  /** The default state, rendered on the server. */
   children: ReactNode;
 }
 
-/** An experiment: the lab frame, the lazily loaded chart, and how the chart is built. */
 export const ExperimentFrame = <K extends VisualizationIslandId>({
   copy,
   evidence,

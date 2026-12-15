@@ -91,7 +91,6 @@ export const DEBOUNCE_MS = 200;
 export interface TypingInputs {
   /** When each keystroke arrives, in ms. */
   keystrokes: readonly number[];
-  /** Time one search takes, wherever it runs. */
   searchMs: number;
   /** Time to render a keystroke into the input. */
   inputMs: number;
@@ -125,9 +124,7 @@ export interface TypingSimulation {
   keystrokes: KeystrokeOutcome[];
   searchesRun: number;
   searchesDiscarded: number;
-  /** The longest a keystroke waited to appear. */
   worstInputDelay: number;
-  /** When the results for the final query appear. */
   finalResultsAt: number;
   /** The longest stretch the main thread was busy without a break. */
   longestMainTask: number;

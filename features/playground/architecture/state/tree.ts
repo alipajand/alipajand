@@ -16,7 +16,6 @@ export interface RenderCounts {
   last?: ReadonlyMap<string, RenderOutcome>;
 }
 
-/** The inbox's component tree, annotated with what each component reads and, when counted, its renders. */
 export const inboxRenderTree = (
   strategy: StateStrategy,
   { counts, last }: RenderCounts = {}

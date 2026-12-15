@@ -2,11 +2,8 @@ import type { UpstreamRepository } from "data/contributionSources";
 import type { ContributionKind } from "utils/contributionSnapshot";
 
 /**
- * Hand-written context for each upstream pull request and issue on /open-source. Status, dates
- * and titles are not kept here: they come from GitHub through data/contributionsSnapshot.json
- * (`pnpm data:open-source`). This file holds what GitHub cannot say: what the problem was, what
- * the change does and how it was verified, written from each pull request's own description.
- * Keep the text status-neutral ("adds", not "merged"): the snapshot owns status.
+ * Keep summaries status-neutral. GitHub supplies titles, dates and status through
+ * data/contributionsSnapshot.json.
  */
 
 export const CONTRIBUTION_TYPES = [

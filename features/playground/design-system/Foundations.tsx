@@ -131,7 +131,6 @@ const Swatch = ({ hex }: { hex: string }) => (
 
 const ICON_COMPONENTS = { Spark, Ring, Chev, BandChevron } as const;
 
-/** Tokens, values and contrast, rendered on the server from the JS mirrors of the stylesheet. */
 export const Foundations = () => (
   <>
     <Block {...FOUNDATION_BLOCKS.colour} intro={COLOUR_INTRO}>

@@ -73,10 +73,8 @@ class IslandBoundary extends Component<{ onError: () => void; children: ReactNod
 }
 
 /**
- * Swaps server-rendered content for its interactive version once the visitor is near it: when
- * it comes within `rootMargin` of the viewport, or on focus or pointer entry if that comes
- * first. Until then the page ships none of the island's code. If the chunk fails to load, or
- * the interactive version throws while rendering, the static rendering comes back with a note.
+ * Load near the viewport or on earlier focus or pointer entry. Restore the static content if
+ * loading or rendering fails.
  */
 export const LazyIsland = <P extends object>({
   load,

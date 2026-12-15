@@ -33,7 +33,6 @@ const LOADERS: Record<PerformanceIslandId, Loader> = {
 
 interface PerformanceIslandProps {
   island: PerformanceIslandId;
-  /** The server rendering: the default state, complete without JavaScript. */
   children: ReactNode;
 }
 

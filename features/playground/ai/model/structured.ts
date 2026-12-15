@@ -54,7 +54,6 @@ export interface StructuredProgress {
   malformed: string | null;
 }
 
-/** How far each field has got while the JSON is still arriving. */
 export const structuredProgress = (text: string): StructuredProgress => {
   const parsed = parsePartialJson(text);
   if (!parsed.ok) {

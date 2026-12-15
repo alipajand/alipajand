@@ -26,14 +26,10 @@ const onVisibilityChange = () => {
   if (document.visibilityState === "hidden") active?.controller.abort("hidden");
 };
 
-/** Why a run's signal aborted, in the lab's terms. */
 export const stopReason = (signal: AbortSignal): StopReason | null =>
   signal.aborted ? (signal.reason === "hidden" ? "hidden" : "cancelled") : null;
 
-/**
- * One measured run at a time for the whole page, so two experiments never compete for the main
- * thread and skew each other. A run stops when its experiment unmounts or the tab is hidden.
- */
+/** Run one experiment at a time to avoid skewing measurements across the page. */
 export const useLabRun = () => {
   const [owner] = useState(() => Symbol("run"));
   const state = useSyncExternalStore(

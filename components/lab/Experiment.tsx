@@ -22,11 +22,6 @@ export interface ExperimentProps {
   headingLevel?: 3 | 4;
 }
 
-/**
- * The frame every lab experiment shares: title and evidence label, a summary, the controls, the
- * output and the engineering notes. It has no state, so the server rendering and the
- * interactive island use the same markup.
- */
 export const Experiment = ({
   id,
   title,
@@ -77,7 +72,6 @@ export const Experiment = ({
   );
 };
 
-/** The no-JavaScript note, shown only when scripting is off. */
 export const LabNoScript = ({ children }: { children: ReactNode }) => (
   <p className={`${styles.notice} ${styles.noScript}`}>{children}</p>
 );

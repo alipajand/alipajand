@@ -11,7 +11,6 @@ export interface TabItem<V extends string> {
 }
 
 export interface TabsProps<V extends string> {
-  /** Names the tab list for screen readers. */
   label: string;
   items: readonly TabItem<V>[];
   /** Controlled selection. Pass `onChange` with it. */

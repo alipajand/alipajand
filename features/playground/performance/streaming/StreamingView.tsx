@@ -16,7 +16,6 @@ import {
 import styles from "features/playground/performance/Performance.module.css";
 import { LineChart } from "features/playground/performance/viz/Charts";
 
-/** The model's totals and growth curve for one set of inputs. */
 export const StreamingView = ({ inputs, log }: { inputs: StreamingInputs; log: boolean }) => {
   const curve = streamingCurve(inputs);
   return (
@@ -58,7 +57,6 @@ export const StreamingView = ({ inputs, log }: { inputs: StreamingInputs; log: b
   );
 };
 
-/** The inputs as text, for the rendering without JavaScript where the sliders can't move. */
 export const StreamingInputsList = ({ inputs }: { inputs: StreamingInputs }) => (
   <dl className={styles.totals}>
     <div>

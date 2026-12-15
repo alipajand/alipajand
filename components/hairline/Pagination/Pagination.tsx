@@ -65,11 +65,7 @@ const PageControl = ({
     </Button>
   );
 
-/**
- * Page navigation in a labelled nav landmark. The current page is marked aria-current="page";
- * Previous and Next stay in place on the first and last page, announced as unavailable, and
- * their arrows turn round in right-to-left text.
- */
+/** Keep unavailable Previous and Next controls in place and mirror their arrows in RTL. */
 export const Pagination = ({
   page,
   pageCount,

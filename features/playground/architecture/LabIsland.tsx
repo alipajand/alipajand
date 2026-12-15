@@ -40,7 +40,6 @@ const LOADERS: Record<ArchitectureIslandId, Loader> = {
 
 interface LabIslandProps {
   island: ArchitectureIslandId;
-  /** The server rendering: the default state, complete without JavaScript. */
   children: ReactNode;
 }
 

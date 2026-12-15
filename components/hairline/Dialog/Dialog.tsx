@@ -23,12 +23,7 @@ export interface DialogProps {
   children: ReactNode;
 }
 
-/**
- * A modal dialog on native <dialog>.showModal(): the browser makes the page behind it inert,
- * traps focus, closes it on Escape and exposes dialog semantics. This component adds the title
- * bar and close button, closing on a backdrop click, scroll lock without layout shift, focus
- * restoration, and the enter and exit motion (CSS, off with reduced motion).
- */
+/** The browser handles focus trapping and Escape. We restore focus and unlock scrolling. */
 export const Dialog = ({
   open,
   onClose,

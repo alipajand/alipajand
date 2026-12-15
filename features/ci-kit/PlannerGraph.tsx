@@ -132,9 +132,7 @@ const NodeDetails = ({
 };
 
 /**
- * The planner graph with its controls: a change travels along the edges one depth at a time
- * (a tween per step on the shared frame loop), and the visitor can pause, step and replay. With
- * reduced motion or motion paused, the result shows at once and stepping still works.
+ * With motion disabled, show the final result immediately and keep manual stepping available.
  */
 export const PlannerGraph = ({ plan, autoplay, announce }: PlannerGraphProps) => {
   const layout = useMemo(() => layoutArchitectureDiagram(CI_PLANNER_GRAPH), []);

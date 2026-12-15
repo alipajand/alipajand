@@ -24,12 +24,7 @@ const pad = (index: number) => String(index + 1).padStart(2, "0");
 const readoutText = (depthLabel: string, layers: readonly StrataLayer[], active: number) =>
   `${depthLabel} ${pad(active)} / ${pad(layers.length - 1)} · ${layers[active].name}`;
 
-/**
- * The layers and their case-study links are server-rendered HTML, so the figure reads and
- * navigates the same without JavaScript; the canvas behind them only adds the wave lines and the
- * probe. The probe descends as the page scrolls and lights the layer it reaches; pointing at a
- * layer, tapping it or tabbing into its links sends the probe there instead.
- */
+/** Keep links and labels in server-rendered HTML so the figure works without the canvas. */
 export const StrataCanvas = ({ layers, caption, depthLabel }: StrataCanvasProps) => {
   const ref = useRef<HTMLElement>(null);
 

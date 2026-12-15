@@ -16,7 +16,6 @@ import { PropsTable } from "features/playground/design-system/PropsTable";
 import { generateUsage } from "utils/designSystem/codegen";
 import { initialValues } from "utils/designSystem/controls";
 
-/** Every component's documentation, rendered on the server. */
 export const ComponentReference = () => (
   <>
     {REFERENCE_GROUPS.map(({ group, docs }) => (

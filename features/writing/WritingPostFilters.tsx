@@ -41,10 +41,7 @@ interface WritingPostFiltersProps {
   lanes: readonly TopicLane[];
 }
 
-/**
- * Search and topic filters for the index, kept in the URL so a filtered list can be shared.
- * The server renders every post; the controls need JavaScript and are hidden without it.
- */
+/** Keep filters in the URL for sharing. Without JavaScript the full index stays visible. */
 export const WritingPostFilters = ({ posts, lanes }: WritingPostFiltersProps) => {
   const search = useSyncExternalStore(
     subscribeToLocationSearch,

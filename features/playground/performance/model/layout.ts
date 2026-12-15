@@ -4,7 +4,6 @@ export const THRASH_STRATEGIES: readonly ThrashStrategy[] = ["interleaved", "bat
 
 export type LayoutOperation = { kind: "read" | "write"; index: number };
 
-/** The order of DOM reads and writes each strategy performs on `count` elements. */
 export const operationOrder = (strategy: ThrashStrategy, count: number): LayoutOperation[] => {
   const indexes = Array.from({ length: count }, (_, index) => index);
   return strategy === "interleaved"

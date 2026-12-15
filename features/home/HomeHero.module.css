@@ -40,7 +40,6 @@
   line-height: 1.3;
 }
 
-/* A clipped box per word, so the reveal is a mask rather than a fade. */
 .mask {
   display: inline-block;
   overflow: clip;

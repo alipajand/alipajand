@@ -54,7 +54,6 @@ const button = (name: string) => screen.getByRole("button", { name });
 const requiredList = () =>
   screen.getByRole("list", { name: new RegExp(`^${CI_PLANNER_COPY.requiredHeading}`) });
 
-/** Runs the frame loop until the propagation stops playing, or gives up. */
 const playToEnd = () => {
   for (let index = 0; index < 400 && graph().dataset.playback === "playing"; index += 1) {
     act(() => {

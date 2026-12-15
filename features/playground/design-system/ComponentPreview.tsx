@@ -184,11 +184,7 @@ interface ComponentPreviewProps {
   values: ControlValues;
 }
 
-/**
- * Renders a catalog component with a set of control values. It remounts when the values change,
- * so props that only seed state, such as defaultChecked, take effect the way they would on a
- * fresh render.
- */
+/** Remount on changes so initial-only props such as defaultChecked take effect. */
 export const ComponentPreview = ({ id, values }: ComponentPreviewProps) => {
   const doc = componentDoc(id);
   if (!doc) return null;

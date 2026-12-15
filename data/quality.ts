@@ -1,7 +1,4 @@
-/*
- * Copy for /engineering/quality. Every figure on the page comes from data/qualitySnapshot.json,
- * written by `pnpm data:quality`; this file holds only the words around them.
- */
+/** Figures come from data/qualitySnapshot.json via pnpm data:quality. */
 
 export const QUALITY_PATH = "/engineering/quality";
 

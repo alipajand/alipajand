@@ -52,12 +52,7 @@ const useHydrated = () =>
     () => false
   );
 
-/**
- * The interactive part of an architecture diagram. Server-rendered as a static drawing (edges and
- * boundaries in SVG, components as positioned text); after hydration the components become a
- * roving-tabindex set of buttons: arrows move by position, Enter or Space opens a details panel,
- * Escape closes it. Data-flow dashes run only on screen, in a visible tab, with motion allowed.
- */
+/** Hydration turns static nodes into buttons with roving focus based on node positions. */
 export const ArchitectureCanvas = ({ spec }: { spec: ArchitectureDiagramSpec }) => {
   const layout = useMemo(() => layoutArchitectureDiagram(spec), [spec]);
   const order = useMemo(() => readingOrder(spec), [spec]);

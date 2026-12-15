@@ -1,10 +1,8 @@
 import type { EvidenceKind } from "data/evidence";
 
 /**
- * Data model, validation and layout for architecture diagrams: typed nodes on a grid, directed
- * edges, boundaries drawn around groups of nodes, and an optional step-by-step sequence. Pure
- * functions only, so the same code lays a diagram out on the server, in the client island and in
- * Jest. Rendering lives in components/hairline/ArchitectureDiagram.
+ * Keep layout pure so server and client render the same diagram. Rendering lives in
+ * components/hairline/ArchitectureDiagram.
  */
 
 export type ArchitectureNodeKind =

@@ -8,7 +8,6 @@ export interface CheckboxProps extends Omit<ComponentPropsWithRef<"input">, "typ
   description?: string;
 }
 
-/** A native checkbox; its label is part of the click target. */
 export const Checkbox = ({
   label,
   description,

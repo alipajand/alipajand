@@ -37,10 +37,7 @@ interface SearchTriggerProps {
   hintClassName?: string;
 }
 
-/**
- * The search button and its keyboard shortcut. The palette and its index are fetched the first
- * time the reader reaches for them, so pages that never search never download either.
- */
+/** Defer both the palette and its index until the first search interaction. */
 export const SearchTrigger = ({ className, hintClassName }: SearchTriggerProps) => {
   const [Palette, setPalette] = useState<ComponentType<PaletteProps> | null>(null);
   const [open, setOpen] = useState(false);

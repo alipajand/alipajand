@@ -21,10 +21,8 @@ export interface ArchitectureDiagramProps {
 }
 
 /**
- * A data-driven architecture diagram with a text version that carries everything the drawing
- * shows. The whole figure is one client component so the page ships the spec once as props
- * instead of a second, server-rendered copy of the drawing and the text; it still renders in
- * full on the server and reads without JavaScript.
+ * Keep the figure in one client component so the server sends the spec once, without
+ * duplicating the drawing and text in the React payload.
  */
 export const ArchitectureDiagram = ({
   spec,

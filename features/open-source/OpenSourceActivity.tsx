@@ -24,11 +24,7 @@ interface OpenSourceActivityProps {
   fetchedAt: string;
 }
 
-/**
- * Pull requests and issues opened per month, stacked by current status. Built only from the
- * committed snapshot: every bar is a count of real entries in the timeline. Each row states its
- * numbers in text, and the same numbers are in a table.
- */
+/** Use the same snapshot as the timeline, grouped by opening month and current status. */
 export const OpenSourceActivity = ({ contributions, fetchedAt }: OpenSourceActivityProps) => {
   const months = monthlyActivity(contributions);
   if (months.length === 0) return null;

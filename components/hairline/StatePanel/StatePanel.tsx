@@ -10,7 +10,6 @@ interface StatePanelProps {
   description?: string;
   /** A Button or LinkButton that gets the visitor out of this state. */
   action?: ReactNode;
-  /** Heading level that fits the surrounding outline. */
   headingLevel?: HeadingLevel;
   className?: string;
 }

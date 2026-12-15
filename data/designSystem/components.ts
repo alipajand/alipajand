@@ -1295,7 +1295,6 @@ const pagination = define<PaginationProps>({
   ],
 });
 
-/** Every documented component, in catalog order. */
 export const COMPONENT_DOCS: readonly AnyComponentDoc[] = [
   button,
   textField,

@@ -122,7 +122,6 @@ export interface ProjectAdvisory {
   issueClass: string;
   impact: string;
   fix: string;
-  /** How the fix was verified: the tests that hold it. */
   verification: string;
   href: string;
 }

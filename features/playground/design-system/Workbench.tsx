@@ -166,7 +166,6 @@ const writeComponentParam = (id: string) => {
   window.history.replaceState(window.history.state, "", url);
 };
 
-/** The interactive workbench. The page renders a static version of its starting state. */
 const Workbench = () => {
   // The island only renders in the browser, after the page has loaded, so the URL is there to read.
   const [doc, setDoc] = useState<AnyComponentDoc>(() => readComponentParam() ?? DEFAULT_DOC);
