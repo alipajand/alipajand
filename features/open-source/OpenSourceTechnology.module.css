@@ -25,10 +25,6 @@
   border-right: 0;
 }
 
-.badges li:nth-last-child(-n + 4) {
-  border-bottom: 0;
-}
-
 .badgeNumber {
   composes: mono from "../../components/hairline/styles/type.module.css";
   color: var(--tone-mute);

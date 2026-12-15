@@ -328,6 +328,8 @@
 
 .disclosure {
   margin-top: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
 }
 
 .facts {
@@ -352,7 +354,7 @@
 
 .facts dd {
   margin: 0;
-  max-width: 72ch;
+  max-width: 100ch;
   line-height: 1.6;
 }
 
@@ -360,7 +362,7 @@
   display: grid;
   gap: 6px;
   margin: 0;
-  padding-left: 18px;
+  padding-left: 0;
 }
 
 @media (scripting: none) {
