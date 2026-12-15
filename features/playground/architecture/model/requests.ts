@@ -76,7 +76,6 @@ export interface RaceEvent {
 export interface RaceScreen {
   input: string;
   status: "idle" | "loading" | "success" | "error";
-  /** The query whose results are on screen. */
   shownQuery: string | null;
   results: readonly string[];
   errorQuery: string | null;

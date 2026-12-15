@@ -13,11 +13,7 @@ import {
 import { prefersReducedMotion } from "utils/motion/reducedMotion";
 import { subscribeScroll } from "utils/motion/scrollScheduler";
 
-/**
- * A link to #top at the end of every page. Without JavaScript it is a plain link below the
- * footer; with it, the link also comes up while the reader scrolls back up from well down the
- * page, scrolls to the top and hands focus to the main landmark.
- */
+/** The plain link jumps to #top. With JavaScript, also move focus to main. */
 export const BackToTop = () => {
   const dockRef = useRef<HTMLDivElement>(null);
 

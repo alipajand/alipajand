@@ -347,7 +347,6 @@ export interface ToggleItem<K extends string> {
   index: number;
 }
 
-/** Series visibility as checkboxes; each label carries the series' swatch. */
 export const SeriesToggles = <K extends string>({
   legend,
   items,

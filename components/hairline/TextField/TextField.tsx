@@ -10,16 +10,12 @@ import {
 
 export interface TextFieldProps
   extends FieldOwnProps, Omit<ComponentPropsWithRef<"input">, "size" | "children"> {
-  /** text, email, search, url, tel, password or number. Other input types have their own primitive. */
   type?: "text" | "email" | "search" | "url" | "tel" | "password" | "number";
   /** Class for the wrapper; the input keeps the kit's styling. */
   className?: string;
 }
 
-/**
- * A labelled single-line input. The label, hint and error are wired by id, so a screen reader
- * reads "Email, required, invalid entry, Use the address you check most" from one focus.
- */
+/** Link the hint and error to the input so both are announced on focus. */
 export const TextField = ({
   label,
   hideLabel,
@@ -66,7 +62,6 @@ export interface TextAreaProps
   className?: string;
 }
 
-/** The multi-line sibling of TextField, with the same label, hint and error wiring. */
 export const TextArea = ({
   label,
   hideLabel,

@@ -1,17 +1,10 @@
-/*
- * Reveal primitives. Content is always rendered visible; every effect below is an enhancement
- * that only applies when the visitor has not asked for reduced motion, and the scroll-linked
- * ones only where CSS scroll-driven animations exist. Nothing waits for JavaScript, a timer or
- * hydration to become readable, and nothing hijacks scrolling: the scroll position drives the
- * animation, never the other way round.
- */
+/* Keep content visible by default when motion is reduced or animations are unsupported. */
 
 .reveal {
   --reveal-index: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Page entrance: runs once on load, a short rise and fade, staggered by index. */
   .enter {
     animation:
       reveal-fade var(--duration-editorial) var(--ease-enter) both,
@@ -30,17 +23,14 @@
       animation-range: entry calc(min(var(--reveal-index), 8) * 4%) entry 90%;
     }
 
-    /* Staggered reveal: a list's items rise in as they enter, offset by their index. */
     .rise {
       animation-name: reveal-fade, reveal-rise;
     }
 
-    /* Section heading: the text wipes up from its baseline. */
     .heading {
       animation-name: reveal-wipe, reveal-rise;
     }
 
-    /* Image: the frame opens from a slight inset while the picture settles from 104%. */
     .image {
       overflow: clip;
       animation-name: reveal-open;

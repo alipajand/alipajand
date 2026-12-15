@@ -26,7 +26,6 @@ interface QualityTableProps {
   note?: ReactNode;
 }
 
-/** A static table: the server renders every row, wide tables scroll inside a focusable region. */
 export const QualityTable = ({
   id,
   caption,

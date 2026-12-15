@@ -33,7 +33,6 @@ export type IslandProps<K extends VisualizationIslandId> =
 interface VisualizationIslandProps<K extends VisualizationIslandId> {
   island: K;
   props?: IslandProps<K>;
-  /** The server rendering: the default state, complete without JavaScript. */
   children: ReactNode;
 }
 

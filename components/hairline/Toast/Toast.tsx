@@ -117,7 +117,6 @@ export const ToastRegion = ({
   </section>
 );
 
-/** Local toast state for one region. */
 export const useToasts = () => {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const counter = useRef(0);

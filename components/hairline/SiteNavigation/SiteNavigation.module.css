@@ -293,7 +293,6 @@
     display: flex;
   }
 
-  /* On phones the theme choice sits at the end of the open menu. */
   .theme {
     display: none;
     min-height: 46px;

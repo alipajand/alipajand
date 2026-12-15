@@ -55,10 +55,7 @@ const VARIANT_OPTIONS = RENDER_VARIANTS.map((value) => ({
 
 const WORK_OPTIONS = RENDER_WORK.map(({ value, label }) => ({ value, label }));
 
-/**
- * Keeps the lab's own state changes, such as a run starting or a result arriving, from
- * re-rendering the board, so the counts on the cells only move for the action being tested.
- */
+/** Isolate the board so the lab's own state updates do not affect measured render counts. */
 const BoardSlot = memo(
   ({
     variant,

@@ -10,11 +10,7 @@ import {
 } from "data/ciKitSimulation";
 import { compareStrategies, planChange } from "utils/ciPlanner";
 
-/**
- * The planner simulation section. The server renders the default change in full, so the page
- * reads the same without JavaScript; the island swaps in the interactive version near the
- * viewport.
- */
+/** Render the default plan without JavaScript. The island loads controls near the viewport. */
 export const CiPlannerSection = () => {
   const selection = new Set(CI_PLANNER_DEFAULT_SELECTION);
   const plan = planChange(CI_PLANNER_MODEL, selection);

@@ -15,10 +15,6 @@ interface OpenSourceContributionItemProps {
   contribution: ContributionView;
 }
 
-/**
- * One pull request or issue: GitHub's facts on top, the hand-written technical summary in a
- * disclosure (native <details>, so it opens without JavaScript and find-in-page reaches it).
- */
 export const OpenSourceContributionItem = ({ contribution }: OpenSourceContributionItemProps) => {
   const titleId = `${contribution.anchor}-t`;
   const { curated } = contribution;

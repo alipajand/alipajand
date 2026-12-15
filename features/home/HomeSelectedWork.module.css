@@ -1,4 +1,3 @@
-/* Rows share the portfolio index's chrome: the bone wipe on hover and focus, the stretched link. */
 .list {
   composes: list from "../portfolio/PortfolioWorks.module.css";
 }

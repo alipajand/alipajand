@@ -69,7 +69,6 @@ export const ThrashBars = ({
 
 const ORDER_COUNT = 6;
 
-/** The read and write sequence for six bars, drawn as a strip per strategy. */
 export const OperationOrder = () => (
   <figure className={styles.figure}>
     <figcaption className={styles.figureCaption}>{THRASH_COPY.orderCaption}</figcaption>

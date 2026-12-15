@@ -59,7 +59,6 @@ export const createConflictWorld = (
   return { mode, notify, server, tabs: { A: tab, B: tab }, lostUpdates: 0, log: [] };
 };
 
-/** The tab is editing an older version than the server holds. */
 export const isStale = (world: ConflictWorld, tab: TabId): boolean =>
   world.tabs[tab].base.version < world.server.version;
 

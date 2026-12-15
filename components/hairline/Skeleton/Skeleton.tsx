@@ -11,10 +11,7 @@ export interface SkeletonProps {
   className?: string;
 }
 
-/**
- * Placeholder shapes for content that is on its way. The shapes are hidden from assistive
- * technology; one line of text says what is loading. Mark the region it replaces aria-busy.
- */
+/** Mark the loading region aria-busy and announce one description for all shapes. */
 export const Skeleton = ({
   shape = "text",
   lines = 3,

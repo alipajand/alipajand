@@ -69,11 +69,9 @@ export interface PostFrontmatter {
   tags?: string[];
   draft?: boolean;
   preview?: boolean;
-  /** Works the article cites, listed under "Sources" at its end. */
   sources?: PostSource[];
   /** Upstream pull requests and issues as `owner/repo#number`, resolved against the snapshot. */
   contributions?: string[];
-  /** Playground sections the article points readers to. */
   experiments?: PostExperiment[];
 }
 

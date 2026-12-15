@@ -21,9 +21,8 @@ import { getPublishedPosts } from "utils/posts";
 export const metadata: Metadata = buildOpenSourceMetadata();
 
 /**
- * Static, like the rest of the site. GitHub status comes from the committed snapshot
- * (`pnpm data:open-source`); the hourly revalidation only moves article links past their
- * publication dates, as on the writing index.
+ * Hourly revalidation publishes article links. GitHub status changes only when the committed
+ * snapshot is refreshed.
  */
 export const revalidate = 3600;
 

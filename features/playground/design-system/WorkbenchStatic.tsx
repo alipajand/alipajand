@@ -19,11 +19,7 @@ import { initialValues } from "utils/designSystem/controls";
 const doc = componentDoc(WORKBENCH_DEFAULT_COMPONENT)!;
 const values = initialValues(doc);
 
-/**
- * The workbench's starting state as plain HTML: the first component, its preview and its code.
- * Button attaches a click handler, which only a client component can do, so the preview here is
- * the same element with the same classes and no handler.
- */
+/** The server preview mirrors Button without attaching its client-side click handler. */
 export const WorkbenchStatic = () => (
   <Experiment
     id="component-workbench"

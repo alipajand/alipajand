@@ -22,11 +22,6 @@ import { ARCHITECTURE_CANVAS_LABEL, ARCHITECTURE_TEXT_SUMMARY } from "data/diagr
 import { type DiagramLayout, layoutArchitectureDiagram } from "utils/architectureDiagram";
 import { type ComponentState, type Plan, revealPlan } from "utils/ciPlanner";
 
-/*
- * The parts of the planner graph that hold no state, shared by the server rendering (the whole
- * plan, no controls) and the lazy island (stepping, animation, selection).
- */
-
 export const STATE_ORDER: readonly ComponentState[] = [
   "changed",
   "affected",
@@ -105,11 +100,9 @@ export const stepText = (plan: Plan, through: number): string => {
 };
 
 interface PlannerFigureProps {
-  /** The canvas (static or interactive), the toolbar and whatever sits under it. */
   children: ReactNode;
 }
 
-/** The figure around the graph: title, evidence label, legends, caption and text version. */
 export const PlannerFigure = ({ children }: PlannerFigureProps) => {
   const titleId = `${CI_PLANNER_GRAPH.id}-title`;
   return (
@@ -144,7 +137,6 @@ export const PlannerFigure = ({ children }: PlannerFigureProps) => {
   );
 };
 
-/** The graph as the server renders it: the whole plan, no controls. */
 export const StaticPlannerGraph = ({ plan }: { plan: Plan }) => {
   const last = Math.max(plan.steps.length - 1, 0);
   return (

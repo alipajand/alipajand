@@ -11,7 +11,6 @@ export interface ProgressProps {
   className?: string;
 }
 
-/** A native <progress> with a visible label; screen readers read the value as a percentage. */
 export const Progress = ({
   label,
   value,

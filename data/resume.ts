@@ -1,15 +1,12 @@
-/*
- * Resume framing only. Every fact on /resume comes from the modules it already lives in
- * (experience, about, site, hiring fit, contact, links, projects, open source); this file decides
- * what the resume shows and in which order, and holds the few lines that exist only here.
- * utils/resume.ts resolves the references and fails the build when one no longer matches.
+/**
+ * Select and order existing site data here. utils/resume.ts fails the build on stale
+ * references.
  */
 
 export const RESUME_PATH = "/resume";
 
 export const RESUME_PDF_PATH = "/ali-pajand-resume.pdf";
 
-/** Anchor of one role in the resume's experience section. */
 export const resumeRoleId = (experienceId: string): string => `role-${experienceId}`;
 
 /** The day the selections below were last checked against their sources. */

@@ -47,7 +47,6 @@ const inlineLiteral = (value: unknown): string => {
   return JSON.stringify(value);
 };
 
-/** A list of records as source, one record per line. */
 export const formatLiteral = (records: readonly object[]): string =>
   ["[", ...records.map((record) => `${INDENT}${inlineLiteral(record)},`), "]"].join("\n");
 

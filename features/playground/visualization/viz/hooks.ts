@@ -9,9 +9,7 @@ import { DURATION } from "utils/motion/tokens";
 import { type Tween, tween } from "utils/motion/tween";
 
 /**
- * The width of a chart's container, so scales are recomputed for the space there is instead of
- * the drawing being stretched; text in the chart stays at its set size. Starts from the width
- * the server rendered with.
+ * Start at the server width, then recompute scales on resize to keep text at its intended size.
  */
 export const useChartWidth = (
   ref: RefObject<HTMLElement | null>,

@@ -1,10 +1,6 @@
 /**
- * The committed GitHub snapshot behind /open-source (data/contributionsSnapshot.json): its shape
- * and the guards that check it. The refresh script validates with these before it writes, and
- * the page validates the committed file when it is built, so a malformed or non-public snapshot
- * fails the build instead of reaching the site.
- *
- * Relative imports only: Node runs the refresh script directly with type stripping.
+ * The refresh script validates before writing and the site validates at build time. Use
+ * relative imports because Node runs the script with type stripping.
  */
 import { MAINTAINED_REPOSITORIES, OPEN_SOURCE_LOGIN } from "../data/contributionSources.ts";
 

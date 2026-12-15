@@ -27,10 +27,7 @@ import { homeStrataLayers } from "utils/homepage";
 
 const ROLE_WORDS = HOMEPAGE_HERO_ROLE.split(" ");
 
-/**
- * Each word rises out of its own clipped box. The words are hidden from assistive technology and
- * the heading is read from one unbroken copy, so the split never changes what is announced.
- */
+/** Keep the heading intact for screen readers while animating individual words. */
 const MaskedWords = ({ words, offset = 0 }: { words: readonly string[]; offset?: number }) => (
   <span aria-hidden="true">
     {words.map((word, index) => (

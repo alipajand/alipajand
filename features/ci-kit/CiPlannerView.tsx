@@ -436,10 +436,6 @@ const Comparison = ({
   );
 };
 
-/**
- * The whole simulator for one state. Rendered on the server for the default change, and by the
- * island with controls once it loads, so both share one layout.
- */
 export const CiPlannerView = (props: CiPlannerViewProps) => (
   <div className={styles.planner}>
     <Files selection={props.selection} controls={props.controls} />

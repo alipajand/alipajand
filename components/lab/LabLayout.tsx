@@ -10,7 +10,6 @@ interface LabLayoutProps {
   children: ReactNode;
 }
 
-/** Section navigation beside the lab's content; the navigation moves above it on narrow screens. */
 export const LabLayout = ({ nav, navLabel = LAB_SECTION_NAV_LABEL, children }: LabLayoutProps) => (
   <div className={styles.layout}>
     <div className={styles.sidebar}>

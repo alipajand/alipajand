@@ -6,13 +6,11 @@ interface ReferenceTableProps<K extends string> {
   caption: string;
   headers: Readonly<Record<K, string>>;
   rows: readonly Readonly<Record<K, string>>[];
-  /** The column that names each row. */
   rowHeader: K;
   sources?: readonly { label: string; href: string }[];
   sourcesLabel?: string;
 }
 
-/** A server-rendered reference table that scrolls inside its own region on narrow screens. */
 export const ReferenceTable = <K extends string>({
   id,
   title,

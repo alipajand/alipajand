@@ -44,7 +44,7 @@ export interface ButtonProps
   ref?: Ref<HTMLButtonElement>;
 }
 
-/** The kit's button. Defaults to type="button" so it never submits a form by accident. */
+/** Default to a non-submit button to prevent accidental form submissions. */
 export const Button = ({
   variant,
   size,

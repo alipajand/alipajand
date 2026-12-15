@@ -8,7 +8,6 @@ interface PropsTableProps {
   caption: string;
 }
 
-/** A component's props as documented. No state, so the server and the workbench share it. */
 export const PropsTable = ({ doc, caption }: PropsTableProps) => (
   <div className={styles.tableScroll} role="region" aria-label={caption} tabIndex={0}>
     <table className={styles.propsTable}>

@@ -112,7 +112,6 @@ export const contrastRatio = (a: string, b: string): number => {
   return (high + 0.05) / (low + 0.05);
 };
 
-/** Values a canvas scene needs, read for the theme on screen when its setup runs. */
 export interface CanvasPalette {
   ink: string;
   ink2: string;

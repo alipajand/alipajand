@@ -51,7 +51,6 @@ export type NavigationStepKind =
 
 export interface NavigationStep {
   kind: NavigationStepKind;
-  /** The file the step is about, when there is one. */
   file: string | null;
 }
 

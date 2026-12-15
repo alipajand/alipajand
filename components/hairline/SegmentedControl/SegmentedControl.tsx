@@ -22,11 +22,7 @@ export interface SegmentedControlProps<V extends string> {
   className?: string;
 }
 
-/**
- * One choice out of a few, shown side by side. Built on native radio buttons in a fieldset, so
- * Tab enters the group once, arrow keys move between options, and screen readers announce
- * "radio button, 2 of 3" with the legend as the group name.
- */
+/** Native radios give the group one Tab stop and arrow-key selection. */
 export const SegmentedControl = <V extends string>({
   legend,
   hideLegend = false,

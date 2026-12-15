@@ -8,7 +8,6 @@ import {
 import styles from "components/hairline/Popover/Popover.module.css";
 
 export interface PopoverProps {
-  /** Text of the button that opens it. */
   trigger: string;
   /** Heading inside the popover; also its accessible name. */
   title: string;
