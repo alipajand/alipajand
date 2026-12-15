@@ -78,7 +78,7 @@ export interface SearchIndexSources {
 }
 
 /**
- * Everything the command palette can find, composed from the same data the pages render, so
+ * Everything the command palette can find, composed of the same data the pages render, so
  * a page, post or lab section that exists is findable and nothing else is.
  */
 export const buildSearchIndex = ({

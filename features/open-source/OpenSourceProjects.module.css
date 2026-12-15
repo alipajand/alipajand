@@ -77,7 +77,7 @@
 
 .note p {
   margin: 0;
-  max-width: 82ch;
+  max-width: 140ch;
   color: var(--tone-mute);
   font-size: 15px;
   line-height: 1.6;
@@ -205,7 +205,7 @@
 
 .summary {
   margin: 0;
-  max-width: 46ch;
+  max-width: 80ch;
   font-size: var(--text-lead);
   font-weight: 500;
   line-height: 1.35;
@@ -260,7 +260,7 @@
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 10px;
-  max-width: 78ch;
+  max-width: 130ch;
   padding: 12px 0;
   border-top: var(--stroke-hairline) solid var(--color-ink-2);
   line-height: 1.55;
@@ -280,7 +280,7 @@
 
 .demo {
   margin: 0;
-  max-width: 60ch;
+  max-width: 80ch;
   padding: 16px 18px;
   border: var(--stroke-hairline) solid var(--color-line);
   font-size: clamp(18px, 1.5vw, 21px);
