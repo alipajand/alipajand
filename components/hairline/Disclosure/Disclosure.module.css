@@ -30,7 +30,6 @@
   outline-offset: -2px;
 }
 
-/* A plus that turns into a cross when open: the state is also exposed by the native control. */
 .icon {
   position: relative;
   flex: none;

@@ -66,7 +66,6 @@ interface RaceViewProps {
   detail: RacePolicy;
 }
 
-/** The three policies' screens at one moment, and the selected policy's requests and events. */
 export const RaceView = ({ traces, time, detail }: RaceViewProps) => {
   const trace = traces[detail];
   return (

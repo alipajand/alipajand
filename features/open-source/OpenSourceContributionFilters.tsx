@@ -65,7 +65,6 @@ const STATUS_OPTIONS: readonly FilterOption<StatusChoice>[] = [
   })),
 ];
 
-/** Shows or hides each entry and its month, and returns how many entries are shown. */
 const applyToList = (list: HTMLElement, filters: ContributionFilters): number => {
   let shown = 0;
   list.querySelectorAll<HTMLElement>("[data-contribution]").forEach((entry) => {
@@ -105,12 +104,6 @@ const createCountStore = (initial: number) => {
   };
 };
 
-/**
- * Filters for the contribution timeline: search, repository, type and status, kept in the URL.
- * The list itself is rendered on the server, so without JavaScript every entry is readable and
- * these controls are hidden; with it, entries that do not match are hidden and a polite live
- * region says how many remain.
- */
 export const OpenSourceContributionFilters = ({
   repositories,
   types,

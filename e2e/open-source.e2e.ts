@@ -7,11 +7,6 @@ import { contributionKey } from "../utils/contributionSnapshot";
 import { settle } from "./support";
 import { AXE_TAGS } from "./qualityGates";
 
-/**
- * The contribution timeline on /open-source: filters and search kept in the URL, the
- * technical-summary disclosures, the list without JavaScript, and axe in both themes.
- */
-
 const TOTAL = snapshot.contributions.length;
 const MERGED = snapshot.contributions.filter((item) => item.status === "merged").length;
 // New items arrive with the weekly refresh before their summary is written; only those with

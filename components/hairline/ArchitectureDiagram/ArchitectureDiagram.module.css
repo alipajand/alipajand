@@ -61,7 +61,6 @@
   overflow: visible;
 }
 
-/* Boundaries: the line pattern names the kind; the label above it says it in words. */
 .group {
   fill: none;
   stroke: var(--color-mute);
@@ -203,7 +202,6 @@
   visibility: visible;
 }
 
-/* Components. Their kind is written in the box; the border pattern repeats it. */
 .node {
   position: absolute;
   display: grid;
@@ -247,7 +245,6 @@ button.node:hover {
   border-color: var(--color-line);
 }
 
-/* The lit state is an inversion, as everywhere in the kit. */
 .node[data-expanded],
 .node[data-lit="on"]:is([data-expanded], :focus-visible) {
   background: var(--color-line);

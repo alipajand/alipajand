@@ -6,7 +6,6 @@ import { FIELD_OPTIONAL_MARKER, FIELD_REQUIRED_MARKER } from "data/pageChrome";
 export type FieldSize = "sm" | "md";
 
 export interface FieldOwnProps {
-  /** Visible label; it is also the control's accessible name. */
   label: string;
   /** Keeps the label for screen readers only. Use when a heading or legend already names it. */
   hideLabel?: boolean;
@@ -32,7 +31,6 @@ export const fieldIds = (id: string, hint?: string, error?: string): FieldIds =>
   errorId: error ? `${id}-error` : undefined,
 });
 
-/** Hint, then error, then anything the caller already described the control with. */
 export const describedBy = (ids: FieldIds, extra?: string): string | undefined =>
   [ids.hintId, ids.errorId, extra].filter(Boolean).join(" ") || undefined;
 
@@ -43,7 +41,6 @@ interface FieldProps extends FieldOwnProps {
   children: ReactNode;
 }
 
-/** Label, control, hint and error in a fixed order, wired by id. Used by TextField and Select. */
 export const Field = ({
   ids,
   label,

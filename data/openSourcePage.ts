@@ -28,16 +28,12 @@ export interface OpenSourceProject {
   contribution: string;
   /** For structured data; set only where the repository's language is known. */
   programmingLanguage?: string;
-  /** The project's case study on this site, when it has one. */
   caseStudyHref?: string;
   articles?: OpenSourceArticle[];
   externalReferences?: OpenSourceExternalReference[];
 }
 
-/**
- * A project maintained by others that I contribute to. Its pull requests and issues, with their
- * GitHub status, are listed from data/contributionsSnapshot.json and data/contributions.ts.
- */
+/** Match the repository key to the GitHub snapshot to populate pull requests and issues. */
 export interface OpenSourceUpstreamProject {
   title: string;
   repository: UpstreamRepository;
@@ -440,7 +436,6 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
   },
 ];
 
-/** Short names for the repositories in the contribution list and its filter. */
 export const OPEN_SOURCE_REPOSITORY_LABELS: Record<UpstreamRepository, string> = {
   "VoltAgent/awesome-design-md": "awesome-design-md",
   "vercel/next.js": "Next.js",

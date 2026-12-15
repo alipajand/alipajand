@@ -120,7 +120,6 @@ const ResultItem = ({ record }: { record: PerfRecord }) => (
   </li>
 );
 
-/** The visible part of a search: the count, and the first matches. */
 export const SearchResults = ({
   result,
   pending = false,

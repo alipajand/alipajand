@@ -22,7 +22,6 @@ export interface PlannerJob {
   label: string;
   /** The components whose change makes this job required. */
   components: readonly string[];
-  /** Runs on every plan, like ci-kit's alwaysRun jobs. */
   alwaysRun?: boolean;
 }
 

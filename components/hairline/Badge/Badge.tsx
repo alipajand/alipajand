@@ -30,10 +30,7 @@ export interface EvidenceBadgeProps extends Omit<BadgeProps, "children" | "varia
   source?: string;
 }
 
-/**
- * Labels how a figure was produced: measured, reported, simulated or illustrative. The kind is
- * spelled out and marked with its own shape; the full meaning is available to screen readers.
- */
+/** Each evidence kind has a distinct shape and a screen reader description. */
 export const EvidenceBadge = ({ kind, source, ...props }: EvidenceBadgeProps) => (
   <Badge {...props} data-evidence={kind}>
     <span className={styles.mark} data-kind={kind} aria-hidden="true" />

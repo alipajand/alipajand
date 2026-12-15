@@ -63,7 +63,6 @@ export const SEARCH_CONTACT_TITLE = "Contact";
 
 export const SEARCH_RESUME_PDF_TITLE = "Resume PDF";
 
-/** Other words people use for the site's pages, keyed by path. */
 export const SEARCH_PAGE_KEYWORDS: Record<string, string> = {
   "/": "home about senior software engineer montreal",
   "/portfolio": "work projects case studies",

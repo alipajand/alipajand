@@ -1,10 +1,6 @@
 /**
- * The committed quality snapshot behind /engineering/quality (data/qualitySnapshot.json): its
- * shape and the guards that check it. `pnpm data:quality` validates with these before it writes,
- * and the page validates the committed file when it is built, so a malformed snapshot, or one
- * that leaks a local path or a token, fails the build instead of reaching the site.
- *
- * Relative imports only: Node runs the collector directly with type stripping.
+ * Validate before writing and at build time to catch malformed data, local paths and secrets.
+ * Use relative imports for the Node collector.
  */
 import { isIsoTimestamp, isRecord, SnapshotValidationError } from "./contributionSnapshot.ts";
 
@@ -108,7 +104,6 @@ export interface LazyChunks {
 export interface WorkflowJob {
   id: string;
   name: string;
-  /** Runs only when started by hand. */
   manualOnly: boolean;
   parallel: number;
   timeoutMinutes: number | null;

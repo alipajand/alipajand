@@ -37,7 +37,6 @@ export const PredictionTable = () => (
   </TableScroll>
 );
 
-/** The board before anything has committed twice: every cell at its first render. */
 export const StaticBoard = () => (
   <div className={styles.board}>
     <ol className={styles.cells} aria-label={RENDER_COPY.gridLabel}>

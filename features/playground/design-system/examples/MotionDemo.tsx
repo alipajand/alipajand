@@ -25,7 +25,6 @@ const EASING_OPTIONS = (Object.keys(EASING) as EasingToken[]).map((token) => ({
   label: `--ease-${token}`,
 }));
 
-/** Each duration token moves a marker across the same track with the chosen curve. */
 export const MotionDemo = () => {
   const reduce = useReducedMotion();
   const [played, setPlayed] = useState(false);

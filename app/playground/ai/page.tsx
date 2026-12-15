@@ -25,7 +25,7 @@ export const metadata: Metadata = buildPlaygroundLabMetadata(
   AI_META_DESCRIPTION
 );
 
-/** Static; the hourly revalidation only moves the writing links past their publication dates. */
+/** Hourly revalidation publishes scheduled writing links. */
 export const revalidate = 3600;
 
 export default function AiPage() {

@@ -16,7 +16,6 @@
   color: var(--tone-mute);
 }
 
-/* Status badge: a shape per status (filled, hollow, struck) beside the word. */
 .status {
   flex: none;
   white-space: nowrap;
@@ -280,7 +279,6 @@
   border-bottom: 0;
 }
 
-/* The entry an upstream card links to is marked with a rule, not a colour alone. */
 .item:target {
   box-shadow: inset 2px 0 0 var(--tone-fg);
 }

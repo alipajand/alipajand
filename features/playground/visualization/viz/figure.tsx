@@ -33,10 +33,6 @@ export interface ChartFigureProps {
   tableActions?: ReactNode;
 }
 
-/**
- * The frame every chart shares: a title and a generated summary that name and describe the
- * drawing, the legend, the drawing, what the data is and is not, and the data as a table.
- */
 export const ChartFigure = ({
   id,
   title,
@@ -265,7 +261,6 @@ export const hatchFill = (prefix: string, index: number): string | undefined => 
   return slot === 0 ? undefined : `url(#${prefix}-hatch-${slot})`;
 };
 
-/** A legend swatch: the series' dash pattern with its marker, or its fill for areas. */
 export const LegendSwatch = ({
   index,
   kind,

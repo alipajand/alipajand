@@ -24,9 +24,7 @@ export interface DeletionEvent {
 
 export interface DeletionSnapshot {
   time: number;
-  /** Items the visitor sees. */
   visible: readonly DeletionItem[];
-  /** Items the server still has. */
   server: readonly DeletionItem[];
   deletions: readonly { id: string; status: DeletionStatus; sendAt: number }[];
   failNext: boolean;
@@ -36,7 +34,6 @@ export interface DeletionSnapshot {
 export interface Deletions {
   remove: (id: string) => void;
   undo: (id: string) => boolean;
-  /** The server will refuse the next delete it receives. */
   failNext: (fail: boolean) => void;
   advance: (ms: number) => void;
   snapshot: () => DeletionSnapshot;

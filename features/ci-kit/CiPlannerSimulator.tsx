@@ -12,11 +12,6 @@ import {
 } from "data/ciKitSimulation";
 import { compareStrategies, planChange } from "utils/ciPlanner";
 
-/**
- * The interactive simulator, loaded once the section comes near the viewport. It owns the
- * selection, the job that skips by mistake and the minutes, and announces each new plan in one
- * polite live region.
- */
 const CiPlannerSimulator = () => {
   const [selection, setSelection] = useState<ReadonlySet<string>>(
     () => new Set(CI_PLANNER_DEFAULT_SELECTION)

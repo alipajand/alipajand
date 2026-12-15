@@ -4,11 +4,9 @@ import styles from "features/playground/architecture/viz/Viz.module.css";
 export interface RenderTreeNode {
   id: string;
   label: string;
-  /** A short note beside the name, such as what the component reads. */
   note?: string;
   /** Total so far, when counted. */
   count?: number;
-  /** What the last change did to this component. */
   change?: "rendered" | "skipped" | "mounted" | "unmounted";
   /** Renders caused by the last change. */
   delta?: number;
@@ -22,7 +20,6 @@ export interface RenderTreeProps {
   countLabel?: (count: number) => string;
 }
 
-/** A component tree as nested lists, marking what the last change rendered. */
 export const RenderTree = ({ label, nodes, describeChange, countLabel }: RenderTreeProps) => {
   const renderNodes = (list: readonly RenderTreeNode[]) =>
     list.map((node) => (

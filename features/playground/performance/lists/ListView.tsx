@@ -45,7 +45,6 @@ export const ListModelTable = () => (
   </TableScroll>
 );
 
-/** The first rows of the dataset, as the server renders them before any strategy is chosen. */
 export const ListPreview = () => {
   const records = createRecords(PREVIEW_ROWS);
   const label = LIST_COPY.listLabel(formatCount(PREVIEW_ROWS));

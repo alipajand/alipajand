@@ -57,7 +57,6 @@ export interface ReviewState {
   reviewed: number;
   total: number;
   committed: boolean;
-  /** The decision an undo would take back, if any. */
   undoable: AuditEvent | null;
 }
 

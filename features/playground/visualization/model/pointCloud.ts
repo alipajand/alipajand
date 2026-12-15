@@ -5,7 +5,6 @@ import { createSampler } from "features/playground/visualization/model/random";
 export interface PointCloud {
   xs: Float32Array;
   ys: Float32Array;
-  /** Which of the clusters each point was drawn from. */
   cluster: Uint8Array;
   size: number;
 }

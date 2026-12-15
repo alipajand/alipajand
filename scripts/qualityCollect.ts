@@ -1,8 +1,4 @@
-/**
- * Turns raw tool output (Jest, Playwright, the Next.js build, workflow files, GitHub Actions,
- * pnpm audit) into the pieces of the quality snapshot. Pure functions, so each parser is tested
- * against fixtures; scripts/collect-quality.ts runs the tools and does the I/O.
- */
+/** Keep I/O in collect-quality.ts so tests can run the parsers against fixtures. */
 import { load } from "js-yaml";
 
 import {
@@ -159,7 +155,6 @@ export const parseWorkflowFile = (file: string, source: string): Workflow => {
   return { file, name: String(workflow.name ?? file), triggers, jobs };
 };
 
-/** The pnpm scripts a Husky hook runs, in order. */
 export const hookCommands = (source: string): string[] =>
   source
     .split("\n")

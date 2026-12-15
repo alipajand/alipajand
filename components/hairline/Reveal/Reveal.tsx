@@ -17,11 +17,6 @@ export interface RevealProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
 }
 
-/**
- * Wraps content in one of the reveal primitives. Server-rendered and CSS-only: the content is
- * visible without JavaScript, with reduced motion, and in browsers without scroll-driven
- * animations, where it simply appears.
- */
 export const Reveal = ({
   kind,
   index = 0,

@@ -138,7 +138,6 @@ interface OpenSourceUpstreamProps {
   publishedArticleHrefs: ReadonlySet<string>;
 }
 
-/** The projects maintained by others that I contribute to, each with its pull requests. */
 export const OpenSourceUpstream = ({
   projects,
   fetchedAt,

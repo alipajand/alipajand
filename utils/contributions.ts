@@ -65,7 +65,6 @@ export const formatMonth = (key: string, month: "long" | "short" = "long"): stri
 export const repositoryLabel = (repository: string): string =>
   OPEN_SOURCE_REPOSITORY_LABELS[repository as UpstreamRepository] ?? repository;
 
-/** The in-page anchor of a contribution, e.g. `c-career-ops-8038`. */
 export const contributionAnchor = ({
   repository,
   number,
@@ -132,9 +131,8 @@ export interface ContributionView {
 }
 
 /**
- * Join GitHub's facts (snapshot) with the hand-written context (curated records), newest first.
- * A curated record must match the snapshot's kind; one with no snapshot entry is not shown,
- * because its status could not be verified.
+ * Only show summaries matching a snapshot entry and its kind. The snapshot is the source of
+ * verified status.
  */
 export const buildContributionViews = (
   snapshot: ContributionSnapshot,

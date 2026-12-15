@@ -64,7 +64,6 @@ export const serializeFilters = (filters: ContributionFilters, existing = ""): s
 export const hasActiveFilters = (filters: ContributionFilters): boolean =>
   Boolean(filters.repository || filters.type || filters.status || filters.query.trim());
 
-/** What the filter needs from one entry: its facets and its searchable text. */
 export interface FilterableContribution {
   repository: string;
   type: string | null;

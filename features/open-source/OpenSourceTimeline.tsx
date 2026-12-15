@@ -15,7 +15,6 @@ interface OpenSourceTimelineProps {
   fetchedAt: string;
 }
 
-/** Every upstream pull request and issue, newest first, grouped by the month it was opened. */
 export const OpenSourceTimeline = ({ contributions, fetchedAt }: OpenSourceTimelineProps) => {
   const titleId = `${OPEN_SOURCE_TIMELINE_ID}-title`;
   const { repositories, types } = filterOptions(contributions);

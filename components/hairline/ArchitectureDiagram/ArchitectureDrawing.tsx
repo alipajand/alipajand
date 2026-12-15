@@ -27,10 +27,7 @@ import {
   readingOrder,
 } from "utils/architectureDiagram";
 
-/*
- * The parts of a diagram that need no browser state. No "use client" here: a server component
- * can render them as plain HTML, and the client islands that add interaction import them too.
- */
+/** Keep browser state out so server and client components can share the drawing. */
 
 type DataAttributes = Readonly<Record<`data-${string}`, string | undefined>>;
 
@@ -93,11 +90,6 @@ const staticNode = (
   </span>
 );
 
-/**
- * The drawing itself: boundaries and edges in SVG, components as positioned boxes whose text
- * scales with the canvas. Callers decide what a component is (a static box or a button) and may
- * add states on top; the geometry always comes from layoutArchitectureDiagram.
- */
 export const ArchitectureDrawing = ({
   idPrefix,
   layout,

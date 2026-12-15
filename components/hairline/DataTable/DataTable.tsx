@@ -25,7 +25,6 @@ export interface DataTableColumn<Row> {
 }
 
 export interface DataTableProps<Row> {
-  /** Names the table; screen readers read it on entering. */
   caption: string;
   hideCaption?: boolean;
   columns: readonly DataTableColumn<Row>[];
@@ -60,11 +59,7 @@ const revealFocused = (event: FocusEvent<HTMLDivElement>) => {
   else if (box.right > right) scroller.scrollLeft += Math.min(box.right - right, box.left - left);
 };
 
-/**
- * A real <table> with a caption, column headers and optional sorting. Sortable headers are
- * buttons, the sorted column carries aria-sort, and the caption says how the rows are ordered.
- * Wide tables scroll inside a focusable region instead of widening the page.
- */
+/** Keep the scroll region focusable for keyboard access to wide tables. */
 export const DataTable = <Row,>({
   caption,
   hideCaption = false,

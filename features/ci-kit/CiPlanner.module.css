@@ -1,7 +1,4 @@
-/*
- * The ci-kit planner simulation. States never rely on colour: each has a mark shape and a word,
- * and graph components add a border pattern. The palette is the kit's greys.
- */
+/* Pair each state with a shape and label so colour alone never carries meaning. */
 
 .section {
   display: grid;
@@ -48,7 +45,6 @@
   line-height: 1.5;
 }
 
-/* Shown only without JavaScript; with it, the island replaces the static rendering. */
 .noScript {
   display: none;
 }

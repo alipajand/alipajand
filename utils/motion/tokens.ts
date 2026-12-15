@@ -38,7 +38,6 @@ export type CubicBezier = readonly [number, number, number, number];
 export const EASING = {
   /** The Hairline signature in-out curve: scroll-linked lit states and diagrams. */
   hairline: [0.6, 0.05, 0.2, 1],
-  /** General interface transitions. */
   standard: [0.2, 0, 0, 1],
   /** Things arriving: dialogs, reveals, route content. Fast start, long settle. */
   enter: [0.16, 1, 0.3, 1],

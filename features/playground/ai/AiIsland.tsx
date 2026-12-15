@@ -23,7 +23,6 @@ const LOADERS: Record<AiIslandId, Loader> = {
 
 interface AiIslandProps {
   island: AiIslandId;
-  /** The server rendering: the default state, complete without JavaScript. */
   children: ReactNode;
 }
 

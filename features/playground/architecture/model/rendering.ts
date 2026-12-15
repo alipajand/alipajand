@@ -20,9 +20,7 @@ export const RENDERING_STRATEGIES: readonly RenderingStrategy[] = [
 ];
 
 export interface RenderingInputs {
-  /** Round trip to the nearest CDN edge. */
   edgeRttMs: number;
-  /** Round trip to the origin server. */
   originRttMs: number;
   /** Server time to load the page's data. */
   dataMs: number;
@@ -57,7 +55,6 @@ export interface Phase {
 export interface RenderingTimeline {
   strategy: RenderingStrategy;
   phases: readonly Phase[];
-  /** First byte of HTML in the browser. */
   firstByte: number;
   /** Something meaningful is painted: the shell or the full page. */
   firstPaint: number;
