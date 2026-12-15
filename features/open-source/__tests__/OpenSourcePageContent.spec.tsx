@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 
 import OpenSourcePage, { metadata } from "../../../app/open-source/page";
+import { OpenSourceActivity } from "features/open-source/OpenSourceActivity";
 import { OpenSourcePageContent } from "features/open-source/OpenSourcePageContent";
 import { CURATED_CONTRIBUTIONS } from "data/contributions";
 import { HOME_OPEN_SOURCE_LEDE } from "data/homepage";
@@ -202,6 +203,12 @@ describe("OpenSourcePageContent", () => {
 
   it.each([
     {
+      title: "Archify",
+      number: 1825,
+      linkName: "View my pull requests to Archify on GitHub",
+      href: "https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand",
+    },
+    {
       title: "Storybook",
       number: 38048,
       linkName: "View my pull requests to Storybook on GitHub",
@@ -232,12 +239,54 @@ describe("OpenSourcePageContent", () => {
       const list = within(entry).getByRole("list", { name: openSourceUpstreamListLabel(title) });
       const view = VIEWS.find((item) => item.number === number);
       const link = within(list).getByRole("link", { name: new RegExp(`#${number}`) });
-      expect(link).toHaveAttribute("href", `#${view?.anchor}`);
+      expect(link).toHaveAttribute("href", view?.url);
       expect(document.getElementById(view?.anchor ?? "")).not.toBeNull();
       expect(link.closest("li")).toHaveTextContent(view?.statusLabel ?? "");
       expect(within(entry).getByRole("link", { name: linkName })).toHaveAttribute("href", href);
     }
   );
+
+  it("opens upstream and external links in separate tabs without sharing the opener or referrer", () => {
+    const { container } = renderPage();
+    const links = container.querySelectorAll('main a[href^="https://"], #upstream a');
+    for (const link of links) {
+      expect(link.getAttribute("href")).not.toMatch(/^#/);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link.getAttribute("rel")?.split(/\s+/)).toEqual(
+        expect.arrayContaining(["nofollow", "noopener", "noreferrer"])
+      );
+    }
+  });
+
+  it("limits upstream cards to items opened since 2026 and keeps the full timeline", () => {
+    const item = CONTRIBUTION_SNAPSHOT.contributions[0];
+    const contributions = [
+      { repository: "tt-a1i/archify", createdAt: "2025-12-31T23:59:59Z" },
+      { repository: "tt-a1i/archify", createdAt: "2026-01-01T00:00:00Z" },
+      { repository: "tt-a1i/archify", createdAt: "2027-01-01T00:00:00Z" },
+      { repository: "vercel/next.js", createdAt: "2025-12-31T23:59:59Z" },
+    ].map(({ repository, createdAt }, number) => ({
+      ...item,
+      repository,
+      createdAt,
+      number: number + 1,
+      kind: "issue" as const,
+      url: `https://github.com/${repository}/issues/${number + 1}`,
+    }));
+    renderPage(ALL_ARTICLE_HREFS, { ...CONTRIBUTION_SNAPSHOT, contributions });
+
+    const list = within(article("Archify")).getByRole("list", {
+      name: openSourceUpstreamListLabel("Archify"),
+    });
+    expect(
+      within(list)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+    ).toEqual([contributions[2].url, contributions[1].url]);
+    expect(article("Next.js")).toBeNull();
+    const timeline = screen.getByRole("region", { name: OPEN_SOURCE_TIMELINE_HEADING });
+    expect(within(timeline).getAllByRole("link")).toHaveLength(contributions.length);
+  });
 
   it("should show ci-kit as a versioned release of my own", () => {
     renderPage();
@@ -269,6 +318,7 @@ describe("OpenSourcePageContent", () => {
       "Storybook",
       "Vercel AI SDK",
       "career-ops",
+      "Archify",
     ]);
 
     const action = article("agent-readiness-action");
@@ -317,7 +367,6 @@ describe("OpenSourcePageContent", () => {
       OPEN_SOURCE_PROJECTS_HEADING,
       OPEN_SOURCE_SHARED_PRINCIPLES_HEADING,
       OPEN_SOURCE_UPSTREAM_HEADING,
-      OPEN_SOURCE_ACTIVITY_HEADING,
       OPEN_SOURCE_TIMELINE_HEADING,
       OPEN_SOURCE_TECHNOLOGY_HEADING,
       "Explore the repositories",
@@ -344,7 +393,12 @@ describe("OpenSourcePageContent", () => {
   });
 
   it("should chart activity from the snapshot only, with the numbers in a table", () => {
-    renderPage();
+    render(
+      <OpenSourceActivity
+        contributions={CONTRIBUTION_SNAPSHOT.contributions}
+        fetchedAt={CONTRIBUTION_SNAPSHOT.fetchedAt}
+      />
+    );
 
     const section = screen.getByRole("region", { name: OPEN_SOURCE_ACTIVITY_HEADING });
     expect(within(section).getByText(OPEN_SOURCE_ACTIVITY_LEDE)).toBeInTheDocument();

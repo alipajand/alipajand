@@ -263,7 +263,7 @@ test.describe("not-found header navigation", () => {
 });
 
 test.describe("open-source keyboard", () => {
-  test("reaches the project index, install commands, copy buttons and timeline from the keyboard", async ({
+  test("reaches the project index, install commands, copy buttons and upstream links from the keyboard", async ({
     page,
     context,
   }) => {
@@ -286,9 +286,17 @@ test.describe("open-source keyboard", () => {
       page.getByRole("status").filter({ hasText: "Agent Readiness MCP install command" })
     ).toHaveCount(1);
 
-    const timelineLink = page.locator("#upstream").getByRole("link", { name: /#102902/ });
-    await timelineLink.focus();
+    const url = "https://github.com/vercel/next.js/pull/102902";
+    await context.route(url, (route) => route.fulfill({ contentType: "text/html", body: "PR" }));
+    await page
+      .locator("#upstream")
+      .getByRole("link", { name: /#102902/ })
+      .focus();
+    const popup = page.waitForEvent("popup");
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/#c-next-js-102902$/);
+    const tab = await popup;
+    await expect(tab).toHaveURL(url);
+    await tab.close();
+    await expect(page).toHaveURL(/#p-ci-kit$/);
   });
 });

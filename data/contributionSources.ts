@@ -1,14 +1,20 @@
 /** Shared by the refresh script and the site. Keep this module free of imports. */
 export const OPEN_SOURCE_LOGIN = "alipajand";
 
-/** Display order and typed keys for hand-written project copy. Discovery is independent. */
-export const CURATED_UPSTREAM_REPOSITORIES = [
+/** Only these original repositories have public contribution anchors without an owner. */
+export const LEGACY_ANCHOR_REPOSITORIES = [
   "vercel/next.js",
   "vercel/ai",
   "storybookjs/storybook",
   "career-ops-hq/career-ops",
   "gitbot-hq/Library",
   "VoltAgent/awesome-design-md",
+] as const;
+
+/** Display order and typed keys for hand-written project copy. Discovery is independent. */
+export const CURATED_UPSTREAM_REPOSITORIES = [
+  ...LEGACY_ANCHOR_REPOSITORIES,
+  "tt-a1i/archify",
 ] as const;
 
 /** The owner's own repositories: only their visibility and latest release are recorded. */

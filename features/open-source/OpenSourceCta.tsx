@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Chev } from "components/hairline/Icons/Icons";
+import { NewTabLink } from "features/open-source/NewTabLink";
 import styles from "features/open-source/OpenSourceCta.module.css";
 import {
   OPEN_SOURCE_CTA_BODY,
@@ -31,10 +32,10 @@ export const OpenSourceCta = () => (
         {OPEN_SOURCE_CTA_LINKS_LABEL}
       </span>
       <div className={styles.links}>
-        <Link href={OPEN_SOURCE_CTA_PRIMARY_HREF}>
+        <NewTabLink href={OPEN_SOURCE_CTA_PRIMARY_HREF}>
           <span>{OPEN_SOURCE_CTA_PRIMARY_LABEL}</span>
           <Chev />
-        </Link>
+        </NewTabLink>
         <Link href={OPEN_SOURCE_CTA_SECONDARY_HREF}>
           <span>{OPEN_SOURCE_CTA_SECONDARY_LABEL}</span>
           <span className={styles.hint}>{OPEN_SOURCE_CTA_WRITING_HINT}</span>
