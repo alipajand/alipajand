@@ -61,7 +61,7 @@ export const OPEN_SOURCE_META_DESCRIPTION =
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests cover Next.js, Storybook, the Vercel AI SDK, career-ops and the GitBot Library.";
+  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests cover Next.js, Storybook, the Vercel AI SDK, career-ops, the GitBot Library and Archify.";
 export const OPEN_SOURCE_HEADER_INTRO =
   "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. My upstream work includes a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
 
@@ -415,6 +415,25 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     contribution:
       "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
   },
+  {
+    title: "Archify",
+    repository: "tt-a1i/archify",
+    summary:
+      "Archify turns codebases into interactive architecture diagrams. My pull requests focus on how it traces dependencies between packages in a workspace.",
+    role: "Pull request author · first pull request December 14, 2026",
+    format: "Agent skill · Code analysis and architecture diagrams",
+    contribution:
+      "I proposed following imports through a package’s compiled exports and keeping changes to those files visible when comparing builds.",
+    externalReferences: [
+      {
+        title: "My Archify pull requests",
+        body: "Every pull request I have opened on tt-a1i/archify, with its current status on GitHub.",
+        href: "https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Archify on GitHub",
+      },
+    ],
+  },
 ];
 
 export const OPEN_SOURCE_REPOSITORY_LABELS: Record<UpstreamRepository, string> = {
@@ -424,6 +443,7 @@ export const OPEN_SOURCE_REPOSITORY_LABELS: Record<UpstreamRepository, string> =
   "storybookjs/storybook": "Storybook",
   "career-ops-hq/career-ops": "career-ops",
   "gitbot-hq/Library": "GitBot Library",
+  "tt-a1i/archify": "Archify",
 };
 
 export const openSourceUpstreamRepositoryUrl = (project: OpenSourceUpstreamProject): string =>
@@ -494,7 +514,7 @@ export const openSourceActivityRowLabel = (
 export const OPEN_SOURCE_UPSTREAM_ID = "upstream";
 export const OPEN_SOURCE_UPSTREAM_HEADING = "Upstream projects";
 export const OPEN_SOURCE_UPSTREAM_LEDE =
-  "A selection of projects I contribute to. The timeline below includes my work in other public repositories too.";
+  "Selected projects with pull requests and issues I opened from 2026 onward. The timeline below includes earlier work and other public repositories.";
 export const OPEN_SOURCE_UPSTREAM_ROLE_LABEL = "Role";
 export const openSourceUpstreamListLabel = (projectTitle: string): string =>
   `My ${projectTitle} pull requests and issues`;
@@ -615,6 +635,7 @@ export const OPEN_SOURCE_TOOL_TICKER = [
   "Storybook",
   "Next.js",
   "Vercel AI SDK",
+  "Archify",
 ] as const;
 
 export const openSourceProjectSlug = (title: string): string =>

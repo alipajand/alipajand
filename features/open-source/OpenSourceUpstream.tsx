@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { Chev } from "components/hairline/Icons/Icons";
 import { SectionHead } from "components/hairline/SectionHead/SectionHead";
 import {
@@ -11,7 +9,6 @@ import {
   OPEN_SOURCE_UPSTREAM_HEADING,
   OPEN_SOURCE_UPSTREAM_ID,
   OPEN_SOURCE_UPSTREAM_LEDE,
-  OPEN_SOURCE_UPSTREAM_PROJECTS,
   OPEN_SOURCE_UPSTREAM_ROLE_LABEL,
   type OpenSourceUpstreamProject,
   openSourceProjectSlug,
@@ -20,14 +17,18 @@ import {
   openSourceUpstreamListLabel,
   openSourceUpstreamRepositoryUrl,
 } from "data/openSourcePage";
+import { NewTabLink } from "features/open-source/NewTabLink";
 import { ContributionStatusBadge } from "features/open-source/ContributionStatusBadge";
 import styles from "features/open-source/OpenSourceContributions.module.css";
 import { OpenSourceFreshness } from "features/open-source/OpenSourceFreshness";
 import type { ContributionView } from "utils/contributions";
 
-interface UpstreamCardProps {
+interface UpstreamEntry {
   project: OpenSourceUpstreamProject;
   contributions: readonly ContributionView[];
+}
+
+interface UpstreamCardProps extends UpstreamEntry {
   publishedArticleHrefs: ReadonlySet<string>;
 }
 
@@ -69,10 +70,10 @@ const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: Upstrea
                   status={contribution.status}
                   label={contribution.statusLabel}
                 />
-                <a href={`#${contribution.anchor}`}>
+                <NewTabLink href={contribution.url}>
                   <span className={styles.prNumber}>#{contribution.number}</span>{" "}
                   {contribution.title}
-                </a>
+                </NewTabLink>
               </li>
             ))}
           </ul>
@@ -90,10 +91,10 @@ const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: Upstrea
             <ul className={styles.links} aria-labelledby={`${slug}-reads`}>
               {articles.map((article) => (
                 <li key={article.href}>
-                  <Link href={article.href}>
+                  <NewTabLink href={article.href}>
                     <span>{article.title}</span>
                     <Chev />
-                  </Link>
+                  </NewTabLink>
                 </li>
               ))}
             </ul>
@@ -109,36 +110,36 @@ const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: Upstrea
                 <li key={reference.href}>
                   <p className={styles.refTitle}>{reference.title}</p>
                   <p className={styles.cardNote}>{reference.body}</p>
-                  <Link href={reference.href} aria-label={reference.linkAriaLabel}>
+                  <NewTabLink href={reference.href} aria-label={reference.linkAriaLabel}>
                     <span>{reference.linkLabel}</span>
                     <Chev />
-                  </Link>
+                  </NewTabLink>
                 </li>
               ))}
             </ul>
           </div>
         ) : null}
-        <Link
+        <NewTabLink
           className={styles.repo}
           href={openSourceUpstreamRepositoryUrl(project)}
           aria-label={openSourceRepositoryAriaLabel(project.title)}
         >
           {OPEN_SOURCE_REPOSITORY_LINK_LABEL}
           <Chev />
-        </Link>
+        </NewTabLink>
       </article>
     </li>
   );
 };
 
 interface OpenSourceUpstreamProps {
-  contributions: readonly ContributionView[];
+  projects: readonly UpstreamEntry[];
   fetchedAt: string;
   publishedArticleHrefs: ReadonlySet<string>;
 }
 
 export const OpenSourceUpstream = ({
-  contributions,
+  projects,
   fetchedAt,
   publishedArticleHrefs,
 }: OpenSourceUpstreamProps) => {
@@ -152,13 +153,11 @@ export const OpenSourceUpstream = ({
       />
       <OpenSourceFreshness fetchedAt={fetchedAt} />
       <ul className={styles.cards}>
-        {OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) => (
+        {projects.map(({ project, contributions }) => (
           <UpstreamCard
             key={project.repository}
             project={project}
-            contributions={contributions.filter(
-              (contribution) => contribution.repository === project.repository
-            )}
+            contributions={contributions}
             publishedArticleHrefs={publishedArticleHrefs}
           />
         ))}

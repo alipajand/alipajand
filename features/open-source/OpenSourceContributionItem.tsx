@@ -6,6 +6,7 @@ import {
   OPEN_SOURCE_CONTRIBUTION_SUMMARY_LABEL,
   OPEN_SOURCE_GITHUB_LINK_SUFFIX,
 } from "data/openSourcePage";
+import { NewTabLink } from "features/open-source/NewTabLink";
 import { ContributionStatusBadge } from "features/open-source/ContributionStatusBadge";
 import styles from "features/open-source/OpenSourceContributions.module.css";
 import type { ContributionView } from "utils/contributions";
@@ -36,10 +37,10 @@ export const OpenSourceContributionItem = ({ contribution }: OpenSourceContribut
           {contribution.typeLabel ? <Badge variant="chip">{contribution.typeLabel}</Badge> : null}
         </p>
         <h4 id={titleId} className={styles.itemTitle}>
-          <a href={contribution.url}>
+          <NewTabLink href={contribution.url}>
             {contribution.title}
             <VisuallyHidden>{OPEN_SOURCE_GITHUB_LINK_SUFFIX}</VisuallyHidden>
-          </a>
+          </NewTabLink>
         </h4>
         <p className={styles.itemDates}>
           <time dateTime={contribution.createdAt}>{contribution.dateLine}</time>

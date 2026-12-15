@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Chev } from "components/hairline/Icons/Icons";
+import { NewTabLink } from "features/open-source/NewTabLink";
 import { OpenSourceCopyButton } from "features/open-source/OpenSourceCopyButton";
 import styles from "features/open-source/OpenSourceProjects.module.css";
 import {
@@ -69,14 +70,14 @@ export const OpenSourceProjectEntry = ({
               <dd>{project.format}</dd>
             </div>
           </dl>
-          <Link
+          <NewTabLink
             className={styles.repo}
             href={project.repositoryUrl}
             aria-label={openSourceRepositoryAriaLabel(project.title)}
           >
             {OPEN_SOURCE_REPOSITORY_LINK_LABEL}
             <Chev />
-          </Link>
+          </NewTabLink>
           {project.caseStudyHref ? (
             <Link
               className={styles.repo}
@@ -164,14 +165,14 @@ export const OpenSourceProjectEntry = ({
                 <li key={reference.href}>
                   <p className={styles.refTitle}>{reference.title}</p>
                   <p className={styles.refBody}>{reference.body}</p>
-                  <Link
+                  <NewTabLink
                     className={styles.refLink}
                     href={reference.href}
                     aria-label={reference.linkAriaLabel}
                   >
                     <span>{reference.linkLabel}</span>
                     <Chev />
-                  </Link>
+                  </NewTabLink>
                 </li>
               ))}
             </ul>

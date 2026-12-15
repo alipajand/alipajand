@@ -315,7 +315,11 @@ describe("filters", () => {
     });
     expect(views[0].anchor).not.toBe(views[1].anchor);
     const { repositories } = filterOptions(views);
-    expect(repositories).toContainEqual({ value: "tt-a1i/archify", label: "tt-a1i/archify" });
+    expect(repositories).toContainEqual({ value: "example/archify", label: "example/archify" });
+    expect(repositories).toContainEqual({ value: "tt-a1i/archify", label: "Archify" });
+    expect(contributionAnchor({ repository: "tt-a1i/archify", number: 1825 })).toBe(
+      "c-tt-a1i:archify-1825"
+    );
     const filters = parseFilters(
       "?repo=tt-a1i%2Farchify",
       repositories.map(({ value }) => value)

@@ -1,6 +1,5 @@
-import Link from "next/link";
-
 import { Chev } from "components/hairline/Icons/Icons";
+import { NewTabLink } from "features/open-source/NewTabLink";
 import styles from "features/open-source/OpenSourceHero.module.css";
 import { OpenSourceRoute } from "features/open-source/OpenSourceRoute";
 import {
@@ -13,21 +12,16 @@ import {
   OPEN_SOURCE_HERO_PROJECTS_CTA_LABEL,
   OPEN_SOURCE_PROJECTS,
   OPEN_SOURCE_PROJECTS_ID,
-  OPEN_SOURCE_UPSTREAM_PROJECTS,
   OPEN_SOURCE_TITLE_ID,
   openSourceProjectCountLabel,
 } from "data/openSourcePage";
 
-export const OpenSourceHero = () => (
+export const OpenSourceHero = ({ upstreamCount }: { upstreamCount: number }) => (
   <section className={styles.hero} aria-labelledby={OPEN_SOURCE_TITLE_ID}>
     <div className={styles.copy}>
       <p className={styles.eyebrow}>
         <span>[ {OPEN_SOURCE_HEADER_OVERLINE} ]</span>
-        <span>
-          {openSourceProjectCountLabel(
-            OPEN_SOURCE_PROJECTS.length + OPEN_SOURCE_UPSTREAM_PROJECTS.length
-          )}
-        </span>
+        <span>{openSourceProjectCountLabel(OPEN_SOURCE_PROJECTS.length + upstreamCount)}</span>
       </p>
       <h1 id={OPEN_SOURCE_TITLE_ID} className={styles.title}>
         {OPEN_SOURCE_HEADER_HEADING}
@@ -39,10 +33,10 @@ export const OpenSourceHero = () => (
           {OPEN_SOURCE_HERO_PROJECTS_CTA_LABEL}
           <Chev />
         </a>
-        <Link href={OPEN_SOURCE_CTA_PRIMARY_HREF}>
+        <NewTabLink href={OPEN_SOURCE_CTA_PRIMARY_HREF}>
           {OPEN_SOURCE_CTA_PRIMARY_LABEL}
           <Chev />
-        </Link>
+        </NewTabLink>
       </div>
     </div>
     <OpenSourceRoute />

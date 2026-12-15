@@ -143,15 +143,23 @@ test.describe("open-source contributions", () => {
     await expect(disclosure.getByText("Verification", { exact: true })).toBeVisible();
   });
 
-  test("should link each upstream card entry to its timeline entry", async ({ page }) => {
+  test("opens the upstream pull request on GitHub in a new tab and keeps the card in view", async ({
+    page,
+    context,
+  }) => {
+    const url = "https://github.com/tt-a1i/archify/pull/1825";
+    await context.route(url, (route) => route.fulfill({ contentType: "text/html", body: "PR" }));
     await page.goto("/open-source");
     await settle(page);
-    await page
-      .locator("#upstream")
-      .getByRole("link", { name: /#102902/ })
-      .click();
-    await expect(page).toHaveURL(/#c-next-js-102902$/);
-    await expect(page.locator("#c-next-js-102902")).toBeInViewport();
+    const link = page.locator("#upstream").getByRole("link", { name: /#1825/ });
+    const popup = page.waitForEvent("popup");
+    await link.click();
+    const tab = await popup;
+    await expect(tab).toHaveURL(url);
+    expect(await tab.evaluate(() => window.opener === null && document.referrer === "")).toBe(true);
+    await tab.close();
+    await expect(page).toHaveURL(/\/open-source$/);
+    await expect(link).toBeInViewport();
   });
 
   test("should read in full without JavaScript", async ({ browser }) => {
@@ -165,7 +173,7 @@ test.describe("open-source contributions", () => {
     await expect(
       timeline(page).locator("#c-career-ops-8038").getByText("Problem", { exact: true })
     ).toBeVisible();
-    await expect(page.locator("#activity table")).toHaveCount(1);
+    await expect(page.locator("#activity")).toHaveCount(0);
     await context.close();
   });
 

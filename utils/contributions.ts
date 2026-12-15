@@ -1,4 +1,8 @@
-import { CURATED_UPSTREAM_REPOSITORIES, type UpstreamRepository } from "data/contributionSources";
+import {
+  CURATED_UPSTREAM_REPOSITORIES,
+  LEGACY_ANCHOR_REPOSITORIES,
+  type UpstreamRepository,
+} from "data/contributionSources";
 import {
   CONTRIBUTION_TYPE_LABELS,
   CONTRIBUTION_TYPES,
@@ -66,7 +70,7 @@ export const contributionAnchor = ({
   number,
 }: Pick<SnapshotContribution, "repository" | "number">): string =>
   // Preserve existing links. Discovered repositories can share a name and issue number.
-  CURATED_UPSTREAM_REPOSITORIES.some((name) => name === repository)
+  LEGACY_ANCHOR_REPOSITORIES.some((name) => name === repository)
     ? `c-${repository
         .split("/")[1]
         .toLowerCase()
