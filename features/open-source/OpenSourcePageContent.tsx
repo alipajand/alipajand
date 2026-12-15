@@ -1,5 +1,4 @@
 import { Ticker } from "components/hairline/Ticker/Ticker";
-import { OpenSourceActivity } from "features/open-source/OpenSourceActivity";
 import { OpenSourceCta } from "features/open-source/OpenSourceCta";
 import { OpenSourceDisplay } from "features/open-source/OpenSourceDisplay";
 import { OpenSourceHero } from "features/open-source/OpenSourceHero";
@@ -8,7 +7,11 @@ import { OpenSourceProjects } from "features/open-source/OpenSourceProjects";
 import { OpenSourceTechnology } from "features/open-source/OpenSourceTechnology";
 import { OpenSourceTimeline } from "features/open-source/OpenSourceTimeline";
 import { OpenSourceUpstream } from "features/open-source/OpenSourceUpstream";
-import { OPEN_SOURCE_TECHNOLOGY_TICKER, OPEN_SOURCE_TOOL_TICKER } from "data/openSourcePage";
+import {
+  OPEN_SOURCE_TECHNOLOGY_TICKER,
+  OPEN_SOURCE_TOOL_TICKER,
+  OPEN_SOURCE_UPSTREAM_PROJECTS,
+} from "data/openSourcePage";
 import type { ContributionSnapshot } from "utils/contributionSnapshot";
 import { buildContributionViews } from "utils/contributions";
 
@@ -22,20 +25,25 @@ export const OpenSourcePageContent = ({
   publishedArticleHrefs,
 }: OpenSourcePageContentProps) => {
   const contributions = buildContributionViews(snapshot);
+  const upstream = OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) => ({
+    project,
+    contributions: contributions.filter(
+      (item) => item.repository === project.repository && item.createdAt >= "2026-01-01"
+    ),
+  })).filter((entry) => entry.contributions.length > 0);
 
   return (
     <main id="main-content" tabIndex={-1}>
       <OpenSourceDisplay />
-      <OpenSourceHero />
+      <OpenSourceHero upstreamCount={upstream.length} />
       <Ticker items={OPEN_SOURCE_TECHNOLOGY_TICKER} icon="ring" direction={1} />
       <OpenSourceProjects publishedArticleHrefs={publishedArticleHrefs} />
       <OpenSourcePrinciples />
       <OpenSourceUpstream
-        contributions={contributions}
+        projects={upstream}
         fetchedAt={snapshot.fetchedAt}
         publishedArticleHrefs={publishedArticleHrefs}
       />
-      <OpenSourceActivity contributions={snapshot.contributions} fetchedAt={snapshot.fetchedAt} />
       <OpenSourceTimeline contributions={contributions} fetchedAt={snapshot.fetchedAt} />
       <OpenSourceTechnology />
       <Ticker items={OPEN_SOURCE_TOOL_TICKER} icon="spark" direction={-1} />
