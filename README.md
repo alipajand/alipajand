@@ -72,48 +72,64 @@ I’m a software engineer in Montreal with 9+ years building web applications. I
 
 ### Contributions to other projects
 
-Merged work first. Status refers to the work described; each project name links to all my pull requests there, open and closed.
+Merged work first. Every pull request is linked under its status, and each project name opens the full list on GitHub.
 
 <table>
   <thead>
     <tr>
       <th width="200" align="left">Project</th>
       <th align="left">What I worked on</th>
-      <th width="110" align="left">Status</th>
+      <th width="110" align="left">Pull requests</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td nowrap><a href="https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand">Archify</a></td>
       <td>
-        <a href="https://github.com/tt-a1i/archify/pull/1825">Fixed missing dependencies between built TypeScript workspace packages</a> by mapping compiled outputs back to their source files, leaving ambiguous matches unresolved. Released in v3.4.0.
+        Fixed missing dependencies between built TypeScript workspace packages by mapping compiled outputs back to their source files, leaving ambiguous matches unresolved. Released in v3.4.0.<br>
+        <sub>Merged: <a href="https://github.com/tt-a1i/archify/pull/1825">#1825</a> · Closed: <a href="https://github.com/tt-a1i/archify/pull/1827">#1827</a></sub>
       </td>
-      <td>Merged</td>
+      <td>1 merged<br>1 closed</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand">career-ops</a></td>
-      <td>Features and fixes across the web app, CV pipeline and updater.</td>
-      <td>Merged and open</td>
+      <td>
+        Features and fixes across the web app, CV pipeline and updater.<br>
+        <sub>Merged: <a href="https://github.com/career-ops-hq/career-ops/pull/9116">#9116</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/9100">#9100</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8674">#8674</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8672">#8672</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8574">#8574</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8478">#8478</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8465">#8465</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8041">#8041</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8038">#8038</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8037">#8037</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7922">#7922</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7611">#7611</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7610">#7610</a> · Open: <a href="https://github.com/career-ops-hq/career-ops/pull/9038">#9038</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8468">#8468</a> · Closed: <a href="https://github.com/career-ops-hq/career-ops/pull/7959">#7959</a></sub>
+      </td>
+      <td>13 merged<br>2 open<br>1 closed</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/gitbot-hq/Library/pulls?q=is%3Apr+author%3Aalipajand">GitBot Library</a></td>
-      <td>Agent Readiness Doctor, a bot that checks repository instructions against the code.</td>
-      <td>Merged</td>
+      <td>
+        Agent Readiness Doctor, a bot that checks repository instructions against the code.<br>
+        <sub>Merged: <a href="https://github.com/gitbot-hq/Library/pull/99">#99</a></sub>
+      </td>
+      <td>1 merged</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand">Next.js</a></td>
-      <td>Caching behavior for deployment adapters.</td>
-      <td>Open</td>
+      <td>
+        Caching behavior for deployment adapters.<br>
+        <sub>Open: <a href="https://github.com/vercel/next.js/pull/102902">#102902</a></sub>
+      </td>
+      <td>1 open</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand">Storybook</a></td>
-      <td>Keeping a <code>definePreview</code> re-exported from a shared module in the Vite builder.</td>
-      <td>Open</td>
+      <td>
+        Default tags for test stories, and keeping a <code>definePreview</code> re-exported from a shared module in the Vite builder.<br>
+        <sub>Open: <a href="https://github.com/storybookjs/storybook/pull/38048">#38048</a> · Closed: <a href="https://github.com/storybookjs/storybook/pull/37842">#37842</a></sub>
+      </td>
+      <td>1 open<br>1 closed</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand">Vercel AI SDK</a></td>
-      <td>A reproduction of streaming payload growth in subagent responses.</td>
-      <td>Open</td>
+      <td>
+        A reproduction of streaming payload growth in subagent responses.<br>
+        <sub>Open: <a href="https://github.com/vercel/ai/pull/25862">#25862</a></sub>
+      </td>
+      <td>1 open</td>
     </tr>
   </tbody>
 </table>
