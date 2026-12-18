@@ -151,7 +151,10 @@ test.describe("open-source contributions", () => {
     await context.route(url, (route) => route.fulfill({ contentType: "text/html", body: "PR" }));
     await page.goto("/open-source");
     await settle(page);
-    const link = page.locator("#upstream").getByRole("link", { name: /#1825/ });
+    const link = page
+      .locator("#upstream")
+      .getByRole("list", { name: "My Archify pull requests and issues" })
+      .getByRole("link", { name: /#1825/ });
     const popup = page.waitForEvent("popup");
     await link.click();
     const tab = await popup;

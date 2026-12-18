@@ -10,7 +10,7 @@ export const RESUME_PDF_PATH = "/ali-pajand-resume.pdf";
 export const resumeRoleId = (experienceId: string): string => `role-${experienceId}`;
 
 /** The day the selections below were last checked against their sources. */
-export const RESUME_REVIEWED = "2026-12-06";
+export const RESUME_REVIEWED = "2026-12-18";
 
 export const RESUME_PAGE_LABEL = "Resume";
 

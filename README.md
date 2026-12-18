@@ -72,42 +72,53 @@ I’m a software engineer in Montreal with 9+ years building web applications. I
 
 ### Contributions to other projects
 
-These selected projects link to my open and closed pull requests.
+Merged work first. Status refers to the work described; each project name links to all my pull requests there, open and closed.
 
 <table>
   <thead>
     <tr>
       <th width="200" align="left">Project</th>
       <th align="left">What I worked on</th>
+      <th width="110" align="left">Status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td nowrap><a href="https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand">Next.js</a></td>
-      <td>Caching behavior for deployment adapters.</td>
-    </tr>
-    <tr>
-      <td nowrap><a href="https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand">Storybook</a></td>
-      <td>The Vite builder and default tags for test stories.</td>
-    </tr>
-    <tr>
-      <td nowrap><a href="https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand">Vercel AI SDK</a></td>
-      <td>Streaming payload size in subagent responses.</td>
+      <td nowrap><a href="https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand">Archify</a></td>
+      <td>
+        <a href="https://github.com/tt-a1i/archify/pull/1825">Fixed missing dependencies between built TypeScript workspace packages</a> by mapping compiled outputs back to their source files, leaving ambiguous matches unresolved. Released in v3.4.0.
+      </td>
+      <td>Merged</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand">career-ops</a></td>
       <td>Features and fixes across the web app, CV pipeline and updater.</td>
+      <td>Merged and open</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/gitbot-hq/Library/pulls?q=is%3Apr+author%3Aalipajand">GitBot Library</a></td>
       <td>Agent Readiness Doctor, a bot that checks repository instructions against the code.</td>
+      <td>Merged</td>
     </tr>
     <tr>
-      <td nowrap><a href="https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand">Archify</a></td>
-      <td>Resolving workspace imports and comparing changes to compiled package output.</td>
+      <td nowrap><a href="https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand">Next.js</a></td>
+      <td>Caching behavior for deployment adapters.</td>
+      <td>Open</td>
+    </tr>
+    <tr>
+      <td nowrap><a href="https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand">Storybook</a></td>
+      <td>Keeping a <code>definePreview</code> re-exported from a shared module in the Vite builder.</td>
+      <td>Open</td>
+    </tr>
+    <tr>
+      <td nowrap><a href="https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand">Vercel AI SDK</a></td>
+      <td>A reproduction of streaming payload growth in subagent responses.</td>
+      <td>Open</td>
     </tr>
   </tbody>
 </table>
+
+<a href="https://github.com/tt-a1i/archify/pull/1825"><img src="https://raw.githubusercontent.com/tt-a1i/archify/fa547ae51d1e97f2ad7bdc6a72c72c51d1c4eabc/cards/pr-1825.png" width="380" alt="Archify contributor card for Ali Pajand, generated when pull request #1825 merged"></a>
 
 The [open-source page](https://alipajand.com/open-source) tracks releases and lists [all my public pull requests and issues in other repositories](https://alipajand.com/open-source#contributions).
 

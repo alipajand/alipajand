@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { CURATED_UPSTREAM_REPOSITORIES, MAINTAINED_REPOSITORIES } from "data/contributionSources";
 import { CURATED_CONTRIBUTIONS, type CuratedContribution } from "data/contributions";
-import { OPEN_SOURCE_PROJECTS } from "data/openSourcePage";
+import { OPEN_SOURCE_PROJECTS, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
 import { type ContributionSnapshot, contributionKey } from "utils/contributionSnapshot";
 import {
   EMPTY_FILTERS,
@@ -21,6 +21,7 @@ import {
   filterOptions,
   formatSnapshotTime,
   groupByMonth,
+  highlightContribution,
   monthlyActivity,
   statusLabel,
 } from "utils/contributions";
@@ -339,6 +340,30 @@ describe("filters", () => {
   });
 });
 
+describe("highlightContribution", () => {
+  const views = buildContributionViews(SNAPSHOT, CURATED);
+  const featured = (repository: string, number: number) => ({
+    repository: repository as (typeof OPEN_SOURCE_UPSTREAM_PROJECTS)[number]["repository"],
+    highlight: {
+      ...OPEN_SOURCE_UPSTREAM_PROJECTS.find((entry) => entry.highlight)!.highlight!,
+      number,
+    },
+  });
+
+  it("should return nothing for a project without a highlight", () => {
+    expect(highlightContribution({ repository: "vercel/next.js" }, views)).toBeNull();
+  });
+
+  it("should refuse to feature an open pull request or one the snapshot lacks", () => {
+    expect(() => highlightContribution(featured("vercel/next.js", 102902), views)).toThrow(
+      /lists it as Open/
+    );
+    expect(() => highlightContribution(featured("vercel/next.js", 1), views)).toThrow(
+      /not in the snapshot/
+    );
+  });
+});
+
 describe("committed contribution data", () => {
   const snapshotKeys = CONTRIBUTION_SNAPSHOT.contributions.map(contributionKey);
   const curatedKeys = CURATED_CONTRIBUTIONS.map(contributionKey);
@@ -385,6 +410,23 @@ describe("committed contribution data", () => {
         /\b(was|been|got) merged\b|\bmerged (on|in)\b/i
       );
     });
+  });
+
+  // The weekly refresh rewrites only the snapshot. Featured copy and its card live in
+  // data/openSourcePage.ts and public/, so they survive it; this fails CI if one stops being merged.
+  it("should feature only pull requests the snapshot lists as merged, with a local card", () => {
+    const views = buildContributionViews(CONTRIBUTION_SNAPSHOT);
+    const featured = OPEN_SOURCE_UPSTREAM_PROJECTS.filter((project) => project.highlight);
+    expect(featured.map((project) => project.repository)).toContain("tt-a1i/archify");
+    for (const project of featured) {
+      expect(highlightContribution(project, views)?.status).toBe("merged");
+      const image = project.highlight?.image;
+      if (image) {
+        expect(image.src).toMatch(/^\/open-source-media\//);
+        expect(readFileSync(join(process.cwd(), "public", image.src)).length).toBeGreaterThan(0);
+        expect(image.alt.trim()).not.toBe("");
+      }
+    }
   });
 
   it("should never call the Vercel AI SDK reproduction a fix", () => {

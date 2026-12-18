@@ -1,3 +1,6 @@
+import { getImageProps } from "next/image";
+
+import { Badge } from "components/hairline/Badge/Badge";
 import { Chev } from "components/hairline/Icons/Icons";
 import { SectionHead } from "components/hairline/SectionHead/SectionHead";
 import {
@@ -5,12 +8,16 @@ import {
   OPEN_SOURCE_CONTRIBUTION_LABEL,
   OPEN_SOURCE_EXTERNAL_REFERENCES_LABEL,
   OPEN_SOURCE_FORMAT_LABEL,
+  OPEN_SOURCE_HIGHLIGHT_FIELDS,
   OPEN_SOURCE_REPOSITORY_LINK_LABEL,
   OPEN_SOURCE_UPSTREAM_HEADING,
   OPEN_SOURCE_UPSTREAM_ID,
   OPEN_SOURCE_UPSTREAM_LEDE,
   OPEN_SOURCE_UPSTREAM_ROLE_LABEL,
+  type OpenSourceUpstreamHighlight,
   type OpenSourceUpstreamProject,
+  openSourceHighlightPullAriaLabel,
+  openSourceHighlightPullLabel,
   openSourceProjectSlug,
   openSourcePublishedArticles,
   openSourceRepositoryAriaLabel,
@@ -21,7 +28,7 @@ import { NewTabLink } from "features/open-source/NewTabLink";
 import { ContributionStatusBadge } from "features/open-source/ContributionStatusBadge";
 import styles from "features/open-source/OpenSourceContributions.module.css";
 import { OpenSourceFreshness } from "features/open-source/OpenSourceFreshness";
-import type { ContributionView } from "utils/contributions";
+import { type ContributionView, highlightContribution } from "utils/contributions";
 
 interface UpstreamEntry {
   project: OpenSourceUpstreamProject;
@@ -32,15 +39,115 @@ interface UpstreamCardProps extends UpstreamEntry {
   publishedArticleHrefs: ReadonlySet<string>;
 }
 
+interface HighlightProps {
+  slug: string;
+  projectTitle: string;
+  highlight: OpenSourceUpstreamHighlight;
+  pull: ContributionView;
+}
+
+const Highlight = ({ slug, projectTitle, highlight, pull }: HighlightProps) => {
+  const headingId = `${slug}-hl`;
+  const areasId = `${slug}-areas`;
+  return (
+    <section className={styles.highlight} aria-labelledby={headingId}>
+      <p className={styles.highlightMeta}>
+        <ContributionStatusBadge status={pull.status} label={pull.statusLabel} />
+        <span>{pull.dateLine}</span>
+      </p>
+      <h4 id={headingId} className={styles.highlightTitle}>
+        {highlight.heading}
+      </h4>
+      <dl className={styles.facts}>
+        <div>
+          <dt>{OPEN_SOURCE_HIGHLIGHT_FIELDS.problem}</dt>
+          <dd>{highlight.problem}</dd>
+        </div>
+        <div>
+          <dt>{OPEN_SOURCE_HIGHLIGHT_FIELDS.implementation}</dt>
+          <dd>{highlight.implementation}</dd>
+        </div>
+        <div>
+          <dt>{OPEN_SOURCE_HIGHLIGHT_FIELDS.outcome}</dt>
+          <dd>{highlight.outcome}</dd>
+        </div>
+      </dl>
+      <div className={styles.cardBlock}>
+        <p className={styles.label} id={areasId}>
+          {OPEN_SOURCE_HIGHLIGHT_FIELDS.areas}
+        </p>
+        <ul className={styles.areas} aria-labelledby={areasId}>
+          {highlight.areas.map((area) => (
+            <li key={area}>
+              <Badge variant="chip">{area}</Badge>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ul className={styles.highlightLinks}>
+        <li>
+          <NewTabLink
+            href={pull.url}
+            aria-label={openSourceHighlightPullAriaLabel(projectTitle, pull.number)}
+          >
+            <span>{openSourceHighlightPullLabel(pull.number)}</span>
+            <Chev />
+          </NewTabLink>
+        </li>
+        {highlight.links.map((link) => (
+          <li key={link.href}>
+            <NewTabLink href={link.href} aria-label={link.ariaLabel}>
+              <span>{link.label}</span>
+              <Chev />
+            </NewTabLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+const HighlightFigure = ({ projectTitle, highlight, pull }: Omit<HighlightProps, "slug">) => {
+  if (!highlight.image) return null;
+  const { src, width, height, alt, caption } = highlight.image;
+  // Resolved on the server: plain <img> attributes, lazy, with a fixed aspect ratio.
+  const { props: image } = getImageProps({
+    src,
+    alt,
+    width,
+    height,
+    sizes: "(max-width: 960px) calc(100vw - 32px), 40vw",
+  });
+  return (
+    <figure className={styles.highlightFigure}>
+      <NewTabLink
+        href={pull.url}
+        className={styles.highlightImageLink}
+        aria-label={openSourceHighlightPullAriaLabel(projectTitle, pull.number)}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- props come from getImageProps */}
+        <img {...image} alt={alt} className={styles.highlightImage} />
+      </NewTabLink>
+      <figcaption className={styles.cardNote}>{caption}</figcaption>
+    </figure>
+  );
+};
+
 const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: UpstreamCardProps) => {
   const slug = openSourceProjectSlug(project.title);
   const titleId = `${slug}-t`;
   const listId = `${slug}-prs`;
   const articles = openSourcePublishedArticles(project, publishedArticleHrefs);
+  const pull = highlightContribution(project, contributions);
+  const highlight = project.highlight && pull ? { highlight: project.highlight, pull } : null;
 
   return (
-    <li>
-      <article id={slug} className={styles.card} aria-labelledby={titleId}>
+    <article
+      id={slug}
+      className={highlight ? `${styles.card} ${styles.featured}` : styles.card}
+      aria-labelledby={titleId}
+    >
+      <div className={styles.cardBody}>
         <h3 id={titleId} className={styles.cardTitle}>
           {project.title}
         </h3>
@@ -55,6 +162,7 @@ const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: Upstrea
           </div>
         </dl>
         <p>{project.summary}</p>
+        {highlight ? <Highlight slug={slug} projectTitle={project.title} {...highlight} /> : null}
         <div className={styles.cardBlock}>
           <p className={styles.label}>{OPEN_SOURCE_CONTRIBUTION_LABEL}</p>
           <p>{project.contribution}</p>
@@ -127,8 +235,9 @@ const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: Upstrea
           {OPEN_SOURCE_REPOSITORY_LINK_LABEL}
           <Chev />
         </NewTabLink>
-      </article>
-    </li>
+      </div>
+      {highlight ? <HighlightFigure projectTitle={project.title} {...highlight} /> : null}
+    </article>
   );
 };
 
@@ -144,6 +253,8 @@ export const OpenSourceUpstream = ({
   publishedArticleHrefs,
 }: OpenSourceUpstreamProps) => {
   const titleId = `${OPEN_SOURCE_UPSTREAM_ID}-title`;
+  const featured = projects.filter(({ project }) => project.highlight);
+  const rest = projects.filter(({ project }) => !project.highlight);
   return (
     <section id={OPEN_SOURCE_UPSTREAM_ID} aria-labelledby={titleId} className={styles.section}>
       <SectionHead
@@ -152,14 +263,28 @@ export const OpenSourceUpstream = ({
         lede={OPEN_SOURCE_UPSTREAM_LEDE}
       />
       <OpenSourceFreshness fetchedAt={fetchedAt} />
+      {featured.length ? (
+        <ul className={styles.featuredList}>
+          {featured.map(({ project, contributions }) => (
+            <li key={project.repository}>
+              <UpstreamCard
+                project={project}
+                contributions={contributions}
+                publishedArticleHrefs={publishedArticleHrefs}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <ul className={styles.cards}>
-        {projects.map(({ project, contributions }) => (
-          <UpstreamCard
-            key={project.repository}
-            project={project}
-            contributions={contributions}
-            publishedArticleHrefs={publishedArticleHrefs}
-          />
+        {rest.map(({ project, contributions }) => (
+          <li key={project.repository}>
+            <UpstreamCard
+              project={project}
+              contributions={contributions}
+              publishedArticleHrefs={publishedArticleHrefs}
+            />
+          </li>
         ))}
       </ul>
     </section>
