@@ -118,8 +118,6 @@ Merged work first. Status refers to the work described; each project name links 
   </tbody>
 </table>
 
-<a href="https://github.com/tt-a1i/archify/pull/1825"><img src="https://raw.githubusercontent.com/tt-a1i/archify/fa547ae51d1e97f2ad7bdc6a72c72c51d1c4eabc/cards/pr-1825.png" width="380" alt="Archify contributor card for Ali Pajand, generated when pull request #1825 merged"></a>
-
 The [open-source page](https://alipajand.com/open-source) tracks releases and lists [all my public pull requests and issues in other repositories](https://alipajand.com/open-source#contributions).
 
 ## About this repo
