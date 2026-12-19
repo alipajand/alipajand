@@ -108,7 +108,7 @@ export const OPEN_SOURCE_RELEASE_LABEL = "Latest release";
 export const OPEN_SOURCE_INSTALL_LABEL = "Install";
 
 export const OPEN_SOURCE_INSTALL_NOTE =
-  "Install the three audit CLIs from their GitHub release commits; unscoped npm packages sharing their names are unrelated, and the scoped @alipajand packages are not yet on npm. ci-kit runs from GitHub too; pin its actions to a release commit SHA, since its npm package is not yet published. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the December 19, 2026 publishing record.";
+  "Install the three audit CLIs from their GitHub release commits; the npx commands need npm 11 or later (Node 24 ships npm 11). Unscoped npm packages sharing their names are unrelated, and the scoped @alipajand packages are not yet on npm. ci-kit runs from GitHub too; pin its actions to a release commit SHA, since its npm package is not yet published. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the December 19, 2026 publishing record.";
 export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
