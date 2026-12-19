@@ -95,7 +95,7 @@ export const OPEN_SOURCE_META_DESCRIPTION =
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests are merged in Archify, career-ops and the GitBot Library, and in review at Next.js, Storybook and the Vercel AI SDK.";
+  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests are merged in Archify, career-ops and the GitBot Library, and in review at Meshery, Next.js, Storybook and the Vercel AI SDK.";
 export const OPEN_SOURCE_HEADER_INTRO =
   "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. Upstream, Archify v3.4.0 ships my fix for imports between compiled TypeScript workspace packages. In review are a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
 
@@ -451,6 +451,25 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
       "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
   },
   {
+    title: "Meshery",
+    repository: "meshery/meshery",
+    summary:
+      "Meshery is a CNCF cloud native manager for Kubernetes infrastructure, written in Go with a React UI. I opened a pull request to the instructions its repository gives AI coding agents, which named Makefile targets that do not exist.",
+    role: "Pull request author · first pull request December 19, 2026",
+    format: "Cloud native manager · Go and React · Apache 2.0 license",
+    contribution:
+      "I check agent instructions against the build they describe: every replacement command is one the repository’s Makefile, AGENTS.md or CI workflow already runs.",
+    externalReferences: [
+      {
+        title: "My Meshery pull requests",
+        body: "Every pull request I have opened on meshery/meshery, with its current status on GitHub.",
+        href: "https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Meshery on GitHub",
+      },
+    ],
+  },
+  {
     title: "Next.js",
     repository: "vercel/next.js",
     summary:
@@ -518,6 +537,7 @@ export const OPEN_SOURCE_REPOSITORY_LABELS: Record<UpstreamRepository, string> =
   "career-ops-hq/career-ops": "career-ops",
   "gitbot-hq/Library": "GitBot Library",
   "tt-a1i/archify": "Archify",
+  "meshery/meshery": "Meshery",
 };
 
 export const openSourceUpstreamRepositoryUrl = (project: OpenSourceUpstreamProject): string =>
@@ -719,6 +739,7 @@ export const OPEN_SOURCE_TOOL_TICKER = [
   "Next.js",
   "Vercel AI SDK",
   "Archify",
+  "Meshery",
 ] as const;
 
 export const openSourceProjectSlug = (title: string): string =>
