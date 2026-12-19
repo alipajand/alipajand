@@ -84,9 +84,9 @@
       "role": "maintained",
       "visibility": "public",
       "latestRelease": {
-        "tag": "v1.2.0",
-        "publishedAt": "2026-10-12T22:41:01Z",
-        "url": "https://github.com/alipajand/agent-readiness-action/releases/tag/v1.2.0"
+        "tag": "v1.3.0",
+        "publishedAt": "2026-12-19T18:36:29Z",
+        "url": "https://github.com/alipajand/agent-readiness-action/releases/tag/v1.3.0"
       }
     },
     {
@@ -95,9 +95,9 @@
       "role": "maintained",
       "visibility": "public",
       "latestRelease": {
-        "tag": "v1.0.0",
-        "publishedAt": "2026-09-24T17:32:53Z",
-        "url": "https://github.com/alipajand/agent-context-doctor/releases/tag/v1.0.0"
+        "tag": "v1.1.0",
+        "publishedAt": "2026-12-19T18:26:59Z",
+        "url": "https://github.com/alipajand/agent-context-doctor/releases/tag/v1.1.0"
       }
     },
     {
@@ -106,9 +106,9 @@
       "role": "maintained",
       "visibility": "public",
       "latestRelease": {
-        "tag": "v1.0.0",
-        "publishedAt": "2026-09-24T17:32:54Z",
-        "url": "https://github.com/alipajand/agent-pr-reviewer-lite/releases/tag/v1.0.0"
+        "tag": "v1.1.0",
+        "publishedAt": "2026-12-19T18:09:21Z",
+        "url": "https://github.com/alipajand/agent-pr-reviewer-lite/releases/tag/v1.1.0"
       }
     },
     {
@@ -117,9 +117,9 @@
       "role": "maintained",
       "visibility": "public",
       "latestRelease": {
-        "tag": "v1.0.0",
-        "publishedAt": "2026-09-24T17:32:53Z",
-        "url": "https://github.com/alipajand/agent-readiness-kit/releases/tag/v1.0.0"
+        "tag": "v1.1.0",
+        "publishedAt": "2026-12-19T18:12:15Z",
+        "url": "https://github.com/alipajand/agent-readiness-kit/releases/tag/v1.1.0"
       }
     }
   ],

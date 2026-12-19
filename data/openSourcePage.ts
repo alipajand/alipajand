@@ -108,7 +108,7 @@ export const OPEN_SOURCE_RELEASE_LABEL = "Latest release";
 export const OPEN_SOURCE_INSTALL_LABEL = "Install";
 
 export const OPEN_SOURCE_INSTALL_NOTE =
-  "Install the three audit CLIs from their GitHub release tags; unscoped npm packages sharing their names are unrelated. ci-kit runs from GitHub too; pin its actions to a release commit SHA, since its npm package is not yet published. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the October 14, 2026 publishing record.";
+  "Install the three audit CLIs from their GitHub release commits; unscoped npm packages sharing their names are unrelated, and the scoped @alipajand packages are not yet on npm. ci-kit runs from GitHub too; pin its actions to a release commit SHA, since its npm package is not yet published. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the December 19, 2026 publishing record.";
 export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
@@ -201,7 +201,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl:
       "https://github.com/alipajand/agent-readiness-action/tree/main/integrations/mcp-package",
     summary:
-      "A local stdio MCP server that exposes repository readiness and agent-context audits to an editor or other MCP host. Published on npm and in the official MCP Registry.",
+      "A local stdio MCP server that exposes repository readiness and agent-context audits to an editor or other MCP host. 0.1.2 is published on npm and in the official MCP Registry; 0.1.3, with the 1.1.0 engines, is tagged on GitHub and not yet on npm.",
     version: "0.1.2",
     releasedOn: "October 13, 2026 · integrations release",
     format: "MCP server · Node.js 22.13+ (23.5+ on Node.js 23)",
@@ -224,8 +224,8 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
       "https://github.com/alipajand/agent-readiness-action/tree/main/plugins/agent-readiness",
     summary:
       "A portable agent-readiness-audit skill and plugins for Claude Code and Cursor, using the same bundled audit engines as the MCP server.",
-    version: "0.1.2",
-    releasedOn: "October 13, 2026 · integrations release",
+    version: "0.1.3",
+    releasedOn: "December 19, 2026 · integrations release",
     format: "Agent Skill · Claude Code and Cursor plugins · Node.js 22.12+",
     install:
       "npx skills add alipajand/agent-readiness-action --skill agent-readiness-audit\n\nclaude plugin marketplace add alipajand/agent-readiness-action\nclaude plugin install agent-readiness@agent-readiness",
@@ -268,10 +268,11 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/agent-context-doctor",
     summary:
       "Audits the files that steer AI coding agents: AGENTS.md, CLAUDE.md, Cursor and Copilot rules, and committed Claude Code and MCP settings. Reports each problem with a severity and scores the repository from 0 to 100.",
-    version: "1.0.0",
-    releasedOn: "September 2026",
+    version: "1.1.0",
+    releasedOn: "December 19, 2026 · first release September 2026",
     format: "TypeScript CLI (acd)",
-    install: "npm install -g github:alipajand/agent-context-doctor#v1.0.0",
+    install:
+      "npx --yes --allow-git=all --package=github:alipajand/agent-context-doctor#ef0616d23d22a6fb6889ba6d537f1cd6cc5983d9 -- acd audit",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Agents follow their instruction files literally. A stray “skip tests if they’re slow,” a TODO placeholder, or two files that contradict each other quietly steer the agent toward bad changes.",
@@ -289,10 +290,11 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/agent-pr-reviewer-lite",
     summary:
       "A deterministic risk pre-screen for pull requests. It reads the git diff and flags the files that deserve human review before merge: authentication, billing, migrations, CI pipelines, committed secrets, and agent permissions.",
-    version: "1.0.0",
-    releasedOn: "September 2026",
+    version: "1.1.0",
+    releasedOn: "December 19, 2026 · first release September 2026",
     format: "TypeScript CLI",
-    install: "pnpm add -D github:alipajand/agent-pr-reviewer-lite#v1.0.0",
+    install:
+      "pnpm add -D github:alipajand/agent-pr-reviewer-lite#a4d8ce8d21c2368dd6b828061966efedaea05c73",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Agent-written pull requests touch many files. An offline pre-screen that runs in about 100 ms tells reviewers, or an LLM reviewer, where attention is actually needed.",
@@ -310,10 +312,11 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/agent-readiness-kit",
     summary:
       "Scores how ready a repository is for AI coding agents, from 0 to 100 across 13 categories: instruction files, architecture docs, scripts, tests, safety boundaries, and more.",
-    version: "1.0.0",
-    releasedOn: "September 2026",
+    version: "1.1.0",
+    releasedOn: "December 19, 2026 · first release September 2026",
     format: "TypeScript CLI (ark)",
-    install: "npm install -g github:alipajand/agent-readiness-kit#v1.0.0",
+    install:
+      "npx --yes --allow-git=all --package=github:alipajand/agent-readiness-kit#4fd5ef860a3cf95fc3b7c973189126e0ddeaa058 -- ark audit",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Teams often adopt AI-assisted development before their conventions, documentation, and validation paths can carry it. The score makes those gaps concrete.",
@@ -329,15 +332,16 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     title: "agent-readiness-action",
     repositoryUrl: "https://github.com/alipajand/agent-readiness-action",
     summary:
-      "A GitHub Action that runs agent-readiness-kit and agent-context-doctor in CI. It scores the repository, checks its instruction files and agent settings, and reports the result on pull requests.",
-    version: "1.2.0",
-    releasedOn: "October 12, 2026",
+      "A GitHub Action that runs agent-readiness-kit, agent-context-doctor, and, optionally, agent-pr-reviewer-lite in CI. It scores the repository, checks its instruction files and agent settings, flags pull request files that need a human reviewer, and reports the result on pull requests.",
+    version: "1.3.0",
+    releasedOn: "December 19, 2026",
     format: "GitHub Action",
     install: "uses: alipajand/agent-readiness-action@v1",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Fails the build below a minimum score or when a pull request lowers the score from the base branch, writes a Markdown report, and can post a summary comment.",
-      "Published in the GitHub Actions Marketplace as v1.2.0, with the v1 tag pointing to it. Both engines are bundled at pinned commits; no registry downloads at run time or LLM scoring.",
+      "Published in the GitHub Actions Marketplace as v1.3.0. The v1 tag moved to it only after a run in ci-kit's own workflow matched the previous release. All three engines are bundled at pinned commits; no registry downloads at run time or LLM scoring.",
+      "v1.2.1 fixed a case where a pull request could plant a bare git repository that the baseline audit would use; the action now refuses git repositories it did not ask for and disables hooks in its temporary worktrees.",
       "Built for pull requests you don’t trust: file names cannot inject workflow commands, reports are never written through symlinks, and only the action’s own comment is ever updated.",
     ],
     contribution:
