@@ -210,6 +210,12 @@ export const ResumeOpenSource = ({ resume }: { resume: Resume }) => (
                 <span className={styles.compactText}>{counts}</span>
               </>
             ) : null}
+            {project.highlight ? (
+              <>
+                {" "}
+                <span className={styles.compactText}>{project.highlight}</span>
+              </>
+            ) : null}
           </li>
         );
       })}

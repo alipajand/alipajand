@@ -182,7 +182,7 @@ export const homepageCaseCount = (shown: number, total: number): string =>
 
 export const HOME_OPEN_SOURCE_HEADING = "Open-source engineering";
 export const HOME_OPEN_SOURCE_LEDE =
-  "I build tools for decisions that come up in code review: which tests to run, which instructions are out of date and which changes need a closer look. In the projects I use, I’ve worked on cache callbacks, shared Storybook previews, streaming performance and a CV editor.";
+  "I build tools for decisions that come up in code review: which tests to run, which instructions are out of date and which changes need a closer look. In projects I use, my merged work includes import resolution for built TypeScript workspace packages in Archify and the job description beside the CV Studio editor in career-ops. Pull requests in review cover cache callbacks in Next.js, shared Storybook previews and a reproduction of streaming payload growth in the Vercel AI SDK.";
 export const HOME_OPEN_SOURCE_MAINTAINED_LABEL = "Maintained";
 export const HOME_OPEN_SOURCE_UPSTREAM_LABEL = "Upstream";
 export const HOME_OPEN_SOURCE_CTA = {

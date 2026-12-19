@@ -16,6 +16,7 @@ import {
   OPEN_SOURCE_KIND_LABELS,
   OPEN_SOURCE_REPOSITORY_LABELS,
   OPEN_SOURCE_STATUS_LABELS,
+  type OpenSourceUpstreamProject,
 } from "data/openSourcePage";
 import {
   type ContributionKind,
@@ -165,6 +166,33 @@ export const buildContributionViews = (
       };
     })
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.number - a.number);
+};
+
+/**
+ * The pull request a project's highlight features. Throws unless the snapshot lists it as merged,
+ * so the build fails before an open or closed pull request can be presented as shipped.
+ */
+export const highlightContribution = (
+  project: Pick<OpenSourceUpstreamProject, "repository" | "highlight">,
+  views: readonly ContributionView[]
+): ContributionView | null => {
+  if (!project.highlight) return null;
+  const { number } = project.highlight;
+  const view = views.find(
+    (entry) =>
+      entry.repository === project.repository && entry.number === number && entry.kind === "pr"
+  );
+  if (!view) {
+    throw new Error(
+      `Open source: ${project.repository}#${number} is featured but not in the snapshot`
+    );
+  }
+  if (view.status !== "merged") {
+    throw new Error(
+      `Open source: ${project.repository}#${number} is featured but GitHub lists it as ${view.statusLabel}`
+    );
+  }
+  return view;
 };
 
 /** Views grouped by the month they were opened, in the order given. */

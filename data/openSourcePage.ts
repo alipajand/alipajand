@@ -33,6 +33,38 @@ export interface OpenSourceProject {
   externalReferences?: OpenSourceExternalReference[];
 }
 
+export interface OpenSourceHighlightLink {
+  label: string;
+  href: string;
+  ariaLabel: string;
+}
+
+export interface OpenSourceHighlightImage {
+  /** A copy served from public/, so the page makes no third-party request. */
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
+/**
+ * A merged pull request worth reading on its own. utils/contributions.ts fails the build unless
+ * the snapshot lists it as merged, so a refresh can never feature open or closed work.
+ */
+export interface OpenSourceUpstreamHighlight {
+  number: number;
+  heading: string;
+  problem: string;
+  implementation: string;
+  outcome: string;
+  areas: readonly string[];
+  /** One line for the resume's upstream list, written for that context. */
+  resumeLine: string;
+  links: readonly OpenSourceHighlightLink[];
+  image?: OpenSourceHighlightImage;
+}
+
 /** Match the repository key to the GitHub snapshot to populate pull requests and issues. */
 export interface OpenSourceUpstreamProject {
   title: string;
@@ -46,6 +78,8 @@ export interface OpenSourceUpstreamProject {
   notes?: readonly string[];
   articles?: OpenSourceArticle[];
   externalReferences?: OpenSourceExternalReference[];
+  /** Shown above the other upstream projects, across the full width. */
+  highlight?: OpenSourceUpstreamHighlight;
 }
 
 export interface OpenSourcePrinciple {
@@ -56,14 +90,14 @@ export interface OpenSourcePrinciple {
 export const OPEN_SOURCE_META_TITLE =
   "Open Source & Developer Tooling — Ali Pajand · Senior Software Engineer";
 export const OPEN_SOURCE_META_DESCRIPTION =
-  "Ali Pajand’s maintained GitHub Actions and TypeScript tools, with upstream pull requests covering Next.js, Storybook and streaming performance.";
+  "Ali Pajand’s maintained GitHub Actions and TypeScript tools, a merged TypeScript workspace fix in Archify, and pull requests to Next.js, Storybook and the Vercel AI SDK.";
 
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests cover Next.js, Storybook, the Vercel AI SDK, career-ops, the GitBot Library and Archify.";
+  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests are merged in Archify, career-ops and the GitBot Library, and in review at Next.js, Storybook and the Vercel AI SDK.";
 export const OPEN_SOURCE_HEADER_INTRO =
-  "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. My upstream work includes a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
+  "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. Upstream, Archify v3.4.0 ships my fix for imports between compiled TypeScript workspace packages. In review are a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
 
 export const OPEN_SOURCE_PROJECTS_HEADING = "Projects";
 export const OPEN_SOURCE_PROJECTS_LEDE =
@@ -323,6 +357,100 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
 
 export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
   {
+    title: "Archify",
+    repository: "tt-a1i/archify",
+    summary:
+      "Archify turns codebases into interactive architecture diagrams. Its code analysis uses the TypeScript compiler to trace imports between files and packages.",
+    role: "Pull request author · merged December 18, 2026",
+    format: "Agent skill · Code analysis and architecture diagrams",
+    contribution:
+      "The fix follows TypeScript’s own module resolution instead of guessing paths, and leaves an import unresolved when more than one source could produce the output.",
+    highlight: {
+      number: 1825,
+      heading: "Restoring missing dependencies in TypeScript monorepos",
+      problem:
+        "Archify could lose dependencies between workspace packages when TypeScript resolved an import to a package’s compiled declarations instead of its source. The import counted as unknown and the edge disappeared from the graph.",
+      implementation:
+        "Mapped compiled outputs back to captured source files when exactly one source could produce them, and left ambiguous matches unresolved. Findings comparisons now report when a build output appears, disappears or maps to a different source, and saved change questions recheck output presence. Regression tests cover workspace configuration and build-output changes.",
+      outcome:
+        "Imports between built workspace packages can now appear as edges in the architecture graph when a single captured source maps to the output, so its coupling rules can see those dependencies. Released in Archify v3.4.0.",
+      areas: [
+        "TypeScript Compiler API",
+        "Static analysis",
+        "Module resolution",
+        "Monorepo architecture",
+        "Dependency graphs",
+        "Regression testing",
+      ],
+      resumeLine:
+        "Fixed TypeScript workspace dependency resolution for compiled packages, restoring missing architecture-graph edges while leaving ambiguous source matches unresolved.",
+      links: [
+        {
+          label: "Original issue #1776",
+          href: "https://github.com/tt-a1i/archify/issues/1776",
+          ariaLabel: "Original issue #1776: the Archify bug report on GitHub",
+        },
+        {
+          label: "Release v3.4.0",
+          href: "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
+          ariaLabel: "Release v3.4.0: Archify release notes on GitHub",
+        },
+      ],
+      image: {
+        src: "/open-source-media/archify-pr-1825.webp",
+        width: 1200,
+        height: 630,
+        alt: "Archify contributor card for alipajand: contributor 103, Code Analysis, first merge December 18, 2026",
+        caption:
+          "Generated and posted by Archify’s GitHub Actions bot when the pull request merged.",
+      },
+    },
+    externalReferences: [
+      {
+        title: "My Archify pull requests",
+        body: "Every pull request I have opened on tt-a1i/archify, with its current status on GitHub.",
+        href: "https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Archify on GitHub",
+      },
+    ],
+  },
+  {
+    title: "career-ops",
+    repository: "career-ops-hq/career-ops",
+    summary:
+      "An open-source AI job search agent that scores roles against a CV, tailors application materials, and leaves Submit to the user. I am a member of the career-ops-hq organization and contribute to its web app, job-board providers, and agent docs.",
+    role: "Organization member · first merge November 23, 2026",
+    format: "AI job search agent · Next.js web app · MIT license",
+    contribution:
+      "I added a warning when the installed web app falls behind the target release. My CV Studio pull request puts the job description and saved report beside the editor so someone can check a draft without leaving it.",
+    articles: [
+      {
+        title: "career-ops: an AI job search agent that leaves Submit to you",
+        href: "/writing/career-ops-ai-job-search-agent",
+      },
+    ],
+    externalReferences: [
+      {
+        title: "Member of career-ops-hq",
+        body: "Public member of the GitHub organization that maintains career-ops. My pull requests, merged and open, are listed on GitHub.",
+        href: "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to career-ops on GitHub",
+      },
+    ],
+  },
+  {
+    title: "GitBot Library",
+    repository: "gitbot-hq/Library",
+    summary:
+      "GitBot publishes community-built tools in its Marketplace. I contributed Agent Readiness Doctor to the Library.",
+    role: "Pull request author · merged October 12, 2026",
+    format: "GitBot Marketplace tool",
+    contribution:
+      "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
+  },
+  {
     title: "Next.js",
     repository: "vercel/next.js",
     summary:
@@ -377,60 +505,6 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
         href: "https://github.com/vercel/ai/pulls?q=is%3Apr+author%3Aalipajand",
         linkLabel: "View my pull requests",
         linkAriaLabel: "View my pull requests to the Vercel AI SDK on GitHub",
-      },
-    ],
-  },
-  {
-    title: "career-ops",
-    repository: "career-ops-hq/career-ops",
-    summary:
-      "An open-source AI job search agent that scores roles against a CV, tailors application materials, and leaves Submit to the user. I am a member of the career-ops-hq organization and contribute to its web app, job-board providers, and agent docs.",
-    role: "Organization member · first merge November 23, 2026",
-    format: "AI job search agent · Next.js web app · MIT license",
-    contribution:
-      "I added a warning when the installed web app falls behind the target release. My CV Studio pull request puts the job description and saved report beside the editor so someone can check a draft without leaving it.",
-    articles: [
-      {
-        title: "career-ops: an AI job search agent that leaves Submit to you",
-        href: "/writing/career-ops-ai-job-search-agent",
-      },
-    ],
-    externalReferences: [
-      {
-        title: "Member of career-ops-hq",
-        body: "Public member of the GitHub organization that maintains career-ops. My pull requests, merged and open, are listed on GitHub.",
-        href: "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand",
-        linkLabel: "View my pull requests",
-        linkAriaLabel: "View my pull requests to career-ops on GitHub",
-      },
-    ],
-  },
-  {
-    title: "GitBot Library",
-    repository: "gitbot-hq/Library",
-    summary:
-      "GitBot publishes community-built tools in its Marketplace. I contributed Agent Readiness Doctor to the Library.",
-    role: "Pull request author · merged October 12, 2026",
-    format: "GitBot Marketplace tool",
-    contribution:
-      "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
-  },
-  {
-    title: "Archify",
-    repository: "tt-a1i/archify",
-    summary:
-      "Archify turns codebases into interactive architecture diagrams. My pull requests focus on how it traces dependencies between packages in a workspace.",
-    role: "Pull request author · first pull request December 14, 2026",
-    format: "Agent skill · Code analysis and architecture diagrams",
-    contribution:
-      "I proposed following imports through a package’s compiled exports and keeping changes to those files visible when comparing builds.",
-    externalReferences: [
-      {
-        title: "My Archify pull requests",
-        body: "Every pull request I have opened on tt-a1i/archify, with its current status on GitHub.",
-        href: "https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand",
-        linkLabel: "View my pull requests",
-        linkAriaLabel: "View my pull requests to Archify on GitHub",
       },
     ],
   },
@@ -516,6 +590,15 @@ export const OPEN_SOURCE_UPSTREAM_HEADING = "Upstream projects";
 export const OPEN_SOURCE_UPSTREAM_LEDE =
   "Selected projects with pull requests and issues I opened from 2026 onward. The timeline below includes earlier work and other public repositories.";
 export const OPEN_SOURCE_UPSTREAM_ROLE_LABEL = "Role";
+export const OPEN_SOURCE_HIGHLIGHT_FIELDS = {
+  problem: "Problem",
+  implementation: "Implementation",
+  outcome: "Outcome",
+  areas: "Technical areas",
+} as const;
+export const openSourceHighlightPullLabel = (number: number): string => `Pull request #${number}`;
+export const openSourceHighlightPullAriaLabel = (projectTitle: string, number: number): string =>
+  `Open ${projectTitle} pull request #${number} on GitHub`;
 export const openSourceUpstreamListLabel = (projectTitle: string): string =>
   `My ${projectTitle} pull requests and issues`;
 

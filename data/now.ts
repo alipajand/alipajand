@@ -32,8 +32,7 @@ export const NOW_SECTIONS: NowSection[] = [
     items: [
       "Next.js #102902: call onCacheEntryV2 when Cache Components is disabled.",
       "Vercel AI SDK #25862: reproduce quadratic subagent streaming payload growth.",
-      "Storybook #37842 and #38048: default tags for story.test() children, and a definePreview re-exported from a shared module.",
-      "career-ops #8672 and #8674: read the archived job description beside a CV draft and include the HTTP method in bug reports.",
+      "Storybook #38048: keep a definePreview re-exported from a shared module.",
       "career-ops #8468: pass --add-dir for the code root from the assistant to the planner, CV ingest and explore workers.",
     ],
     footer: { href: "/open-source#contributions", label: "Every pull request" },
@@ -42,6 +41,8 @@ export const NOW_SECTIONS: NowSection[] = [
     id: "merged",
     title: "Merged Recently",
     items: [
+      "Archify #1825, merged December 18, 2026 and released in v3.4.0: an import of a built TypeScript workspace package can now resolve to its source file when only one source maps to the output, so the architecture graph keeps that dependency.",
+      "career-ops #8672 and #8674, merged December 7 and 12, 2026: the archived job description beside a CV draft, and the HTTP method in bug reports.",
       "career-ops #8574: the updater now warns when the installed web app is behind the target release.",
       "career-ops #8465 and #8478, merged December 5, 2026: sourced CV claims no longer blocked by unrelated delegated work; commute time per posting, with a Pipeline filter.",
       "career-ops #8037, #8038 and #8041, merged November 30 and December 1, 2026: add a job by pasting its description, read PDF, DOCX, MD or TXT job descriptions, and Kimi Code CLI support.",
@@ -66,7 +67,7 @@ export const NOW_SECTIONS: NowSection[] = [
   },
 ];
 
-export const NOW_UPDATED = "2026-12-06";
+export const NOW_UPDATED = "2026-12-18";
 
 export const NOW_YEAR = Number(NOW_UPDATED.slice(0, 4));
 

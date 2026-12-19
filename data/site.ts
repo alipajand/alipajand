@@ -44,7 +44,7 @@ export const HERO_PROOF_ROW = [
   {
     value: "Open-source maintainer",
     label:
-      "GitHub Actions and TypeScript review tools, with pull requests to Next.js, Storybook and career-ops",
+      "GitHub Actions and TypeScript review tools; merged pull requests in Archify and career-ops, open ones in Next.js and Storybook",
   },
   {
     value: "End-to-end ownership",

@@ -47,7 +47,7 @@ import {
   openSourceUpstreamListLabel,
 } from "data/openSourcePage";
 import { CANONICAL_URL } from "data/site";
-import type { ContributionSnapshot } from "utils/contributionSnapshot";
+import { type ContributionSnapshot, contributionKey } from "utils/contributionSnapshot";
 import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
 
@@ -201,13 +201,57 @@ describe("OpenSourcePageContent", () => {
     );
   });
 
+  it("should feature the merged Archify pull request with its card, issue and release", () => {
+    renderPage();
+
+    const entry = article("Archify");
+    expect(
+      within(entry).getByText("Pull request author · merged December 18, 2026")
+    ).toBeInTheDocument();
+    const view = VIEWS.find((item) => contributionKey(item) === "tt-a1i/archify#1825");
+    expect(view?.status).toBe("merged");
+
+    const highlight = within(entry).getByRole("region", {
+      name: "Restoring missing dependencies in TypeScript monorepos",
+    });
+    expect(highlight).toHaveTextContent("Merged");
+    for (const label of ["Problem", "Implementation", "Outcome", "Technical areas"]) {
+      expect(within(highlight).getByText(label)).toBeInTheDocument();
+    }
+    expect(within(highlight).getByText("TypeScript Compiler API")).toBeInTheDocument();
+    expect(
+      within(highlight).getByRole("link", { name: "Open Archify pull request #1825 on GitHub" })
+    ).toHaveAttribute("href", view?.url);
+    expect(within(highlight).getByRole("link", { name: /issue #1776/ })).toHaveAttribute(
+      "href",
+      "https://github.com/tt-a1i/archify/issues/1776"
+    );
+    expect(within(highlight).getByRole("link", { name: /v3\.4\.0/ })).toHaveAttribute(
+      "href",
+      "https://github.com/tt-a1i/archify/releases/tag/v3.4.0"
+    );
+
+    const card = within(entry).getByRole("img", { name: /^Archify contributor card/ });
+    expect(card.getAttribute("src")).toContain("archify-pr-1825.webp");
+    expect(card).toHaveAttribute("width", "1200");
+    expect(card).toHaveAttribute("height", "630");
+    expect(card).toHaveAttribute("loading", "lazy");
+    expect(card.closest("a")).toHaveAttribute("href", view?.url);
+    expect(within(entry).getByText(/GitHub Actions bot/)).toBeInTheDocument();
+
+    const list = within(entry).getByRole("list", { name: openSourceUpstreamListLabel("Archify") });
+    expect(within(list).getByRole("link", { name: /#1825/ }).closest("li")).toHaveTextContent(
+      "Merged"
+    );
+    expect(
+      within(entry).getByRole("link", { name: "View my pull requests to Archify on GitHub" })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand"
+    );
+  });
+
   it.each([
-    {
-      title: "Archify",
-      number: 1825,
-      linkName: "View my pull requests to Archify on GitHub",
-      href: "https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand",
-    },
     {
       title: "Storybook",
       number: 38048,
@@ -261,9 +305,9 @@ describe("OpenSourcePageContent", () => {
   it("limits upstream cards to items opened since 2026 and keeps the full timeline", () => {
     const item = CONTRIBUTION_SNAPSHOT.contributions[0];
     const contributions = [
-      { repository: "tt-a1i/archify", createdAt: "2025-12-31T23:59:59Z" },
-      { repository: "tt-a1i/archify", createdAt: "2026-01-01T00:00:00Z" },
-      { repository: "tt-a1i/archify", createdAt: "2027-01-01T00:00:00Z" },
+      { repository: "career-ops-hq/career-ops", createdAt: "2025-12-31T23:59:59Z" },
+      { repository: "career-ops-hq/career-ops", createdAt: "2026-01-01T00:00:00Z" },
+      { repository: "career-ops-hq/career-ops", createdAt: "2027-01-01T00:00:00Z" },
       { repository: "vercel/next.js", createdAt: "2025-12-31T23:59:59Z" },
     ].map(({ repository, createdAt }, number) => ({
       ...item,
@@ -275,8 +319,8 @@ describe("OpenSourcePageContent", () => {
     }));
     renderPage(ALL_ARTICLE_HREFS, { ...CONTRIBUTION_SNAPSHOT, contributions });
 
-    const list = within(article("Archify")).getByRole("list", {
-      name: openSourceUpstreamListLabel("Archify"),
+    const list = within(article("career-ops")).getByRole("list", {
+      name: openSourceUpstreamListLabel("career-ops"),
     });
     expect(
       within(list)
@@ -314,11 +358,11 @@ describe("OpenSourcePageContent", () => {
     );
     expect(withReferences.map((project) => project.title)).toEqual([
       "agent-readiness-action",
+      "Archify",
+      "career-ops",
       "Next.js",
       "Storybook",
       "Vercel AI SDK",
-      "career-ops",
-      "Archify",
     ]);
 
     const action = article("agent-readiness-action");

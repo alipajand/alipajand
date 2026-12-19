@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "login": "alipajand",
-  "fetchedAt": "2026-12-15T10:39:57.270Z",
+  "fetchedAt": "2026-12-18T21:58:36.779Z",
   "source": "GitHub REST API: /search/issues (public external repositories), /repos, /releases/latest",
   "repositories": [
     {
@@ -162,7 +162,7 @@
       "draft": false,
       "stateReason": "completed",
       "createdAt": "2019-05-11T07:29:51Z",
-      "updatedAt": "2019-05-20T07:43:29Z",
+      "updatedAt": "2026-12-15T16:30:41Z",
       "closedAt": "2019-05-20T07:43:29Z",
       "mergedAt": null
     },
@@ -508,13 +508,13 @@
       "kind": "pr",
       "title": "fix(code-analysis): resolve workspace imports through compiled package exports",
       "url": "https://github.com/tt-a1i/archify/pull/1825",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-14T15:49:38Z",
-      "updatedAt": "2026-12-15T00:01:23Z",
-      "closedAt": null,
-      "mergedAt": null
+      "updatedAt": "2026-12-18T17:13:44Z",
+      "closedAt": "2026-12-18T16:53:16Z",
+      "mergedAt": "2026-12-18T16:53:16Z"
     },
     {
       "repository": "tt-a1i/archify",

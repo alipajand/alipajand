@@ -3,9 +3,9 @@ import { WEEKS_IN_RULER, weekOfCalendarDate } from "utils/week";
 
 describe("/now ruler marker", () => {
   it("should mark the step NOW_UPDATED falls on, labelled with that date", () => {
-    expect(NOW_UPDATED).toBe("2026-12-06");
-    expect(NOW_RULER_STEP).toBe(49);
-    expect(NOW_RULER_LABEL).toBe("As of December 6, 2026");
+    expect(NOW_UPDATED).toBe("2026-12-18");
+    expect(NOW_RULER_STEP).toBe(51);
+    expect(NOW_RULER_LABEL).toBe("As of December 18, 2026");
   });
 
   it.each([

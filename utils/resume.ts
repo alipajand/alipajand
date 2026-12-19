@@ -81,6 +81,8 @@ export interface ResumeUpstreamProject {
   repository: ResumeLink;
   merged: number;
   open: number;
+  /** The featured merged pull request in one line, from the open-source page's highlight. */
+  highlight: string | null;
 }
 
 export interface ResumeWalkthrough {
@@ -302,6 +304,7 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
       repository: link(`${entry.title} on GitHub`, `https://github.com/${entry.repository}`),
       merged: pulls.filter((pull) => pull.status === "merged").length,
       open: pulls.filter((pull) => pull.status === "open").length,
+      highlight: entry.highlight?.resumeLine ?? null,
     };
   });
 

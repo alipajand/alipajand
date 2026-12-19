@@ -334,6 +334,22 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
     ],
   },
   {
+    repository: "tt-a1i/archify",
+    number: 1825,
+    kind: "pr",
+    type: "production-fix",
+    category: "Code Analysis",
+    domain: "TypeScript Compiler API · module resolution",
+    problem:
+      "In a TypeScript workspace, a package import can resolve through the exports map to compiled output such as dist/greet/index.d.ts. Build output is excluded from analysis, so Archify counted the import as unknown and dropped the edge between the two packages (#1776).",
+    summary:
+      "Maps a compiled output back to its captured source using the compiler's own output prediction, and only when a single source can produce it. A loaded project needs an explicit rootDir or composite layout to supply a match; build-only and excluded configurations can only block one. Unbuilt packages keep their previous behavior. Findings comparisons track presence and source mapping for outputs both sides consulted; saved change questions and pinned drift recheck output presence.",
+    evidence: [
+      "Regression tests cover overlapping output directories, excluded sources, declaration overwrites, path aliases and workspace links. Regressions added after review failed on the earlier heads they targeted.",
+      "The focused suite passed 41 of 41 on TypeScript 5.6.3, 5.9.3 and 6.0.3 in local macOS runs. The pull request states it was not run on Windows.",
+    ],
+  },
+  {
     repository: "VoltAgent/awesome-design-md",
     number: 485,
     kind: "issue",
