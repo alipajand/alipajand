@@ -1945,6 +1945,8 @@ export const PROJECTS: Project[] = [
       outcome: [
         "Shipped v1.0 of all four projects in September 2026: three CLIs installable from GitHub release tags and a GitHub Action referenced as alipajand/agent-readiness-action@v1.",
         "Released Action v1.2.0 and integrations v0.1.2 in October 2026. The MCP package is published on npm and in the official MCP Registry; the skill and Claude Code plugin install from GitHub. The local Cursor plugin passed acceptance tests, while directory submissions remain under review in the October 14 record.",
+        "Released the three engines as 1.1.0 and 1.1.1, Action v1.2.1 (a git hardening security fix), v1.3.0 (opt-in pull request risk review) and v1.3.1, and integrations 0.1.3 and 0.1.4 on December 19, 2026. Each action release was run in ci-kit's own workflow before the v1 tag moved. 1.1.1 fixes false positives found by running the engines on real repositories.",
+        "Later on December 19, released the three engines as 1.2.0, Action v1.4.0, and integrations 0.1.5. Each engine's false-positive fixes were measured on a pinned corpus of manually labeled findings from public repositories, and v1 moved only after ci-kit's workflow produced the same results as v1.3.1.",
         "In October 2026, the integrations 0.1.2 commit in agent-readiness-action was selected for the XERJ Corpus Hub as an attributed open-source reference.",
         "Contributed Agent Readiness Doctor to the GitBot Library on October 12, 2026: a bot that checks repository instructions against the code and proposes fixes for review, using agent-context-doctor and agent-readiness-kit when available.",
         "Kept architecture, security, validation, and final decisions under human engineering review.",

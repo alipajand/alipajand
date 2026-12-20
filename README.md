@@ -61,7 +61,7 @@ I’m a software engineer in Montreal with 9+ years building web applications. I
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/alipajand/agent-readiness-action">agent-readiness-action</a></td>
-      <td>Runs both checks on pull requests and shows reviewers what changed from the base branch.</td>
+      <td>Runs the readiness and instruction checks on pull requests, shows reviewers what changed from the base branch and, optionally, which files need a human review.</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/alipajand/agent-pr-reviewer-lite">agent-pr-reviewer-lite</a></td>
