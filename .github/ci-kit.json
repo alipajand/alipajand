@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/alipajand/ci-kit/main/schema/ci-kit.config.v1.json",
+  "version": 1,
+  "workflow": ".github/workflows/ci.yml",
+  "fullBranches": [],
+  "jobs": {
+    "e2e": {
+      "paths": [
+        "app/**",
+        "components/**",
+        "content/posts/**",
+        "data/**",
+        "e2e/**",
+        "features/**",
+        "public/**",
+        "utils/**",
+        ".github/scripts/**",
+        "next.config.ts",
+        "next-env.d.ts",
+        "package.json",
+        "playwright.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "postcss.config.mjs",
+        "tsconfig.json"
+      ]
+    }
+  },
+  "alwaysRun": ["ci"],
+  "alwaysRunPaths": [
+    ".editorconfig",
+    ".env.example",
+    ".gitignore",
+    ".husky/**",
+    ".nvmrc",
+    ".prettierignore",
+    ".prettierrc",
+    "eslint.config.mjs",
+    "jest.config.ts",
+    "jest.setup.ts"
+  ],
+  "noImpact": [
+    "content/drafts/**",
+    "docs/**",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    ".github/FUNDING.yml",
+    ".github/dependabot.yml"
+  ]
+}

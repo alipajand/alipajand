@@ -157,7 +157,7 @@ jobs:
     );
 
     expect(ci.triggers).toEqual(["pull_request", "push", "workflow_dispatch"]);
-    expect(ci.jobs[0].steps).toEqual(
+    expect(ci.jobs.find((job) => job.id === "ci")?.steps).toEqual(
       expect.arrayContaining([
         "Lint",
         "Typecheck",

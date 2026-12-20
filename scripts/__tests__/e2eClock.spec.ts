@@ -15,8 +15,12 @@ describe("e2e clock", () => {
     expect(scripts["build:e2e"]).toContain("--require=./e2e/fixed-clock.cjs");
   });
 
-  it("should use that build in every e2e job", () => {
-    const builds = [...read(".github/workflows/e2e.yml").matchAll(/run: pnpm (build\S*)/g)];
+  it("should use that build in the e2e job", () => {
+    const e2eJob = read(".github/workflows/ci.yml").match(
+      /\n {2}e2e:\n[\s\S]*?(?=\n {2}[\w-]+:\n|$)/
+    );
+    expect(e2eJob).not.toBeNull();
+    const builds = [...e2eJob![0].matchAll(/run: pnpm (build\S*)/g)];
     expect(builds.length).toBeGreaterThan(0);
     for (const [, script] of builds) expect(script).toBe("build:e2e");
   });
