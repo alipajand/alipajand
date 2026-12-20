@@ -1,7 +1,17 @@
 name: CI
 
+# Planned with ci-kit (.github/ci-kit.json). "CI result" is the one check to require: it fails
+# unless every job ran as the plan required, so a job skipped by mistake can't pass.
+#
+# - A ready pull request runs "Lint, typecheck, test, build" and, when its changes can affect the
+#   site or the browser suite, the Playwright shards. A file the config doesn't place runs both.
+# - A push to main and a manual run plan every job.
+# - A draft runs only the plan and CI result, which fails it. Marking it ready runs CI.
+# - The plan and CI result read the config from the pull request's base commit
+#   (config-source: base), so a pull request can't change the policy that plans it.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   push:
     branches: [main]
   workflow_dispatch:
@@ -14,15 +24,53 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Change impact
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      evidence: ${{ steps.plan.outputs.evidence }}
+      e2e: ${{ fromJSON(steps.plan.outputs.jobs)['e2e'] }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Plan the jobs
+        id: plan
+        uses: alipajand/ci-kit/plan@f8a7f560ef043a623a3494ef48d1164fa1432c7e # v2.2.0
+        with:
+          config-source: base
+
+  # Always-run: skipped only on a draft; runs whenever the plan failed.
   ci:
     name: Lint, typecheck, test, build
+    needs: changes
+    if: ${{ !cancelled() && github.event.pull_request.draft != true && (needs.changes.result != 'success' || needs.changes.outputs.mode != 'markdown') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Merge conflict
+        if: github.event_name == 'pull_request'
+        uses: alipajand/ci-kit/merge-conflict@f8a7f560ef043a623a3494ef48d1164fa1432c7e # v2.2.0
+
+      - name: Workflow rules
+        uses: alipajand/ci-kit/lint@f8a7f560ef043a623a3494ef48d1164fa1432c7e # v2.2.0
 
       - name: Set up pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -53,3 +101,85 @@ jobs:
 
       - name: JavaScript budget
         run: pnpm budget:js
+
+  # Planned: runs unless the plan succeeded and said skip.
+  e2e:
+    name: Playwright e2e (Chromium, Linux, shard ${{ matrix.shard }}/4)
+    needs: changes
+    if: ${{ !cancelled() && (github.event.pull_request.draft != true || needs.changes.result == 'success') && (needs.changes.result != 'success' || needs.changes.outputs.e2e != 'false') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      options: --ipc=host
+    env:
+      TZ: UTC
+      LANG: C.UTF-8
+      HUSKY: "0"
+      NEXT_TELEMETRY_DISABLED: "1"
+      # The container runs as root but $HOME is the runner's /github/home, and Firefox refuses
+      # to start from a home directory another user owns.
+      HOME: /root
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the image matches @playwright/test
+        run: test "$(pnpm exec playwright --version)" = "Version 1.66.0"
+
+      - name: Build
+        run: pnpm build:e2e
+
+      - name: Run behavioural, responsive and accessibility checks
+        run: sh .github/scripts/sample-resources.sh "Behavioural checks" pnpm exec playwright test --shard=${{ matrix.shard }}/4
+
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-shard-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  result:
+    name: CI result
+    if: always()
+    needs: [changes, ci, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check every job against the plan
+        uses: alipajand/ci-kit/result@f8a7f560ef043a623a3494ef48d1164fa1432c7e # v2.2.0
+        with:
+          config-source: base
+          needs: ${{ toJSON(needs) }}
+          plan-evidence: recompute
