@@ -21,7 +21,7 @@ export const NOW_SECTIONS: NowSection[] = [
     id: "shipped",
     title: "Shipped",
     items: [
-      "ci-kit v1.7.0, released December 5, 2026: change-aware CI for GitHub Actions that plans jobs from what a pull request affects and runs everything when it can't decide.",
+      "ci-kit v2.2.0, released December 20, 2026: change-aware CI for GitHub Actions that plans jobs from what a pull request affects and runs everything when it can't decide.",
       "LedgerGuard is live at ledgerguard.io. Reviewers can check a proposed renewal date against the contract before it enters the ledger.",
     ],
     footer: { href: "/portfolio/ci-kit", label: "ci-kit case study" },
