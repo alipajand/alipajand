@@ -201,7 +201,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl:
       "https://github.com/alipajand/agent-readiness-action/tree/main/integrations/mcp-package",
     summary:
-      "A local stdio MCP server that exposes repository readiness and agent-context audits to an editor or other MCP host. 0.1.2 is published on npm and in the official MCP Registry; 0.1.5, with the 1.2.0 engines, is tagged on GitHub and not yet on npm.",
+      "A local stdio MCP server that exposes repository readiness and agent-context audits to an editor or other MCP host. 0.1.2 is published on npm and in the official MCP Registry; 0.1.7, with the current engines (agent-readiness-kit 1.2.2, agent-context-doctor 1.3.1), is tagged on GitHub and not yet on npm.",
     version: "0.1.2",
     releasedOn: "October 13, 2026 · integrations release",
     format: "MCP server · Node.js 22.13+ (23.5+ on Node.js 23)",
@@ -224,8 +224,8 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
       "https://github.com/alipajand/agent-readiness-action/tree/main/plugins/agent-readiness",
     summary:
       "A portable agent-readiness-audit skill and plugins for Claude Code and Cursor, using the same bundled audit engines as the MCP server.",
-    version: "0.1.5",
-    releasedOn: "December 19, 2026 · integrations release",
+    version: "0.1.7",
+    releasedOn: "December 20, 2026 · integrations release",
     format: "Agent Skill · Claude Code and Cursor plugins · Node.js 22.12+",
     install:
       "npx skills add alipajand/agent-readiness-action --skill agent-readiness-audit\n\nclaude plugin marketplace add alipajand/agent-readiness-action\nclaude plugin install agent-readiness@agent-readiness",
@@ -268,11 +268,11 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/agent-context-doctor",
     summary:
       "Audits the files that steer AI coding agents: AGENTS.md, CLAUDE.md, Cursor and Copilot rules, and committed Claude Code and MCP settings. Reports each problem with a severity and scores the repository from 0 to 100.",
-    version: "1.2.0",
-    releasedOn: "December 19, 2026 · first release September 2026",
+    version: "1.3.1",
+    releasedOn: "December 20, 2026 · first release September 2026",
     format: "TypeScript CLI (acd)",
     install:
-      "npx --yes --allow-git=all --package=github:alipajand/agent-context-doctor#da51cbd1f2251c1f04df9e1a0722478de9dbb3c0 -- acd audit",
+      "npx --yes --allow-git=all --package=github:alipajand/agent-context-doctor#14264deef07aa006a5ced6a068f4d7dc5a316aca -- acd audit",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Agents follow their instruction files literally. A stray “skip tests if they’re slow,” a TODO placeholder, or two files that contradict each other quietly steer the agent toward bad changes.",
@@ -290,11 +290,11 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/agent-pr-reviewer-lite",
     summary:
       "A deterministic risk pre-screen for pull requests. It reads the git diff and flags the files that deserve human review before merge: authentication, billing, migrations, CI pipelines, committed secrets, and agent permissions.",
-    version: "1.2.0",
-    releasedOn: "December 19, 2026 · first release September 2026",
+    version: "1.2.2",
+    releasedOn: "December 20, 2026 · first release September 2026",
     format: "TypeScript CLI",
     install:
-      "pnpm add -D github:alipajand/agent-pr-reviewer-lite#90a7c3c7af2f509f8297c26712195ec195d38e2d",
+      "pnpm add -D github:alipajand/agent-pr-reviewer-lite#bc1bd1943f0e5e9d148f31661832812499f96828",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Agent-written pull requests touch many files. An offline pre-screen that runs in about 100 ms tells reviewers, or an LLM reviewer, where attention is actually needed.",
@@ -312,11 +312,11 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/agent-readiness-kit",
     summary:
       "Scores how ready a repository is for AI coding agents, from 0 to 100 across 13 categories: instruction files, architecture docs, scripts, tests, safety boundaries, and more.",
-    version: "1.2.0",
-    releasedOn: "December 19, 2026 · first release September 2026",
+    version: "1.2.2",
+    releasedOn: "December 20, 2026 · first release September 2026",
     format: "TypeScript CLI (ark)",
     install:
-      "npx --yes --allow-git=all --package=github:alipajand/agent-readiness-kit#d7c8ee35a1b07a1245d025679e5526a5ef614b4e -- ark audit",
+      "npx --yes --allow-git=all --package=github:alipajand/agent-readiness-kit#ee229060fc286f8f72139e67cc50b46247d77e15 -- ark audit",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Teams often adopt AI-assisted development before their conventions, documentation, and validation paths can carry it. The score makes those gaps concrete.",
@@ -333,14 +333,14 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/agent-readiness-action",
     summary:
       "A GitHub Action that runs agent-readiness-kit, agent-context-doctor, and, optionally, agent-pr-reviewer-lite in CI. It scores the repository, checks its instruction files and agent settings, flags pull request files that need a human reviewer, and reports the result on pull requests.",
-    version: "1.4.0",
-    releasedOn: "December 19, 2026",
+    version: "1.4.2",
+    releasedOn: "December 20, 2026",
     format: "GitHub Action",
     install: "uses: alipajand/agent-readiness-action@v1",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Fails the build below a minimum score or when a pull request lowers the score from the base branch, writes a Markdown report, and can post a summary comment.",
-      "Published in the GitHub Actions Marketplace as v1.4.0. The v1 tag moved to each release only after a run in ci-kit's own workflow matched the previous one. All three engines are bundled at pinned commits; no registry downloads at run time or LLM scoring.",
+      "Published in the GitHub Actions Marketplace as v1.4.2. The v1 tag moved to each release only after a run in ci-kit's own workflow matched the previous one. All three engines are bundled at pinned commits; no registry downloads at run time or LLM scoring.",
       "v1.2.1 fixed a case where a pull request could plant a bare git repository that the baseline audit would use; the action now refuses git repositories it did not ask for and disables hooks in its temporary worktrees.",
       "Built for pull requests you don’t trust: file names cannot inject workflow commands, reports are never written through symlinks, and only the action’s own comment is ever updated.",
     ],
