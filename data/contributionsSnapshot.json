@@ -87,9 +87,9 @@
       "role": "maintained",
       "visibility": "public",
       "latestRelease": {
-        "tag": "v1.8.0",
-        "publishedAt": "2026-12-14T02:00:24Z",
-        "url": "https://github.com/alipajand/ci-kit/releases/tag/v1.8.0"
+        "tag": "v2.2.0",
+        "publishedAt": "2026-12-20T16:11:51Z",
+        "url": "https://github.com/alipajand/ci-kit/releases/tag/v2.2.0"
       }
     },
     {

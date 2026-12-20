@@ -108,7 +108,7 @@ export const OPEN_SOURCE_RELEASE_LABEL = "Latest release";
 export const OPEN_SOURCE_INSTALL_LABEL = "Install";
 
 export const OPEN_SOURCE_INSTALL_NOTE =
-  "Install the three audit CLIs from their GitHub release commits; the npx commands need npm 11 or later (Node 24 ships npm 11). Unscoped npm packages sharing their names are unrelated, and the scoped @alipajand packages are not yet on npm. ci-kit runs from GitHub too; pin its actions to a release commit SHA, since its npm package is not yet published. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the December 19, 2026 publishing record.";
+  "Install the three audit CLIs from their GitHub release commits; the npx commands need npm 11 or later (Node 24 ships npm 11). Unscoped npm packages sharing their names are unrelated, and the scoped @alipajand packages are not yet on npm. ci-kit's CLI is published on npm as @alipajand/ci-kit with build provenance; pin its actions to a release tag or commit SHA. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the December 19, 2026 publishing record.";
 export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
@@ -178,10 +178,10 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl: "https://github.com/alipajand/ci-kit",
     summary:
       "Change-aware CI for GitHub Actions. It plans which jobs a pull request needs, then checks that every job ran as planned, so one required check, CI result, cannot pass a job that was skipped by mistake.",
-    version: "1.8.0",
-    releasedOn: "December 14, 2026 · first release November 20, 2026",
+    version: "2.2.0",
+    releasedOn: "December 20, 2026 · first release November 20, 2026",
     format: "Six GitHub Actions and a CLI · Node.js 22+ · no runtime dependencies · MIT license",
-    install: "npx --yes --allow-git=all github:alipajand/ci-kit#v1.8.0 lint",
+    install: "npx --yes @alipajand/ci-kit@2.2.0 lint",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Skipping unaffected jobs makes CI faster, but GitHub counts a skipped required job as passing. ci-kit plans jobs from the workspaces and components a change affects, then fails CI result unless every job the plan needed succeeded.",
