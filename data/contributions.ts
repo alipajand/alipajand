@@ -350,6 +350,22 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
     ],
   },
   {
+    repository: "meshery/meshery",
+    number: 26118,
+    kind: "pr",
+    type: "documentation",
+    category: "Agent instructions",
+    domain: "AI coding agents · developer experience",
+    problem:
+      "Meshery's code-contributor agent file told agents to run make lint-server and make test-server, but the Makefile defines neither target, so an agent following its Quality Assurance steps stopped at the first command.",
+    summary:
+      "Replaces them with commands the repository already documents and runs: make golangci, as AGENTS.md names, and go test --short ./server/..., as the Go testing workflow does. After review, the Quality Assurance block runs top to bottom from the repository root: the mesheryctl and ui steps run in subshells, and the CLI tests use the root module path the workflow uses.",
+    evidence: [
+      "A make dry run shows that neither old target exists and that make golangci resolves.",
+      "The pull request states the server tests were not run locally because Go was not installed on the machine used for the edit.",
+    ],
+  },
+  {
     repository: "VoltAgent/awesome-design-md",
     number: 485,
     kind: "issue",

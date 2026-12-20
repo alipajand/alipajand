@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "login": "alipajand",
-  "fetchedAt": "2026-12-18T21:58:36.779Z",
+  "fetchedAt": "2026-12-19T23:41:00.846Z",
   "source": "GitHub REST API: /search/issues (public external repositories), /repos, /releases/latest",
   "repositories": [
+    {
+      "nameWithOwner": "amannn/next-intl",
+      "url": "https://github.com/amannn/next-intl",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
     {
       "nameWithOwner": "career-ops-hq/career-ops",
       "url": "https://github.com/career-ops-hq/career-ops",
@@ -21,6 +28,13 @@
     {
       "nameWithOwner": "mehrabisajad/ng2-datepicker-jalali",
       "url": "https://github.com/mehrabisajad/ng2-datepicker-jalali",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
+    {
+      "nameWithOwner": "meshery/meshery",
+      "url": "https://github.com/meshery/meshery",
       "role": "upstream",
       "visibility": "public",
       "latestRelease": null
@@ -484,7 +498,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-12T16:45:58Z",
-      "updatedAt": "2026-12-13T15:38:15Z",
+      "updatedAt": "2026-12-19T02:06:15Z",
       "closedAt": "2026-12-13T15:34:45Z",
       "mergedAt": "2026-12-13T15:34:45Z"
     },
@@ -528,6 +542,62 @@
       "createdAt": "2026-12-14T16:33:23Z",
       "updatedAt": "2026-12-14T16:42:30Z",
       "closedAt": "2026-12-14T16:41:46Z",
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 9511,
+      "kind": "pr",
+      "title": "fix(web): fence OpenCode CLI workers with per-run permissions",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/9511",
+      "status": "merged",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-19T00:38:22Z",
+      "updatedAt": "2026-12-19T08:50:45Z",
+      "closedAt": "2026-12-19T08:47:23Z",
+      "mergedAt": "2026-12-19T08:47:23Z"
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 9514,
+      "kind": "pr",
+      "title": "feat(update): support opt-in web component updates",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/9514",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-19T01:51:21Z",
+      "updatedAt": "2026-12-19T23:15:35Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "amannn/next-intl",
+      "number": 2620,
+      "kind": "pr",
+      "title": "fix: Support large pathname unions with shared parameters",
+      "url": "https://github.com/amannn/next-intl/pull/2620",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-19T02:10:44Z",
+      "updatedAt": "2026-12-19T02:46:12Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "meshery/meshery",
+      "number": 26118,
+      "kind": "pr",
+      "title": "[Docs] Use the real Go lint and test commands in the code-contributor agent",
+      "url": "https://github.com/meshery/meshery/pull/26118",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-19T20:17:21Z",
+      "updatedAt": "2026-12-19T23:40:28Z",
+      "closedAt": null,
       "mergedAt": null
     }
   ]

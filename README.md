@@ -95,9 +95,9 @@ Merged work first. Every pull request is linked under its status, and each proje
       <td nowrap><a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand">career-ops</a></td>
       <td>
         Features and fixes across the web app, CV pipeline and updater.<br>
-        <sub>Merged: <a href="https://github.com/career-ops-hq/career-ops/pull/9116">#9116</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/9100">#9100</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8674">#8674</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8672">#8672</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8574">#8574</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8478">#8478</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8465">#8465</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8041">#8041</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8038">#8038</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8037">#8037</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7922">#7922</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7611">#7611</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7610">#7610</a> · Open: <a href="https://github.com/career-ops-hq/career-ops/pull/9038">#9038</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8468">#8468</a> · Closed: <a href="https://github.com/career-ops-hq/career-ops/pull/7959">#7959</a></sub>
+        <sub>Merged: <a href="https://github.com/career-ops-hq/career-ops/pull/9511">#9511</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/9116">#9116</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/9100">#9100</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8674">#8674</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8672">#8672</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8574">#8574</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8478">#8478</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8465">#8465</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8041">#8041</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8038">#8038</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8037">#8037</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7922">#7922</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7611">#7611</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/7610">#7610</a> · Open: <a href="https://github.com/career-ops-hq/career-ops/pull/9514">#9514</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/9038">#9038</a>, <a href="https://github.com/career-ops-hq/career-ops/pull/8468">#8468</a> · Closed: <a href="https://github.com/career-ops-hq/career-ops/pull/7959">#7959</a></sub>
       </td>
-      <td>13 merged<br>2 open<br>1 closed</td>
+      <td>14 merged<br>3 open<br>1 closed</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/gitbot-hq/Library/pulls?q=is%3Apr+author%3Aalipajand">GitBot Library</a></td>
@@ -106,6 +106,14 @@ Merged work first. Every pull request is linked under its status, and each proje
         <sub>Merged: <a href="https://github.com/gitbot-hq/Library/pull/99">#99</a></sub>
       </td>
       <td>1 merged</td>
+    </tr>
+    <tr>
+      <td nowrap><a href="https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Aalipajand">Meshery</a></td>
+      <td>
+        Replaced Makefile targets that do not exist in the code-contributor agent instructions with the lint and test commands the repository already runs.<br>
+        <sub>Open: <a href="https://github.com/meshery/meshery/pull/26118">#26118</a></sub>
+      </td>
+      <td>1 open</td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand">Next.js</a></td>

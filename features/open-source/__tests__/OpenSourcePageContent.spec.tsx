@@ -259,6 +259,12 @@ describe("OpenSourcePageContent", () => {
       href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand",
     },
     {
+      title: "Meshery",
+      number: 26118,
+      linkName: "View my pull requests to Meshery on GitHub",
+      href: "https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Aalipajand",
+    },
+    {
       title: "Next.js",
       number: 102902,
       linkName: "View my pull requests to Next.js on GitHub",
@@ -360,6 +366,7 @@ describe("OpenSourcePageContent", () => {
       "agent-readiness-action",
       "Archify",
       "career-ops",
+      "Meshery",
       "Next.js",
       "Storybook",
       "Vercel AI SDK",
