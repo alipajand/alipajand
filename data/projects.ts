@@ -1947,6 +1947,15 @@ export const PROJECTS: Project[] = [
         "Released Action v1.2.0 and integrations v0.1.2 in October 2026. The MCP package is published on npm and in the official MCP Registry; the skill and Claude Code plugin install from GitHub. The local Cursor plugin passed acceptance tests, while directory submissions remain under review in the October 14 record.",
         "Released the three engines as 1.1.0 and 1.1.1, Action v1.2.1 (a git hardening security fix), v1.3.0 (opt-in pull request risk review) and v1.3.1, and integrations 0.1.3 and 0.1.4 on December 19, 2026. Each action release was run in ci-kit's own workflow before the v1 tag moved. 1.1.1 fixes false positives found by running the engines on real repositories.",
         "Later on December 19, released the three engines as 1.2.0, Action v1.4.0, and integrations 0.1.5. Each engine's false-positive fixes were measured on a pinned corpus of manually labeled findings from public repositories, and v1 moved only after ci-kit's workflow produced the same results as v1.3.1.",
+        "Released Action v1.4.1 and integrations 0.1.6 that night as a security release: the bundled engines (kit 1.2.1, context doctor 1.2.2, reviewer 1.2.1) replaced patterns that hostile repository or pull request content could make run for minutes.",
+        {
+          text: "On December 20, released agent-readiness-kit 1.2.2, agent-pr-reviewer-lite 1.2.2, agent-context-doctor 1.3.1, Action v1.4.2, and integrations 0.1.7. They mask credentials that the detection patterns match in every report format, stop a new credential from hiding behind a baselined one, audit hooks that could previously be hidden, and write complete reports when output is piped. Context precision on the labeled corpus rose from 52.0% to 56.1% with recall unchanged, and v1 moved after ci-kit's workflow produced the same results as v1.4.1.",
+          evidence: {
+            kind: "reported",
+            source:
+              "agent-context-doctor's pinned accuracy benchmark (bench/run.mjs) on 15 public repositories with manually labeled findings, as recorded when issue #103 closed on December 20, 2026.",
+          },
+        },
         "In October 2026, the integrations 0.1.2 commit in agent-readiness-action was selected for the XERJ Corpus Hub as an attributed open-source reference.",
         "Contributed Agent Readiness Doctor to the GitBot Library on October 12, 2026: a bot that checks repository instructions against the code and proposes fixes for review, using agent-context-doctor and agent-readiness-kit when available.",
         "Kept architecture, security, validation, and final decisions under human engineering review.",
