@@ -108,7 +108,7 @@ export const OPEN_SOURCE_RELEASE_LABEL = "Latest release";
 export const OPEN_SOURCE_INSTALL_LABEL = "Install";
 
 export const OPEN_SOURCE_INSTALL_NOTE =
-  "Install the three audit CLIs from their GitHub release commits; the npx commands need npm 11 or later (Node 24 ships npm 11). Unscoped npm packages sharing their names are unrelated, and the scoped @alipajand packages are not yet on npm. ci-kit's CLI is published on npm as @alipajand/ci-kit with build provenance; pin its actions to a release tag or commit SHA. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the December 19, 2026 publishing record.";
+  "The three audit CLIs are published on npm as @alipajand/agent-context-doctor, @alipajand/agent-readiness-kit, and @alipajand/agent-pr-reviewer-lite, with build provenance; unscoped npm packages sharing their names are unrelated. ci-kit's CLI is published on npm as @alipajand/ci-kit with build provenance; pin its actions to a release tag or commit SHA. The MCP server is published as @alipajand/agent-readiness-mcp. The skill and Claude Code plugin install from GitHub; the GitBot bot installs through its Marketplace. Release and directory status follows the December 20, 2026 publishing record.";
 export const OPEN_SOURCE_FORMAT_LABEL = "Format";
 
 export const OPEN_SOURCE_CONTRIBUTION_LABEL = "What it demonstrates";
@@ -271,8 +271,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     version: "1.4.0",
     releasedOn: "December 20, 2026 · first release September 2026",
     format: "TypeScript CLI (acd)",
-    install:
-      "npx --yes --allow-git=all --package=github:alipajand/agent-context-doctor#2da7fd5a4d73d3d0f197290f0d5ce1b8a95bcc9f -- acd audit",
+    install: "npx @alipajand/agent-context-doctor@1.4.0 audit",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Agents follow their instruction files literally. A stray “skip tests if they’re slow,” a TODO placeholder, or two files that contradict each other quietly steer the agent toward bad changes.",
@@ -293,8 +292,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     version: "1.2.2",
     releasedOn: "December 20, 2026 · first release September 2026",
     format: "TypeScript CLI",
-    install:
-      "pnpm add -D github:alipajand/agent-pr-reviewer-lite#bc1bd1943f0e5e9d148f31661832812499f96828",
+    install: "pnpm add -D @alipajand/agent-pr-reviewer-lite@1.2.2",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Agent-written pull requests touch many files. An offline pre-screen that runs in about 100 ms tells reviewers, or an LLM reviewer, where attention is actually needed.",
@@ -315,8 +313,7 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     version: "1.2.3",
     releasedOn: "December 20, 2026 · first release September 2026",
     format: "TypeScript CLI (ark)",
-    install:
-      "npx --yes --allow-git=all --package=github:alipajand/agent-readiness-kit#652a5e62af207f55a48e69fdf6746e8d8723a957 -- ark audit",
+    install: "npx @alipajand/agent-readiness-kit@1.2.3 audit",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Teams often adopt AI-assisted development before their conventions, documentation, and validation paths can carry it. The score makes those gaps concrete.",
