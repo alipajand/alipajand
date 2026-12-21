@@ -201,11 +201,11 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repositoryUrl:
       "https://github.com/alipajand/agent-readiness-action/tree/main/integrations/mcp-package",
     summary:
-      "A local stdio MCP server that exposes repository readiness and agent-context audits to an editor or other MCP host. 0.1.2 is published on npm and in the official MCP Registry; 0.1.8, with the current engines (agent-readiness-kit 1.2.3, agent-context-doctor 1.4.0), is tagged on GitHub and not yet on npm.",
-    version: "0.1.2",
-    releasedOn: "October 13, 2026 · integrations release",
+      "A local stdio MCP server that exposes repository readiness and agent-context audits to an editor or other MCP host. 0.1.8, with the current engines (agent-readiness-kit 1.2.3, agent-context-doctor 1.4.0), is published on npm with build provenance and in the official MCP Registry.",
+    version: "0.1.8",
+    releasedOn: "December 20, 2026 · integrations release",
     format: "MCP server · Node.js 22.13+ (23.5+ on Node.js 23)",
-    install: "npx -y @alipajand/agent-readiness-mcp@0.1.2 --root /path/to/projects",
+    install: "npx -y @alipajand/agent-readiness-mcp@0.1.8 --root /path/to/projects",
     testedCapabilitiesLabel: "Why it matters",
     testedCapabilities: [
       "Exposes audit_repository, audit_agent_context, and get_audit_report, with structured findings, engine commits, and paginated reports.",
