@@ -291,8 +291,9 @@ for (const browserName of BROWSERS) {
     for (const width of [320, 768, 1024]) {
       for (const path of ROUTES) {
         test(`Tab reaches every control on ${path} at ${width}px`, async ({ openPage }) => {
-          // A full walk of a long page takes about a minute alone and can pass two in a parallel run.
-          test.setTimeout(LONG_WALKS.has(path) ? 240_000 : 120_000);
+          // A long walk takes about a minute alone. In CI the longest took 2.3 to over 4 minutes,
+          // depending on the runner.
+          test.setTimeout(LONG_WALKS.has(path) ? 360_000 : 120_000);
           const page = await openPage(browserName, { viewport: viewportFor(width) });
           expect(await walk(page, browserName, path, width)).toEqual(CLEAN_WALK);
         });
