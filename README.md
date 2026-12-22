@@ -108,6 +108,14 @@ Merged work first. Every pull request is linked under its status, and each proje
       <td>1 merged</td>
     </tr>
     <tr>
+      <td nowrap><a href="https://github.com/amannn/next-intl/pulls?q=is%3Apr+author%3Aalipajand">next-intl</a></td>
+      <td>
+        Fixed navigation types that rejected valid links once a union held more than 25 localized pathnames, by grouping pathnames that share the same params.<br>
+        <sub>Merged: <a href="https://github.com/amannn/next-intl/pull/2620">#2620</a></sub>
+      </td>
+      <td>1 merged</td>
+    </tr>
+    <tr>
       <td nowrap><a href="https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Aalipajand">Meshery</a></td>
       <td>
         Replaced Makefile targets that do not exist in the code-contributor agent instructions with the lint and test commands the repository already runs.<br>

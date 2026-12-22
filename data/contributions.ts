@@ -366,6 +366,22 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
     ],
   },
   {
+    repository: "amannn/next-intl",
+    number: 2620,
+    kind: "pr",
+    type: "production-fix",
+    category: "Typed navigation",
+    domain: "TypeScript type system · localized routing",
+    problem:
+      "With localized pathnames, passing a union of more than 25 valid pathnames to Link, useRouter, getPathname or redirect failed type-checking. TypeScript stops relating an object to a discriminated union beyond 25 combinations, and the href type had one member per pathname (#726).",
+    summary:
+      "Groups pathnames by their dynamic segments, so the href type has one member per group and a union that shares the same params matches a single member. It changes types only; the emitted JavaScript is identical. Unions of more than 25 pathnames with different dynamic segments still reach the TypeScript limit.",
+    evidence: [
+      "The new type tests fail on the previous types and pass with the change. A reproducible matrix gave the same results on 13 TypeScript versions from 5.0 to 7.1, with up to 500 routes.",
+      "The pull request states the cost: links to a single pathname need up to about 2.2 times the type instantiations, with no measured increase in check time beyond noise. Performance was not measured again after the review simplified the types.",
+    ],
+  },
+  {
     repository: "VoltAgent/awesome-design-md",
     number: 485,
     kind: "issue",

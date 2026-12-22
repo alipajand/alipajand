@@ -296,6 +296,27 @@ describe("OpenSourcePageContent", () => {
     }
   );
 
+  it("should list the merged next-intl pull request and link to all of them", () => {
+    renderPage();
+
+    const entry = article("next-intl");
+    expect(
+      within(entry).getByText("Pull request author · merged December 22, 2026")
+    ).toBeInTheDocument();
+    const list = within(entry).getByRole("list", {
+      name: openSourceUpstreamListLabel("next-intl"),
+    });
+    const link = within(list).getByRole("link", { name: /#2620/ });
+    expect(link).toHaveAttribute("href", "https://github.com/amannn/next-intl/pull/2620");
+    expect(link.closest("li")).toHaveTextContent("Merged");
+    expect(
+      within(entry).getByRole("link", { name: "View my pull requests to next-intl on GitHub" })
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/amannn/next-intl/pulls?q=is%3Apr+author%3Aalipajand"
+    );
+  });
+
   it("opens upstream and external links in separate tabs without sharing the opener or referrer", () => {
     const { container } = renderPage();
     const links = container.querySelectorAll('main a[href^="https://"], #upstream a');
@@ -366,6 +387,7 @@ describe("OpenSourcePageContent", () => {
       "agent-readiness-action",
       "Archify",
       "career-ops",
+      "next-intl",
       "Meshery",
       "Next.js",
       "Storybook",
