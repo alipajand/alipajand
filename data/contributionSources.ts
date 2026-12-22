@@ -16,6 +16,7 @@ export const CURATED_UPSTREAM_REPOSITORIES = [
   ...LEGACY_ANCHOR_REPOSITORIES,
   "tt-a1i/archify",
   "meshery/meshery",
+  "amannn/next-intl",
 ] as const;
 
 /** The owner's own repositories: only their visibility and latest release are recorded. */
