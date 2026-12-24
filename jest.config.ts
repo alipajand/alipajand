@@ -36,6 +36,8 @@ const ESM_PACKAGES = [
   "entities",
   "d3-[a-z-]+",
   "internmap",
+  // Its browser build is ESM only; "+" is how pnpm writes the scope separator.
+  "@vercel[+/]analytics",
 ];
 
 const jestConfig = async (): Promise<Config> => {

@@ -1,19 +1,24 @@
+import { track } from "@vercel/analytics";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
 import { SearchTrigger } from "components/hairline/CommandPalette/SearchTrigger";
 import { NAV_SEARCH_LABEL } from "data/nav";
 import { SEARCH_LOAD_FAILED, SEARCH_GROUP_LABELS, searchEmptyTitle } from "data/search";
+import { ANALYTICS_EVENTS, TRACKED_RESUME_PDF_PATH } from "utils/analytics";
 import type { SearchEntry } from "utils/searchRank";
 import { readRecentSearches } from "utils/searchRecent";
 
 const push = jest.fn();
 jest.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+jest.mock("@vercel/analytics", () => ({ track: jest.fn() }));
 
 const INDEX: SearchEntry[] = [
   { group: "pages", title: "Home", href: "/" },
   { group: "pages", title: "Writing", href: "/writing", detail: "Notes" },
   { group: "case-studies", title: "LedgerGuard", href: "/portfolio/ledgerguard", detail: "SaaS" },
   { group: "writing", title: "Design systems that stick", href: "/writing/design-systems" },
+  // A file, not a route. Kept out of "pages" so the starting list stays two options long.
+  { group: "writing", title: "Resume PDF", href: TRACKED_RESUME_PDF_PATH },
 ];
 
 const respond = (ok: boolean) =>
@@ -33,6 +38,7 @@ beforeAll(() => {
 
 beforeEach(() => {
   push.mockClear();
+  jest.mocked(track).mockClear();
   window.localStorage.clear();
   global.fetch = respond(true);
 });
@@ -143,6 +149,35 @@ describe("CommandPalette", () => {
     await waitFor(() => expect(options()).toHaveLength(2));
     fireEvent.click(options()[1]);
     expect(push).toHaveBeenCalledWith("/writing");
+  });
+
+  it("should count the resume PDF opened from a result, by click or with Enter", async () => {
+    // jsdom reports the file navigation it does not perform.
+    const navigation = jest.spyOn(console, "error").mockImplementation(() => {});
+    render(<SearchTrigger />);
+
+    fireEvent.change(await openWithShortcut(), { target: { value: "pdf" } });
+    await waitFor(() => expect(options()).toHaveLength(1));
+    fireEvent.click(options()[0]);
+    const input = await openWithShortcut();
+    fireEvent.change(input, { target: { value: "pdf" } });
+    await waitFor(() => expect(options()).toHaveLength(1));
+    fireEvent.keyDown(input, { key: "Enter" });
+
+    expect(track).toHaveBeenCalledTimes(2);
+    expect(track).toHaveBeenNthCalledWith(1, ANALYTICS_EVENTS.resumeDownloaded);
+    expect(track).toHaveBeenNthCalledWith(2, ANALYTICS_EVENTS.resumeDownloaded);
+    expect(push).not.toHaveBeenCalled();
+    navigation.mockRestore();
+  });
+
+  it("should count nothing for a page opened from a result", async () => {
+    render(<SearchTrigger />);
+    await openWithShortcut();
+    await waitFor(() => expect(options()).toHaveLength(2));
+    fireEvent.click(options()[1]);
+
+    expect(track).not.toHaveBeenCalled();
   });
 
   it("should say so when nothing matches", async () => {

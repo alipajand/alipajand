@@ -12,6 +12,7 @@ import {
 } from "data/site";
 import { PropsWithChildren } from "react";
 import { archivo, geistMono } from "./fonts";
+import { Analytics } from "components/Analytics/Analytics";
 import { SiteShell } from "components/hairline/SiteShell/SiteShell";
 import { StructuredData } from "components/StructuredData/StructuredData";
 import { RouteChangeFocus } from "components/RouteChangeFocus/RouteChangeFocus";
@@ -93,6 +94,9 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
+/** Only where Vercel serves the analytics script: not locally and not in CI. */
+const ANALYTICS_ENABLED = process.env.VERCEL === "1";
+
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
@@ -120,6 +124,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
         <StructuredData />
         <RouteChangeFocus />
         <SiteShell>{children}</SiteShell>
+        {ANALYTICS_ENABLED ? <Analytics /> : null}
       </body>
     </html>
   );
