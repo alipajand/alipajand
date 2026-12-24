@@ -6,10 +6,11 @@ allowBuilds:
 overrides:
   brace-expansion: 5.0.12
   browserslist: "^4.28.7"
-  glob@>=13.0.5 <14.0.6: "^14.0.6"
+  glob@>=9.0.0 <14.0.6: "^14.0.6"
   js-yaml: ">=5.2.2"
   minimatch: ">=11.0.1"
   nanoid: "^3.3.18"
+  parse5@>=7.0.0 <8.1.1: "^8.1.1"
   postcss: ">=8.5.23"
   sharp@<0.35.0: 0.35.0
   source-map-js: ">=1.2.2"
