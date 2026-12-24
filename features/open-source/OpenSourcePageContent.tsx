@@ -25,12 +25,17 @@ export const OpenSourcePageContent = ({
   publishedArticleHrefs,
 }: OpenSourcePageContentProps) => {
   const contributions = buildContributionViews(snapshot);
-  const upstream = OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) => ({
-    project,
-    contributions: contributions.filter(
-      (item) => item.repository === project.repository && item.createdAt >= "2026-01-01"
-    ),
-  })).filter((entry) => entry.contributions.length > 0);
+  const upstream = OPEN_SOURCE_UPSTREAM_PROJECTS.filter((project) => !project.timelineOnly)
+    .map((project) => {
+      const all = contributions.filter((item) => item.repository === project.repository);
+      return {
+        project,
+        contributions: all.filter((item) => item.createdAt >= "2026-01-01"),
+        // What the timeline shows for this repository, which has no cut-off year.
+        total: all.length,
+      };
+    })
+    .filter((entry) => entry.contributions.length > 0);
 
   return (
     <main id="main-content" tabIndex={-1}>

@@ -34,8 +34,10 @@ import {
   OPEN_SOURCE_TECHNOLOGY_BADGES,
   OPEN_SOURCE_TECHNOLOGY_HEADING,
   OPEN_SOURCE_TIMELINE_HEADING,
+  OPEN_SOURCE_TIMELINE_ID,
   OPEN_SOURCE_UPSTREAM_HEADING,
   OPEN_SOURCE_UPSTREAM_PROJECTS,
+  OPEN_SOURCE_UPSTREAM_SHOWN,
   openSourceCopiedAnnouncement,
   openSourceCopyAriaLabel,
   openSourceInstallAriaLabel,
@@ -44,7 +46,9 @@ import {
   openSourceRepositoryAriaLabel,
   openSourceRouteReadout,
   openSourceSelectedAnnouncement,
+  openSourceResultCount,
   openSourceUpstreamListLabel,
+  openSourceUpstreamViewAllAriaLabel,
 } from "data/openSourcePage";
 import { CANONICAL_URL } from "data/site";
 import { type ContributionSnapshot, contributionKey } from "utils/contributionSnapshot";
@@ -325,7 +329,10 @@ describe("OpenSourcePageContent", () => {
 
   it("opens upstream and external links in separate tabs without sharing the opener or referrer", () => {
     const { container } = renderPage();
-    const links = container.querySelectorAll('main a[href^="https://"], #upstream a');
+    // "View all" stays on the page: it jumps to the timeline.
+    const links = container.querySelectorAll(
+      `main a[href^="https://"], #upstream a:not([href$="#${OPEN_SOURCE_TIMELINE_ID}"])`
+    );
     for (const link of links) {
       expect(link.getAttribute("href")).not.toMatch(/^#/);
       expect(link).toHaveAttribute("target", "_blank");
@@ -333,6 +340,97 @@ describe("OpenSourcePageContent", () => {
         expect.arrayContaining(["nofollow", "noopener", "noreferrer"])
       );
     }
+  });
+
+  describe("an upstream card with more items than it shows", () => {
+    const repository = "career-ops-hq/career-ops";
+    const all = VIEWS.filter((view) => view.repository === repository);
+    const viewAll = () =>
+      within(article("career-ops")).getByRole("link", {
+        name: openSourceUpstreamViewAllAriaLabel("career-ops", all.length),
+      });
+    const scrollIntoView = jest.fn();
+
+    beforeEach(() => {
+      Element.prototype.scrollIntoView = scrollIntoView;
+    });
+
+    afterEach(() => {
+      scrollIntoView.mockClear();
+      window.history.replaceState(null, "", "/");
+    });
+
+    it("should list only the newest items and link to the rest in the timeline", () => {
+      renderPage();
+
+      expect(all.length).toBeGreaterThan(OPEN_SOURCE_UPSTREAM_SHOWN);
+      const list = within(article("career-ops")).getByRole("list", {
+        name: openSourceUpstreamListLabel("career-ops"),
+      });
+      expect(
+        within(list)
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href"))
+      ).toEqual(all.slice(0, OPEN_SOURCE_UPSTREAM_SHOWN).map((view) => view.url));
+      expect(viewAll()).toHaveTextContent(`View all ${all.length}`);
+      expect(viewAll()).toHaveAttribute(
+        "href",
+        `?repo=career-ops-hq%2Fcareer-ops#${OPEN_SOURCE_TIMELINE_ID}`
+      );
+      expect(viewAll()).not.toHaveAttribute("target");
+    });
+
+    it("should filter the timeline to that repository, scroll there smoothly and move focus", () => {
+      renderPage();
+
+      fireEvent.click(viewAll());
+
+      expect(window.location.search).toBe("?repo=career-ops-hq%2Fcareer-ops");
+      expect(window.location.hash).toBe(`#${OPEN_SOURCE_TIMELINE_ID}`);
+      const timeline = screen.getByRole("region", { name: OPEN_SOURCE_TIMELINE_HEADING });
+      expect(timeline).toHaveFocus();
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
+      expect(scrollIntoView.mock.contexts[0]).toBe(timeline);
+      expect(within(timeline).getByRole("status")).toHaveTextContent(
+        openSourceResultCount(all.length, VIEWS.length)
+      );
+    });
+
+    it("should jump without animation when reduced motion is requested", () => {
+      installMatchMedia(true);
+      renderPage();
+
+      fireEvent.click(viewAll());
+
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
+    });
+
+    it("should leave a modified click to the browser", () => {
+      renderPage();
+
+      fireEvent.click(viewAll(), { metaKey: true });
+
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      expect(window.location.search).toBe("");
+    });
+
+    it("should not offer the link on a card that already shows everything", () => {
+      renderPage();
+
+      expect(within(article("Storybook")).queryByRole("link", { name: /^View all/ })).toBeNull();
+    });
+  });
+
+  it("should leave a timeline-only project out of the upstream cards and keep its work in the timeline", () => {
+    renderPage();
+
+    const hidden = OPEN_SOURCE_UPSTREAM_PROJECTS.filter((project) => project.timelineOnly);
+    expect(hidden.map((project) => project.title)).toEqual(["GitBot Library"]);
+    expect(article("GitBot Library")).toBeNull();
+    const timeline = screen.getByRole("region", { name: OPEN_SOURCE_TIMELINE_HEADING });
+    expect(
+      timeline.querySelector('a[href="https://github.com/gitbot-hq/Library/pull/99"]')
+    ).not.toBeNull();
   });
 
   it("limits upstream cards to items opened since 2026 and keeps the full timeline", () => {

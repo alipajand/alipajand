@@ -14,6 +14,7 @@ import {
   OPEN_SOURCE_UPSTREAM_ID,
   OPEN_SOURCE_UPSTREAM_LEDE,
   OPEN_SOURCE_UPSTREAM_ROLE_LABEL,
+  OPEN_SOURCE_UPSTREAM_SHOWN,
   type OpenSourceUpstreamHighlight,
   type OpenSourceUpstreamProject,
   openSourceHighlightPullAriaLabel,
@@ -23,16 +24,21 @@ import {
   openSourceRepositoryAriaLabel,
   openSourceUpstreamListLabel,
   openSourceUpstreamRepositoryUrl,
+  openSourceUpstreamViewAllAriaLabel,
+  openSourceUpstreamViewAllLabel,
 } from "data/openSourcePage";
 import { NewTabLink } from "features/open-source/NewTabLink";
 import { ContributionStatusBadge } from "features/open-source/ContributionStatusBadge";
 import styles from "features/open-source/OpenSourceContributions.module.css";
 import { OpenSourceFreshness } from "features/open-source/OpenSourceFreshness";
+import { OpenSourceViewAllLink } from "features/open-source/OpenSourceViewAllLink";
 import { type ContributionView, highlightContribution } from "utils/contributions";
 
 interface UpstreamEntry {
   project: OpenSourceUpstreamProject;
   contributions: readonly ContributionView[];
+  /** Every item the timeline lists for this repository. */
+  total: number;
 }
 
 interface UpstreamCardProps extends UpstreamEntry {
@@ -133,11 +139,17 @@ const HighlightFigure = ({ projectTitle, highlight, pull }: Omit<HighlightProps,
   );
 };
 
-const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: UpstreamCardProps) => {
+const UpstreamCard = ({
+  project,
+  contributions,
+  total,
+  publishedArticleHrefs,
+}: UpstreamCardProps) => {
   const slug = openSourceProjectSlug(project.title);
   const titleId = `${slug}-t`;
   const listId = `${slug}-prs`;
   const articles = openSourcePublishedArticles(project, publishedArticleHrefs);
+  const shown = contributions.slice(0, OPEN_SOURCE_UPSTREAM_SHOWN);
   const pull = highlightContribution(project, contributions);
   const highlight = project.highlight && pull ? { highlight: project.highlight, pull } : null;
 
@@ -172,7 +184,7 @@ const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: Upstrea
             {openSourceUpstreamListLabel(project.title)}
           </p>
           <ul className={styles.prs} aria-labelledby={listId}>
-            {contributions.map((contribution) => (
+            {shown.map((contribution) => (
               <li key={contribution.key}>
                 <ContributionStatusBadge
                   status={contribution.status}
@@ -185,6 +197,16 @@ const UpstreamCard = ({ project, contributions, publishedArticleHrefs }: Upstrea
               </li>
             ))}
           </ul>
+          {total > shown.length ? (
+            <OpenSourceViewAllLink
+              repository={project.repository}
+              className={styles.repo}
+              aria-label={openSourceUpstreamViewAllAriaLabel(project.title, total)}
+            >
+              {openSourceUpstreamViewAllLabel(total)}
+              <Chev />
+            </OpenSourceViewAllLink>
+          ) : null}
           {project.notes?.map((note, index) => (
             <p key={index} className={styles.cardNote}>
               {note}
@@ -265,11 +287,12 @@ export const OpenSourceUpstream = ({
       <OpenSourceFreshness fetchedAt={fetchedAt} />
       {featured.length ? (
         <ul className={styles.featuredList}>
-          {featured.map(({ project, contributions }) => (
+          {featured.map(({ project, contributions, total }) => (
             <li key={project.repository}>
               <UpstreamCard
                 project={project}
                 contributions={contributions}
+                total={total}
                 publishedArticleHrefs={publishedArticleHrefs}
               />
             </li>
@@ -277,11 +300,12 @@ export const OpenSourceUpstream = ({
         </ul>
       ) : null}
       <ul className={styles.cards}>
-        {rest.map(({ project, contributions }) => (
+        {rest.map(({ project, contributions, total }) => (
           <li key={project.repository}>
             <UpstreamCard
               project={project}
               contributions={contributions}
+              total={total}
               publishedArticleHrefs={publishedArticleHrefs}
             />
           </li>

@@ -76,6 +76,11 @@ export interface OpenSourceUpstreamProject {
   contribution: string;
   /** Context that belongs to no single pull request. */
   notes?: readonly string[];
+  /**
+   * No card under Upstream projects: the timeline already covers the work. The project still
+   * counts on the homepage, the resume and llms.txt.
+   */
+  timelineOnly?: boolean;
   articles?: OpenSourceArticle[];
   externalReferences?: OpenSourceExternalReference[];
   /** Shown above the other upstream projects, across the full width. */
@@ -448,6 +453,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
       "GitBot publishes community-built tools in its Marketplace. I contributed Agent Readiness Doctor to the Library.",
     role: "Pull request author · merged October 12, 2026",
     format: "GitBot Marketplace tool",
+    timelineOnly: true,
     contribution:
       "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
   },
@@ -662,6 +668,11 @@ export const openSourceHighlightPullAriaLabel = (projectTitle: string, number: n
   `Open ${projectTitle} pull request #${number} on GitHub`;
 export const openSourceUpstreamListLabel = (projectTitle: string): string =>
   `My ${projectTitle} pull requests and issues`;
+/** A card lists its newest items; the timeline holds the rest. */
+export const OPEN_SOURCE_UPSTREAM_SHOWN = 3;
+export const openSourceUpstreamViewAllLabel = (total: number): string => `View all ${total}`;
+export const openSourceUpstreamViewAllAriaLabel = (projectTitle: string, total: number): string =>
+  `View all ${total} ${projectTitle} pull requests and issues`;
 
 export const OPEN_SOURCE_TIMELINE_ID = "contributions";
 export const OPEN_SOURCE_TIMELINE_HEADING = "Pull requests and issues";

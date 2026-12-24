@@ -143,6 +143,31 @@ test.describe("open-source contributions", () => {
     await expect(disclosure.getByText("Verification", { exact: true })).toBeVisible();
   });
 
+  test("should jump from a card to its repository in the timeline, and come back", async ({
+    page,
+  }) => {
+    await page.goto("/open-source");
+    await settle(page);
+    const card = page.locator("#p-career-ops");
+    await expect(
+      card.getByRole("list", { name: "My career-ops pull requests and issues" }).getByRole("link")
+    ).toHaveCount(3);
+    const viewAll = card.getByRole("link", {
+      name: `View all ${CAREER_OPS} career-ops pull requests and issues`,
+    });
+
+    await viewAll.click();
+    await expect(page).toHaveURL(/\?repo=career-ops-hq%2Fcareer-ops#contributions$/);
+    await expect(count(page)).toHaveText(`${CAREER_OPS} of ${TOTAL} contributions`);
+    await expect(timeline(page)).toBeFocused();
+    await expect(page.locator("#contributions-title")).toBeInViewport();
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/open-source$/);
+    await expect(count(page)).toHaveText(`${TOTAL} contributions`);
+    await expect(viewAll).toBeInViewport();
+  });
+
   test("opens the upstream pull request on GitHub in a new tab and keeps the card in view", async ({
     page,
     context,

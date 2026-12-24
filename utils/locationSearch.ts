@@ -20,3 +20,9 @@ export const replaceLocationSearch = (search: string) => {
   window.history.replaceState(window.history.state, "", `${pathname}${search}${hash}`);
   window.dispatchEvent(new Event(LOCATION_SEARCH_EVENT));
 };
+
+/** Push, for a jump to another part of the page: Back returns to where the reader was. */
+export const pushLocationSearch = (search: string, hash: string) => {
+  window.history.pushState(window.history.state, "", `${window.location.pathname}${search}${hash}`);
+  window.dispatchEvent(new Event(LOCATION_SEARCH_EVENT));
+};
