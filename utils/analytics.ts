@@ -36,8 +36,25 @@ export const linkClickEvent = (href: string | null): string | null => {
   return null;
 };
 
+/** For an activation that is not a click on a link, such as a search result opening a file. */
+export const trackLinkOpened = (href: string | null) => {
+  const event = linkClickEvent(href);
+  if (event) track(event);
+};
+
 export const trackLinkClick = (target: EventTarget | null) => {
   if (!(target instanceof Element)) return;
-  const event = linkClickEvent(target.closest("a")?.getAttribute("href") ?? null);
-  if (event) track(event);
+  trackLinkOpened(target.closest("a")?.getAttribute("href") ?? null);
+};
+
+/**
+ * Holds events until Vercel's script loads and reads `window.vaq`. `track` drops an event when
+ * `window.va` is missing, and the package only creates it once its component mounts, which here
+ * is after a dynamic import. This is the package's own queue, so it then leaves it in place.
+ */
+export const startAnalyticsQueue = () => {
+  if (window.va) return;
+  window.va = (...params) => {
+    (window.vaq ??= []).push(params);
+  };
 };

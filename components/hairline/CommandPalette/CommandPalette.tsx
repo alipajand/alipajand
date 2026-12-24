@@ -21,6 +21,7 @@ import {
   searchEmptyTitle,
   searchResultCount,
 } from "data/search";
+import { trackLinkOpened } from "utils/analytics";
 import {
   highlightSegments,
   type SearchEntry,
@@ -145,6 +146,7 @@ export const CommandPalette = ({ open, onClose }: CommandPaletteProps) => {
     rememberRecentSearch(entry.href);
     setRecent(readRecentSearches());
     close();
+    trackLinkOpened(entry.href);
     if (isFile(entry.href)) window.location.assign(entry.href);
     else router.push(entry.href);
   };

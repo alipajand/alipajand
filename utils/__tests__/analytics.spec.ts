@@ -6,11 +6,13 @@ import {
   ANALYTICS_EVENTS,
   contactFailureReason,
   linkClickEvent,
+  startAnalyticsQueue,
   trackContactFailed,
   TRACKED_BOOKING_HREF,
   TRACKED_RESUME_PDF_PATH,
   trackContactSent,
   trackLinkClick,
+  trackLinkOpened,
 } from "utils/analytics";
 
 jest.mock("@vercel/analytics", () => ({ track: jest.fn() }));
@@ -66,6 +68,49 @@ describe("analytics events", () => {
       trackLinkClick(null);
 
       expect(track).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("trackLinkOpened", () => {
+    it("should send the event for a counted address opened without a link", () => {
+      trackLinkOpened(RESUME_PDF_PATH);
+
+      expect(track).toHaveBeenCalledTimes(1);
+      expect(track).toHaveBeenCalledWith(ANALYTICS_EVENTS.resumeDownloaded);
+    });
+
+    it("should send nothing for any other address", () => {
+      trackLinkOpened("/portfolio");
+      trackLinkOpened(null);
+
+      expect(track).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("startAnalyticsQueue", () => {
+    afterEach(() => {
+      delete window.va;
+      delete window.vaq;
+    });
+
+    it("should hold events for Vercel's script to read", () => {
+      startAnalyticsQueue();
+      window.va?.("event", { name: ANALYTICS_EVENTS.contactSent });
+      window.va?.("pageview", { path: "/resume" });
+
+      expect(window.vaq).toEqual([
+        ["event", { name: ANALYTICS_EVENTS.contactSent }],
+        ["pageview", { path: "/resume" }],
+      ]);
+    });
+
+    it("should leave a queue that already exists in place", () => {
+      const existing = jest.fn();
+      window.va = existing;
+
+      startAnalyticsQueue();
+
+      expect(window.va).toBe(existing);
     });
   });
 

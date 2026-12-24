@@ -73,9 +73,11 @@ browser              ──► /_vercel/insights (Vercel Web Analytics; Vercel d
 `components/Analytics` is rendered by the root layout only on Vercel (`VERCEL=1`), so local runs
 and CI request nothing. It records page views, and `utils/analytics.ts` names the four custom
 events: `Contact form sent`, `Contact form failed` (with a `reason`: `rate-limited`, `rejected`,
-`server` or `network`), `Resume PDF downloaded` and `Call booking opened`. No form content is
-sent, no cookie is set, and nothing is stored in the browser. Web Analytics also has to be
-enabled for the project in Vercel.
+`server` or `network`), `Resume PDF downloaded` and `Call booking opened`. The two link events
+are counted from a click or middle click on the link anywhere on the page, and from a search
+result that opens the file. Events sent before Vercel's script has loaded wait in its queue.
+No form content is sent, no cookie is set, and nothing is stored in the browser. Web Analytics
+also has to be enabled for the project in Vercel.
 
 ## Rendering strategy
 
