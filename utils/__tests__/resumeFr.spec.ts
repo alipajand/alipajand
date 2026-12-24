@@ -2,6 +2,8 @@ import { EDUCATION, EXPERIENCE } from "data/experience";
 import { LINKS } from "data/links";
 import {
   RESUME_FR_EDUCATION,
+  RESUME_FR_HEADLINE,
+  RESUME_FR_INDEPENDENT,
   RESUME_FR_LOOKING_FOR,
   RESUME_FR_META_DESCRIPTION,
   RESUME_FR_NOTE,
@@ -18,6 +20,8 @@ import { buildResumeFr, formatFrenchDate, resumeLanguageAlternates } from "utils
 const prose = [
   ...RESUME_FR_SUMMARY,
   RESUME_FR_LOOKING_FOR,
+  RESUME_FR_INDEPENDENT,
+  RESUME_FR_HEADLINE,
   RESUME_FR_NOTE,
   RESUME_FR_META_DESCRIPTION,
   ...RESUME_FR_ROLES.flatMap((role) => [role.role, role.text]),
@@ -71,9 +75,28 @@ describe("French resume", () => {
 
   it("should date itself in French, by the day in UTC", () => {
     expect(formatFrenchDate("2026-12-23")).toBe("23 décembre 2026");
-    expect(formatFrenchDate("2027-01-01")).toBe("1 janvier 2027");
+    expect(formatFrenchDate("2027-01-11")).toBe("11 janvier 2027");
     expect(resume.updated).toBe(RESUME_FR_REVIEWED);
     expect(resume.updatedLabel).toBe(formatFrenchDate(RESUME_FR_REVIEWED));
+  });
+
+  it("should write the first of a month as an ordinal", () => {
+    expect(formatFrenchDate("2027-01-01")).toBe("1er janvier 2027");
+    expect(formatFrenchDate("2027-03-01")).toBe("1er mars 2027");
+    expect(formatFrenchDate("2027-03-10")).toBe("10 mars 2027");
+    expect(formatFrenchDate("2027-03-21")).toBe("21 mars 2027");
+  });
+
+  it("should use one spelling for each borrowed term", () => {
+    for (const text of prose) {
+      expect(text).not.toMatch(/frontend|backend|fullstack|full stack/i);
+      expect(text).not.toMatch(/développeur logiciel\b/i);
+    }
+  });
+
+  it("should not call a pull request merged, since some are still in review", () => {
+    expect(RESUME_FR_INDEPENDENT).toContain("soumises");
+    expect(RESUME_FR_INDEPENDENT).not.toMatch(/fusionn|accept/i);
   });
 
   it("should not call the role an engineer's, a title Quebec reserves", () => {
@@ -90,7 +113,7 @@ describe("French resume", () => {
 
   it("should point only at pages of this site", () => {
     for (const link of RESUME_FR_PAGE_LINKS)
-      expect(link.href).toMatch(/^\/(resume|portfolio|#contact)$/);
+      expect(link.href).toMatch(/^\/(resume|portfolio|open-source|#contact)$/);
   });
 
   describe("hreflang", () => {

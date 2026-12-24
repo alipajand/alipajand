@@ -9,6 +9,7 @@ import {
   RESUME_FR_ENGLISH_LINK_LABEL,
   RESUME_FR_HEADINGS,
   RESUME_FR_HEADLINE,
+  RESUME_FR_INDEPENDENT,
   RESUME_FR_LANG,
   RESUME_FR_LOCATION,
   RESUME_FR_LOOKING_FOR,
@@ -109,6 +110,10 @@ export const ResumeFrPageContent = ({ resume }: { resume: ResumeFr }) => (
           </li>
         ))}
       </ol>
+    </Section>
+
+    <Section id="projets" title={RESUME_FR_HEADINGS.independent}>
+      <p className={styles.entryText}>{RESUME_FR_INDEPENDENT}</p>
     </Section>
 
     <Section id="formation" title={RESUME_FR_HEADINGS.education}>

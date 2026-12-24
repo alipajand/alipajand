@@ -51,11 +51,14 @@ const found = <T>(value: T | undefined, what: string): T => {
 const frenchPeriod = (period: string): string =>
   period.replace(RESUME_FR_PRESENT.en, RESUME_FR_PRESENT.fr);
 
-/** "23 décembre 2026": the day in UTC, as the English resume dates itself. */
+/**
+ * "23 décembre 2026": the day in UTC, as the English resume dates itself. French writes the
+ * first of the month as an ordinal, "1er janvier 2027", which Intl does not.
+ */
 export const formatFrenchDate = (date: string): string =>
-  new Intl.DateTimeFormat(RESUME_FR_LANG, { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${date}T00:00:00Z`)
-  );
+  new Intl.DateTimeFormat(RESUME_FR_LANG, { dateStyle: "long", timeZone: "UTC" })
+    .format(new Date(`${date}T00:00:00Z`))
+    .replace(/^1 /, "1er ");
 
 /** Addresses of the two language versions, for `hreflang`. English is the default. */
 export const resumeLanguageAlternates = (): Record<string, string> => ({
