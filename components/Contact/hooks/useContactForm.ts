@@ -14,6 +14,7 @@ import {
   CONTACT_FORM_ERROR_NETWORK,
   CONTACT_FORM_ERROR_RATE_LIMITED,
 } from "data/contactForm";
+import { contactFailureReason, trackContactFailed, trackContactSent } from "utils/analytics";
 import { composeContactMessage, contactMessageLength } from "utils/contactFields";
 
 export type ContactFormStatus = "idle" | "loading" | "success" | "error";
@@ -99,6 +100,7 @@ export const useContactForm = (): ContactFormHook => {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
+        trackContactFailed(contactFailureReason(res.status));
         setStatus("error");
         setErrorMessage(
           res.status === 429
@@ -109,9 +111,11 @@ export const useContactForm = (): ContactFormHook => {
         );
         return;
       }
+      trackContactSent();
       setStatus("success");
       form.reset(DEFAULT_VALUES);
     } catch {
+      trackContactFailed("network");
       setStatus("error");
       setErrorMessage(CONTACT_FORM_ERROR_NETWORK);
     }

@@ -1,9 +1,12 @@
 import React, { act } from "react";
 import { fireEvent, render, renderHook, waitFor } from "@testing-library/react";
 import { useContactForm } from "components/Contact/hooks/useContactForm";
+import { track } from "@vercel/analytics";
 import { CONTACT_FORM_ERROR_NETWORK, CONTACT_FORM_ERROR_RATE_LIMITED } from "data/contactForm";
+import { ANALYTICS_EVENTS } from "utils/analytics";
 
 global.fetch = jest.fn();
+jest.mock("@vercel/analytics", () => ({ track: jest.fn() }));
 
 const originalError = console.error;
 beforeAll(() => {
@@ -123,6 +126,8 @@ describe("useContactForm", () => {
       expect(result.current.selectors.status).toBe("success");
       expect(result.current.selectors.isSubmitting).toBe(false);
       expect(result.current.selectors.errorMessage).toBeNull();
+      expect(track).toHaveBeenCalledTimes(1);
+      expect(track).toHaveBeenCalledWith(ANALYTICS_EVENTS.contactSent);
     });
 
     it("should prepend the company to the message body when provided", async () => {
@@ -262,6 +267,10 @@ describe("useContactForm", () => {
 
       expect(result.current.selectors.status).toBe("error");
       expect(result.current.selectors.errorMessage).toBe(CONTACT_FORM_ERROR_RATE_LIMITED);
+      expect(track).toHaveBeenCalledTimes(1);
+      expect(track).toHaveBeenCalledWith(ANALYTICS_EVENTS.contactFailed, {
+        reason: "rate-limited",
+      });
     });
 
     it("should handle fetch errors", async () => {
@@ -283,6 +292,8 @@ describe("useContactForm", () => {
 
       expect(result.current.selectors.status).toBe("error");
       expect(result.current.selectors.errorMessage).toBe(CONTACT_FORM_ERROR_NETWORK);
+      expect(track).toHaveBeenCalledTimes(1);
+      expect(track).toHaveBeenCalledWith(ANALYTICS_EVENTS.contactFailed, { reason: "network" });
     });
 
     it("should handle invalid JSON response", async () => {
