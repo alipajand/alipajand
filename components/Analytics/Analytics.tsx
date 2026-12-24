@@ -18,9 +18,13 @@ export const Analytics = () => {
   useEffect(() => {
     startAnalyticsQueue();
     let mounted = true;
-    void import("@vercel/analytics/next").then((module) => {
-      if (mounted) setVercelAnalytics(() => module.Analytics);
-    });
+    import("@vercel/analytics/next").then(
+      (module) => {
+        if (mounted) setVercelAnalytics(() => module.Analytics);
+      },
+      // The chunk failed to load: this visit goes uncounted, and the page is unaffected.
+      () => {}
+    );
     return () => {
       mounted = false;
     };
