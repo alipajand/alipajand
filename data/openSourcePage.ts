@@ -81,6 +81,8 @@ export interface OpenSourceUpstreamProject {
    * counts on the homepage, the resume and llms.txt.
    */
   timelineOnly?: boolean;
+  /** Left off the resume, which has to print on two Letter pages. */
+  offResume?: boolean;
   articles?: OpenSourceArticle[];
   externalReferences?: OpenSourceExternalReference[];
   /** Shown above the other upstream projects, across the full width. */
@@ -541,6 +543,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
       "Supabase is an open-source Postgres development platform. I opened a pull request to its SSL enforcement guide, which told readers to put the CA certificate in a directory libpq does not read.",
     role: "Pull request author · first pull request December 24, 2026",
     format: "Postgres development platform · TypeScript monorepo · Apache 2.0 license",
+    offResume: true,
     contribution:
       "I reproduce a documentation bug before correcting it. The guide’s own steps failed against a local PostgreSQL server with TLS, and each change made in review was tested the same way.",
     externalReferences: [

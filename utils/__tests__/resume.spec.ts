@@ -234,8 +234,12 @@ describe("buildResume", () => {
       expect(Object.values(MAINTAINED_TOOL_SUMMARIES)).toContain(project.summary);
     }
     expect(resume.upstream.map((project) => project.title)).toEqual(
-      OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) => project.title)
+      OPEN_SOURCE_UPSTREAM_PROJECTS.filter((project) => !project.offResume).map(
+        (project) => project.title
+      )
     );
+    // One more line pushes the Letter print onto a third page (e2e/resume.e2e.ts).
+    expect(resume.upstream.map((project) => project.title)).not.toContain("Supabase");
     for (const project of resume.upstream) {
       const repository = OPEN_SOURCE_UPSTREAM_PROJECTS.find(
         (entry) => entry.title === project.title

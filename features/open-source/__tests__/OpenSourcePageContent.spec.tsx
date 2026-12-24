@@ -405,10 +405,55 @@ describe("OpenSourcePageContent", () => {
       expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
     });
 
+    describe("when Back is pressed", () => {
+      const back = () =>
+        act(() => {
+          window.history.replaceState(null, "", "/");
+          window.dispatchEvent(new PopStateEvent("popstate"));
+        });
+      let scrollTo: jest.SpyInstance;
+
+      beforeEach(() => {
+        jest.useFakeTimers();
+        window.history.replaceState(null, "", "/");
+        scrollTo = jest.spyOn(window, "scrollTo").mockImplementation(() => {});
+      });
+
+      afterEach(() => {
+        jest.useRealTimers();
+      });
+
+      it("should return to the card while the page may still be scrolling", () => {
+        renderPage();
+
+        fireEvent.click(viewAll());
+        back();
+
+        expect(scrollTo).toHaveBeenCalledWith({ top: window.scrollY, behavior: "instant" });
+      });
+
+      it("should leave the place to the browser once a scroll can no longer be running", () => {
+        renderPage();
+
+        fireEvent.click(viewAll());
+        act(() => {
+          jest.advanceTimersByTime(3000);
+        });
+        back();
+
+        expect(scrollTo).not.toHaveBeenCalled();
+      });
+    });
+
     it("should leave a modified click to the browser", () => {
       renderPage();
+      // jsdom cannot follow the link; only the handler's own choice is under test.
+      const followed = jest.fn((event: Event) => event.preventDefault());
+      viewAll().addEventListener("click", followed);
 
       fireEvent.click(viewAll(), { metaKey: true });
+
+      expect(followed).toHaveBeenCalledTimes(1);
 
       expect(scrollIntoView).not.toHaveBeenCalled();
       expect(window.location.search).toBe("");
