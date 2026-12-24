@@ -4,6 +4,7 @@ import { NOW_UPDATED } from "data/now";
 import { PLAYGROUND_LABS, PLAYGROUND_PATH } from "data/playground";
 import { QUALITY_PATH } from "data/quality";
 import { RESUME_PATH } from "data/resume";
+import { RESUME_FR_PATH, RESUME_FR_REVIEWED } from "data/resumeFr";
 import { CANONICAL_URL } from "data/site";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
 import { currentTime } from "utils/clock";
@@ -51,6 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: resumeUpdated(CONTRIBUTION_SNAPSHOT),
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${CANONICAL_URL}${RESUME_FR_PATH}`,
+      lastModified: RESUME_FR_REVIEWED,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${CANONICAL_URL}/engineering-principles`,

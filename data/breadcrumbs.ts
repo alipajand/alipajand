@@ -15,6 +15,7 @@ export const BREADCRUMB_NOW_LABEL = "Now";
 export const BREADCRUMB_OPEN_SOURCE_LABEL = "Open source";
 
 export const BREADCRUMB_RESUME_LABEL = "Resume";
+export const BREADCRUMB_RESUME_FR_LABEL = "Français";
 
 export type BreadcrumbNavItem = {
   label: string;
@@ -76,6 +77,12 @@ export const openSourceBreadcrumbs = (): BreadcrumbNavItem[] => [
 export const resumeBreadcrumbs = (): BreadcrumbNavItem[] => [
   { label: BREADCRUMB_HOME_LABEL, href: "/" },
   { label: BREADCRUMB_RESUME_LABEL },
+];
+
+export const resumeFrBreadcrumbs = (): BreadcrumbNavItem[] => [
+  { label: BREADCRUMB_HOME_LABEL, href: "/" },
+  { label: BREADCRUMB_RESUME_LABEL, href: "/resume" },
+  { label: BREADCRUMB_RESUME_FR_LABEL },
 ];
 
 export const BREADCRUMB_PLAYGROUND_LABEL = "Playground";

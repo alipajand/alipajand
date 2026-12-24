@@ -205,6 +205,7 @@ export const AUDIT_ROUTES: readonly AuditRoute[] = [
   { name: "engineering-quality", path: "/engineering/quality", family: "engineering-quality" },
   { name: "now", path: "/now", family: "now" },
   { name: "resume", path: "/resume", family: "resume" },
+  { name: "resume-fr", path: "/resume/fr", family: "resume" },
   { name: "playground", path: "/playground", family: "playground" },
   { name: "playground-design-system", path: "/playground/design-system", family: "playground" },
   { name: "playground-architecture", path: "/playground/architecture", family: "playground" },

@@ -16,6 +16,8 @@ from `generateStaticParams`, ƒ rendered per request.
 | `/writing`                       | `app/writing/page.tsx`                       | ○         | Writing index of published posts                                                     |
 | `/writing/[slug]`                | `app/writing/[slug]/page.tsx`                | ●         | One article per published post; a scheduled one is a 404 unless it is a preview      |
 | `/now`                           | `app/now/page.tsx`                           | ○         | Current focus, dated by `NOW_UPDATED` in `data/now.ts`                               |
+| `/resume`                        | `app/resume/page.tsx`                        | ○         | Resume, built from site data by `utils/resume.ts`; prints as the two-page PDF        |
+| `/resume/fr`                     | `app/resume/fr/page.tsx`                     | ○         | French summary of the resume (`data/resumeFr.ts`), `lang="fr-CA"` on its main        |
 | `/engineering-principles`        | `app/engineering-principles/page.tsx`        | ○         | Engineering principles                                                               |
 | `/engineering/quality`           | `app/engineering/quality/page.tsx`           | ○         | Tests, budgets, accessibility checks and CI, from `data/qualitySnapshot.json`        |
 | `/playground`                    | `app/playground/page.tsx`                    | ○         | Index of the labs listed in `PLAYGROUND_LABS` (`data/playground.ts`)                 |

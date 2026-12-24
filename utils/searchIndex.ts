@@ -38,9 +38,11 @@ import type { Project } from "data/projects";
 import { PORTFOLIO_META_DESCRIPTION } from "data/projects";
 import { QUALITY_META_DESCRIPTION, QUALITY_PATH, QUALITY_SECTIONS } from "data/quality";
 import { RESUME_META_DESCRIPTION, RESUME_PATH, RESUME_PDF_PATH, resumeRoleId } from "data/resume";
+import { RESUME_FR_META_DESCRIPTION, RESUME_FR_PATH } from "data/resumeFr";
 import {
   SEARCH_CONTACT_TITLE,
   SEARCH_PAGE_KEYWORDS,
+  SEARCH_RESUME_FR_TITLE,
   SEARCH_RESUME_PDF_TITLE,
   searchLabDetail,
 } from "data/search";
@@ -91,6 +93,7 @@ export const buildSearchIndex = ({
     href: RESUME_PDF_PATH,
     keywords: SEARCH_PAGE_KEYWORDS[RESUME_PATH],
   },
+  page(RESUME_FR_PATH, SEARCH_RESUME_FR_TITLE, RESUME_FR_META_DESCRIPTION),
   page("/open-source", BREADCRUMB_OPEN_SOURCE_LABEL, OPEN_SOURCE_META_DESCRIPTION),
   page("/writing", BREADCRUMB_WRITING_LABEL, WRITING_INDEX_DESCRIPTION),
   page(

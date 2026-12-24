@@ -44,7 +44,7 @@ const drafts = readdirSync(DRAFTS_DIR)
     };
   });
 
-/** Article drafts carry post frontmatter (an excerpt); other drafts, like the resume summary, don't. */
+/** Article drafts carry post frontmatter (an excerpt); any other draft doesn't. */
 const articleDrafts = drafts.filter((draft) => typeof draft.data.excerpt === "string");
 
 const SOURCE_ROOTS = ["app", "components", "data", "features", "utils", "scripts"];
@@ -61,7 +61,6 @@ const sourceFiles = (dir: string): string[] =>
 
 describe("content/drafts", () => {
   it("should hold the drafts this test guards", () => {
-    expect(drafts.map((draft) => draft.file)).toContain("resume-summary.fr.md");
     expect(articleDrafts.length).toBeGreaterThan(0);
   });
 

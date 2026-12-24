@@ -13,6 +13,7 @@ import {
   RESUME_PATH,
   RESUME_PDF_PATH,
 } from "data/resume";
+import { RESUME_FR_META_DESCRIPTION, RESUME_FR_META_TITLE, RESUME_FR_PATH } from "data/resumeFr";
 import {
   PLAYGROUND_META_DESCRIPTION,
   PLAYGROUND_META_TITLE,
@@ -22,6 +23,7 @@ import {
 import { WRITING_INDEX_DESCRIPTION, WRITING_INDEX_TITLE } from "data/writing";
 import { CANONICAL_URL, SITE_NAME, TWITTER_HANDLE } from "data/site";
 import type { Post } from "utils/posts";
+import { resumeLanguageAlternates } from "utils/resumeFr";
 
 const defaultOgImage = {
   url: "/opengraph-image" as const,
@@ -255,6 +257,7 @@ export const buildResumeMetadata = (): Metadata => {
     description,
     alternates: {
       canonical: url,
+      languages: resumeLanguageAlternates(),
       types: { "application/pdf": `${CANONICAL_URL}${RESUME_PDF_PATH}` },
     },
     openGraph: {
@@ -264,6 +267,33 @@ export const buildResumeMetadata = (): Metadata => {
       title,
       description,
       locale: "en_US",
+      images: [{ ...defaultOgImage, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [defaultOgImage.url],
+      ...twitterExtras(),
+    },
+  };
+};
+
+export const buildResumeFrMetadata = (): Metadata => {
+  const url = `${CANONICAL_URL}${RESUME_FR_PATH}`;
+  const title = RESUME_FR_META_TITLE;
+  const description = RESUME_FR_META_DESCRIPTION;
+  return {
+    title: exactTitle(title),
+    description,
+    alternates: { canonical: url, languages: resumeLanguageAlternates() },
+    openGraph: {
+      type: "profile",
+      url,
+      siteName: SITE_NAME,
+      title,
+      description,
+      locale: "fr_CA",
       images: [{ ...defaultOgImage, alt: title }],
     },
     twitter: {
