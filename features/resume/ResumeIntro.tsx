@@ -13,6 +13,7 @@ import {
   RESUME_UPDATED_PREFIX,
   resumePdfDetails,
 } from "data/resume";
+import { RESUME_FR_LANG, RESUME_FR_LINK_LABEL, RESUME_FR_PATH } from "data/resumeFr";
 import { formatDate } from "utils/date";
 import type { Resume } from "utils/resume";
 
@@ -87,6 +88,14 @@ export const ResumeIntro = ({ resume, pdfSize }: ResumeIntroProps) => (
           </a>
           <LinkButton href={RESUME_CONTACT_LINK_HREF} variant="outline">
             {RESUME_CONTACT_LINK_LABEL}
+          </LinkButton>
+          <LinkButton
+            href={RESUME_FR_PATH}
+            variant="outline"
+            lang={RESUME_FR_LANG}
+            hrefLang={RESUME_FR_LANG}
+          >
+            {RESUME_FR_LINK_LABEL}
           </LinkButton>
         </div>
       </div>

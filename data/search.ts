@@ -62,11 +62,13 @@ export const SEARCH_GROUP_LIMIT = 6;
 export const SEARCH_CONTACT_TITLE = "Contact";
 
 export const SEARCH_RESUME_PDF_TITLE = "Resume PDF";
+export const SEARCH_RESUME_FR_TITLE = "Resume in French (CV en français)";
 
 export const SEARCH_PAGE_KEYWORDS: Record<string, string> = {
   "/": "home about senior software engineer montreal",
   "/portfolio": "work projects case studies",
   "/resume": "resume cv experience skills hire",
+  "/resume/fr": "french français francais cv curriculum vitae montréal québec quebec",
   "/open-source": "github oss maintainer pull requests",
   "/writing": "blog articles notes posts",
   "/engineering-principles": "principles values how i work",

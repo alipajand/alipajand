@@ -56,6 +56,7 @@ describe("app/sitemap lastmod", () => {
       .map((entry) => entry.url);
     expect(dated).toEqual([
       `${CANONICAL_URL}/resume`,
+      `${CANONICAL_URL}/resume/fr`,
       `${CANONICAL_URL}/engineering/quality`,
       `${CANONICAL_URL}/now`,
     ]);

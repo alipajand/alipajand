@@ -37,8 +37,3 @@ Ordered by how ready the evidence is. "Open questions" counts the `[Ali: …]` p
   Publish them apart or trim the shared parts.
 - Code marked "simplified illustration" paraphrases a pull request description, not upstream
   source; check it against the merged code before publishing.
-
-## Other drafts
-
-- `resume-summary.fr.md`: French version of the recruiter summary, not yet proofread. Not an
-  article.
