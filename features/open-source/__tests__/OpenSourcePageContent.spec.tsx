@@ -271,6 +271,12 @@ describe("OpenSourcePageContent", () => {
       href: "https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand",
     },
     {
+      title: "Supabase",
+      number: 55817,
+      linkName: "View my pull requests to Supabase on GitHub",
+      href: "https://github.com/supabase/supabase/pulls?q=is%3Apr+author%3Aalipajand",
+    },
+    {
       title: "Vercel AI SDK",
       number: 25862,
       linkName: "View my pull requests to the Vercel AI SDK on GitHub",
@@ -391,6 +397,7 @@ describe("OpenSourcePageContent", () => {
       "Meshery",
       "Next.js",
       "Storybook",
+      "Supabase",
       "Vercel AI SDK",
     ]);
 
