@@ -126,13 +126,15 @@ export const buildSearchIndex = ({
     detail: project.summary,
     keywords: project.format,
   })),
-  ...OPEN_SOURCE_UPSTREAM_PROJECTS.map((project): SearchEntry => ({
-    group: "open-source",
-    title: project.title,
-    href: `/open-source#${openSourceProjectSlug(project.title)}`,
-    detail: project.summary,
-    keywords: `${project.repository} ${project.role}`,
-  })),
+  ...OPEN_SOURCE_UPSTREAM_PROJECTS.filter((project) => !project.timelineOnly).map(
+    (project): SearchEntry => ({
+      group: "open-source",
+      title: project.title,
+      href: `/open-source#${openSourceProjectSlug(project.title)}`,
+      detail: project.summary,
+      keywords: `${project.repository} ${project.role}`,
+    })
+  ),
 
   ...contributions.map((contribution): SearchEntry => ({
     group: "contributions",

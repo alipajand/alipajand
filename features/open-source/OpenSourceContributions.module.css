@@ -2,6 +2,11 @@
   border-bottom: var(--stroke-hairline) solid var(--tone-rule);
 }
 
+/* Focused from a "View all" link, like main after a route change: no ring around a whole section. */
+.jumpTarget:focus {
+  outline: none;
+}
+
 .freshness {
   composes: mono from "../../components/hairline/styles/type.module.css";
   margin: 0;

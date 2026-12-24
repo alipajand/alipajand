@@ -16,7 +16,8 @@ import {
   homeOpenSourceMore,
   homeOpenSourceReleaseLabel,
 } from "data/homepage";
-import { openSourceProjectSlug, openSourceUpstreamListLabel } from "data/openSourcePage";
+import { OPEN_SOURCE_TIMELINE_ID, openSourceUpstreamListLabel } from "data/openSourcePage";
+import { EMPTY_FILTERS, serializeFilters } from "utils/contributionFilters";
 import {
   buildContributionViews,
   CONTRIBUTION_SNAPSHOT,
@@ -89,7 +90,10 @@ export const HomeOpenSource = () => {
                 {project.more > 0 ? (
                   <Link
                     className={styles.more}
-                    href={`/open-source#${openSourceProjectSlug(project.title)}`}
+                    href={`/open-source${serializeFilters({
+                      ...EMPTY_FILTERS,
+                      repository: project.repository,
+                    })}#${OPEN_SOURCE_TIMELINE_ID}`}
                   >
                     {homeOpenSourceMore(project.more, project.title)}
                     <Chev />

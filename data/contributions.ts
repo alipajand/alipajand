@@ -382,6 +382,38 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
     ],
   },
   {
+    repository: "supabase/supabase",
+    number: 55816,
+    kind: "issue",
+    type: "investigation",
+    category: "Platform docs",
+    domain: "PostgreSQL TLS · libpq",
+    problem:
+      "The SSL enforcement guide tells readers to add the Supabase CA certificate to ~/.postgres/root.crt, but libpq reads ~/.postgresql/root.crt.",
+    summary:
+      "Reports the wrong path and what a reader sees: the guide's next command, a psql connection with sslmode=verify-full, fails with an error naming a path the guide never mentions. It fails closed, but a likely reaction is to lower sslmode.",
+    evidence: [
+      "A scripted test with psql against a throwaway local PostgreSQL server and a locally generated CA: the certificate in ~/.postgres/root.crt is refused, and the same certificate in ~/.postgresql/root.crt connects over TLS.",
+      "A code search found no other occurrence of the path in the repository.",
+    ],
+  },
+  {
+    repository: "supabase/supabase",
+    number: 55817,
+    kind: "pr",
+    type: "documentation",
+    category: "Platform docs",
+    domain: "PostgreSQL TLS · libpq",
+    problem:
+      "Following the SSL enforcement guide as written left the CA certificate in a directory libpq does not read, so the verify-full connection it leads to failed (#55816).",
+    summary:
+      "Corrects the path to ~/.postgresql/root.crt. After review, the commands also create the directory, keep certificates already in root.crt on their own lines, and write nothing if the downloaded file can't be read. A caution before them says the file applies to every libpq connection and gives the sslrootcert alternative.",
+    evidence: [
+      "Each review finding was reproduced against a local PostgreSQL server with TLS before it was fixed: a missing ~/.postgresql directory, a root.crt with no trailing newline, and a wrong source path that left an unreadable root.crt.",
+      "The final commands were checked in bash and zsh, on a new file and on an existing bundle. No Supabase project was involved.",
+    ],
+  },
+  {
     repository: "VoltAgent/awesome-design-md",
     number: 485,
     kind: "issue",

@@ -294,19 +294,21 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
     ];
   });
 
-  const upstream = OPEN_SOURCE_UPSTREAM_PROJECTS.map((entry): ResumeUpstreamProject => {
-    const pulls = snapshot.contributions.filter(
-      (contribution) => contribution.repository === entry.repository && contribution.kind === "pr"
-    );
-    return {
-      title: entry.title,
-      role: entry.role,
-      repository: link(`${entry.title} on GitHub`, `https://github.com/${entry.repository}`),
-      merged: pulls.filter((pull) => pull.status === "merged").length,
-      open: pulls.filter((pull) => pull.status === "open").length,
-      highlight: entry.highlight?.resumeLine ?? null,
-    };
-  });
+  const upstream = OPEN_SOURCE_UPSTREAM_PROJECTS.filter((entry) => !entry.offResume).map(
+    (entry): ResumeUpstreamProject => {
+      const pulls = snapshot.contributions.filter(
+        (contribution) => contribution.repository === entry.repository && contribution.kind === "pr"
+      );
+      return {
+        title: entry.title,
+        role: entry.role,
+        repository: link(`${entry.title} on GitHub`, `https://github.com/${entry.repository}`),
+        merged: pulls.filter((pull) => pull.status === "merged").length,
+        open: pulls.filter((pull) => pull.status === "open").length,
+        highlight: entry.highlight?.resumeLine ?? null,
+      };
+    }
+  );
 
   const specialization = hiringCard(RESUME_SPECIALIZATION_CARD);
   const complement = hiringCard(RESUME_COMPLEMENT_CARD);

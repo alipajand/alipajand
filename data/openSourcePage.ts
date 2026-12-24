@@ -76,6 +76,13 @@ export interface OpenSourceUpstreamProject {
   contribution: string;
   /** Context that belongs to no single pull request. */
   notes?: readonly string[];
+  /**
+   * No card under Upstream projects: the timeline already covers the work. The project still
+   * counts on the homepage, the resume and llms.txt.
+   */
+  timelineOnly?: boolean;
+  /** Left off the resume, which has to print on two Letter pages. */
+  offResume?: boolean;
   articles?: OpenSourceArticle[];
   externalReferences?: OpenSourceExternalReference[];
   /** Shown above the other upstream projects, across the full width. */
@@ -95,7 +102,7 @@ export const OPEN_SOURCE_META_DESCRIPTION =
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
 export const OPEN_SOURCE_HEADER_LEDE =
-  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests are merged in Archify, career-ops, the GitBot Library and next-intl, and in review at Meshery, Next.js, Storybook and the Vercel AI SDK.";
+  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests are merged in Archify, career-ops, the GitBot Library and next-intl, and in review at Meshery, Next.js, Storybook, Supabase and the Vercel AI SDK.";
 export const OPEN_SOURCE_HEADER_INTRO =
   "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. Upstream, Archify v3.4.0 ships my fix for imports between compiled TypeScript workspace packages. In review are a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
 
@@ -448,6 +455,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
       "GitBot publishes community-built tools in its Marketplace. I contributed Agent Readiness Doctor to the Library.",
     role: "Pull request author · merged October 12, 2026",
     format: "GitBot Marketplace tool",
+    timelineOnly: true,
     contribution:
       "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
   },
@@ -529,6 +537,26 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     ],
   },
   {
+    title: "Supabase",
+    repository: "supabase/supabase",
+    summary:
+      "Supabase is an open-source Postgres development platform. I opened a pull request to its SSL enforcement guide, which told readers to put the CA certificate in a directory libpq does not read.",
+    role: "Pull request author · first pull request December 24, 2026",
+    format: "Postgres development platform · TypeScript monorepo · Apache 2.0 license",
+    offResume: true,
+    contribution:
+      "I reproduce a documentation bug before correcting it. The guide’s own steps failed against a local PostgreSQL server with TLS, and each change made in review was tested the same way.",
+    externalReferences: [
+      {
+        title: "My Supabase pull requests",
+        body: "Every pull request I have opened on supabase/supabase, with its current status on GitHub.",
+        href: "https://github.com/supabase/supabase/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Supabase on GitHub",
+      },
+    ],
+  },
+  {
     title: "Vercel AI SDK",
     repository: "vercel/ai",
     summary:
@@ -559,6 +587,7 @@ export const OPEN_SOURCE_REPOSITORY_LABELS: Record<UpstreamRepository, string> =
   "tt-a1i/archify": "Archify",
   "meshery/meshery": "Meshery",
   "amannn/next-intl": "next-intl",
+  "supabase/supabase": "Supabase",
 };
 
 export const openSourceUpstreamRepositoryUrl = (project: OpenSourceUpstreamProject): string =>
@@ -642,6 +671,11 @@ export const openSourceHighlightPullAriaLabel = (projectTitle: string, number: n
   `Open ${projectTitle} pull request #${number} on GitHub`;
 export const openSourceUpstreamListLabel = (projectTitle: string): string =>
   `My ${projectTitle} pull requests and issues`;
+/** A card lists its newest items; the timeline holds the rest. */
+export const OPEN_SOURCE_UPSTREAM_SHOWN = 3;
+export const openSourceUpstreamViewAllLabel = (total: number): string => `View all ${total}`;
+export const openSourceUpstreamViewAllAriaLabel = (projectTitle: string, total: number): string =>
+  `View all ${total} ${projectTitle} pull requests and issues`;
 
 export const OPEN_SOURCE_TIMELINE_ID = "contributions";
 export const OPEN_SOURCE_TIMELINE_HEADING = "Pull requests and issues";
@@ -762,6 +796,7 @@ export const OPEN_SOURCE_TOOL_TICKER = [
   "Archify",
   "Meshery",
   "next-intl",
+  "Supabase",
 ] as const;
 
 export const openSourceProjectSlug = (title: string): string =>

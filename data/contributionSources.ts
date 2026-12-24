@@ -17,6 +17,7 @@ export const CURATED_UPSTREAM_REPOSITORIES = [
   "tt-a1i/archify",
   "meshery/meshery",
   "amannn/next-intl",
+  "supabase/supabase",
 ] as const;
 
 /** The owner's own repositories: only their visibility and latest release are recorded. */

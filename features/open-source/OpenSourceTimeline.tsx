@@ -20,7 +20,13 @@ export const OpenSourceTimeline = ({ contributions, fetchedAt }: OpenSourceTimel
   const { repositories, types } = filterOptions(contributions);
 
   return (
-    <section id={OPEN_SOURCE_TIMELINE_ID} aria-labelledby={titleId} className={styles.section}>
+    <section
+      id={OPEN_SOURCE_TIMELINE_ID}
+      aria-labelledby={titleId}
+      className={`${styles.section} ${styles.jumpTarget}`}
+      // The "View all" links on the upstream cards move focus here.
+      tabIndex={-1}
+    >
       <SectionHead
         title={OPEN_SOURCE_TIMELINE_HEADING}
         titleId={titleId}
