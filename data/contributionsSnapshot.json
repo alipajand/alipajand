@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "login": "alipajand",
-  "fetchedAt": "2026-12-22T16:31:54.800Z",
+  "fetchedAt": "2026-12-24T01:39:22.512Z",
   "source": "GitHub REST API: /search/issues (public external repositories), /repos, /releases/latest",
   "repositories": [
     {
@@ -56,6 +56,13 @@
     {
       "nameWithOwner": "storybookjs/storybook",
       "url": "https://github.com/storybookjs/storybook",
+      "role": "upstream",
+      "visibility": "public",
+      "latestRelease": null
+    },
+    {
+      "nameWithOwner": "supabase/supabase",
+      "url": "https://github.com/supabase/supabase",
       "role": "upstream",
       "visibility": "public",
       "latestRelease": null
@@ -372,7 +379,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-04T23:58:01Z",
-      "updatedAt": "2026-12-22T16:30:32Z",
+      "updatedAt": "2026-12-23T13:41:11Z",
       "closedAt": null,
       "mergedAt": null
     },
@@ -610,7 +617,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-19T20:17:21Z",
-      "updatedAt": "2026-12-20T00:59:11Z",
+      "updatedAt": "2026-12-23T13:20:25Z",
       "closedAt": null,
       "mergedAt": null
     },
@@ -648,13 +655,13 @@
       "kind": "pr",
       "title": "fix: refresh the token only through ctx.fetch",
       "url": "https://github.com/luochen211/career-ops-plugin-gmail/pull/2",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-22T13:49:01Z",
-      "updatedAt": "2026-12-22T13:49:01Z",
-      "closedAt": null,
-      "mergedAt": null
+      "updatedAt": "2026-12-23T06:39:39Z",
+      "closedAt": "2026-12-23T06:36:53Z",
+      "mergedAt": "2026-12-23T06:36:53Z"
     },
     {
       "repository": "bullitt186/career-ops-plugin-commute",
@@ -667,6 +674,62 @@
       "stateReason": null,
       "createdAt": "2026-12-22T13:49:03Z",
       "updatedAt": "2026-12-22T13:49:03Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 9932,
+      "kind": "pr",
+      "title": "fix(cv-facts): read zł, Kč, mln and Mio, and match Indian digit grouping (adopts #6614)",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/9932",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-23T13:46:09Z",
+      "updatedAt": "2026-12-23T20:50:43Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "career-ops-hq/career-ops",
+      "number": 9941,
+      "kind": "pr",
+      "title": "fix(cv-facts): preserve digit grouping across named HTML spaces",
+      "url": "https://github.com/career-ops-hq/career-ops/pull/9941",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-23T16:10:29Z",
+      "updatedAt": "2026-12-23T16:42:33Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "supabase/supabase",
+      "number": 55816,
+      "kind": "issue",
+      "title": "docs(ssl-enforcement): CA certificate path should be ~/.postgresql/root.crt, not ~/.postgres/root.crt",
+      "url": "https://github.com/supabase/supabase/issues/55816",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-24T00:16:26Z",
+      "updatedAt": "2026-12-24T00:16:47Z",
+      "closedAt": null,
+      "mergedAt": null
+    },
+    {
+      "repository": "supabase/supabase",
+      "number": 55817,
+      "kind": "pr",
+      "title": "docs(platform): correct the libpq root certificate path in the SSL enforcement guide",
+      "url": "https://github.com/supabase/supabase/pull/55817",
+      "status": "open",
+      "draft": false,
+      "stateReason": null,
+      "createdAt": "2026-12-24T00:19:11Z",
+      "updatedAt": "2026-12-24T01:23:37Z",
       "closedAt": null,
       "mergedAt": null
     }
