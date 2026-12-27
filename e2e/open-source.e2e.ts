@@ -172,14 +172,14 @@ test.describe("open-source contributions", () => {
     page,
     context,
   }) => {
-    const url = "https://github.com/tt-a1i/archify/pull/1825";
+    const url = "https://github.com/tt-a1i/archify/pull/2165";
     await context.route(url, (route) => route.fulfill({ contentType: "text/html", body: "PR" }));
     await page.goto("/open-source");
     await settle(page);
     const link = page
       .locator("#upstream")
       .getByRole("list", { name: "My Archify pull requests and issues" })
-      .getByRole("link", { name: /#1825/ });
+      .getByRole("link", { name: /#2165/ });
     const popup = page.waitForEvent("popup");
     await link.click();
     const tab = await popup;

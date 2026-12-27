@@ -1,7 +1,7 @@
 ---
 title: "career-ops: an AI job search agent that leaves Submit to you"
 date: "2026-11-29"
-updated: "2026-11-30"
+updated: "2026-12-26"
 excerpt: "How the terminal dashboard and web app share a file format, where a person reviews an application, and what I contributed upstream."
 seoTitle: "career-ops: an open-source AI job search agent — Ali Pajand"
 seoDescription: "An introduction to career-ops, the open-source AI job search agent: what it does, what it refuses to do, how to use it day to day, and my contributions as an organization member."
@@ -143,15 +143,12 @@ Merged so far:
   The text is archived locally and cited from the pipeline, so an evaluation reads the saved copy and never fetches
   it. It builds on [an earlier community pull request](https://github.com/career-ops-hq/career-ops/pull/3770), whose
   commit keeps its original author.
-
-In review as of November 30, 2026:
-
 - [**#8038**](https://github.com/career-ops-hq/career-ops/pull/8038) reads a PDF, DOCX, Markdown, or text file into
   that same Paste text box. The upload route only reads and answers: the text reaches the archive, tracker, or an
   evaluation only after you have seen it. It treats every upload as hostile, and carries the same contributor's file
   reader as its own commit.
 
-I am also working on other open issues in the project.
+Later pull requests, merged and open, are [listed on GitHub](https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand).
 
 ## What the work reinforces
 
@@ -170,5 +167,5 @@ is which is part of what makes the boundary trustworthy.
 
 If you are in a search, career-ops is worth an evening to set up. If you build AI products, its list of what it
 refuses to do is worth reading on its own. More of my open-source work, including a
-[Storybook pull request](https://github.com/storybookjs/storybook/pull/37842) in review, is on the
+[Storybook pull request](https://github.com/storybookjs/storybook/pull/38048) in review, is on the
 [open source page](/open-source).
