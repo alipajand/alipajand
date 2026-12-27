@@ -369,10 +369,10 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     repository: "tt-a1i/archify",
     summary:
       "Archify turns codebases into interactive architecture diagrams. Its code analysis uses the TypeScript compiler to trace imports between files and packages.",
-    role: "Pull request author · merged December 18, 2026",
+    role: "Pull request author · first merge December 18, 2026",
     format: "Agent skill · Code analysis and architecture diagrams",
     contribution:
-      "The fix follows TypeScript’s own module resolution instead of guessing paths, and leaves an import unresolved when more than one source could produce the output.",
+      "The fix follows TypeScript’s own module resolution instead of guessing paths, and leaves an import unresolved when more than one source could produce the output. A second pull request, merged December 25, 2026, makes workflow diagram errors name the label that blocks a route, and suggests moving a group only when the whole diagram compiles with the change.",
     highlight: {
       number: 1825,
       heading: "Restoring missing dependencies in TypeScript monorepos",

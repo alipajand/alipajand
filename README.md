@@ -85,15 +85,15 @@ Merged work first. Each project name opens my pull requests there on GitHub.
     <tr>
       <td nowrap><a href="https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand">Archify</a></td>
       <td>
-        Fixed missing dependencies between built TypeScript workspace packages by mapping compiled outputs back to their source files. Released in v3.4.0.<br>
-        <sub>Merged: <a href="https://github.com/tt-a1i/archify/pull/1825">#1825</a></sub>
+        Fixed missing dependencies between built TypeScript workspace packages by mapping compiled outputs back to their source files, released in v3.4.0. Workflow diagram errors now name the label blocking a route and suggest a new group position once it’s known to compile.<br>
+        <sub>Merged: <a href="https://github.com/tt-a1i/archify/pull/2165">#2165</a>, <a href="https://github.com/tt-a1i/archify/pull/1825">#1825</a></sub>
       </td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand">career-ops</a></td>
       <td>
         Features and fixes across the web app, CV pipeline and updater.<br>
-        <sub>Merged: <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand+is%3Amerged">14 pull requests</a> · Open: <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand+is%3Aopen">6 pull requests</a></sub>
+        <sub>Merged: <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand+is%3Amerged">15 pull requests</a> · Open: <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand+is%3Aopen">6 pull requests</a></sub>
       </td>
     </tr>
     <tr>

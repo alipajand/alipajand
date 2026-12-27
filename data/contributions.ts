@@ -350,6 +350,22 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
     ],
   },
   {
+    repository: "tt-a1i/archify",
+    number: 2165,
+    kind: "pr",
+    type: "production-fix",
+    category: "Workflow renderer",
+    domain: "Diagnostics · constraint checking",
+    problem:
+      "When a lane, phase or group label blocked an edge's preset route in a version 2 workflow diagram, the error named only the broken rule. The author could not tell which label was in the way of which part of the route (#821).",
+    summary:
+      "The error now identifies the blocking label and the blocked segment or edge label. For a group label it can also suggest a new starting column, but only when the complete workflow compiles with it, the group keeps exactly its nodes and every node keeps its group. Routing and clearance rules are unchanged. It continues an earlier community pull request (#838), credited in the commit.",
+    evidence: [
+      "Five new tests fail on the base sources and pass with the change. Removing either ownership guard or the compile check fails exactly one of them.",
+      "All 39 tracked workflow inputs behave the same before and after: 36 render identical bytes and 3 fail identically. The pull request states that Windows and the full test suite were not run locally.",
+    ],
+  },
+  {
     repository: "meshery/meshery",
     number: 26118,
     kind: "pr",

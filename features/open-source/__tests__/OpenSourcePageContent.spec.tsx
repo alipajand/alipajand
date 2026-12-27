@@ -210,7 +210,7 @@ describe("OpenSourcePageContent", () => {
 
     const entry = article("Archify");
     expect(
-      within(entry).getByText("Pull request author · merged December 18, 2026")
+      within(entry).getByText("Pull request author · first merge December 18, 2026")
     ).toBeInTheDocument();
     const view = VIEWS.find((item) => contributionKey(item) === "tt-a1i/archify#1825");
     expect(view?.status).toBe("merged");
@@ -244,7 +244,7 @@ describe("OpenSourcePageContent", () => {
     expect(within(entry).getByText(/GitHub Actions bot/)).toBeInTheDocument();
 
     const list = within(entry).getByRole("list", { name: openSourceUpstreamListLabel("Archify") });
-    expect(within(list).getByRole("link", { name: /#1825/ }).closest("li")).toHaveTextContent(
+    expect(within(list).getByRole("link", { name: /#2165/ }).closest("li")).toHaveTextContent(
       "Merged"
     );
     expect(

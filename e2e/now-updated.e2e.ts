@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 import { settle } from "./support";
 
-const NOW_UPDATED = "2026-12-18";
-const UPDATED_TEXT = "Updated Dec 18, 2026";
+const NOW_UPDATED = "2026-12-26";
+const UPDATED_TEXT = "Updated Dec 26, 2026";
 
 for (const { timezoneId, at } of [
   { timezoneId: "America/Toronto", at: "2027-01-01T05:30:00Z" },
