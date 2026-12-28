@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
 
       - name: Audit agent readiness and instruction files
-        uses: alipajand/agent-readiness-action@8e3b737539789992397b50496cf9c9ff23420b9e # v1.2.0
+        uses: alipajand/agent-readiness-action@de5ed1e640e804443e64045f883f2ce648eec40f # v1.4.3
         with:
           context-audit: "true"
           context-fail-on: high
