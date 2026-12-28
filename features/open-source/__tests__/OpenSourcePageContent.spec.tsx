@@ -20,7 +20,7 @@ import {
   OPEN_SOURCE_CTA_SECONDARY_LABEL,
   OPEN_SOURCE_EXTERNAL_REFERENCES_LABEL,
   OPEN_SOURCE_HEADER_HEADING,
-  OPEN_SOURCE_HEADER_LEDE,
+  OPEN_SOURCE_HEADER_INTRO,
   OPEN_SOURCE_HERO_PROJECTS_CTA_LABEL,
   OPEN_SOURCE_INSTALL_NOTE,
   OPEN_SOURCE_META_DESCRIPTION,
@@ -205,7 +205,7 @@ describe("OpenSourcePageContent", () => {
     );
   });
 
-  it("should feature the merged Archify pull request with its card, issue and release", () => {
+  it("should feature both merged Archify pull requests in one card, with their issue and release", () => {
     renderPage();
 
     const entry = article("Archify");
@@ -235,13 +235,27 @@ describe("OpenSourcePageContent", () => {
       "https://github.com/tt-a1i/archify/releases/tag/v3.4.0"
     );
 
+    const diagnostics = within(entry).getByRole("region", {
+      name: "Making workflow diagram routing errors actionable",
+    });
+    expect(diagnostics).toHaveTextContent("Merged");
+    for (const [name, href] of [
+      ["Open Archify pull request #2165 on GitHub", "https://github.com/tt-a1i/archify/pull/2165"],
+      [/issue #821/, "https://github.com/tt-a1i/archify/issues/821"],
+      [/v3\.5\.0/, "https://github.com/tt-a1i/archify/releases/tag/v3.5.0"],
+    ] as const) {
+      expect(within(diagnostics).getByRole("link", { name })).toHaveAttribute("href", href);
+    }
+
     const card = within(entry).getByRole("img", { name: /^Archify contributor card/ });
     expect(card.getAttribute("src")).toContain("archify-pr-1825.webp");
     expect(card).toHaveAttribute("width", "1200");
     expect(card).toHaveAttribute("height", "630");
     expect(card).toHaveAttribute("loading", "lazy");
     expect(card.closest("a")).toHaveAttribute("href", view?.url);
-    expect(within(entry).getByText(/GitHub Actions bot/)).toBeInTheDocument();
+    expect(within(entry).getByText(/GitHub Actions bot/)).toHaveTextContent(
+      "it is not a maintainer endorsement"
+    );
 
     const list = within(entry).getByRole("list", { name: openSourceUpstreamListLabel("Archify") });
     expect(within(list).getByRole("link", { name: /#2165/ }).closest("li")).toHaveTextContent(
@@ -253,6 +267,30 @@ describe("OpenSourcePageContent", () => {
       "href",
       "https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand"
     );
+  });
+
+  it("should feature the merged Storybook pull request first, with its issue and release", () => {
+    renderPage();
+
+    const entry = article("Storybook");
+    const highlight = within(entry).getByRole("region", {
+      name: "Preserving shared Storybook preview configurations",
+    });
+    expect(highlight).toHaveTextContent("Merged");
+    for (const [name, href] of [
+      [
+        "Open Storybook pull request #38048 on GitHub",
+        "https://github.com/storybookjs/storybook/pull/38048",
+      ],
+      [/issue #38034/, "https://github.com/storybookjs/storybook/issues/38034"],
+      [/v11\.1\.2/, "https://github.com/storybookjs/storybook/releases/tag/v11.1.2"],
+    ] as const) {
+      expect(within(highlight).getByRole("link", { name })).toHaveAttribute("href", href);
+    }
+    expect(within(entry).queryByRole("img")).toBeNull();
+    expect(
+      entry.compareDocumentPosition(article("Archify")) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   });
 
   it.each([
@@ -294,7 +332,7 @@ describe("OpenSourcePageContent", () => {
       const entry = article(title);
       expect(within(entry).getByText("Role")).toBeInTheDocument();
       expect(
-        within(entry).getByText(/^Pull request author · first pull request/)
+        within(entry).getByText(/^Pull request author · (first pull request|merged)/)
       ).toBeInTheDocument();
       const list = within(entry).getByRole("list", { name: openSourceUpstreamListLabel(title) });
       const view = VIEWS.find((item) => item.number === number);
@@ -534,12 +572,12 @@ describe("OpenSourcePageContent", () => {
     );
     expect(withReferences.map((project) => project.title)).toEqual([
       "agent-readiness-action",
+      "Storybook",
       "Archify",
       "career-ops",
       "next-intl",
       "Meshery",
       "Next.js",
-      "Storybook",
       "Supabase",
       "Vercel AI SDK",
     ]);
@@ -814,7 +852,7 @@ describe("app/open-source/page", () => {
       if (merged) continue;
       expect(project.role).not.toMatch(/contributor|merge/i);
       expect(project.summary).not.toMatch(/\bI contribute/);
-      for (const lede of [OPEN_SOURCE_HEADER_LEDE, HOME_OPEN_SOURCE_LEDE]) {
+      for (const lede of [OPEN_SOURCE_HEADER_INTRO, HOME_OPEN_SOURCE_LEDE]) {
         const claims = lede.split(/,\s*/).filter((clause) => /\bcontribute/.test(clause));
         expect(claims.join(", ")).not.toContain(project.title);
       }

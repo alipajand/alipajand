@@ -40,7 +40,7 @@ export const OpenSourcePageContent = ({
   return (
     <main id="main-content" tabIndex={-1}>
       <OpenSourceDisplay />
-      <OpenSourceHero upstreamCount={upstream.length} />
+      <OpenSourceHero upstreamCount={upstream.length} contributions={contributions} />
       <Ticker items={OPEN_SOURCE_TECHNOLOGY_TICKER} icon="ring" direction={1} />
       <OpenSourceProjects publishedArticleHrefs={publishedArticleHrefs} />
       <OpenSourcePrinciples />

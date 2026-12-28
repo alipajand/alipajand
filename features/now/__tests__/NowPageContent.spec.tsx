@@ -6,7 +6,6 @@ import {
   NOW_LEDE,
   NOW_META_DESCRIPTION,
   NOW_PAGE_TITLE,
-  NOW_SECTIONS,
   NOW_STACK_SECTION_ID,
   nowStackCountLabel,
   NOW_RULER_LABEL,
@@ -15,6 +14,9 @@ import {
 import { PAGE_NEXT_LINKS, PAGE_NEXT_LINKS_ARIA_LABEL } from "data/pageChrome";
 import { CANONICAL_URL } from "data/site";
 import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
+import { buildNowSections } from "utils/now";
+
+const SECTIONS = buildNowSections();
 
 const RENDERED_AT = new Date(2026, 9, 27, 12);
 
@@ -54,7 +56,7 @@ describe("NowPageContent", () => {
   it("should render every section and item", () => {
     render(<NowPageContent />);
 
-    NOW_SECTIONS.filter((section) => section.id !== NOW_STACK_SECTION_ID).forEach((section) => {
+    SECTIONS.filter((section) => section.id !== NOW_STACK_SECTION_ID).forEach((section) => {
       const block = screen.getByRole("region", { name: section.title });
       section.items.forEach((item) => {
         expect(within(block).getByText(item)).toBeInTheDocument();
@@ -71,7 +73,7 @@ describe("NowPageContent", () => {
   it("should list every tool in the current stack band", () => {
     render(<NowPageContent />);
 
-    const stack = NOW_SECTIONS.find((section) => section.id === NOW_STACK_SECTION_ID);
+    const stack = SECTIONS.find((section) => section.id === NOW_STACK_SECTION_ID);
     const tools = stack?.items.join(" · ").split(" · ") ?? [];
     const band = screen.getByRole("region", { name: stack?.title });
     expect(band).toHaveAttribute("id", NOW_STACK_SECTION_ID);

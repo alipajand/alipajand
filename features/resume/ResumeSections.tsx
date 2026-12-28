@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { Chev } from "components/hairline/Icons/Icons";
 import styles from "features/resume/Resume.module.css";
@@ -15,6 +15,8 @@ import {
   RESUME_OPEN_SOURCE_MORE_LABEL,
   RESUME_UPSTREAM_COUNTS,
   RESUME_WALKTHROUGHS_LEDE,
+  resumePullAriaLabel,
+  resumePullsLabel,
   resumeSnapshotNote,
   resumeWalkthroughLabel,
 } from "data/resume";
@@ -197,7 +199,12 @@ export const ResumeOpenSource = ({ resume }: { resume: Resume }) => (
     <h3 className={styles.subheading}>{RESUME_HEADINGS.upstream}</h3>
     <ul className={styles.compact}>
       {resume.upstream.map((project) => {
-        const counts = upstreamCounts(project.merged, project.open);
+        // Skipped when the highlight already links to every pull request.
+        const linked = project.highlight?.pulls.length ?? 0;
+        const counts =
+          project.merged + project.open > linked
+            ? upstreamCounts(project.merged, project.open)
+            : null;
         return (
           <li key={project.title}>
             <ResumeAnchor link={project.repository} className={styles.compactTitle}>
@@ -213,7 +220,21 @@ export const ResumeOpenSource = ({ resume }: { resume: Resume }) => (
             {project.highlight ? (
               <>
                 {" "}
-                <span className={styles.compactText}>{project.highlight}</span>
+                <span className={styles.compactText}>
+                  {project.highlight.text} {resumePullsLabel(project.highlight.pulls)}{" "}
+                  {project.highlight.pulls.map(({ link, release }, index) => (
+                    <Fragment key={link.href}>
+                      {index > 0 ? ", " : null}
+                      <a
+                        href={link.href}
+                        aria-label={resumePullAriaLabel(project.title, link.label)}
+                      >
+                        {link.label}
+                      </a>
+                      {release ? ` in ${release}` : null}
+                    </Fragment>
+                  ))}
+                </span>
               </>
             ) : null}
           </li>

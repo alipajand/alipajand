@@ -10,7 +10,7 @@ export const RESUME_PDF_PATH = "/ali-pajand-resume.pdf";
 export const resumeRoleId = (experienceId: string): string => `role-${experienceId}`;
 
 /** The day the selections below were last checked against their sources. */
-export const RESUME_REVIEWED = "2026-12-18";
+export const RESUME_REVIEWED = "2026-12-28";
 
 export const RESUME_PAGE_LABEL = "Resume";
 
@@ -146,6 +146,13 @@ export const RESUME_UPSTREAM_COUNTS = {
 
 export const resumeSnapshotNote = (date: string): string =>
   `Pull request status from GitHub as of ${date}.`;
+
+export const resumePullAriaLabel = (project: string, number: string): string =>
+  `${project} pull request ${number} on GitHub`;
+
+/** "Released" only when every pull request listed after it is in a release. */
+export const resumePullsLabel = (pulls: readonly { release: string | null }[]): string =>
+  pulls.every((pull) => pull.release) ? "Released:" : "Merged:";
 
 export const RESUME_OPEN_SOURCE_MORE_LABEL = "Every project and pull request";
 export const RESUME_OPEN_SOURCE_MORE_HREF = "/open-source";

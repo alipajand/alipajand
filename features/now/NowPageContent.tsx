@@ -6,11 +6,13 @@ import { NowSnapshot } from "features/now/NowSnapshot";
 import { NowStack } from "features/now/NowStack";
 import { NowWeekRuler } from "features/now/NowWeekRuler";
 import { nowBreadcrumbs } from "data/breadcrumbs";
-import { NOW_SECTIONS, NOW_STACK_SECTION_ID, NOW_YEAR } from "data/now";
+import { NOW_STACK_SECTION_ID, NOW_YEAR } from "data/now";
 import { PAGE_NEXT_LINKS, PAGE_NEXT_LINKS_ARIA_LABEL } from "data/pageChrome";
+import { buildNowSections } from "utils/now";
 
-const stackSection = NOW_SECTIONS.find((section) => section.id === NOW_STACK_SECTION_ID);
-const cellSections = NOW_SECTIONS.filter((section) => section !== stackSection);
+const sections = buildNowSections();
+const stackSection = sections.find((section) => section.id === NOW_STACK_SECTION_ID);
+const cellSections = sections.filter((section) => section !== stackSection);
 
 export const NowPageContent = () => (
   <main id="main-content" tabIndex={-1}>

@@ -8,7 +8,7 @@ import {
 import { HOMEPAGE_HERO_FOCUS, HOMEPAGE_HERO_INTRO } from "data/homepage";
 import { CONTACT_FORM_LABEL, CONTACT_FORM_PATH } from "data/contact";
 import { LINKS } from "data/links";
-import { NOW_META_DESCRIPTION, NOW_SECTIONS, NOW_UPDATED } from "data/now";
+import { NOW_META_DESCRIPTION, NOW_UPDATED } from "data/now";
 import {
   OPEN_SOURCE_INSTALL_NOTE,
   OPEN_SOURCE_META_DESCRIPTION,
@@ -38,7 +38,9 @@ import {
   buildContributionViews,
   CONTRIBUTION_SNAPSHOT,
   formatSnapshotTime,
+  upstreamRole,
 } from "utils/contributions";
+import { buildNowSections } from "utils/now";
 import type { PostMeta } from "utils/posts";
 
 export const LLMS_TXT_PATH = "/llms.txt";
@@ -239,7 +241,7 @@ export const buildLlmsFullTxt = ({
       `### ${project.title}`,
       "",
       `Repository: ${openSourceUpstreamRepositoryUrl(project)}`,
-      `Role: ${project.role}`,
+      `Role: ${upstreamRole(project, contributions)}`,
       `Format: ${project.format}`,
       "",
       project.summary,
@@ -263,9 +265,9 @@ export const buildLlmsFullTxt = ({
     [`### ${section.title}`, "", section.paragraphs.join("\n\n")].join("\n")
   ).join("\n\n");
 
-  const now = NOW_SECTIONS.map((section) =>
-    [`### ${section.title}`, "", bulletList(section.items)].join("\n")
-  ).join("\n\n");
+  const now = buildNowSections()
+    .map((section) => [`### ${section.title}`, "", bulletList(section.items)].join("\n"))
+    .join("\n\n");
 
   const articles = posts
     .map((post) => {

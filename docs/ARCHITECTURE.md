@@ -166,7 +166,10 @@ also has to be enabled for the project in Vercel.
   sanitised against an allowlist during the build (`utils/sanitizePostHtml.ts`).
 - Every page and feed is static. `/open-source` shows GitHub status from a committed snapshot
   (`data/contributionsSnapshot.json`), refreshed with `pnpm data:open-source`; nothing calls
-  GitHub at build or request time. `/engineering/quality` works the same way: it renders
+  GitHub at build or request time. The refresh records a release on a merged pull request only when
+  that project's release notes name it. Featured work, the page's opening sentence, `/now` and both
+  resumes read status and releases from the snapshot, and the build fails if a featured pull request
+  is not merged. The refresh also reports lines of `README.md` that no longer match. `/engineering/quality` works the same way: it renders
   `data/qualitySnapshot.json`, which `pnpm data:quality` (`scripts/collect-quality.ts`) collects
   from a clean commit by running Jest with coverage, a production build, the Playwright inventory
   and the lab vitals spec, and by reading the workflow files, the GitHub Actions runs for that
