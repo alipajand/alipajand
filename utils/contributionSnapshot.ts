@@ -46,6 +46,8 @@ export interface SnapshotContribution {
   updatedAt: string;
   closedAt: string | null;
   mergedAt: string | null;
+  /** The first stable release whose notes name this merged pull request; absent without one. */
+  release?: SnapshotRelease;
 }
 
 export interface ContributionSnapshot {
@@ -136,10 +138,13 @@ const parseRelease = (value: unknown, repository: string, path: string): Snapsho
   if (value === null) return null;
   const release = record(value, path);
   const tag = text(release, "tag", path);
+  // GitHub percent-encodes a tag such as next-intl@4.17.5 in the address.
+  const page = `${GITHUB}${repository}/releases/tag/`;
+  const encoded = `${page}${encodeURIComponent(tag)}`;
   return {
     tag,
     publishedAt: timestamp(release, "publishedAt", path),
-    url: githubUrl(release, "url", path, `${GITHUB}${repository}/releases/tag/${tag}`),
+    url: githubUrl(release, "url", path, release.url === encoded ? encoded : `${page}${tag}`),
   };
 };
 
@@ -221,6 +226,18 @@ const parseContribution = (
   ) {
     fail(path, "dates must fall between creation and the snapshot's fetchedAt");
   }
+  const release =
+    item.release === undefined ? null : parseRelease(item.release, repository, `${path}.release`);
+  if (release) {
+    if (status !== "merged" || mergedAt === null) {
+      fail(`${path}.release`, "only a merged pull request can be in a release");
+    } else if (
+      Date.parse(release.publishedAt) < Date.parse(mergedAt) ||
+      Date.parse(release.publishedAt) > fetched
+    ) {
+      fail(`${path}.release`, "expected a release published after the merge");
+    }
+  }
 
   return {
     repository,
@@ -240,6 +257,7 @@ const parseContribution = (
     updatedAt,
     closedAt,
     mergedAt,
+    ...(release ? { release } : {}),
   };
 };
 
