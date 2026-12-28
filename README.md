@@ -2,7 +2,7 @@
 
 Senior Software Engineer · React, TypeScript, Next.js, Node.js, PostgreSQL · Frontend architecture
 
-I’m a software engineer in Montreal with 9+ years building web applications. I’ve worked on shared React components and slow dashboards, mentored engineers, and shipped products where I owned the API, database and deployment.
+I’m a software engineer in Montreal with 9+ years building web applications. I’ve worked on shared React components and slow dashboards, mentored engineers, and shipped products where I owned the API, database and deployment. I’ve also contributed to Storybook’s Vite builder and to Archify’s TypeScript dependency analysis and diagram tooling.
 
 [Resume and PDF](https://alipajand.com/resume) · [Portfolio](https://alipajand.com/portfolio) · [LinkedIn](https://www.linkedin.com/in/alipajand/)
 
@@ -83,17 +83,24 @@ Merged work first. Each project name opens my pull requests there on GitHub.
   </thead>
   <tbody>
     <tr>
+      <td nowrap><a href="https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand">Storybook</a></td>
+      <td>
+        Fixed a bug in Storybook’s Vite builder that dropped decorators, parameters and global settings when projects re-exported a shared preview configuration.<br>
+        <sub>Merged: <a href="https://github.com/storybookjs/storybook/pull/38048">#38048</a> · Released in <a href="https://github.com/storybookjs/storybook/releases/tag/v11.1.2">v11.1.2</a></sub>
+      </td>
+    </tr>
+    <tr>
       <td nowrap><a href="https://github.com/tt-a1i/archify/pulls?q=is%3Apr+author%3Aalipajand">Archify</a></td>
       <td>
-        Fixed missing dependencies between built TypeScript workspace packages by mapping compiled outputs back to their source files, released in v3.4.0. Workflow diagram errors now name the label blocking a route and suggest a new group position once it’s known to compile.<br>
-        <sub>Merged: <a href="https://github.com/tt-a1i/archify/pull/2165">#2165</a>, <a href="https://github.com/tt-a1i/archify/pull/1825">#1825</a></sub>
+        Restored missing dependencies between built TypeScript workspace packages in its architecture graphs. Made workflow diagram errors name the label blocking a route, and suggest a new group position when the whole diagram is known to compile with it.<br>
+        <sub>Merged: <a href="https://github.com/tt-a1i/archify/pull/1825">#1825</a>, <a href="https://github.com/tt-a1i/archify/pull/2165">#2165</a> · Released in <a href="https://github.com/tt-a1i/archify/releases/tag/v3.4.0">v3.4.0</a> and <a href="https://github.com/tt-a1i/archify/releases/tag/v3.5.0">v3.5.0</a></sub>
       </td>
     </tr>
     <tr>
       <td nowrap><a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand">career-ops</a></td>
       <td>
         Features and fixes across the web app, CV pipeline and updater.<br>
-        <sub>Merged: <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand+is%3Amerged">15 pull requests</a> · Open: <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand+is%3Aopen">6 pull requests</a></sub>
+        <sub>Merged: <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand+is%3Amerged">17 pull requests</a> · Open: <a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand+is%3Aopen">4 pull requests</a></sub>
       </td>
     </tr>
     <tr>
@@ -122,13 +129,6 @@ Merged work first. Each project name opens my pull requests there on GitHub.
       <td>
         Caching behavior for deployment adapters.<br>
         <sub>Open: <a href="https://github.com/vercel/next.js/pull/102902">#102902</a></sub>
-      </td>
-    </tr>
-    <tr>
-      <td nowrap><a href="https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand">Storybook</a></td>
-      <td>
-        Keeping a <code>definePreview</code> configuration that is re-exported from a shared module in the Vite builder.<br>
-        <sub>Open: <a href="https://github.com/storybookjs/storybook/pull/38048">#38048</a></sub>
       </td>
     </tr>
     <tr>

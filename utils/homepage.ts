@@ -14,7 +14,13 @@ import {
   OPEN_SOURCE_UPSTREAM_PROJECTS,
 } from "data/openSourcePage";
 import type { Project, ProjectFigure } from "data/projects";
-import { type ContributionView, formatContributionDate } from "utils/contributions";
+import {
+  type ContributionView,
+  type FeaturedPull,
+  featuredPulls,
+  formatContributionDate,
+  upstreamRole,
+} from "utils/contributions";
 import type { ContributionSnapshot, SnapshotRelease } from "utils/contributionSnapshot";
 import { getProjectBySlug } from "utils/projects";
 
@@ -43,6 +49,8 @@ export interface UpstreamView {
   title: string;
   repository: string;
   role: string;
+  /** Merged work described in plain words; it replaces the list of newest items. */
+  featured: FeaturedPull[];
   shown: ContributionView[];
   more: number;
 }
@@ -111,15 +119,21 @@ export const maintainedToolViews = (snapshot: ContributionSnapshot): MaintainedT
     };
   });
 
-/** Upstream projects with their newest items first; the rest are counted, not dropped silently. */
+/**
+ * Upstream projects with their featured pull requests, or their newest items when none is
+ * featured. The rest are counted, not dropped silently.
+ */
 export const upstreamViews = (views: readonly ContributionView[]): UpstreamView[] =>
   OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) => {
     const items = views.filter((view) => view.repository === project.repository);
+    const featured = featuredPulls(project, items);
+    const shown = featured.length ? [] : items.slice(0, HOME_OPEN_SOURCE_UPSTREAM_SHOWN);
     return {
       title: project.title,
       repository: project.repository,
-      role: project.role,
-      shown: items.slice(0, HOME_OPEN_SOURCE_UPSTREAM_SHOWN),
-      more: Math.max(0, items.length - HOME_OPEN_SOURCE_UPSTREAM_SHOWN),
+      role: upstreamRole(project, items),
+      featured,
+      shown,
+      more: items.length - featured.length - shown.length,
     };
   });

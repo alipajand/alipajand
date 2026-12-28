@@ -17,12 +17,12 @@ data; there is no separate `types/` directory.
 | `data/portfolioIndex.ts`, `data/portfolioFit.ts`      | Portfolio index copy                                                                   | `features/portfolio`                      |
 | `data/openSourcePage.ts`                              | Open-source page copy, maintained and upstream projects                                | `features/open-source`, `features/home`   |
 | `data/contributionSources.ts`                         | GitHub login, curated upstream project keys and maintained release sources             | Snapshot validator, refresh script        |
-| `data/contributionsSnapshot.json`                     | Public external PRs and issues plus maintained releases from `pnpm data:open-source`   | `utils/contributions.ts`                  |
+| `data/contributionsSnapshot.json`                     | Public external PRs and issues, and releases, from `pnpm data:open-source`             | `utils/contributions.ts`                  |
 | `data/contributions.ts`                               | Hand-written problem, summary and verification per contribution; never status          | `features/open-source`, llms              |
 | `data/writing.ts`                                     | Writing labels and index copy                                                          | Writing routes, home writing section      |
 | `data/diagrams.ts`                                    | Labels for the MCP workflow diagram and the architecture diagrams                      | `features/writing`, `components/hairline` |
 | `data/projectArchitecture.ts`                         | Architecture diagram specs (components, connections, boundaries, steps) per case study | `data/projects.ts`                        |
-| `data/now.ts`                                         | `/now` sections and the hand-set `NOW_UPDATED` date                                    | `/now`, sitemap                           |
+| `data/now.ts`                                         | `/now` copy and the hand-set `NOW_UPDATED` date; pull request status is derived        | `utils/now.ts`, sitemap                   |
 | `data/engineeringPrinciples.ts`                       | Principles and their evidence links                                                    | `/engineering-principles`                 |
 | `data/qualitySnapshot.json`                           | Tests, page weight, vitals, CI and dependencies, written by `pnpm data:quality`        | `utils/quality.ts`                        |
 | `data/quality.ts`                                     | `/engineering/quality` copy; every figure on it comes from the snapshot                | `features/quality`, sitemap, llms         |

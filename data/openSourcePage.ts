@@ -50,17 +50,20 @@ export interface OpenSourceHighlightImage {
 
 /**
  * A merged pull request worth reading on its own. utils/contributions.ts fails the build unless
- * the snapshot lists it as merged, so a refresh can never feature open or closed work.
+ * the snapshot lists it as merged, so a refresh can never feature open or closed work. Its dates
+ * and release come from the snapshot too: write what changed here, not when it shipped.
  */
 export interface OpenSourceUpstreamHighlight {
   number: number;
   heading: string;
+  /** The kind of engineering it shows, as a label on the homepage. */
+  expertise: string;
+  /** The homepage's account of it, for a reader who has never used the project. */
+  plainSummary: string;
   problem: string;
   implementation: string;
   outcome: string;
   areas: readonly string[];
-  /** One line for the resume's upstream list, written for that context. */
-  resumeLine: string;
   links: readonly OpenSourceHighlightLink[];
   image?: OpenSourceHighlightImage;
 }
@@ -68,9 +71,12 @@ export interface OpenSourceUpstreamHighlight {
 /** Match the repository key to the GitHub snapshot to populate pull requests and issues. */
 export interface OpenSourceUpstreamProject {
   title: string;
+  /** The title inside a sentence, where it needs an article. */
+  titleInText?: string;
   repository: UpstreamRepository;
   summary: string;
   /** My role and when it started, e.g. "Pull request author · first pull request December 5, 2026". */
+  /** Without a date: upstreamRole in utils/contributions.ts adds the merge from the snapshot. */
   role: string;
   format: string;
   contribution: string;
@@ -85,8 +91,10 @@ export interface OpenSourceUpstreamProject {
   offResume?: boolean;
   articles?: OpenSourceArticle[];
   externalReferences?: OpenSourceExternalReference[];
+  /** One line for the resume's upstream list, covering the highlights. */
+  resumeLine?: string;
   /** Shown above the other upstream projects, across the full width. */
-  highlight?: OpenSourceUpstreamHighlight;
+  highlights?: readonly OpenSourceUpstreamHighlight[];
 }
 
 export interface OpenSourcePrinciple {
@@ -97,14 +105,21 @@ export interface OpenSourcePrinciple {
 export const OPEN_SOURCE_META_TITLE =
   "Open Source & Developer Tooling — Ali Pajand · Senior Software Engineer";
 export const OPEN_SOURCE_META_DESCRIPTION =
-  "Ali Pajand’s maintained GitHub Actions and TypeScript tools, a merged TypeScript workspace fix in Archify, and pull requests to Next.js, Storybook and the Vercel AI SDK.";
+  "Ali Pajand’s maintained GitHub Actions and TypeScript tools, and merged fixes in Storybook’s Vite builder and Archify’s TypeScript analysis and diagram errors.";
 
 export const OPEN_SOURCE_HEADER_OVERLINE = "Open source";
 export const OPEN_SOURCE_HEADER_HEADING = "Open Source & Tooling";
-export const OPEN_SOURCE_HEADER_LEDE =
-  "I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs. My pull requests are merged in Archify, career-ops, the GitBot Library and next-intl, and in review at Meshery, Next.js, Storybook, Supabase and the Vercel AI SDK.";
+/** utils/contributions.ts fills in the project names from the snapshot. */
+export const openSourceHeaderLede = (merged: string, inReview: string): string => {
+  const status = [
+    merged ? `merged in ${merged}` : null,
+    inReview ? `in review at ${inReview}` : null,
+  ].filter((part) => part !== null);
+  const upstream = status.length ? ` My pull requests are ${status.join(", and ")}.` : "";
+  return `I maintain tools for selecting CI jobs, checking repository instructions and reviewing diffs.${upstream}`;
+};
 export const OPEN_SOURCE_HEADER_INTRO =
-  "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. Upstream, Archify v3.4.0 ships my fix for imports between compiled TypeScript workspace packages. In review are a cache callback in Next.js, shared preview configuration in Storybook and a reproduction of growing streaming payloads in the Vercel AI SDK.";
+  "In ci-kit, the interesting question is what to do when a change is hard to classify. The planner runs the full suite. Upstream, my Storybook fix keeps shared preview settings that its Vite builder used to drop. In Archify, I restored missing dependencies between TypeScript workspace packages and made workflow diagram errors name the label in the way.";
 
 export const OPEN_SOURCE_PROJECTS_HEADING = "Projects";
 export const OPEN_SOURCE_PROJECTS_LEDE =
@@ -365,54 +380,138 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
 
 export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
   {
+    title: "Storybook",
+    repository: "storybookjs/storybook",
+    summary:
+      "The open-source workshop for building, documenting and testing UI components in isolation. My merged fix is in its Vite builder, which generates the code that loads a project’s preview configuration.",
+    role: "Pull request author",
+    format: "UI component workshop · TypeScript monorepo · MIT license",
+    contribution:
+      "I fix shared tooling in the narrowest place that solves the problem. This is one check in the generated code, with no change for projects that define their preview directly, and the tests run the generated module instead of only comparing its text.",
+    notes: [
+      "An earlier proposal of mine, #37842, was closed without merging. An addon covered the immediate need, and the maintainers kept the wider API question open.",
+    ],
+    resumeLine:
+      "Fixed shared preview configuration in Storybook’s Vite builder, preserving decorators, parameters and global settings across CSF 4 re-exports.",
+    highlights: [
+      {
+        number: 38048,
+        heading: "Preserving shared Storybook preview configurations",
+        expertise: "Frontend infrastructure and developer experience",
+        plainSummary:
+          "Storybook is a workshop for building and documenting UI components. Teams that share one setup across projects could lose part of it when building with Vite. My fix keeps it intact.",
+        problem:
+          "Teams that share one Storybook setup across projects re-export it from a common module. With the Vite builder, a re-exported CSF 4 preview lost its decorators, parameters and global settings, and stories loaded with Storybook’s defaults.",
+        implementation:
+          "The builder chose how to load a preview by reading its source, and a re-export hides what it needs to see. The generated code now also checks the loaded module. If it is a preview wrapper, the code returns the project annotations already composed inside it. The check covers only the project’s own preview file, so an addon’s preview is never taken for it.",
+        outcome:
+          "Shared previews keep their settings with both re-export forms. Regression tests run the generated code for hot module replacement, legacy CSF 3 previews, preset combinations and projects with no preview file.",
+        areas: [
+          "TypeScript",
+          "Vite",
+          "CSF 4",
+          "Component tooling",
+          "Hot module replacement",
+          "Regression testing",
+        ],
+        links: [
+          {
+            label: "Original issue #38034",
+            href: "https://github.com/storybookjs/storybook/issues/38034",
+            ariaLabel: "Original issue #38034: the Storybook bug report on GitHub",
+          },
+        ],
+      },
+    ],
+    externalReferences: [
+      {
+        title: "My Storybook pull requests",
+        body: "Every pull request I have opened on storybookjs/storybook, with its current status on GitHub.",
+        href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to Storybook on GitHub",
+      },
+    ],
+  },
+  {
     title: "Archify",
     repository: "tt-a1i/archify",
     summary:
       "Archify turns codebases into interactive architecture diagrams. Its code analysis uses the TypeScript compiler to trace imports between files and packages.",
-    role: "Pull request author · first merge December 18, 2026",
+    role: "Pull request author",
     format: "Agent skill · Code analysis and architecture diagrams",
     contribution:
-      "The fix follows TypeScript’s own module resolution instead of guessing paths, and leaves an import unresolved when more than one source could produce the output. A second pull request, merged December 25, 2026, makes workflow diagram errors name the label that blocks a route, and suggests moving a group only when the whole diagram compiles with the change.",
-    highlight: {
-      number: 1825,
-      heading: "Restoring missing dependencies in TypeScript monorepos",
-      problem:
-        "Archify could lose dependencies between workspace packages when TypeScript resolved an import to a package’s compiled declarations instead of its source. The import counted as unknown and the edge disappeared from the graph.",
-      implementation:
-        "Mapped compiled outputs back to captured source files when exactly one source could produce them, and left ambiguous matches unresolved. Findings comparisons now report when a build output appears, disappears or maps to a different source, and saved change questions recheck output presence. Regression tests cover workspace configuration and build-output changes.",
-      outcome:
-        "Imports between built workspace packages can now appear as edges in the architecture graph when a single captured source maps to the output, so its coupling rules can see those dependencies. Released in Archify v3.4.0.",
-      areas: [
-        "TypeScript Compiler API",
-        "Static analysis",
-        "Module resolution",
-        "Monorepo architecture",
-        "Dependency graphs",
-        "Regression testing",
-      ],
-      resumeLine:
-        "Fixed TypeScript workspace dependency resolution for compiled packages, restoring missing architecture-graph edges while leaving ambiguous source matches unresolved.",
-      links: [
-        {
-          label: "Original issue #1776",
-          href: "https://github.com/tt-a1i/archify/issues/1776",
-          ariaLabel: "Original issue #1776: the Archify bug report on GitHub",
+      "Both changes prefer a precise answer to a plausible one. An import stays unresolved when more than one source could produce the output, and a diagram repair is suggested only after the whole diagram compiles with it.",
+    notes: [
+      "#2165 continues an earlier community pull request, #838 by @robll-v1, and its membership check comes from @BlueboxC’s port of that change. The commit credits both.",
+    ],
+    resumeLine:
+      "Restored missing TypeScript workspace dependencies and made workflow diagram errors name the label blocking a route.",
+    highlights: [
+      {
+        number: 1825,
+        heading: "Restoring missing dependencies in TypeScript monorepos",
+        expertise: "Static analysis and TypeScript module resolution",
+        plainSummary:
+          "Archify draws architecture diagrams from source code. It could miss the link between two packages in one repository once they had been built. My fix traces the built file back to its source.",
+        problem:
+          "Archify could lose dependencies between workspace packages when TypeScript resolved an import to a package’s compiled declarations instead of its source. The import counted as unknown and the edge disappeared from the graph.",
+        implementation:
+          "Mapped compiled outputs back to captured source files when exactly one source could produce them, and left ambiguous matches unresolved. Findings comparisons now report when a build output appears, disappears or maps to a different source, and saved change questions recheck output presence. Regression tests cover workspace configuration and build-output changes.",
+        outcome:
+          "Imports between built workspace packages can now appear as edges in the architecture graph when a single captured source maps to the output, so its coupling rules can see those dependencies.",
+        areas: [
+          "TypeScript Compiler API",
+          "Static analysis",
+          "Module resolution",
+          "Monorepo architecture",
+          "Dependency graphs",
+          "Regression testing",
+        ],
+        links: [
+          {
+            label: "Original issue #1776",
+            href: "https://github.com/tt-a1i/archify/issues/1776",
+            ariaLabel: "Original issue #1776: the Archify bug report on GitHub",
+          },
+        ],
+        image: {
+          src: "/open-source-media/archify-pr-1825.webp",
+          width: 1200,
+          height: 630,
+          alt: "Archify contributor card for alipajand: contributor 103, Code Analysis, first merge December 18, 2026",
+          caption:
+            "Archify’s GitHub Actions bot generated this card when #1825 merged, so it counts one pull request. It is automated recognition; it is not a maintainer endorsement.",
         },
-        {
-          label: "Release v3.4.0",
-          href: "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
-          ariaLabel: "Release v3.4.0: Archify release notes on GitHub",
-        },
-      ],
-      image: {
-        src: "/open-source-media/archify-pr-1825.webp",
-        width: 1200,
-        height: 630,
-        alt: "Archify contributor card for alipajand: contributor 103, Code Analysis, first merge December 18, 2026",
-        caption:
-          "Generated and posted by Archify’s GitHub Actions bot when the pull request merged.",
       },
-    },
+      {
+        number: 2165,
+        heading: "Making workflow diagram routing errors actionable",
+        expertise: "Diagram tooling and developer diagnostics",
+        plainSummary:
+          "When a label blocked a connection in a workflow diagram, the error didn’t say which label. It now names it, and suggests moving a group only when that is known to work.",
+        problem:
+          "In a version 2 workflow diagram, the label of a group, lane or phase can sit in the path of a connection. The error named only the rule that failed, so the author couldn’t tell which label was in the way or which part of the route it blocked.",
+        implementation:
+          "The error now identifies the blocking label and the blocked segment or edge label. When it is a group label, Archify tries other starting columns for the group and compiles the whole diagram with the change. It suggests a position only if the diagram compiles, the group keeps exactly the same nodes and every node stays in its group.",
+        outcome:
+          "The author knows which label to look at and, when a safe move is found, gets an edit that has already been checked. Otherwise the label is still named and no group move is offered. Routing rules and diagrams that already compiled are unchanged.",
+        areas: [
+          "Developer diagnostics",
+          "Diagram layout",
+          "Constraint checking",
+          "JavaScript",
+          "Regression testing",
+        ],
+        links: [
+          {
+            label: "Original issue #821",
+            href: "https://github.com/tt-a1i/archify/issues/821",
+            ariaLabel: "Original issue #821: the Archify bug report on GitHub",
+          },
+        ],
+      },
+    ],
     externalReferences: [
       {
         title: "My Archify pull requests",
@@ -428,7 +527,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     repository: "career-ops-hq/career-ops",
     summary:
       "An open-source AI job search agent that scores roles against a CV, tailors application materials, and leaves Submit to the user. I am a member of the career-ops-hq organization and contribute to its web app, job-board providers, and agent docs.",
-    role: "Organization member · first merge November 23, 2026",
+    role: "Organization member",
     format: "AI job search agent · Next.js web app · MIT license",
     contribution:
       "I added a warning when the installed web app falls behind the target release. My CV Studio pull request puts the job description and saved report beside the editor so someone can check a draft without leaving it.",
@@ -450,10 +549,11 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
   },
   {
     title: "GitBot Library",
+    titleInText: "the GitBot Library",
     repository: "gitbot-hq/Library",
     summary:
       "GitBot publishes community-built tools in its Marketplace. I contributed Agent Readiness Doctor to the Library.",
-    role: "Pull request author · merged October 12, 2026",
+    role: "Pull request author",
     format: "GitBot Marketplace tool",
     timelineOnly: true,
     contribution:
@@ -464,7 +564,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     repository: "amannn/next-intl",
     summary:
       "next-intl is an internationalization library for Next.js. I fixed its navigation types, which rejected valid links once a union held more than 25 localized pathnames.",
-    role: "Pull request author · merged December 22, 2026",
+    role: "Pull request author",
     format: "Internationalization for Next.js · TypeScript · MIT license",
     contribution:
       "The fix groups pathnames by their dynamic segments so TypeScript compares far fewer cases. Wrong or missing params are still rejected, and the runtime code does not change.",
@@ -483,7 +583,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     repository: "meshery/meshery",
     summary:
       "Meshery is a CNCF cloud native manager for Kubernetes infrastructure, written in Go with a React UI. I opened a pull request to the instructions its repository gives AI coding agents, which named Makefile targets that do not exist.",
-    role: "Pull request author · first pull request December 19, 2026",
+    role: "Pull request author",
     format: "Cloud native manager · Go and React · Apache 2.0 license",
     contribution:
       "I check agent instructions against the build they describe: every replacement command is one the repository’s Makefile, AGENTS.md or CI workflow already runs.",
@@ -502,7 +602,7 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     repository: "vercel/next.js",
     summary:
       "The React framework. I opened a fix to its Adapter API, the contract deployment platforms use to run Next.js applications.",
-    role: "Pull request author · first pull request December 5, 2026",
+    role: "Pull request author",
     format: "React framework · TypeScript monorepo · MIT license",
     contribution:
       "I fix framework behavior at the contract level: match the documented API, leave existing callers' behavior alone, and show the bug on unchanged code before fixing it.",
@@ -517,31 +617,11 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     ],
   },
   {
-    title: "Storybook",
-    repository: "storybookjs/storybook",
-    summary:
-      "The open-source workshop for building, documenting, and testing UI components in isolation. I have opened pull requests against its core and its Vite builder, starting with how tags apply to tests written with story.test().",
-    role: "Pull request author · first pull request November 30, 2026",
-    format: "UI component workshop · TypeScript monorepo · MIT license",
-    contribution:
-      "I propose changes to a widely used framework the way its maintainers can review them: a narrow API, tag precedence spelled out and tested, docs in the same pull request, and limits stated instead of worked around.",
-    notes: ["I am also working on other open issues in the Storybook repository."],
-    externalReferences: [
-      {
-        title: "My Storybook pull requests",
-        body: "Every pull request I have opened on storybookjs/storybook, with its current status on GitHub.",
-        href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Aalipajand",
-        linkLabel: "View my pull requests",
-        linkAriaLabel: "View my pull requests to Storybook on GitHub",
-      },
-    ],
-  },
-  {
     title: "Supabase",
     repository: "supabase/supabase",
     summary:
       "Supabase is an open-source Postgres development platform. I opened a pull request to its SSL enforcement guide, which told readers to put the CA certificate in a directory libpq does not read.",
-    role: "Pull request author · first pull request December 24, 2026",
+    role: "Pull request author",
     format: "Postgres development platform · TypeScript monorepo · Apache 2.0 license",
     offResume: true,
     contribution:
@@ -558,10 +638,11 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
   },
   {
     title: "Vercel AI SDK",
+    titleInText: "the Vercel AI SDK",
     repository: "vercel/ai",
     summary:
       "Vercel's open-source TypeScript toolkit for building AI applications and agents. I opened a pull request on its streaming and agent internals, starting with how subagent tool output streams to the UI.",
-    role: "Pull request author · first pull request December 5, 2026",
+    role: "Pull request author",
     format: "TypeScript AI toolkit · monorepo · Apache 2.0 license",
     contribution:
       "When the right fix is a design decision for maintainers, I make the problem measurable and the constraints testable instead of pushing my preferred patch.",
@@ -669,6 +750,9 @@ export const OPEN_SOURCE_HIGHLIGHT_FIELDS = {
 export const openSourceHighlightPullLabel = (number: number): string => `Pull request #${number}`;
 export const openSourceHighlightPullAriaLabel = (projectTitle: string, number: number): string =>
   `Open ${projectTitle} pull request #${number} on GitHub`;
+export const openSourceHighlightReleaseLabel = (tag: string): string => `Release ${tag}`;
+export const openSourceHighlightReleaseAriaLabel = (projectTitle: string, tag: string): string =>
+  `Release ${tag}: ${projectTitle} release notes on GitHub`;
 export const openSourceUpstreamListLabel = (projectTitle: string): string =>
   `My ${projectTitle} pull requests and issues`;
 /** A card lists its newest items; the timeline holds the rest. */
@@ -718,6 +802,7 @@ export const OPEN_SOURCE_STATUS_LABELS = {
 export const OPEN_SOURCE_DATE_LABELS = {
   opened: "Opened",
   merged: "merged",
+  released: "released in",
   closed: "closed",
 } as const;
 export const OPEN_SOURCE_GITHUB_LINK_SUFFIX = " on GitHub";
@@ -789,11 +874,11 @@ export const OPEN_SOURCE_TOOL_TICKER = [
   "agent-readiness-action",
   "Agent Readiness MCP",
   "Agent Readiness Doctor",
-  "career-ops",
   "Storybook",
+  "Archify",
+  "career-ops",
   "Next.js",
   "Vercel AI SDK",
-  "Archify",
   "Meshery",
   "next-intl",
   "Supabase",

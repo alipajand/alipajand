@@ -101,11 +101,19 @@
   align-items: start;
 }
 
+.highlights {
+  display: grid;
+  border-block: var(--stroke-hairline) solid var(--tone-rule);
+}
+
 .highlight {
   display: grid;
   gap: 14px;
   padding-block: 18px;
-  border-block: var(--stroke-hairline) solid var(--tone-rule);
+}
+
+.highlight + .highlight {
+  border-top: var(--stroke-hairline) solid var(--tone-rule);
 }
 
 .highlightMeta {

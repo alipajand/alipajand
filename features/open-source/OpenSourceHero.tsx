@@ -7,16 +7,22 @@ import {
   OPEN_SOURCE_CTA_PRIMARY_LABEL,
   OPEN_SOURCE_HEADER_HEADING,
   OPEN_SOURCE_HEADER_INTRO,
-  OPEN_SOURCE_HEADER_LEDE,
   OPEN_SOURCE_HEADER_OVERLINE,
   OPEN_SOURCE_HERO_PROJECTS_CTA_LABEL,
   OPEN_SOURCE_PROJECTS,
   OPEN_SOURCE_PROJECTS_ID,
   OPEN_SOURCE_TITLE_ID,
+  OPEN_SOURCE_UPSTREAM_PROJECTS,
   openSourceProjectCountLabel,
 } from "data/openSourcePage";
+import { type ContributionView, upstreamLede } from "utils/contributions";
 
-export const OpenSourceHero = ({ upstreamCount }: { upstreamCount: number }) => (
+interface OpenSourceHeroProps {
+  upstreamCount: number;
+  contributions: readonly ContributionView[];
+}
+
+export const OpenSourceHero = ({ upstreamCount, contributions }: OpenSourceHeroProps) => (
   <section className={styles.hero} aria-labelledby={OPEN_SOURCE_TITLE_ID}>
     <div className={styles.copy}>
       <p className={styles.eyebrow}>
@@ -26,7 +32,7 @@ export const OpenSourceHero = ({ upstreamCount }: { upstreamCount: number }) => 
       <h1 id={OPEN_SOURCE_TITLE_ID} className={styles.title}>
         {OPEN_SOURCE_HEADER_HEADING}
       </h1>
-      <p className={styles.lede}>{OPEN_SOURCE_HEADER_LEDE}</p>
+      <p className={styles.lede}>{upstreamLede(OPEN_SOURCE_UPSTREAM_PROJECTS, contributions)}</p>
       <p className={styles.body}>{OPEN_SOURCE_HEADER_INTRO}</p>
       <div className={styles.ctas}>
         <a href={`#${OPEN_SOURCE_PROJECTS_ID}`}>

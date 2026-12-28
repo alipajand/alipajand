@@ -11,6 +11,7 @@ import {
   type FetchLike,
   GitHubRequestError,
   nextPageUrl,
+  notesNamePull,
   RefusedRepositoryError,
   rateLimitWaitMs,
   refreshContributionSnapshot,
@@ -72,6 +73,8 @@ const fakeGitHub = (overrides: Record<string, Handler> = {}) => {
   const fetch: FetchLike = async (url) => {
     calls.push(url);
     for (const [prefix, handler] of Object.entries(overrides)) {
+      // An override for a repository answers its lookup, not its release list.
+      if (url.includes("/releases?") && !prefix.includes("/releases?")) continue;
       if (url.startsWith(prefix)) return handler(url);
     }
     if (url.endsWith("/releases/latest")) {
@@ -85,6 +88,7 @@ const fakeGitHub = (overrides: Record<string, Handler> = {}) => {
         prerelease: false,
       });
     }
+    if (url.includes("/releases?")) return json([]);
     if (url.startsWith(`${API}/repos/`)) {
       return json(repositoryBody(url.slice(`${API}/repos/`.length)));
     }
@@ -423,6 +427,109 @@ describe("refreshContributionSnapshot", () => {
 
     await expect(run(github.fetch)).rejects.toThrow(/fetchedAt/);
     expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+  });
+
+  describe("release evidence", () => {
+    const RELEASES = `${API}/repos/vercel/ai/releases?`;
+    const release = (tag: string, published_at: string | null, extra = {}) => ({
+      tag_name: tag,
+      html_url: `https://github.com/vercel/ai/releases/tag/${tag}`,
+      published_at,
+      draft: false,
+      prerelease: false,
+      body: "* Change 1 by @alipajand in https://github.com/vercel/ai/pull/1",
+      ...extra,
+    });
+    const releaseOf = async (releases: unknown[]) => {
+      const { snapshot } = await run(fakeGitHub({ [RELEASES]: () => json(releases) }).fetch);
+      return snapshot.contributions.find((item) => item.repository === "vercel/ai")?.release;
+    };
+
+    it("should record the first stable release whose notes name the pull request", async () => {
+      expect(
+        await releaseOf([
+          release("v3", "2026-11-24T10:00:00Z"),
+          release("v2", "2026-11-23T10:00:00Z"),
+          release("v2-beta.1", "2026-11-22T10:00:00Z", { prerelease: true }),
+        ])
+      ).toEqual({
+        tag: "v2",
+        publishedAt: "2026-11-23T10:00:00Z",
+        url: "https://github.com/vercel/ai/releases/tag/v2",
+      });
+    });
+
+    it("should not infer a release from a merge date, an earlier release or a draft", async () => {
+      expect(
+        await releaseOf([
+          release("v5", null, { draft: true }),
+          release("v4", "2026-11-25T10:00:00Z", { body: "Other work, #11 and other/repo#1" }),
+          release("v3", "2026-11-24T10:00:00Z", { body: null }),
+          release("v1", "2026-11-20T10:00:00Z"),
+        ])
+      ).toBeUndefined();
+    });
+
+    it("should keep a release it has recorded without looking it up again", async () => {
+      const recorded = await releaseOf([release("v2", "2026-11-23T10:00:00Z")]);
+      const github = fakeGitHub({ [RELEASES]: () => json([]) });
+      const { snapshot } = await run(github.fetch);
+      const item = snapshot.contributions.find((entry) => entry.repository === "vercel/ai");
+      expect(item?.release).toEqual(recorded);
+      expect(github.calls.some((url) => url.startsWith(RELEASES))).toBe(false);
+    });
+
+    it("should finish without a release when a project publishes too many to search", async () => {
+      const next = { link: `<${RELEASES}page=2>; rel="next"` };
+      const github = fakeGitHub({
+        [RELEASES]: () => json([release("v2", "2026-11-23T10:00:00Z")], 200, next),
+      });
+      const { snapshot } = await run(github.fetch);
+      const item = snapshot.contributions.find((entry) => entry.repository === "vercel/ai");
+      expect(item).toMatchObject({ status: "merged" });
+      expect(item?.release).toBeUndefined();
+    });
+
+    it("should keep the old snapshot when releases can't be read", async () => {
+      const github = fakeGitHub({ [RELEASES]: () => json({ message: "Not Found" }, 404) });
+      await expect(run(github.fetch)).rejects.toThrow();
+      expect(await readFile(path, "utf8")).toBe(OLD_SNAPSHOT);
+    });
+
+    it.each([
+      ["- Fix a thing - [#12](https://github.com/vercel/ai/pull/12)", true],
+      ["- Fix a thing (#12)", true],
+      ["- vercel/ai#12", true],
+      ["- Fix a thing (#123)", false],
+      ["- See other/repo#12", false],
+      ["- https://github.com/other/repo/pull/12", false],
+      ["- See [#12](https://github.com/other/repo/pull/12)", false],
+      ["- See [[#12]](https://github.com/other/repo/pull/12)", false],
+      ["- See [#12][other]\n\n[other]: https://github.com/other/repo/pull/12", false],
+      ["- See [#12]\n\n[#12]: https://github.com/other/repo/pull/12", false],
+      ["- Fix a thing [#12][own]\n\n[own]: https://github.com/vercel/ai/pull/12", true],
+      ["- Fix a thing [#12]", true],
+      ["- Fix the button (#12)", true],
+      ["- Fix the revert button (#12)", true],
+      ['- Revert "Fix a thing" (#12)', false],
+      ['- Vite: Revert "Fix a thing" (#12)', false],
+      ["- revert(core): fix a thing (#12)", false],
+      ["- This reverts #12", false],
+      ["- Fix a thing (#12), reverted in #20", false],
+      ['- [Revert "Fix a thing"](https://github.com/vercel/ai/pull/12)', false],
+      ['- Revert "Fix a thing" [#12][own]\n\n[own]: https://github.com/vercel/ai/pull/12', false],
+    ])("should read %s as %s", (notes, expected) => {
+      expect(notesNamePull(notes, "vercel/ai", 12)).toBe(expected);
+    });
+
+    it.each(["[", "[](https://github.com/", "[a](https://github.com/a "])(
+      "should read long notes full of %s without slowing down",
+      (piece) => {
+        const started = performance.now();
+        expect(notesNamePull(`${piece.repeat(32_000)}\n- Fix (#12)`, "vercel/ai", 12)).toBe(true);
+        expect(performance.now() - started).toBeLessThan(500);
+      }
+    );
   });
 
   it("should report no change when only the date differs", async () => {

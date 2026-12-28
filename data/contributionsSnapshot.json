@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "login": "alipajand",
-  "fetchedAt": "2026-12-27T00:39:51.823Z",
-  "source": "GitHub REST API: /search/issues (public external repositories), /repos, /releases/latest",
+  "fetchedAt": "2026-12-28T21:12:01.656Z",
+  "source": "GitHub REST API: /search/issues (public external repositories), /repos, /releases, /releases/latest",
   "repositories": [
     {
       "nameWithOwner": "amannn/next-intl",
@@ -227,7 +227,12 @@
       "createdAt": "2026-11-22T22:27:53Z",
       "updatedAt": "2026-11-23T09:04:27Z",
       "closedAt": "2026-11-23T09:01:11Z",
-      "mergedAt": "2026-11-23T09:01:11Z"
+      "mergedAt": "2026-11-23T09:01:11Z",
+      "release": {
+        "tag": "career-ops-v1.41.0",
+        "publishedAt": "2026-12-01T12:40:01Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v1.41.0"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -241,7 +246,12 @@
       "createdAt": "2026-11-22T22:52:37Z",
       "updatedAt": "2026-11-23T09:17:56Z",
       "closedAt": "2026-11-23T09:16:58Z",
-      "mergedAt": "2026-11-23T09:16:58Z"
+      "mergedAt": "2026-11-23T09:16:58Z",
+      "release": {
+        "tag": "career-ops-v1.41.0",
+        "publishedAt": "2026-12-01T12:40:01Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v1.41.0"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -255,7 +265,12 @@
       "createdAt": "2026-11-27T22:10:48Z",
       "updatedAt": "2026-11-28T09:06:04Z",
       "closedAt": "2026-11-28T09:02:20Z",
-      "mergedAt": "2026-11-28T09:02:20Z"
+      "mergedAt": "2026-11-28T09:02:20Z",
+      "release": {
+        "tag": "career-ops-v1.41.0",
+        "publishedAt": "2026-12-01T12:40:01Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v1.41.0"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -297,7 +312,12 @@
       "createdAt": "2026-11-29T17:03:26Z",
       "updatedAt": "2026-11-30T16:17:49Z",
       "closedAt": "2026-11-30T16:13:40Z",
-      "mergedAt": "2026-11-30T16:13:40Z"
+      "mergedAt": "2026-11-30T16:13:40Z",
+      "release": {
+        "tag": "career-ops-v1.41.0",
+        "publishedAt": "2026-12-01T12:40:01Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v1.41.0"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -311,7 +331,12 @@
       "createdAt": "2026-11-29T17:27:15Z",
       "updatedAt": "2026-12-01T10:21:56Z",
       "closedAt": "2026-12-01T10:17:21Z",
-      "mergedAt": "2026-12-01T10:17:21Z"
+      "mergedAt": "2026-12-01T10:17:21Z",
+      "release": {
+        "tag": "career-ops-v1.41.0",
+        "publishedAt": "2026-12-01T12:40:01Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v1.41.0"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -325,7 +350,12 @@
       "createdAt": "2026-11-29T18:29:27Z",
       "updatedAt": "2026-11-30T17:34:08Z",
       "closedAt": "2026-11-30T17:29:14Z",
-      "mergedAt": "2026-11-30T17:29:14Z"
+      "mergedAt": "2026-11-30T17:29:14Z",
+      "release": {
+        "tag": "career-ops-v1.41.0",
+        "publishedAt": "2026-12-01T12:40:01Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v1.41.0"
+      }
     },
     {
       "repository": "storybookjs/storybook",
@@ -361,13 +391,18 @@
       "kind": "pr",
       "title": "Builder Vite: Keep a definePreview re-exported from a shared module",
       "url": "https://github.com/storybookjs/storybook/pull/38048",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-04T23:14:24Z",
-      "updatedAt": "2026-12-25T19:38:13Z",
-      "closedAt": null,
-      "mergedAt": null
+      "updatedAt": "2026-12-28T14:14:48Z",
+      "closedAt": "2026-12-28T09:16:06Z",
+      "mergedAt": "2026-12-28T09:16:06Z",
+      "release": {
+        "tag": "v11.1.2",
+        "publishedAt": "2026-12-28T14:14:50Z",
+        "url": "https://github.com/storybookjs/storybook/releases/tag/v11.1.2"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -379,7 +414,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-04T23:58:01Z",
-      "updatedAt": "2026-12-27T00:28:01Z",
+      "updatedAt": "2026-12-27T01:05:17Z",
       "closedAt": "2026-12-27T00:25:00Z",
       "mergedAt": "2026-12-27T00:25:00Z"
     },
@@ -437,7 +472,12 @@
       "createdAt": "2026-12-06T00:59:56Z",
       "updatedAt": "2026-12-06T09:31:14Z",
       "closedAt": "2026-12-06T09:25:27Z",
-      "mergedAt": "2026-12-06T09:25:27Z"
+      "mergedAt": "2026-12-06T09:25:27Z",
+      "release": {
+        "tag": "career-ops-v2.0.0",
+        "publishedAt": "2026-12-16T07:40:20Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v2.0.0"
+      }
     },
     {
       "repository": "VoltAgent/awesome-design-md",
@@ -479,7 +519,12 @@
       "createdAt": "2026-12-06T17:18:48Z",
       "updatedAt": "2026-12-07T11:43:08Z",
       "closedAt": "2026-12-07T11:40:04Z",
-      "mergedAt": "2026-12-07T11:40:03Z"
+      "mergedAt": "2026-12-07T11:40:03Z",
+      "release": {
+        "tag": "web-v0.20.0",
+        "publishedAt": "2026-12-16T07:40:26Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/web-v0.20.0"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -493,7 +538,12 @@
       "createdAt": "2026-12-06T17:32:03Z",
       "updatedAt": "2026-12-12T19:42:46Z",
       "closedAt": "2026-12-12T19:39:49Z",
-      "mergedAt": "2026-12-12T19:39:49Z"
+      "mergedAt": "2026-12-12T19:39:49Z",
+      "release": {
+        "tag": "web-v0.20.0",
+        "publishedAt": "2026-12-16T07:40:26Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/web-v0.20.0"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -501,13 +551,13 @@
       "kind": "pr",
       "title": "feat(pdf): verify each rendered PDF before it is indexed (#1926)",
       "url": "https://github.com/career-ops-hq/career-ops/pull/9038",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-11T22:05:52Z",
-      "updatedAt": "2026-12-26T23:42:10Z",
-      "closedAt": null,
-      "mergedAt": null
+      "updatedAt": "2026-12-27T14:03:17Z",
+      "closedAt": "2026-12-27T13:57:44Z",
+      "mergedAt": "2026-12-27T13:57:44Z"
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -521,7 +571,12 @@
       "createdAt": "2026-12-12T16:45:58Z",
       "updatedAt": "2026-12-19T02:06:15Z",
       "closedAt": "2026-12-13T15:34:45Z",
-      "mergedAt": "2026-12-13T15:34:45Z"
+      "mergedAt": "2026-12-13T15:34:45Z",
+      "release": {
+        "tag": "career-ops-v2.0.0",
+        "publishedAt": "2026-12-16T07:40:20Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v2.0.0"
+      }
     },
     {
       "repository": "career-ops-hq/career-ops",
@@ -535,7 +590,12 @@
       "createdAt": "2026-12-13T01:41:41Z",
       "updatedAt": "2026-12-13T13:00:31Z",
       "closedAt": "2026-12-13T12:56:33Z",
-      "mergedAt": "2026-12-13T12:56:33Z"
+      "mergedAt": "2026-12-13T12:56:33Z",
+      "release": {
+        "tag": "career-ops-v2.0.0",
+        "publishedAt": "2026-12-16T07:40:20Z",
+        "url": "https://github.com/career-ops-hq/career-ops/releases/tag/career-ops-v2.0.0"
+      }
     },
     {
       "repository": "tt-a1i/archify",
@@ -549,7 +609,12 @@
       "createdAt": "2026-12-14T15:49:38Z",
       "updatedAt": "2026-12-18T17:13:44Z",
       "closedAt": "2026-12-18T16:53:16Z",
-      "mergedAt": "2026-12-18T16:53:16Z"
+      "mergedAt": "2026-12-18T16:53:16Z",
+      "release": {
+        "tag": "v3.4.0",
+        "publishedAt": "2026-12-18T19:03:10Z",
+        "url": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0"
+      }
     },
     {
       "repository": "tt-a1i/archify",
@@ -605,7 +670,12 @@
       "createdAt": "2026-12-19T02:10:44Z",
       "updatedAt": "2026-12-22T16:17:39Z",
       "closedAt": "2026-12-22T16:17:31Z",
-      "mergedAt": "2026-12-22T16:17:31Z"
+      "mergedAt": "2026-12-22T16:17:31Z",
+      "release": {
+        "tag": "next-intl@4.17.5",
+        "publishedAt": "2026-12-23T09:51:11Z",
+        "url": "https://github.com/amannn/next-intl/releases/tag/next-intl%404.17.5"
+      }
     },
     {
       "repository": "meshery/meshery",
@@ -631,7 +701,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-22T00:45:32Z",
-      "updatedAt": "2026-12-22T04:14:22Z",
+      "updatedAt": "2026-12-27T16:00:05Z",
       "closedAt": null,
       "mergedAt": null
     },
@@ -697,13 +767,13 @@
       "kind": "pr",
       "title": "fix(cv-facts): preserve digit grouping across named HTML spaces",
       "url": "https://github.com/career-ops-hq/career-ops/pull/9941",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-23T16:10:29Z",
-      "updatedAt": "2026-12-26T17:11:02Z",
-      "closedAt": null,
-      "mergedAt": null
+      "updatedAt": "2026-12-27T03:05:33Z",
+      "closedAt": "2026-12-27T02:18:52Z",
+      "mergedAt": "2026-12-27T02:18:52Z"
     },
     {
       "repository": "supabase/supabase",
@@ -743,7 +813,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-24T13:15:58Z",
-      "updatedAt": "2026-12-24T14:40:18Z",
+      "updatedAt": "2026-12-28T18:10:40Z",
       "closedAt": null,
       "mergedAt": null
     },
@@ -759,7 +829,12 @@
       "createdAt": "2026-12-25T22:14:56Z",
       "updatedAt": "2026-12-26T03:08:28Z",
       "closedAt": "2026-12-26T03:07:23Z",
-      "mergedAt": "2026-12-26T03:07:23Z"
+      "mergedAt": "2026-12-26T03:07:23Z",
+      "release": {
+        "tag": "v3.5.0",
+        "publishedAt": "2026-12-27T16:30:05Z",
+        "url": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0"
+      }
     },
     {
       "repository": "tt-a1i/archify",
@@ -799,7 +874,7 @@
       "draft": false,
       "stateReason": null,
       "createdAt": "2026-12-26T18:05:14Z",
-      "updatedAt": "2026-12-27T00:31:51Z",
+      "updatedAt": "2026-12-27T03:10:23Z",
       "closedAt": null,
       "mergedAt": null
     }

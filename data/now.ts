@@ -7,7 +7,7 @@ export const NOW_META_DESCRIPTION =
   "Current work: what has shipped, pull requests in review and recently merged, writing, and the stack in use.";
 
 export const NOW_LEDE =
-  "What I’ve shipped and what’s in review. Pull request statuses are from the date shown here.";
+  "What I’ve shipped, what’s in review and what has merged upstream recently.";
 
 export interface NowSection {
   id: string;
@@ -16,7 +16,112 @@ export interface NowSection {
   footer?: { href: string; label: string };
 }
 
-export const NOW_SECTIONS: NowSection[] = [
+/**
+ * Pull requests worth naming here. utils/now.ts places each one under "In Review" or "Merged
+ * Recently" from the GitHub snapshot, writes its merge date and release, and drops it once it is
+ * closed without merging. Say what the change does; never type its status.
+ */
+export interface NowPull {
+  /** As in data/contributionSources.ts, with the name shown in the text. */
+  repository: string;
+  project: string;
+  /** More than one number only for pull requests that have all merged. */
+  numbers: readonly number[];
+  text: string;
+}
+
+export const NOW_PULLS: readonly NowPull[] = [
+  {
+    repository: "storybookjs/storybook",
+    project: "Storybook",
+    numbers: [38048],
+    text: "a preview configuration re-exported from a shared module keeps its decorators, parameters and global settings in the Vite builder.",
+  },
+  {
+    repository: "vercel/next.js",
+    project: "Next.js",
+    numbers: [102902],
+    text: "call onCacheEntryV2 when Cache Components is disabled.",
+  },
+  {
+    repository: "vercel/ai",
+    project: "Vercel AI SDK",
+    numbers: [25862],
+    text: "reproduce quadratic subagent streaming payload growth.",
+  },
+  {
+    repository: "supabase/supabase",
+    project: "Supabase",
+    numbers: [55817],
+    text: "correct the root certificate path in the SSL enforcement guide.",
+  },
+  {
+    repository: "meshery/meshery",
+    project: "Meshery",
+    numbers: [26118],
+    text: "replace Makefile targets that don't exist in the agent instructions.",
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    project: "career-ops",
+    numbers: [9038],
+    text: "each rendered PDF is read back and checked for embedded fonts and selectable text before it replaces the previous one.",
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    project: "career-ops",
+    numbers: [8468],
+    text: "when code and data live in separate folders, the assistant, apply planner, CV ingest and explore workers can now reach the code folder.",
+  },
+  {
+    repository: "tt-a1i/archify",
+    project: "Archify",
+    numbers: [2165],
+    text: "a workflow diagram error now names the label blocking a route and suggests a new group position only when the whole diagram compiles with it.",
+  },
+  {
+    repository: "amannn/next-intl",
+    project: "next-intl",
+    numbers: [2620],
+    text: "navigation types accept unions of more than 25 localized pathnames that share the same params.",
+  },
+  {
+    repository: "tt-a1i/archify",
+    project: "Archify",
+    numbers: [1825],
+    text: "an import of a built TypeScript workspace package can now resolve to its source file when only one source maps to the output, so the architecture graph keeps that dependency.",
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    project: "career-ops",
+    numbers: [8672, 8674],
+    text: "the archived job description beside a CV draft, and the HTTP method in bug reports.",
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    project: "career-ops",
+    numbers: [8574],
+    text: "the updater now warns when the installed web app is behind the target release.",
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    project: "career-ops",
+    numbers: [8465, 8478],
+    text: "sourced CV claims no longer blocked by unrelated delegated work; commute time per posting, with a Pipeline filter.",
+  },
+  {
+    repository: "career-ops-hq/career-ops",
+    project: "career-ops",
+    numbers: [8037, 8038, 8041],
+    text: "add a job by pasting its description, read PDF, DOCX, MD or TXT job descriptions, and Kimi Code CLI support.",
+  },
+];
+
+export const NOW_IN_REVIEW_ID = "in-review";
+export const NOW_MERGED_ID = "merged";
+
+/** The page's sections. utils/now.ts fills the two pull request lists. */
+export const NOW_SECTION_COPY: NowSection[] = [
   {
     id: "shipped",
     title: "Shipped",
@@ -27,30 +132,15 @@ export const NOW_SECTIONS: NowSection[] = [
     footer: { href: "/portfolio/ci-kit", label: "ci-kit case study" },
   },
   {
-    id: "in-review",
+    id: NOW_IN_REVIEW_ID,
     title: "In Review",
-    items: [
-      "Next.js #102902: call onCacheEntryV2 when Cache Components is disabled.",
-      "Vercel AI SDK #25862: reproduce quadratic subagent streaming payload growth.",
-      "Storybook #38048: keep a definePreview re-exported from a shared module.",
-      "Supabase #55817: correct the root certificate path in the SSL enforcement guide.",
-      "Meshery #26118: replace Makefile targets that don't exist in the agent instructions.",
-    ],
+    items: [],
     footer: { href: "/open-source#contributions", label: "Every pull request" },
   },
   {
-    id: "merged",
+    id: NOW_MERGED_ID,
     title: "Merged Recently",
-    items: [
-      "career-ops #8468, merged December 26, 2026: when code and data live in separate folders, the assistant, apply planner, CV ingest and explore workers can now reach the code folder.",
-      "Archify #2165, merged December 25, 2026: a workflow diagram error now names the label blocking a route and suggests a new group position only when the whole diagram compiles with it.",
-      "next-intl #2620, merged December 22, 2026: navigation types accept unions of more than 25 localized pathnames that share the same params.",
-      "Archify #1825, merged December 18, 2026 and released in v3.4.0: an import of a built TypeScript workspace package can now resolve to its source file when only one source maps to the output, so the architecture graph keeps that dependency.",
-      "career-ops #8672 and #8674, merged December 7 and 12, 2026: the archived job description beside a CV draft, and the HTTP method in bug reports.",
-      "career-ops #8574: the updater now warns when the installed web app is behind the target release.",
-      "career-ops #8465 and #8478, merged December 5, 2026: sourced CV claims no longer blocked by unrelated delegated work; commute time per posting, with a Pipeline filter.",
-      "career-ops #8037, #8038 and #8041, merged November 30 and December 1, 2026: add a job by pasting its description, read PDF, DOCX, MD or TXT job descriptions, and Kimi Code CLI support.",
-    ],
+    items: [],
     footer: { href: "/open-source#upstream", label: "Upstream projects" },
   },
   {
@@ -71,7 +161,7 @@ export const NOW_SECTIONS: NowSection[] = [
   },
 ];
 
-export const NOW_UPDATED = "2026-12-26";
+export const NOW_UPDATED = "2026-12-28";
 
 export const NOW_YEAR = Number(NOW_UPDATED.slice(0, 4));
 

@@ -89,7 +89,7 @@ The validation the pull request reports:
 
 Browser-mode `storybook-ui` tests were not run, because Playwright's Chromium was not installed locally. During manual dev testing the backgrounds decorator occasionally missed a repaint. The same thing happened with the reporter's workaround, which uses a direct `definePreview`, outside the code this change touches, so the pull request records it and does not claim to fix it.
 
-At the last snapshot of my contributions, on December 5, 2026, the pull request was open.
+The pull request merged on December 28, 2026 and shipped in Storybook v11.1.2 the same day.
 
 ## The same split, from the other side
 
@@ -101,7 +101,7 @@ The pull request adds a `testTags` annotation, set in `definePreview` or `define
 
 The limit is the static reader again. `StoryIndexGenerator` parses only `tags` from `preview.ts`, so `testTags` change the tags a test has at runtime but not the tags in `index.json`. Making them static would mean changing `IndexInput`, which is part of the public indexer contract. Addon `testTags` could never be static anyway, because the indexer never loads addons, the same gap addon `tags` already have.
 
-I did not want to change a public contract without maintainer agreement, so the pull request documents the difference and leaves static-index support as an open question. At the last snapshot it was also open.
+I did not want to change a public contract without maintainer agreement, so the pull request documents the difference and leaves static-index support as an open question. It was closed without merging on December 14, 2026: an addon-level solution covered the need, and the maintainers want to settle the API in #37790 first.
 
 ## What I would tell a team sharing Storybook config
 

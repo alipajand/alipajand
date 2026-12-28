@@ -179,6 +179,44 @@ describe("parseContributionSnapshot", () => {
     );
   });
 
+  it("should record a release only for a merged pull request, after its merge", () => {
+    const release = {
+      tag: "v16.1.0",
+      publishedAt: "2026-11-03T09:00:00Z",
+      url: "https://github.com/vercel/next.js/releases/tag/v16.1.0",
+    };
+    const [parsed] = parseContributionSnapshot(withContribution({ release })).contributions;
+    expect(parsed.release).toEqual(release);
+    expect(parseContributionSnapshot(valid()).contributions[0]).not.toHaveProperty("release");
+
+    expectRejection(withContribution({ release }, openIssue), /only a merged pull request/);
+    expectRejection(
+      withContribution({ release }, { ...mergedPr, status: "closed", mergedAt: null }),
+      /only a merged pull request/
+    );
+    expectRejection(
+      withContribution({ release: { ...release, publishedAt: "2026-11-01T09:00:00Z" } }),
+      /published after the merge/
+    );
+    expectRejection(
+      withContribution({
+        release: { ...release, url: "https://github.com/vercel/ai/releases/tag/v16.1.0" },
+      }),
+      /releases\/tag\/v16\.1\.0/
+    );
+  });
+
+  it("should accept a release tag GitHub encodes in the address", () => {
+    const release = {
+      tag: "next@16.1.0",
+      publishedAt: "2026-11-03T09:00:00Z",
+      url: "https://github.com/vercel/next.js/releases/tag/next%4016.1.0",
+    };
+    expect(
+      parseContributionSnapshot(withContribution({ release })).contributions[0].release
+    ).toEqual(release);
+  });
+
   it("should refuse a repository listed twice", () => {
     expectRejection(
       valid({

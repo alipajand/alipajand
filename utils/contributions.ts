@@ -16,7 +16,9 @@ import {
   OPEN_SOURCE_KIND_LABELS,
   OPEN_SOURCE_REPOSITORY_LABELS,
   OPEN_SOURCE_STATUS_LABELS,
+  type OpenSourceUpstreamHighlight,
   type OpenSourceUpstreamProject,
+  openSourceHeaderLede,
 } from "data/openSourcePage";
 import {
   type ContributionKind,
@@ -25,7 +27,9 @@ import {
   contributionKey,
   parseContributionSnapshot,
   type SnapshotContribution,
+  type SnapshotRelease,
 } from "utils/contributionSnapshot";
+import { formatDate } from "utils/date";
 import { type ContributionFilters, matchesFilters } from "utils/contributionFilters";
 
 /** The committed snapshot, validated. A malformed or non-public snapshot fails the build here. */
@@ -92,7 +96,10 @@ export const statusLabel = ({
 };
 
 export const dateLine = (
-  contribution: Pick<SnapshotContribution, "createdAt" | "mergedAt" | "closedAt" | "status">
+  contribution: Pick<
+    SnapshotContribution,
+    "createdAt" | "mergedAt" | "closedAt" | "status" | "release"
+  >
 ): string => {
   const parts = [
     `${OPEN_SOURCE_DATE_LABELS.opened} ${formatContributionDate(contribution.createdAt)}`,
@@ -101,6 +108,9 @@ export const dateLine = (
     parts.push(
       `${OPEN_SOURCE_DATE_LABELS.merged} ${formatContributionDate(contribution.mergedAt)}`
     );
+    if (contribution.release) {
+      parts.push(`${OPEN_SOURCE_DATE_LABELS.released} ${contribution.release.tag}`);
+    }
   } else if (contribution.status === "closed" && contribution.closedAt) {
     parts.push(
       `${OPEN_SOURCE_DATE_LABELS.closed} ${formatContributionDate(contribution.closedAt)}`
@@ -123,6 +133,9 @@ export interface ContributionView {
   statusLabel: string;
   draft: boolean;
   createdAt: string;
+  mergedAt: string | null;
+  /** Null until the project's own release notes name the pull request. */
+  release: SnapshotRelease | null;
   dateLine: string;
   month: string;
   /** Null when no hand-written summary exists yet: the entry shows GitHub's facts only. */
@@ -158,6 +171,8 @@ export const buildContributionViews = (
         statusLabel: statusLabel(contribution),
         draft: contribution.draft,
         createdAt: contribution.createdAt,
+        mergedAt: contribution.mergedAt,
+        release: contribution.release ?? null,
         dateLine: dateLine(contribution),
         month: monthKey(contribution.createdAt),
         curated: record,
@@ -168,31 +183,77 @@ export const buildContributionViews = (
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.number - a.number);
 };
 
+export interface FeaturedPull {
+  highlight: OpenSourceUpstreamHighlight;
+  pull: ContributionView;
+}
+
 /**
- * The pull request a project's highlight features. Throws unless the snapshot lists it as merged,
- * so the build fails before an open or closed pull request can be presented as shipped.
+ * The pull requests a project's highlights feature. Throws unless the snapshot lists each one as
+ * merged, so the build fails before an open or closed pull request can be presented as shipped.
  */
-export const highlightContribution = (
-  project: Pick<OpenSourceUpstreamProject, "repository" | "highlight">,
+export const featuredPulls = (
+  project: Pick<OpenSourceUpstreamProject, "repository" | "highlights">,
   views: readonly ContributionView[]
-): ContributionView | null => {
-  if (!project.highlight) return null;
-  const { number } = project.highlight;
-  const view = views.find(
-    (entry) =>
-      entry.repository === project.repository && entry.number === number && entry.kind === "pr"
+): FeaturedPull[] => {
+  const seen = new Set<number>();
+  return (project.highlights ?? []).map((highlight) => {
+    const name = `${project.repository}#${highlight.number}`;
+    if (seen.has(highlight.number)) throw new Error(`Open source: ${name} is featured twice`);
+    seen.add(highlight.number);
+    const pull = views.find(
+      (entry) =>
+        entry.repository === project.repository &&
+        entry.number === highlight.number &&
+        entry.kind === "pr"
+    );
+    if (!pull) throw new Error(`Open source: ${name} is featured but not in the snapshot`);
+    if (pull.status !== "merged") {
+      throw new Error(
+        `Open source: ${name} is featured but GitHub lists it as ${pull.statusLabel}`
+      );
+    }
+    return { highlight, pull };
+  });
+};
+
+/** The project's role with its first merge, or its first pull request while none has merged. */
+export const upstreamRole = (
+  project: Pick<OpenSourceUpstreamProject, "repository" | "role">,
+  views: readonly Pick<ContributionView, "repository" | "kind" | "createdAt" | "mergedAt">[]
+): string => {
+  const pulls = views.filter(
+    (view) => view.repository === project.repository && view.kind === "pr"
   );
-  if (!view) {
-    throw new Error(
-      `Open source: ${project.repository}#${number} is featured but not in the snapshot`
-    );
+  const merges = pulls.flatMap((pull) => (pull.mergedAt ? [pull.mergedAt] : [])).sort();
+  const [opened] = pulls.map((pull) => pull.createdAt).sort();
+  const day = (iso: string) => formatDate(iso.slice(0, 10));
+  if (merges.length > 1) return `${project.role} · first merge ${day(merges[0])}`;
+  if (merges.length === 1) return `${project.role} · merged ${day(merges[0])}`;
+  return opened ? `${project.role} · first pull request ${day(opened)}` : project.role;
+};
+
+const IN_TEXT = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
+/**
+ * The page's opening sentence on upstream work. A project counts as merged once one pull request
+ * is, as in review while one is open, and is left out when every pull request was closed.
+ */
+export const upstreamLede = (
+  projects: readonly Pick<OpenSourceUpstreamProject, "title" | "titleInText" | "repository">[],
+  views: readonly Pick<ContributionView, "repository" | "kind" | "status">[]
+): string => {
+  const merged: string[] = [];
+  const inReview: string[] = [];
+  for (const project of projects) {
+    const statuses = views
+      .filter((view) => view.repository === project.repository && view.kind === "pr")
+      .map((view) => view.status);
+    const name = project.titleInText ?? project.title;
+    if (statuses.includes("merged")) merged.push(name);
+    else if (statuses.includes("open")) inReview.push(name);
   }
-  if (view.status !== "merged") {
-    throw new Error(
-      `Open source: ${project.repository}#${number} is featured but GitHub lists it as ${view.statusLabel}`
-    );
-  }
-  return view;
+  return openSourceHeaderLede(IN_TEXT.format(merged), IN_TEXT.format(inReview));
 };
 
 /** Views grouped by the month they were opened, in the order given. */
