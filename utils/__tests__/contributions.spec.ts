@@ -1,9 +1,21 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { CURATED_UPSTREAM_REPOSITORIES, MAINTAINED_REPOSITORIES } from "data/contributionSources";
+import {
+  CURATED_UPSTREAM_REPOSITORIES,
+  MAINTAINED_REPOSITORIES,
+  type UpstreamRepository,
+} from "data/contributionSources";
 import { CURATED_CONTRIBUTIONS, type CuratedContribution } from "data/contributions";
-import { OPEN_SOURCE_PROJECTS, OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
+import { HOME_OPEN_SOURCE_LEDE } from "data/homepage";
+import { NOW_PULLS } from "data/now";
+import {
+  OPEN_SOURCE_HEADER_INTRO,
+  OPEN_SOURCE_META_DESCRIPTION,
+  OPEN_SOURCE_PROJECTS,
+  OPEN_SOURCE_UPSTREAM_PROJECTS,
+} from "data/openSourcePage";
+import { HERO_PROOF_ROW } from "data/site";
 import { type ContributionSnapshot, contributionKey } from "utils/contributionSnapshot";
 import {
   EMPTY_FILTERS,
@@ -17,13 +29,15 @@ import {
   CONTRIBUTION_SNAPSHOT,
   contributionAnchor,
   dateLine,
+  featuredPulls,
   filterContributions,
   filterOptions,
   formatSnapshotTime,
   groupByMonth,
-  highlightContribution,
   monthlyActivity,
   statusLabel,
+  upstreamLede,
+  upstreamRole,
 } from "utils/contributions";
 
 const base = {
@@ -340,26 +354,87 @@ describe("filters", () => {
   });
 });
 
-describe("highlightContribution", () => {
+describe("featuredPulls", () => {
   const views = buildContributionViews(SNAPSHOT, CURATED);
-  const featured = (repository: string, number: number) => ({
-    repository: repository as (typeof OPEN_SOURCE_UPSTREAM_PROJECTS)[number]["repository"],
-    highlight: {
-      ...OPEN_SOURCE_UPSTREAM_PROJECTS.find((entry) => entry.highlight)!.highlight!,
-      number,
-    },
+  const [example] = OPEN_SOURCE_UPSTREAM_PROJECTS.flatMap((entry) => entry.highlights ?? []);
+  const featured = (repository: UpstreamRepository, ...numbers: number[]) => ({
+    repository,
+    highlights: numbers.map((number) => ({ ...example, number })),
   });
+  const view = (status: "open" | "merged" | "closed") => ({ ...views[0], status });
 
-  it("should return nothing for a project without a highlight", () => {
-    expect(highlightContribution({ repository: "vercel/next.js" }, views)).toBeNull();
+  it("should return nothing for a project without highlights", () => {
+    expect(featuredPulls({ repository: "vercel/next.js" }, views)).toEqual([]);
   });
 
   it("should refuse to feature an open pull request or one the snapshot lacks", () => {
-    expect(() => highlightContribution(featured("vercel/next.js", 102902), views)).toThrow(
+    expect(() => featuredPulls(featured("vercel/next.js", 102902), views)).toThrow(
       /lists it as Open/
     );
-    expect(() => highlightContribution(featured("vercel/next.js", 1), views)).toThrow(
+    expect(() => featuredPulls(featured("vercel/next.js", 1), views)).toThrow(
       /not in the snapshot/
+    );
+  });
+
+  it("should refuse a pull request closed without merging, and a duplicate", () => {
+    const { repository, number } = views[0];
+    const once = featured(repository as UpstreamRepository, number);
+    const twice = featured(repository as UpstreamRepository, number, number);
+    expect(() => featuredPulls(once, [view("closed")])).toThrow(/lists it as/);
+    expect(featuredPulls(once, [view("merged")])).toHaveLength(1);
+    expect(() => featuredPulls(twice, [view("merged")])).toThrow(/featured twice/);
+  });
+});
+
+describe("upstreamRole", () => {
+  const project = { repository: "vercel/ai" as const, role: "Pull request author" };
+  const pull = (createdAt: string, mergedAt: string | null = null) => ({
+    repository: "vercel/ai",
+    kind: "pr" as const,
+    createdAt,
+    mergedAt,
+  });
+  const first = "2026-12-01T10:00:00Z";
+  const second = "2026-12-03T10:00:00Z";
+
+  it("should follow the snapshot from first pull request to first merge", () => {
+    expect(upstreamRole(project, [pull(second), pull(first)])).toBe(
+      "Pull request author · first pull request December 1, 2026"
+    );
+    expect(upstreamRole(project, [pull(second, second), pull(first)])).toBe(
+      "Pull request author · merged December 3, 2026"
+    );
+    expect(upstreamRole(project, [pull(second, second), pull(first, "2026-12-05T10:00:00Z")])).toBe(
+      "Pull request author · first merge December 3, 2026"
+    );
+    expect(upstreamRole(project, [])).toBe("Pull request author");
+  });
+});
+
+describe("upstreamLede", () => {
+  const projects = [
+    { title: "Storybook", repository: "storybookjs/storybook" as const },
+    { title: "Next.js", repository: "vercel/next.js" as const },
+  ];
+  const pull = (repository: string, status: "open" | "merged" | "closed") => ({
+    repository,
+    status,
+    kind: "pr" as const,
+  });
+
+  it("should move a project from review to merged when its pull request merges", () => {
+    const next = pull("vercel/next.js", "open");
+    expect(upstreamLede(projects, [pull("storybookjs/storybook", "open"), next])).toMatch(
+      /My pull requests are in review at Storybook and Next\.js\.$/
+    );
+    expect(upstreamLede(projects, [pull("storybookjs/storybook", "merged"), next])).toMatch(
+      /My pull requests are merged in Storybook, and in review at Next\.js\.$/
+    );
+  });
+
+  it("should leave out a project whose pull requests were all closed", () => {
+    expect(upstreamLede(projects, [pull("storybookjs/storybook", "closed")])).not.toMatch(
+      /Storybook|pull request/
     );
   });
 });
@@ -416,16 +491,48 @@ describe("committed contribution data", () => {
   // data/openSourcePage.ts and public/, so they survive it; this fails CI if one stops being merged.
   it("should feature only pull requests the snapshot lists as merged, with a local card", () => {
     const views = buildContributionViews(CONTRIBUTION_SNAPSHOT);
-    const featured = OPEN_SOURCE_UPSTREAM_PROJECTS.filter((project) => project.highlight);
-    expect(featured.map((project) => project.repository)).toContain("tt-a1i/archify");
+    const featured = OPEN_SOURCE_UPSTREAM_PROJECTS.filter((project) => project.highlights?.length);
+    expect(featured.map((project) => project.repository)).toEqual([
+      "storybookjs/storybook",
+      "tt-a1i/archify",
+    ]);
     for (const project of featured) {
-      expect(highlightContribution(project, views)?.status).toBe("merged");
-      const image = project.highlight?.image;
-      if (image) {
-        expect(image.src).toMatch(/^\/open-source-media\//);
-        expect(readFileSync(join(process.cwd(), "public", image.src)).length).toBeGreaterThan(0);
-        expect(image.alt.trim()).not.toBe("");
+      for (const { highlight, pull } of featuredPulls(project, views)) {
+        expect(pull.status).toBe("merged");
+        const image = highlight.image;
+        if (image) {
+          expect(image.src).toMatch(/^\/open-source-media\//);
+          expect(readFileSync(join(process.cwd(), "public", image.src)).length).toBeGreaterThan(0);
+          expect(image.alt.trim()).not.toBe("");
+        }
       }
+    }
+  });
+
+  // Status belongs to the snapshot. Copy that types it goes stale when a pull request merges.
+  it("should not type a review status into upstream copy", () => {
+    const copy = [
+      OPEN_SOURCE_META_DESCRIPTION,
+      OPEN_SOURCE_HEADER_INTRO,
+      HOME_OPEN_SOURCE_LEDE,
+      ...HERO_PROOF_ROW.map((proof) => proof.label),
+      ...NOW_PULLS.map((entry) => entry.text),
+      ...OPEN_SOURCE_UPSTREAM_PROJECTS.flatMap((project) => [
+        project.summary,
+        project.contribution,
+        project.resumeLine ?? "",
+        ...(project.highlights ?? []).flatMap((entry) => [
+          entry.plainSummary,
+          entry.problem,
+          entry.implementation,
+          entry.outcome,
+        ]),
+      ]),
+    ];
+    for (const line of copy) {
+      expect(line).not.toMatch(
+        /\b(under|awaiting) review\b|\bin review at\b|\b(are|is|still) in review\b|\bpull requests? in review\b|\bopen (ones|pull requests?)\b/i
+      );
     }
   });
 

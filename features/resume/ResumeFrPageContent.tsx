@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { LinkButton } from "components/hairline/Button/Button";
 import styles from "features/resume/Resume.module.css";
@@ -16,8 +16,10 @@ import {
   RESUME_FR_NOTE,
   RESUME_FR_PAGE_LABEL,
   RESUME_FR_PAGE_LINKS,
+  RESUME_FR_PULL_LABEL,
   RESUME_FR_SUMMARY,
   RESUME_FR_UPDATED_PREFIX,
+  resumeFrRelease,
 } from "data/resumeFr";
 import { SITE_NAME } from "data/site";
 import type { ResumeFr } from "utils/resumeFr";
@@ -114,6 +116,24 @@ export const ResumeFrPageContent = ({ resume }: { resume: ResumeFr }) => (
 
     <Section id="projets" title={RESUME_FR_HEADINGS.independent}>
       <p className={styles.entryText}>{RESUME_FR_INDEPENDENT}</p>
+      <ul className={styles.compact}>
+        {resume.upstream.map((entry) => (
+          <li key={entry.project}>
+            <span className={styles.compactTitle}>{entry.project}</span>{" "}
+            <span className={styles.compactText}>{entry.text}</span>{" "}
+            {entry.pulls.map((pull) => (
+              <Fragment key={pull.href}>
+                <span className={styles.compactText}>
+                  <a href={pull.href} hrefLang="en">
+                    {`${RESUME_FR_PULL_LABEL} nº\u00a0${pull.number}`}
+                  </a>
+                  {pull.release ? `, ${resumeFrRelease(pull.release)}` : null}
+                </span>{" "}
+              </Fragment>
+            ))}
+          </li>
+        ))}
+      </ul>
     </Section>
 
     <Section id="formation" title={RESUME_FR_HEADINGS.education}>

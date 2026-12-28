@@ -17,7 +17,7 @@ export const RESUME_FR_PATH = "/resume/fr";
 export const RESUME_FR_LANG = "fr-CA";
 
 /** The day this translation was last checked against the English resume. */
-export const RESUME_FR_REVIEWED = "2026-12-24";
+export const RESUME_FR_REVIEWED = "2026-12-28";
 
 export const RESUME_FR_PAGE_LABEL = "CV · version française";
 
@@ -92,12 +92,33 @@ export const RESUME_FR_ROLES: readonly ResumeFrRole[] = [
   },
 ];
 
-/**
- * Pull requests are "soumises" (submitted), not merged: some are still in review, and their
- * current state is on /open-source, which this page links to.
- */
 export const RESUME_FR_INDEPENDENT =
-  "Produits indépendants, dont LedgerGuard et TallyFolio; maintenance d’outils destinés aux développeurs (GitHub Actions et TypeScript); demandes de tirage (pull requests) soumises à des projets libres, dont career-ops, next-intl, Next.js et Storybook.";
+  "Produits indépendants, dont LedgerGuard et TallyFolio; maintenance d’outils destinés aux développeurs (GitHub Actions et TypeScript); contributions à des projets libres.";
+
+export interface ResumeFrUpstream {
+  /** A project in OPEN_SOURCE_UPSTREAM_PROJECTS (data/openSourcePage.ts), by repository. */
+  repository: string;
+  text: string;
+}
+
+/**
+ * Work that has been merged. utils/resumeFr.ts adds the featured pull requests and their releases
+ * from the snapshot, and fails the build if one is not merged.
+ */
+export const RESUME_FR_UPSTREAM: readonly ResumeFrUpstream[] = [
+  {
+    repository: "storybookjs/storybook",
+    text: "Correction d’un défaut du générateur Vite\u00a0: les décorateurs, les paramètres et les réglages globaux d’une configuration d’aperçu partagée sont maintenant conservés lorsqu’un projet la réexporte.",
+  },
+  {
+    repository: "tt-a1i/archify",
+    text: "Rétablissement de dépendances manquantes entre les paquets d’un même dépôt TypeScript dans les graphes d’architecture, et messages d’erreur plus précis pour corriger les diagrammes de flux de travail.",
+  },
+];
+
+export const RESUME_FR_PULL_LABEL = "Demande de tirage";
+export const resumeFrRelease = (tag: string): string =>
+  `intégrée à la version ${tag.replace(/^v/, "")}`;
 
 export const RESUME_FR_CASE_STUDY_LABEL = "Étude de cas (en anglais)";
 

@@ -167,5 +167,5 @@ is which is part of what makes the boundary trustworthy.
 
 If you are in a search, career-ops is worth an evening to set up. If you build AI products, its list of what it
 refuses to do is worth reading on its own. More of my open-source work, including a
-[Storybook pull request](https://github.com/storybookjs/storybook/pull/38048) in review, is on the
+[Storybook fix](https://github.com/storybookjs/storybook/pull/38048), is on the
 [open source page](/open-source).

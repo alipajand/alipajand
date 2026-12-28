@@ -101,8 +101,10 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
     problem:
       "Builder Vite dropped a definePreview() configuration that .storybook/preview re-exports from a shared package (#38034).",
     summary:
-      "The generated code now uses the loaded preview's composed annotations; the direct CSF 4 path is unchanged.",
-    evidence: ["New tests fail on unchanged next for both re-export forms."],
+      "The generated code now checks whether the loaded preview is a Preview wrapper and, if so, returns the annotations composed inside it. It checks only the project's own preview file, so a preset is never mistaken for it. The direct CSF 4 path is unchanged.",
+    evidence: [
+      "Tests run the generated module for both re-export forms, a direct CSF 4 preview, legacy CSF 3 with presets, hot module replacement and a project with no preview file. 16 of the 39 fail on unchanged next.",
+    ],
   },
   {
     repository: "career-ops-hq/career-ops",

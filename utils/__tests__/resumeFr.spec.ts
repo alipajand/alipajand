@@ -11,9 +11,11 @@ import {
   RESUME_FR_REVIEWED,
   RESUME_FR_ROLES,
   RESUME_FR_SUMMARY,
+  RESUME_FR_UPSTREAM,
 } from "data/resumeFr";
 import { CANONICAL_URL } from "data/site";
 import { buildResumeMetadata, buildResumeFrMetadata } from "utils/metadata";
+import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
 import { buildResumeFr, formatFrenchDate, resumeLanguageAlternates } from "utils/resumeFr";
 
@@ -21,6 +23,7 @@ const prose = [
   ...RESUME_FR_SUMMARY,
   RESUME_FR_LOOKING_FOR,
   RESUME_FR_INDEPENDENT,
+  ...RESUME_FR_UPSTREAM.map((entry) => entry.text),
   RESUME_FR_HEADLINE,
   RESUME_FR_NOTE,
   RESUME_FR_META_DESCRIPTION,
@@ -94,9 +97,14 @@ describe("French resume", () => {
     }
   });
 
-  it("should not call a pull request merged, since some are still in review", () => {
-    expect(RESUME_FR_INDEPENDENT).toContain("soumises");
-    expect(RESUME_FR_INDEPENDENT).not.toMatch(/fusionn|accept/i);
+  it("should list only merged upstream work, with releases from the snapshot", () => {
+    const { upstream } = buildResumeFr();
+    expect(upstream.map((entry) => entry.project)).toEqual(["Storybook", "Archify"]);
+    for (const pull of upstream.flatMap((entry) => entry.pulls)) {
+      const item = CONTRIBUTION_SNAPSHOT.contributions.find((entry) => entry.url === pull.href);
+      expect(item?.status).toBe("merged");
+      expect(pull.release).toBe(item?.release?.tag ?? null);
+    }
   });
 
   it("should not call the role an engineer's, a title Quebec reserves", () => {

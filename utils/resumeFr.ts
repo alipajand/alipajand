@@ -1,5 +1,6 @@
 import { EDUCATION, EXPERIENCE } from "data/experience";
 import { LINKS } from "data/links";
+import { OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
 import { RESUME_PATH } from "data/resume";
 import {
   RESUME_FR_EDUCATION,
@@ -9,8 +10,10 @@ import {
   RESUME_FR_PROFILE_LABELS,
   RESUME_FR_REVIEWED,
   RESUME_FR_ROLES,
+  RESUME_FR_UPSTREAM,
 } from "data/resumeFr";
 import { CANONICAL_URL } from "data/site";
+import { buildContributionViews, CONTRIBUTION_SNAPSHOT, featuredPulls } from "utils/contributions";
 import { getDedicatedCaseStudySlugs } from "utils/projects";
 
 export interface ResumeFrRoleView {
@@ -35,10 +38,17 @@ export interface ResumeFrProfileLink {
   value: string;
 }
 
+export interface ResumeFrUpstreamView {
+  project: string;
+  text: string;
+  pulls: { number: number; href: string; release: string | null }[];
+}
+
 export interface ResumeFr {
   updated: string;
   updatedLabel: string;
   roles: ResumeFrRoleView[];
+  upstream: ResumeFrUpstreamView[];
   education: ResumeFrDegreeView[];
   profiles: ResumeFrProfileLink[];
 }
@@ -69,6 +79,7 @@ export const resumeLanguageAlternates = (): Record<string, string> => ({
 
 export const buildResumeFr = (): ResumeFr => {
   const caseStudies = new Set(getDedicatedCaseStudySlugs());
+  const views = buildContributionViews(CONTRIBUTION_SNAPSHOT);
 
   return {
     updated: RESUME_FR_REVIEWED,
@@ -88,6 +99,21 @@ export const buildResumeFr = (): ResumeFr => {
         period: frenchPeriod(source.period),
         text: entry.text,
         caseStudyHref: entry.project ? `/portfolio/${entry.project}` : null,
+      };
+    }),
+    upstream: RESUME_FR_UPSTREAM.map((entry) => {
+      const project = found(
+        OPEN_SOURCE_UPSTREAM_PROJECTS.find((item) => item.repository === entry.repository),
+        `upstream project "${entry.repository}"`
+      );
+      return {
+        project: project.title,
+        text: entry.text,
+        pulls: featuredPulls(project, views).map(({ pull }) => ({
+          number: pull.number,
+          href: pull.url,
+          release: pull.release?.tag ?? null,
+        })),
       };
     }),
     education: RESUME_FR_EDUCATION.map((entry) => {

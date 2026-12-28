@@ -280,6 +280,10 @@
   list-style: none;
 }
 
+.entryText + .compact {
+  margin-top: var(--space-3);
+}
+
 .compactTitle {
   font-weight: 600;
   text-underline-offset: 4px;
@@ -544,6 +548,10 @@
 
   .compact {
     gap: 1pt;
+  }
+
+  .entryText + .compact {
+    margin-top: 2pt;
   }
 
   .compact + .subheading {

@@ -15,10 +15,11 @@ import {
   OPEN_SOURCE_UPSTREAM_LEDE,
   OPEN_SOURCE_UPSTREAM_ROLE_LABEL,
   OPEN_SOURCE_UPSTREAM_SHOWN,
-  type OpenSourceUpstreamHighlight,
   type OpenSourceUpstreamProject,
   openSourceHighlightPullAriaLabel,
   openSourceHighlightPullLabel,
+  openSourceHighlightReleaseAriaLabel,
+  openSourceHighlightReleaseLabel,
   openSourceProjectSlug,
   openSourcePublishedArticles,
   openSourceRepositoryAriaLabel,
@@ -32,7 +33,12 @@ import { ContributionStatusBadge } from "features/open-source/ContributionStatus
 import styles from "features/open-source/OpenSourceContributions.module.css";
 import { OpenSourceFreshness } from "features/open-source/OpenSourceFreshness";
 import { OpenSourceViewAllLink } from "features/open-source/OpenSourceViewAllLink";
-import { type ContributionView, highlightContribution } from "utils/contributions";
+import {
+  type ContributionView,
+  type FeaturedPull,
+  featuredPulls,
+  upstreamRole,
+} from "utils/contributions";
 
 interface UpstreamEntry {
   project: OpenSourceUpstreamProject;
@@ -45,16 +51,14 @@ interface UpstreamCardProps extends UpstreamEntry {
   publishedArticleHrefs: ReadonlySet<string>;
 }
 
-interface HighlightProps {
+interface HighlightProps extends FeaturedPull {
   slug: string;
   projectTitle: string;
-  highlight: OpenSourceUpstreamHighlight;
-  pull: ContributionView;
 }
 
 const Highlight = ({ slug, projectTitle, highlight, pull }: HighlightProps) => {
-  const headingId = `${slug}-hl`;
-  const areasId = `${slug}-areas`;
+  const headingId = `${slug}-${pull.number}`;
+  const areasId = `${headingId}-areas`;
   return (
     <section className={styles.highlight} aria-labelledby={headingId}>
       <p className={styles.highlightMeta}>
@@ -100,6 +104,17 @@ const Highlight = ({ slug, projectTitle, highlight, pull }: HighlightProps) => {
             <Chev />
           </NewTabLink>
         </li>
+        {pull.release ? (
+          <li>
+            <NewTabLink
+              href={pull.release.url}
+              aria-label={openSourceHighlightReleaseAriaLabel(projectTitle, pull.release.tag)}
+            >
+              <span>{openSourceHighlightReleaseLabel(pull.release.tag)}</span>
+              <Chev />
+            </NewTabLink>
+          </li>
+        ) : null}
         {highlight.links.map((link) => (
           <li key={link.href}>
             <NewTabLink href={link.href} aria-label={link.ariaLabel}>
@@ -150,13 +165,13 @@ const UpstreamCard = ({
   const listId = `${slug}-prs`;
   const articles = openSourcePublishedArticles(project, publishedArticleHrefs);
   const shown = contributions.slice(0, OPEN_SOURCE_UPSTREAM_SHOWN);
-  const pull = highlightContribution(project, contributions);
-  const highlight = project.highlight && pull ? { highlight: project.highlight, pull } : null;
+  const featured = featuredPulls(project, contributions);
+  const illustrated = featured.find(({ highlight }) => highlight.image);
 
   return (
     <article
       id={slug}
-      className={highlight ? `${styles.card} ${styles.featured}` : styles.card}
+      className={illustrated ? `${styles.card} ${styles.featured}` : styles.card}
       aria-labelledby={titleId}
     >
       <div className={styles.cardBody}>
@@ -166,7 +181,7 @@ const UpstreamCard = ({
         <dl className={styles.cardMeta}>
           <div>
             <dt>{OPEN_SOURCE_UPSTREAM_ROLE_LABEL}</dt>
-            <dd>{project.role}</dd>
+            <dd>{upstreamRole(project, contributions)}</dd>
           </div>
           <div>
             <dt>{OPEN_SOURCE_FORMAT_LABEL}</dt>
@@ -174,7 +189,13 @@ const UpstreamCard = ({
           </div>
         </dl>
         <p>{project.summary}</p>
-        {highlight ? <Highlight slug={slug} projectTitle={project.title} {...highlight} /> : null}
+        {featured.length ? (
+          <div className={styles.highlights}>
+            {featured.map((entry) => (
+              <Highlight key={entry.pull.key} slug={slug} projectTitle={project.title} {...entry} />
+            ))}
+          </div>
+        ) : null}
         <div className={styles.cardBlock}>
           <p className={styles.label}>{OPEN_SOURCE_CONTRIBUTION_LABEL}</p>
           <p>{project.contribution}</p>
@@ -258,7 +279,7 @@ const UpstreamCard = ({
           <Chev />
         </NewTabLink>
       </div>
-      {highlight ? <HighlightFigure projectTitle={project.title} {...highlight} /> : null}
+      {illustrated ? <HighlightFigure projectTitle={project.title} {...illustrated} /> : null}
     </article>
   );
 };
@@ -275,8 +296,8 @@ export const OpenSourceUpstream = ({
   publishedArticleHrefs,
 }: OpenSourceUpstreamProps) => {
   const titleId = `${OPEN_SOURCE_UPSTREAM_ID}-title`;
-  const featured = projects.filter(({ project }) => project.highlight);
-  const rest = projects.filter(({ project }) => !project.highlight);
+  const featured = projects.filter(({ project }) => project.highlights?.length);
+  const rest = projects.filter(({ project }) => !project.highlights?.length);
   return (
     <section id={OPEN_SOURCE_UPSTREAM_ID} aria-labelledby={titleId} className={styles.section}>
       <SectionHead

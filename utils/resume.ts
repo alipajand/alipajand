@@ -20,7 +20,12 @@ import {
 } from "data/resume";
 import { CANONICAL_URL, LOCATION, SITE_META_DESCRIPTION, SITE_NAME, TAGLINE } from "data/site";
 import type { ContributionSnapshot } from "utils/contributionSnapshot";
-import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
+import {
+  buildContributionViews,
+  CONTRIBUTION_SNAPSHOT,
+  featuredPulls,
+  upstreamRole,
+} from "utils/contributions";
 import { getOrderedProjects, isQualifiedOutcome, statesFigure } from "utils/projects";
 
 export interface ResumeLink {
@@ -81,8 +86,8 @@ export interface ResumeUpstreamProject {
   repository: ResumeLink;
   merged: number;
   open: number;
-  /** The featured merged pull request in one line, from the open-source page's highlight. */
-  highlight: string | null;
+  /** The featured merged pull requests in one line, with a link to each. */
+  highlight: { text: string; pulls: { link: ResumeLink; release: string | null }[] } | null;
 }
 
 export interface ResumeWalkthrough {
@@ -294,6 +299,7 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
     ];
   });
 
+  const views = buildContributionViews(snapshot);
   const upstream = OPEN_SOURCE_UPSTREAM_PROJECTS.filter((entry) => !entry.offResume).map(
     (entry): ResumeUpstreamProject => {
       const pulls = snapshot.contributions.filter(
@@ -301,11 +307,19 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
       );
       return {
         title: entry.title,
-        role: entry.role,
+        role: upstreamRole(entry, views),
         repository: link(`${entry.title} on GitHub`, `https://github.com/${entry.repository}`),
         merged: pulls.filter((pull) => pull.status === "merged").length,
         open: pulls.filter((pull) => pull.status === "open").length,
-        highlight: entry.highlight?.resumeLine ?? null,
+        highlight: entry.resumeLine
+          ? {
+              text: entry.resumeLine,
+              pulls: featuredPulls(entry, views).map(({ pull }) => ({
+                link: link(`#${pull.number}`, pull.url),
+                release: pull.release?.tag ?? null,
+              })),
+            }
+          : null,
       };
     }
   );

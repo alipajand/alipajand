@@ -20,12 +20,22 @@ import { OPEN_SOURCE_TIMELINE_ID, openSourceUpstreamListLabel } from "data/openS
 import { EMPTY_FILTERS, serializeFilters } from "utils/contributionFilters";
 import {
   buildContributionViews,
+  type ContributionView,
   CONTRIBUTION_SNAPSHOT,
   formatContributionDate,
 } from "utils/contributions";
 import { maintainedToolViews, upstreamViews } from "utils/homepage";
 
 const SECTION_ID = "open-source-work";
+
+const PullLine = ({ item }: { item: ContributionView }) => (
+  <div className={styles.pull}>
+    <ContributionStatusBadge status={item.status} label={item.statusLabel} />
+    <Link href={`/open-source#${item.anchor}`}>
+      <span className={styles.number}>#{item.number}</span> {item.title}
+    </Link>
+  </div>
+);
 
 export const HomeOpenSource = () => {
   const maintained = maintainedToolViews(CONTRIBUTION_SNAPSHOT);
@@ -77,13 +87,20 @@ export const HomeOpenSource = () => {
               <Reveal as="li" kind="rise" index={index} key={index} className={styles.item}>
                 <h4 className={styles.name}>{project.title}</h4>
                 <p className={styles.meta}>{project.role}</p>
-                <ul className={styles.prs} aria-label={openSourceUpstreamListLabel(project.title)}>
+                <ul
+                  className={project.featured.length ? styles.featured : styles.prs}
+                  aria-label={openSourceUpstreamListLabel(project.title)}
+                >
+                  {project.featured.map(({ highlight, pull }) => (
+                    <li key={pull.key}>
+                      <p className={styles.expertise}>{highlight.expertise}</p>
+                      <p className={styles.line}>{highlight.plainSummary}</p>
+                      <PullLine item={pull} />
+                    </li>
+                  ))}
                   {project.shown.map((item) => (
                     <li key={item.key}>
-                      <ContributionStatusBadge status={item.status} label={item.statusLabel} />
-                      <Link href={`/open-source#${item.anchor}`}>
-                        <span className={styles.number}>#{item.number}</span> {item.title}
-                      </Link>
+                      <PullLine item={item} />
                     </li>
                   ))}
                 </ul>

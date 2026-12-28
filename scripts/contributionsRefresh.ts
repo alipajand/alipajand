@@ -1,6 +1,7 @@
 /**
  * Refreshes data/contributionsSnapshot.json from GitHub's REST API: the owner's pull requests and
- * issues in public external repositories, and the latest release of each maintained repository.
+ * issues in public external repositories, the release that shipped each merged pull request, and the
+ * latest release of each maintained repository.
  * Run locally with `pnpm data:open-source`; the site never calls GitHub.
  *
  * Each discovered repository must independently pass a public visibility check before its
@@ -31,7 +32,7 @@ import {
 
 export const GITHUB_API = "https://api.github.com";
 export const SNAPSHOT_SOURCE =
-  "GitHub REST API: /search/issues (public external repositories), /repos, /releases/latest";
+  "GitHub REST API: /search/issues (public external repositories), /repos, /releases, /releases/latest";
 
 const API_VERSION = "2022-11-28";
 const PER_PAGE = 100;
@@ -346,6 +347,157 @@ const readRepository = async (
   };
 };
 
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Put the address of each GitHub link after its label and drop the label's `#123`, which belongs to
+ * the repository it links to. Handles `[#12](url)`, `[#12][ref]` and `[#12]` with a `[#12]: url`
+ * line. No pattern can run past the next bracket, so long notes stay linear to read.
+ */
+const expandLinks = (notes: string): string => {
+  const addresses = new Map<string, string>();
+  const expand = (label: string, url: string) => `${label.replace(/#\d+/g, "")} ${url}`;
+  return notes
+    .replace(
+      /^ {0,3}\[([^[\]]+)\]:[ \t]*<?(https:\/\/github\.com\/[^\s>]+).*$/gm,
+      (_line, label: string, url: string) => {
+        addresses.set(label.toLowerCase(), url);
+        return "";
+      }
+    )
+    .replace(
+      /\[([^[\]]*)\]+\((https:\/\/github\.com\/[^()\s]+)(?:\s[^()]*)?\)/g,
+      (_link, label: string, url: string) => expand(label, url)
+    )
+    .replace(
+      /\[([^[\]]+)\](?:\[([^[\]]*)\])?/g,
+      (link: string, label: string, reference: string | undefined) => {
+        const url = addresses.get((reference || label).toLowerCase());
+        return url ? expand(label, url) : link;
+      }
+    );
+};
+
+/** An entry that opens with "revert", after any bullet or scope: `- Vite: Revert "Fix a thing"`. */
+const REVERT_ENTRY = /(?:^[\s>*+\-\d.)]*|[:!]\s*|\s[-–]\s)[*_[`]*revert(?:s|ed|ing)?\b/i;
+/** A revert named mid-sentence: "this reverts #12", "(reverted in #20)". */
+const REVERT_REFERENCE =
+  /\brevert(?:s|ed|ing)?\s+(?:["“'`#[(]|https:|[\w.-]+\/[\w.-]+#|(?:commit|pull|pr)\b)|\breverted\s+(?:in|by)\b/i;
+
+/**
+ * Whether release notes name a pull request of the same repository, as `#123` or by its address.
+ * A reference to another repository (`other/repo#123`) and a line that reverts it do not count.
+ */
+export const notesNamePull = (notes: string, repository: string, number: number): boolean => {
+  const name = escapeRegExp(repository);
+  const reference = new RegExp(
+    `(?:github\\.com/${name}/(?:pull|issues)/|(?<![\\w/.-])#|(?<![\\w/.-])${name}#)${number}(?!\\d)`,
+    "i"
+  );
+  return expandLinks(notes)
+    .split(/\r?\n/)
+    .some(
+      (line) => reference.test(line) && !REVERT_ENTRY.test(line) && !REVERT_REFERENCE.test(line)
+    );
+};
+
+interface ListedRelease extends ReleaseResponse {
+  body: string | null;
+}
+
+const isListedRelease = (value: unknown): value is ListedRelease =>
+  isRecord(value) &&
+  isReleaseResponse(value) &&
+  "body" in value &&
+  (value.body === null || typeof value.body === "string");
+
+/**
+ * The stable releases a repository published since a merge, oldest first. GitHub lists the newest
+ * first, so reading stops at a page that holds nothing recent enough. A project that publishes
+ * more than MAX_PAGES since then returns nothing: the oldest match could be on a page left unread.
+ */
+const readReleasesSince = async (
+  repository: string,
+  since: string,
+  options: RefreshOptions
+): Promise<ListedRelease[]> => {
+  const recent: ListedRelease[] = [];
+  let url: string | null =
+    `${GITHUB_API}/repos/${repository}/releases?${new URLSearchParams({ per_page: String(PER_PAGE) })}`;
+  for (let count = 1; url !== null; count += 1) {
+    if (count > MAX_PAGES) {
+      settingsFrom(options).log(`${repository} has too many releases to search; none recorded`);
+      return [];
+    }
+    const page: Page | null = await requestGitHub(url, options);
+    if (!Array.isArray(page?.body)) {
+      throw new GitHubRequestError(`unexpected releases response for ${repository}`);
+    }
+    // A draft has no publication date, and only a maintainer's token would list one.
+    const published = page.body.filter((entry) => !(isRecord(entry) && entry.draft === true));
+    const listed = published.filter(isListedRelease);
+    if (listed.length !== published.length) {
+      throw new GitHubRequestError(`unexpected release in ${repository}`);
+    }
+    const fresh = listed.filter((release) => Date.parse(release.published_at) >= Date.parse(since));
+    recent.push(...fresh.filter((release) => !release.prerelease));
+    url = fresh.length > 0 ? page.next : null;
+    if (url && !url.startsWith(`${GITHUB_API}/`)) {
+      throw new GitHubRequestError("unexpected release pagination URL");
+    }
+  }
+  return recent.sort((a, b) => Date.parse(a.published_at) - Date.parse(b.published_at));
+};
+
+/**
+ * Record the release that shipped each merged pull request, from the project's own release notes.
+ * A pull request no release names stays merged without one: a merge date is not evidence. A
+ * release already recorded does not change, so it is kept and not looked up again.
+ */
+const withReleases = async (
+  merged: readonly SnapshotContribution[],
+  previous: ContributionSnapshot | null,
+  options: RefreshOptions
+): Promise<SnapshotContribution[]> => {
+  const known = new Map(
+    previous?.contributions.map((entry) => [`${entry.url} ${entry.mergedAt}`, entry.release])
+  );
+  const contributions = merged.map((contribution) => {
+    const release = known.get(`${contribution.url} ${contribution.mergedAt}`);
+    return release ? { ...contribution, release } : contribution;
+  });
+  const firstMerge = new Map<string, string>();
+  for (const { repository, mergedAt, release } of contributions) {
+    if (mergedAt === null || release) continue;
+    const first = firstMerge.get(repository);
+    if (first === undefined || mergedAt < first) firstMerge.set(repository, mergedAt);
+  }
+  const releases = new Map<string, ListedRelease[]>();
+  for (const [repository, since] of firstMerge) {
+    releases.set(repository, await readReleasesSince(repository, since, options));
+  }
+  return contributions.map((contribution) => {
+    const { repository, number, mergedAt } = contribution;
+    if (mergedAt === null || contribution.release) return contribution;
+    const release = releases
+      .get(repository)
+      ?.find(
+        (entry) =>
+          Date.parse(entry.published_at) >= Date.parse(mergedAt) &&
+          notesNamePull(entry.body ?? "", repository, number)
+      );
+    if (!release) return contribution;
+    return {
+      ...contribution,
+      release: {
+        tag: release.tag_name,
+        publishedAt: release.published_at,
+        url: release.html_url,
+      },
+    };
+  });
+};
+
 const searchUrl = (query: string) =>
   `${GITHUB_API}/search/issues?${new URLSearchParams({
     q: query,
@@ -413,7 +565,8 @@ export interface RefreshResult {
 }
 
 export const fetchContributionSnapshot = async (
-  options: RefreshOptions
+  options: RefreshOptions,
+  previous: ContributionSnapshot | null = null
 ): Promise<RefreshResult> => {
   const hits = await searchAll(
     `author:${OPEN_SOURCE_LOGIN} is:public -user:${OPEN_SOURCE_LOGIN}`,
@@ -448,13 +601,15 @@ export const fetchContributionSnapshot = async (
       a.number - b.number
   );
 
+  // Before fetchedAt is read, so a release published meanwhile is not later than the snapshot.
+  const released = await withReleases(contributions, previous, options);
   const snapshot = parseContributionSnapshot({
     schemaVersion: SNAPSHOT_SCHEMA_VERSION,
     login: OPEN_SOURCE_LOGIN,
     fetchedAt: settingsFrom(options).now().toISOString(),
     source: SNAPSHOT_SOURCE,
     repositories,
-    contributions,
+    contributions: released,
   });
   return { snapshot };
 };
@@ -484,10 +639,19 @@ export const refreshContributionSnapshot = async (
   path: string,
   options: RefreshOptions
 ): Promise<RefreshResult & { changed: boolean }> => {
-  const result = await fetchContributionSnapshot(options);
   const previous = await readFile(path, "utf8").catch(() => null);
+  const result = await fetchContributionSnapshot(options, readSnapshot(previous));
   await writeSnapshotFile(path, result.snapshot);
   return { ...result, changed: withoutFetchedAt(previous) !== withoutFetchedAt(result.snapshot) };
+};
+
+/** The committed snapshot, or null when it is missing or no longer valid. */
+const readSnapshot = (text: string | null): ContributionSnapshot | null => {
+  try {
+    return text === null ? null : parseContributionSnapshot(JSON.parse(text));
+  } catch {
+    return null;
+  }
 };
 
 /** The snapshot's content apart from its date, to tell a real change from a re-fetch. */

@@ -22,6 +22,9 @@ registerHooks({
     const match = PATH_ALIASES.find(([alias]) => specifier.startsWith(alias));
     if (!match) return nextResolve(specifier, context);
     const base = join(match[1], specifier.slice(match[0].length));
+    if (base.endsWith(".json")) {
+      return { url: pathToFileURL(base).href, format: "json", importAttributes: { type: "json" }, shortCircuit: true };
+    }
     const file = [".ts", ".tsx", "/index.ts"].map((ext) => base + ext).find(existsSync);
     return nextResolve(file ? pathToFileURL(file).href : specifier, context);
   },
@@ -34,7 +37,8 @@ const dataUri = (path, type) => `data:${type};base64,${readFileSync(path).toStri
 
 const { PROJECTS, PORTFOLIO_CASE_STUDY_ORDER } = await fromRoot("data/projects.ts");
 const { ENGINEERING_PRINCIPLES_SECTIONS } = await fromRoot("data/engineeringPrinciples.ts");
-const { NOW_PAGE_TITLE, NOW_LEDE, NOW_SECTIONS } = await fromRoot("data/now.ts");
+const { NOW_PAGE_TITLE, NOW_LEDE } = await fromRoot("data/now.ts");
+const { buildNowSections } = await fromRoot("utils/now.ts");
 const { NOW_PAGE_HEADER_OVERLINE } = await fromRoot("data/pageChrome.ts");
 const notFound = await fromRoot("data/notFound.ts");
 const mcp = await fromRoot("data/diagrams.ts");
@@ -252,7 +256,7 @@ cases.forEach((project, i) => {
 
 const readerPosts = posts.filter((p) => p.slug !== "agent-readiness-doctor").map(readerPost);
 write("writing-reader.html", fill("reader.src.html", { READER_JSON: json(readerPosts) }));
-write("now.html", fill("now.src.html", { NOW_JSON: json({ overline: NOW_PAGE_HEADER_OVERLINE, title: NOW_PAGE_TITLE, lede: NOW_LEDE, sections: NOW_SECTIONS }) }));
+write("now.html", fill("now.src.html", { NOW_JSON: json({ overline: NOW_PAGE_HEADER_OVERLINE, title: NOW_PAGE_TITLE, lede: NOW_LEDE, sections: buildNowSections() }) }));
 write("not-found.html", fill("not-found.src.html", { NOT_FOUND_JSON: json(notFound) }));
 
 const caseCss = kit("case.src.html").split("@@BASE_CSS@@")[1].split("</style>")[0];
