@@ -504,10 +504,32 @@ describe("refreshContributionSnapshot", () => {
       ["- See other/repo#12", false],
       ["- https://github.com/other/repo/pull/12", false],
       ["- See [#12](https://github.com/other/repo/pull/12)", false],
+      ["- See [[#12]](https://github.com/other/repo/pull/12)", false],
+      ["- See [#12][other]\n\n[other]: https://github.com/other/repo/pull/12", false],
+      ["- See [#12]\n\n[#12]: https://github.com/other/repo/pull/12", false],
+      ["- Fix a thing [#12][own]\n\n[own]: https://github.com/vercel/ai/pull/12", true],
+      ["- Fix a thing [#12]", true],
+      ["- Fix the button (#12)", true],
+      ["- Fix the revert button (#12)", true],
       ['- Revert "Fix a thing" (#12)', false],
+      ['- Vite: Revert "Fix a thing" (#12)', false],
+      ["- revert(core): fix a thing (#12)", false],
+      ["- This reverts #12", false],
+      ["- Fix a thing (#12), reverted in #20", false],
+      ['- [Revert "Fix a thing"](https://github.com/vercel/ai/pull/12)', false],
+      ['- Revert "Fix a thing" [#12][own]\n\n[own]: https://github.com/vercel/ai/pull/12', false],
     ])("should read %s as %s", (notes, expected) => {
       expect(notesNamePull(notes, "vercel/ai", 12)).toBe(expected);
     });
+
+    it.each(["[", "[](https://github.com/", "[a](https://github.com/a "])(
+      "should read long notes full of %s without slowing down",
+      (piece) => {
+        const started = performance.now();
+        expect(notesNamePull(`${piece.repeat(32_000)}\n- Fix (#12)`, "vercel/ai", 12)).toBe(true);
+        expect(performance.now() - started).toBeLessThan(500);
+      }
+    );
   });
 
   it("should report no change when only the date differs", async () => {

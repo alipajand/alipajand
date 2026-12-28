@@ -21,9 +21,18 @@ export interface ReadmeCheck {
 /** "Merged:" or "Open:", then everything up to the next label or the end of the line. */
 const STATED = /\b(Merged|Open):(.*?)(?=\b(?:Merged|Open):|<\/sub>|$)/gm;
 const PULL = /href="(https:\/\/github\.com\/[^"/]+\/[^"/]+\/pull\/\d+)"/g;
-const RELEASE = /href="(https:\/\/github\.com\/([^"/]+\/[^"/]+)\/releases\/tag\/[^"]+)"/g;
+const RELEASE = /href="(https:\/\/github\.com\/([^"/]+\/[^"/]+)\/releases\/tag\/([^"]+))"/g;
 const TOTAL =
   /href="https:\/\/github\.com\/([^"/]+\/[^"/]+)\/pulls\?[^"]*"[^>]*>(\d+) pull requests?</g;
+
+/** GitHub serves a tag such as next-intl@4.17.5 at both its raw and its percent-encoded address. */
+const decodeTag = (tag: string): string => {
+  try {
+    return decodeURIComponent(tag);
+  } catch {
+    return tag;
+  }
+};
 
 export const checkReadme = (
   readme: string,
@@ -57,11 +66,18 @@ export const checkReadme = (
       }
     }
   }
-  for (const [, url, repository] of readme.matchAll(RELEASE)) {
-    const known = pulls.some(
-      (entry) => entry.repository === repository && entry.release?.url === url
-    );
-    if (!known) errors.push(`${url} is not a release of a merged pull request in the snapshot`);
+  // An entry is one line, so a release has to belong to a pull request linked beside it.
+  for (const entry of readme.split("\n")) {
+    const linked = new Set([...entry.matchAll(PULL)].map(([, url]) => url));
+    for (const [, url, repository, tag] of entry.matchAll(RELEASE)) {
+      const known = pulls.some(
+        (pull) =>
+          linked.has(pull.url) &&
+          pull.repository === repository &&
+          pull.release?.tag === decodeTag(tag)
+      );
+      if (!known) errors.push(`${url} is not the release of a pull request listed with it`);
+    }
   }
   return { errors, notices };
 };

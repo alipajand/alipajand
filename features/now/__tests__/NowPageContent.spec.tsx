@@ -77,7 +77,9 @@ describe("NowPageContent", () => {
     const tools = stack?.items.join(" · ").split(" · ") ?? [];
     const band = screen.getByRole("region", { name: stack?.title });
     expect(band).toHaveAttribute("id", NOW_STACK_SECTION_ID);
-    expect(within(band).getByText(nowStackCountLabel(5, tools.length))).toBeInTheDocument();
+    // In Review disappears when nothing is open, which moves the band up.
+    const position = SECTIONS.filter((section) => section.id !== NOW_STACK_SECTION_ID).length + 1;
+    expect(within(band).getByText(nowStackCountLabel(position, tools.length))).toBeInTheDocument();
     tools.forEach((tool) => {
       expect(within(band).getAllByText(tool).length).toBeGreaterThan(0);
     });

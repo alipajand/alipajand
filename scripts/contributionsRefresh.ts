@@ -350,6 +350,41 @@ const readRepository = async (
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
+ * Put the address of each GitHub link after its label and drop the label's `#123`, which belongs to
+ * the repository it links to. Handles `[#12](url)`, `[#12][ref]` and `[#12]` with a `[#12]: url`
+ * line. No pattern can run past the next bracket, so long notes stay linear to read.
+ */
+const expandLinks = (notes: string): string => {
+  const addresses = new Map<string, string>();
+  const expand = (label: string, url: string) => `${label.replace(/#\d+/g, "")} ${url}`;
+  return notes
+    .replace(
+      /^ {0,3}\[([^[\]]+)\]:[ \t]*<?(https:\/\/github\.com\/[^\s>]+).*$/gm,
+      (_line, label: string, url: string) => {
+        addresses.set(label.toLowerCase(), url);
+        return "";
+      }
+    )
+    .replace(
+      /\[([^[\]]*)\]+\((https:\/\/github\.com\/[^()\s]+)(?:\s[^()]*)?\)/g,
+      (_link, label: string, url: string) => expand(label, url)
+    )
+    .replace(
+      /\[([^[\]]+)\](?:\[([^[\]]*)\])?/g,
+      (link: string, label: string, reference: string | undefined) => {
+        const url = addresses.get((reference || label).toLowerCase());
+        return url ? expand(label, url) : link;
+      }
+    );
+};
+
+/** An entry that opens with "revert", after any bullet or scope: `- Vite: Revert "Fix a thing"`. */
+const REVERT_ENTRY = /(?:^[\s>*+\-\d.)]*|[:!]\s*|\s[-–]\s)[*_[`]*revert(?:s|ed|ing)?\b/i;
+/** A revert named mid-sentence: "this reverts #12", "(reverted in #20)". */
+const REVERT_REFERENCE =
+  /\brevert(?:s|ed|ing)?\s+(?:["“'`#[(]|https:|[\w.-]+\/[\w.-]+#|(?:commit|pull|pr)\b)|\breverted\s+(?:in|by)\b/i;
+
+/**
  * Whether release notes name a pull request of the same repository, as `#123` or by its address.
  * A reference to another repository (`other/repo#123`) and a line that reverts it do not count.
  */
@@ -359,11 +394,11 @@ export const notesNamePull = (notes: string, repository: string, number: number)
     `(?:github\\.com/${name}/(?:pull|issues)/|(?<![\\w/.-])#|(?<![\\w/.-])${name}#)${number}(?!\\d)`,
     "i"
   );
-  // A label such as [#12](…/other/repo/pull/12) belongs to the repository it links to.
-  const own = notes.replace(/\[[^\]]*\]\((https:\/\/github\.com\/[^)]+)\)/g, "$1");
-  return own
+  return expandLinks(notes)
     .split(/\r?\n/)
-    .some((line) => reference.test(line) && !/\brevert(?:s|ed|ing)?\b/i.test(line));
+    .some(
+      (line) => reference.test(line) && !REVERT_ENTRY.test(line) && !REVERT_REFERENCE.test(line)
+    );
 };
 
 interface ListedRelease extends ReleaseResponse {

@@ -39,8 +39,26 @@ describe("checkReadme", () => {
     const readme = `<sub>Merged: ${link(1)}, ${link(1)} · Released in <a href="https://github.com/vercel/ai/releases/tag/v9">v9</a></sub>`;
     expect(checkReadme(readme, [pull(1, "merged", "v2")]).errors).toEqual([
       "https://github.com/vercel/ai/pull/1 is listed twice",
-      "https://github.com/vercel/ai/releases/tag/v9 is not a release of a merged pull request in the snapshot",
+      "https://github.com/vercel/ai/releases/tag/v9 is not the release of a pull request listed with it",
     ]);
+  });
+
+  it("should match a release only to the pull requests in the same entry", () => {
+    const release = (tag: string) =>
+      `<a href="https://github.com/vercel/ai/releases/tag/${tag}">${tag}</a>`;
+    const snapshot = [pull(1, "merged", "v2"), pull(2, "merged", "v3")];
+    const both = `<sub>Merged: ${link(1)}, ${link(2)} · Released in ${release("v2")} and ${release("v3")}</sub>`;
+    expect(checkReadme(both, snapshot).errors).toEqual([]);
+
+    const swapped = `<sub>Merged: ${link(2)} · Released in ${release("v2")}</sub>\n<sub>Merged: ${link(1)}</sub>`;
+    expect(checkReadme(swapped, snapshot).errors).toEqual([
+      "https://github.com/vercel/ai/releases/tag/v2 is not the release of a pull request listed with it",
+    ]);
+  });
+
+  it.each(["ai@4.1.0", "ai%404.1.0"])("should accept the release address with tag %s", (tag) => {
+    const readme = `<sub>Merged: ${link(1)} · Released in <a href="https://github.com/vercel/ai/releases/tag/${tag}">4.1.0</a></sub>`;
+    expect(checkReadme(readme, [pull(1, "merged", "ai@4.1.0")]).errors).toEqual([]);
   });
 
   it("should only notice a total that has moved on", () => {
