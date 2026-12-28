@@ -100,7 +100,21 @@ const finishTransitions = (page: Page) =>
     )
   );
 
+/**
+ * The back-to-top dock spans the bottom of the viewport, above the steps. axe can't judge text
+ * under another element, even one that paints nothing, so once the link is confirmed out of
+ * sight the dock leaves the scan.
+ */
+const setIdleDockAside = async (page: Page) => {
+  const link = page.locator("a[href='#top']");
+  await expect(link).toHaveCSS("opacity", "0");
+  await link.evaluate((element) => {
+    element.parentElement!.style.visibility = "hidden";
+  });
+};
+
 const contrast = async (page: Page, scene: Scene) => {
+  await setIdleDockAside(page);
   const results = await new AxeBuilder({ page })
     .include(`${scene.section} ol`)
     .withRules(["color-contrast"])
