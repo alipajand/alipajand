@@ -56,7 +56,16 @@ describe("French resume page", () => {
       name: "Projets indépendants et logiciels libres",
     });
     expect(projects).toHaveTextContent("LedgerGuard et TallyFolio");
-    expect(projects).toHaveTextContent("career-ops, next-intl, Next.js et Storybook");
+    for (const [number, path] of [
+      [38048, "storybookjs/storybook"],
+      [1825, "tt-a1i/archify"],
+      [2165, "tt-a1i/archify"],
+    ] as const) {
+      expect(
+        within(projects).getByRole("link", { name: `Demande de tirage nº\u00a0${number}` })
+      ).toHaveAttribute("href", `https://github.com/${path}/pull/${number}`);
+    }
+    expect(projects).toHaveTextContent("intégrée à la version 11.1.2");
     expect(
       screen.getByRole("link", { name: "Projets libres et demandes de tirage (en anglais)" })
     ).toHaveAttribute("href", "/open-source");
