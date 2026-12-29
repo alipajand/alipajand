@@ -19,7 +19,6 @@ export const isAllowed = (strategy: ListStrategy, count: number): boolean =>
   strategy !== "full" || count <= FULL_RENDER_LIMIT;
 
 export interface RowRange {
-  /** Index of the first rendered row. */
   start: number;
   /** One past the last rendered row. */
   end: number;

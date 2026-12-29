@@ -17,11 +17,7 @@ export interface Playback {
   finish: () => void;
 }
 
-/**
- * Steps through a recorded trace. Play advances one frame per interval and stops at the end;
- * nothing starts on its own. Each frame is a discrete state, so reduced motion needs no
- * different behaviour: only the CSS transitions between frames are switched off.
- */
+/** Frames are discrete, so reduced motion only switches off the CSS transitions between them. */
 export const usePlayback = (length: number, initial: "start" | "end" = "end"): Playback => {
   const [position, setPosition] = useState(initial === "end" ? length : 0);
   const [playing, setPlaying] = useState(false);
@@ -65,10 +61,7 @@ export const usePlayback = (length: number, initial: "start" | "end" = "end"): P
   };
 };
 
-/**
- * Drives a simulation's virtual clock from real time while running. The simulation stays
- * deterministic: it only ever sees "advance by n ms".
- */
+/** The simulation only ever sees "advance by n ms", so it stays deterministic. */
 export const useClock = (running: boolean, advance: (ms: number) => void, tickMs = 100) => {
   const advanceRef = useRef(advance);
   useEffect(() => {
@@ -81,10 +74,7 @@ export const useClock = (running: boolean, advance: (ms: number) => void, tickMs
   }, [running, tickMs]);
 };
 
-/**
- * Holds a mutable simulation and the snapshot React renders. `act` runs a command and
- * re-reads the snapshot; `reset` builds a fresh simulation.
- */
+/** The simulation is mutable, so `act` re-reads the snapshot for React to render. */
 export const useSimulation = <M extends { snapshot: () => unknown }>(create: () => M) => {
   type S = ReturnType<M["snapshot"]>;
   const createRef = useRef(create);

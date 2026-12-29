@@ -34,7 +34,6 @@ export interface DataTableProps<Row> {
   sort?: SortState<ColumnKey<Row>> | null;
   defaultSort?: SortState<ColumnKey<Row>> | null;
   onSortChange?: (sort: SortState<ColumnKey<Row>>) => void;
-  /** Shown in place of the body when there are no rows, such as an EmptyState. */
   empty?: ReactNode;
   size?: "sm" | "md";
   className?: string;

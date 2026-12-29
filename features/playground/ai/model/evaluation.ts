@@ -93,12 +93,7 @@ export interface Evaluation {
 
 export const ERROR_OUTCOMES: ReadonlySet<FieldOutcome> = new Set(["wrong", "spurious"]);
 
-/**
- * Scores the labelled set and shows what a review policy would let through. Every number
- * describes this synthetic fixture, so it says nothing about any real model; the point is the
- * method: exact-match scoring after normalization, errors split by kind, and review load set
- * against the errors that would reach the record unseen.
- */
+/** Every number describes this synthetic fixture, so it says nothing about any real model. */
 export const evaluate = (records: readonly EvalRecord[], policy: ReviewPolicy): Evaluation => {
   const outcomes = emptyCounts();
   const byField = Object.fromEntries(FIELD_IDS.map((id) => [id, emptyCounts()])) as Record<

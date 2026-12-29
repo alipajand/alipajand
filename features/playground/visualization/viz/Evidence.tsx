@@ -5,7 +5,7 @@ import styles from "features/playground/visualization/Visualization.module.css";
 
 const ORDER = ["why", "transform", "rendering", "cost", "access"] as const;
 
-/** Why the chart was chosen and how it is made, with the model code it runs. Server only. */
+/** Server only: modelExcerpt reads source files. */
 export const Evidence = ({ id, evidence }: { id: string; evidence: ChartEvidence }) => (
   <section className={styles.evidence} aria-labelledby={`${id}-evidence`}>
     <h4 id={`${id}-evidence`} className={styles.evidenceTitle}>

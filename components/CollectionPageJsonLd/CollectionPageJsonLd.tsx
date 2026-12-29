@@ -9,7 +9,6 @@ export interface CollectionPageJsonLdItem {
   properties?: Record<string, unknown>;
 }
 
-/** Something the page discusses but the person did not author, e.g. an upstream project. */
 export interface CollectionPageJsonLdMention {
   url: string;
   name: string;

@@ -20,7 +20,7 @@ export const ANSWER_QUESTION = "When is the last day to give notice on the Larks
 const ANSWER =
   "The Larkspur Data Services agreement does not state a notice period [1]. Its initial term runs for 24 months from 1 March 2027 [2], so the first renewal is on 1 March 2029. Section 10 asks only for written notice, so confirm a deadline with the vendor in writing before relying on one.";
 
-/** Splits text into parts of a few words, the way a model streams tokens in small groups. */
+/** `size` is the number of words per part. */
 const chunk = (text: string, size: number): string[] =>
   text.match(new RegExp(`\\S+(\\s+\\S+){0,${size - 1}}\\s*`, "g")) ?? [];
 

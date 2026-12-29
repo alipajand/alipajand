@@ -8,7 +8,6 @@ export interface SegmentedOption<V extends string> {
 }
 
 export interface SegmentedControlProps<V extends string> {
-  /** Names the group for screen readers; shown above the options unless `hideLegend`. */
   legend: string;
   hideLegend?: boolean;
   /** Shared radio name; unique on the page. */

@@ -13,7 +13,6 @@ interface ButtonStyleProps {
   variant?: ButtonVariant;
   /** sm: 24px tall, for toolbars and inline actions. md: 44px tall, for primary actions. */
   size?: ButtonSize;
-  /** Stretch to the width of the container. */
   block?: boolean;
   className?: string;
   children: ReactNode;
@@ -92,7 +91,6 @@ export interface LinkButtonProps
   external?: boolean;
 }
 
-/** A link styled as a button. Internal paths use next/link; navigation stays a link. */
 export const LinkButton = ({
   variant,
   size,

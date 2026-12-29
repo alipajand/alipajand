@@ -27,10 +27,8 @@ interface TreeExplorerProps<N extends ExplorerNode> {
 }
 
 /**
- * A WAI-ARIA tree view over a hierarchy drawn elsewhere. Only the active item is in the tab
- * order; arrows move, open and close, Home and End jump, and * opens every sibling. The items
- * are a flat list with levels, set sizes and positions, so the drawing's order and the tree's
- * order are the same list.
+ * A WAI-ARIA tree view over a hierarchy drawn elsewhere. The items are a flat list with levels,
+ * so the drawing and the tree share one order.
  */
 export const TreeExplorer = <N extends ExplorerNode>({
   label,

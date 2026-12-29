@@ -30,7 +30,6 @@ export interface TimelineProps {
   rows: readonly TimelineRow[];
   /** The end of the time axis; bars past it are clipped. */
   end: number;
-  /** Labelled points in time, such as "content visible". */
   marks?: readonly TimelineMark[];
   /** The playback position; later bars are drawn faint. */
   cursor?: number | null;

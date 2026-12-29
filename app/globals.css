@@ -47,7 +47,6 @@
 }
 
 :root {
-  /* Spacing: a 6px base step, used for gaps and padding. */
   --space-1: 6px;
   --space-2: 12px;
   --space-3: 16px;

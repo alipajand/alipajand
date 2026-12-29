@@ -128,7 +128,6 @@ const matrixSize = (job: JsonRecord): number => {
   );
 };
 
-/** One GitHub Actions workflow file: what triggers it and which steps each job runs. */
 export const parseWorkflowFile = (file: string, source: string): Workflow => {
   const workflow = asRecord(load(source), file);
   const on = workflow.on;

@@ -11,10 +11,6 @@ export interface StateDiagramProps<S extends string> {
   currentLabel: string;
 }
 
-/**
- * The states of a machine laid out in the order a request usually takes, with the current one
- * filled. The full transition table sits beside it; this is the overview.
- */
 export const StateDiagram = <S extends string>({
   caption,
   columns,

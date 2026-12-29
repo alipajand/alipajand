@@ -68,7 +68,6 @@ export const createSerializer = (mode: "incremental" | "accumulated", inputs: St
   let bytes = 0;
   return {
     done: () => chunksDone >= inputs.chunks,
-    /** Serializes chunks until `deadline` passes or the stream ends; returns the progress. */
     slice: (now: () => number, deadline: number): SerializeProgress => {
       while (chunksDone < inputs.chunks && now() < deadline) {
         text += piece;

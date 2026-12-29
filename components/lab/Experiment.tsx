@@ -17,7 +17,6 @@ export interface ExperimentProps {
   /** Shown above the controls, such as the no-JavaScript or load-failure note. */
   notice?: ReactNode;
   children: ReactNode;
-  /** Engineering notes: the decisions and trade-offs behind the output. */
   notes?: readonly string[];
   headingLevel?: 3 | 4;
 }

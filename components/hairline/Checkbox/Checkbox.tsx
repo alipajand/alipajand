@@ -4,7 +4,6 @@ import styles from "components/hairline/Checkbox/Choice.module.css";
 
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<"input">, "type" | "children"> {
   label: ReactNode;
-  /** Secondary text under the label, linked with aria-describedby. */
   description?: string;
 }
 

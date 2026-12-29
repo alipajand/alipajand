@@ -42,7 +42,6 @@ const PullLine = ({ item }: { item: ContributionView }) => (
   </div>
 );
 
-/** A labelled line of pull requests, each naming its project. */
 const PullIndex = ({ label, items }: { label: string; items: readonly ContributionView[] }) => (
   <>
     <h4 className={styles.indexLabel}>{label}</h4>

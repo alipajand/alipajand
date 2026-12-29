@@ -7,7 +7,6 @@ export interface VisuallyHiddenProps extends HTMLAttributes<HTMLSpanElement> {
   as?: "span" | "div";
 }
 
-/** Text for screen readers only: kept in the accessibility tree, removed from the layout. */
 export const VisuallyHidden = ({ as: Tag = "span", className, ...props }: VisuallyHiddenProps) => (
   <Tag className={className ? `${styles.srOnly} ${className}` : styles.srOnly} {...props} />
 );

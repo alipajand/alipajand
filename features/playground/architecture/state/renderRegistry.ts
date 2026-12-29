@@ -76,7 +76,6 @@ export const createRenderRegistry = (): RenderRegistry => {
 
 export const RenderRegistryContext = createContext<RenderRegistry | null>(null);
 
-/** Counts each committed render of the calling component under `name`. */
 export const useRenderCount = (name: string) => {
   const registry = useContext(RenderRegistryContext);
   useEffect(() => {

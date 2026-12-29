@@ -41,7 +41,6 @@ export interface DrawingNodeAttributes {
 }
 
 export interface ArchitectureDrawingProps {
-  /** Prefixes the DOM ids the drawing renders: the spec's id. */
   idPrefix: string;
   layout: DiagramLayout;
   highlight?: Highlight | null;
@@ -50,11 +49,9 @@ export interface ArchitectureDrawingProps {
   nodeData?: (node: ArchitectureNode) => DataAttributes | undefined;
   /** Content after the node's kind and label. */
   nodeExtra?: (node: ArchitectureNode) => ReactNode;
-  /** Data attributes on an edge's group. */
   edgeData?: (edge: EdgeLayout) => DataAttributes | undefined;
   /** A second path drawn over an edge, such as a change travelling along it. */
   edgeOverlay?: (edge: EdgeLayout) => ReactNode;
-  /** Renders a node's element; a static span by default. */
   renderNode?: (
     node: ArchitectureNode,
     attributes: DrawingNodeAttributes,

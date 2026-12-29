@@ -5,7 +5,6 @@ export interface RenderTreeNode {
   id: string;
   label: string;
   note?: string;
-  /** Total so far, when counted. */
   count?: number;
   change?: "rendered" | "skipped" | "mounted" | "unmounted";
   /** Renders caused by the last change. */
