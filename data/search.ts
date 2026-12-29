@@ -67,7 +67,7 @@ export const SEARCH_RESUME_FR_TITLE = "Resume in French (CV en français)";
 export const SEARCH_PAGE_KEYWORDS: Record<string, string> = {
   "/": "home about senior software engineer montreal",
   "/portfolio": "work projects case studies",
-  "/resume": "resume cv experience skills hire",
+  "/resume": "resume cv experience skills",
   "/resume/fr": "french français francais cv curriculum vitae montréal québec quebec",
   "/open-source": "github oss maintainer pull requests",
   "/writing": "blog articles notes posts",
@@ -75,7 +75,7 @@ export const SEARCH_PAGE_KEYWORDS: Record<string, string> = {
   "/engineering/quality": "tests coverage ci budgets accessibility checks",
   "/now": "current focus status",
   "/playground": "labs experiments demos",
-  "/#contact": "hire message get in touch book a call",
+  "/#contact": "message get in touch book a call",
 };
 
 export const searchLabDetail = (labTitle: string): string => `${labTitle} lab`;

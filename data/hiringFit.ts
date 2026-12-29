@@ -20,7 +20,7 @@ export const HIRING_FIT_CARDS: HiringFitCard[] = [
     title: "Full-Stack Product Development",
     depth:
       "At Emplifi I shipped React on S3 and CloudFront. For LedgerGuard I built the API and document workers. For TallyFolio I wrote the database rules that keep one user’s imports out of another’s account.",
-    body: "Node.js, Fastify, PostgreSQL, Supabase, Redis/BullMQ, Python, FastAPI, SQLite, AWS Lambda, API Gateway, S3, RDS, CloudFront, Textract",
+    body: "Node.js, Fastify, PostgreSQL, Row-level security, Supabase, Redis/BullMQ, Python, FastAPI, SQLite, AWS Lambda, API Gateway, S3, RDS, CloudFront, Textract",
   },
   {
     id: "engineering-quality",

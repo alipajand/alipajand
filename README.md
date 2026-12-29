@@ -2,7 +2,7 @@
 
 Senior Software Engineer · React, TypeScript, Next.js, Node.js, PostgreSQL · Frontend architecture
 
-I’m a software engineer in Montreal with 9+ years building web applications. I’ve worked on shared React components and slow dashboards, mentored engineers, and shipped products where I owned the API, database and deployment. I’ve also contributed to Storybook’s Vite builder and to Archify’s TypeScript dependency analysis and diagram tooling.
+I’m a software engineer in Montreal with 9+ years building web applications. I’ve worked on shared React components and slow dashboards, mentored engineers, and shipped products where I owned the API, database and deployment. I’ve also contributed to Storybook’s Vite builder, Archify’s TypeScript dependency analysis and next-intl’s navigation types.
 
 [Resume and PDF](https://alipajand.com/resume) · [Portfolio](https://alipajand.com/portfolio) · [LinkedIn](https://www.linkedin.com/in/alipajand/)
 
@@ -72,7 +72,7 @@ I’m a software engineer in Montreal with 9+ years building web applications. I
 
 ### Contributions to other projects
 
-Merged work first. Each project name opens my pull requests there on GitHub.
+Merged work. Each project name opens my pull requests there on GitHub.
 
 <table>
   <thead>
@@ -97,6 +97,13 @@ Merged work first. Each project name opens my pull requests there on GitHub.
       </td>
     </tr>
     <tr>
+      <td nowrap><a href="https://github.com/amannn/next-intl/pulls?q=is%3Apr+author%3Aalipajand">next-intl</a></td>
+      <td>
+        Fixed navigation types that rejected valid links once a union held more than 25 localized pathnames, by grouping pathnames that share the same params.<br>
+        <sub>Merged: <a href="https://github.com/amannn/next-intl/pull/2620">#2620</a> · Released in <a href="https://github.com/amannn/next-intl/releases/tag/next-intl%404.17.5">4.17.5</a></sub>
+      </td>
+    </tr>
+    <tr>
       <td nowrap><a href="https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3Aalipajand">career-ops</a></td>
       <td>
         Features and fixes across the web app, CV pipeline and updater.<br>
@@ -110,20 +117,19 @@ Merged work first. Each project name opens my pull requests there on GitHub.
         <sub>Merged: <a href="https://github.com/gitbot-hq/Library/pull/99">#99</a></sub>
       </td>
     </tr>
+  </tbody>
+</table>
+
+Open pull requests in other projects:
+
+<table>
+  <thead>
     <tr>
-      <td nowrap><a href="https://github.com/amannn/next-intl/pulls?q=is%3Apr+author%3Aalipajand">next-intl</a></td>
-      <td>
-        Fixed navigation types that rejected valid links once a union held more than 25 localized pathnames, by grouping pathnames that share the same params.<br>
-        <sub>Merged: <a href="https://github.com/amannn/next-intl/pull/2620">#2620</a></sub>
-      </td>
+      <th width="200" align="left">Project</th>
+      <th align="left">What I proposed</th>
     </tr>
-    <tr>
-      <td nowrap><a href="https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Aalipajand">Meshery</a></td>
-      <td>
-        Fixed agent instructions that named Makefile targets the repository doesn’t have, using the lint and test commands it already runs.<br>
-        <sub>Open: <a href="https://github.com/meshery/meshery/pull/26118">#26118</a></sub>
-      </td>
-    </tr>
+  </thead>
+  <tbody>
     <tr>
       <td nowrap><a href="https://github.com/vercel/next.js/pulls?q=is%3Apr+author%3Aalipajand">Next.js</a></td>
       <td>
@@ -134,7 +140,7 @@ Merged work first. Each project name opens my pull requests there on GitHub.
     <tr>
       <td nowrap><a href="https://github.com/supabase/supabase/pulls?q=is%3Apr+author%3Aalipajand">Supabase</a></td>
       <td>
-        Corrected the SSL enforcement guide, which put the CA certificate in a directory libpq doesn’t read, so <code>verify-full</code> connections failed.<br>
+        Corrects the SSL enforcement guide, which puts the CA certificate in a directory libpq doesn’t read, so <code>verify-full</code> connections fail.<br>
         <sub>Open: <a href="https://github.com/supabase/supabase/pull/55817">#55817</a></sub>
       </td>
     </tr>
@@ -143,6 +149,13 @@ Merged work first. Each project name opens my pull requests there on GitHub.
       <td>
         A reproduction of streaming payload growth in subagent responses.<br>
         <sub>Open: <a href="https://github.com/vercel/ai/pull/25862">#25862</a></sub>
+      </td>
+    </tr>
+    <tr>
+      <td nowrap><a href="https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Aalipajand">Meshery</a></td>
+      <td>
+        Replaces Makefile targets that don’t exist in the agent instructions with the lint and test commands the repository already runs.<br>
+        <sub>Open: <a href="https://github.com/meshery/meshery/pull/26118">#26118</a></sub>
       </td>
     </tr>
   </tbody>

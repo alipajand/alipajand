@@ -119,15 +119,22 @@ export const maintainedToolViews = (snapshot: ContributionSnapshot): MaintainedT
     };
   });
 
+const isMerged = (view: ContributionView): boolean =>
+  view.kind === "pr" && view.status === "merged";
+const isOpenPull = (view: ContributionView): boolean =>
+  view.kind === "pr" && view.status === "open";
+
 /**
- * Upstream projects with their featured pull requests, or their newest items when none is
- * featured. The rest are counted, not dropped silently.
+ * Upstream projects that have merged my work, with their featured pull requests, or their newest
+ * merged ones when none is featured. The rest are counted, not dropped silently.
  */
 export const upstreamViews = (views: readonly ContributionView[]): UpstreamView[] =>
-  OPEN_SOURCE_UPSTREAM_PROJECTS.map((project) => {
+  OPEN_SOURCE_UPSTREAM_PROJECTS.flatMap((project) => {
     const items = views.filter((view) => view.repository === project.repository);
+    const merged = items.filter(isMerged);
+    if (merged.length === 0) return [];
     const featured = featuredPulls(project, items);
-    const shown = featured.length ? [] : items.slice(0, HOME_OPEN_SOURCE_UPSTREAM_SHOWN);
+    const shown = featured.length ? [] : merged.slice(0, HOME_OPEN_SOURCE_UPSTREAM_SHOWN);
     return {
       title: project.title,
       repository: project.repository,
@@ -137,3 +144,28 @@ export const upstreamViews = (views: readonly ContributionView[]): UpstreamView[
       more: items.length - featured.length - shown.length,
     };
   });
+
+export interface UpstreamSummary {
+  merged: number;
+  mergedProjects: number;
+  open: number;
+  /** Merged pull requests in repositories without an entry of their own. */
+  alsoMerged: ContributionView[];
+  /** Open pull requests in projects that have not merged any of mine yet. */
+  inReview: ContributionView[];
+}
+
+/** Counts and leftovers from the snapshot, so every merged project is named on the homepage. */
+export const upstreamSummary = (views: readonly ContributionView[]): UpstreamSummary => {
+  const merged = views.filter(isMerged);
+  const open = views.filter(isOpenPull);
+  const mergedRepositories = new Set(merged.map((view) => view.repository));
+  const listed = new Set<string>(OPEN_SOURCE_UPSTREAM_PROJECTS.map((entry) => entry.repository));
+  return {
+    merged: merged.length,
+    mergedProjects: mergedRepositories.size,
+    open: open.length,
+    alsoMerged: merged.filter((view) => !listed.has(view.repository)),
+    inReview: open.filter((view) => !mergedRepositories.has(view.repository)),
+  };
+};

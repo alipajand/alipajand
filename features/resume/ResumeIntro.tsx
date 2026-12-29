@@ -49,17 +49,13 @@ export const ResumeIntro = ({ resume, pdfSize }: ResumeIntroProps) => (
       </ul>
     </div>
 
-    <section className={styles.glance} aria-labelledby="resume-glance">
+    <section className={styles.glance} aria-labelledby="resume-glance" data-print="hide">
       <h2 id="resume-glance" className={styles.glanceHeading}>
         {RESUME_GLANCE_HEADING}
       </h2>
       <div className={styles.glanceBody}>
         <dl className={styles.pairs}>
           <div>
-            <dt>{RESUME_GLANCE_LABELS.availability}</dt>
-            <dd>{resume.availability}</dd>
-          </div>
-          <div data-print="hide">
             <dt>{RESUME_GLANCE_LABELS.work}</dt>
             <dd>
               <ul className={styles.linkList}>
@@ -75,7 +71,7 @@ export const ResumeIntro = ({ resume, pdfSize }: ResumeIntroProps) => (
             </dd>
           </div>
         </dl>
-        <div className={styles.actions} data-print="hide">
+        <div className={styles.actions}>
           <a
             href={RESUME_PDF_PATH}
             className={buttonClassName({ variant: "solid" })}

@@ -1,5 +1,4 @@
 import { ABOUT_PARAGRAPHS } from "data/about";
-import { CONTACT_AVAILABILITY } from "data/contact";
 import { MAINTAINED_REPOSITORIES } from "data/contributionSources";
 import { EDUCATION, EXPERIENCE, type EducationEntry } from "data/experience";
 import { HIRING_FIT_CARDS } from "data/hiringFit";
@@ -100,7 +99,6 @@ export interface Resume {
   name: string;
   headline: string;
   location: string;
-  availability: string;
   updated: string;
   site: ResumeLink;
   contact: ResumeLink[];
@@ -334,7 +332,6 @@ export const buildResume = (snapshot: ContributionSnapshot = CONTRIBUTION_SNAPSH
     name: SITE_NAME,
     headline: TAGLINE,
     location: LOCATION,
-    availability: CONTACT_AVAILABILITY,
     updated: resumeUpdated(snapshot),
     site: link(new URL(CANONICAL_URL).host, CANONICAL_URL),
     contact: [linkedIn, gitHub, booking]

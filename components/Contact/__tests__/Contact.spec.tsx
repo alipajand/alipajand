@@ -1,7 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 
 import { Contact } from "components/Contact/Contact";
-import { CONTACT_LINKS_ARIA_LABEL, CONTACT_SECTION_BODY } from "data/contact";
+import {
+  CONTACT_LINKS_ARIA_LABEL,
+  CONTACT_SECTION_BODY,
+  CONTACT_SECTION_HEADING,
+} from "data/contact";
 import { CONTACT_FIELD_MESSAGE_HINT } from "data/contactForm";
 import { CONTACT_FORM_LEDE } from "data/site";
 
@@ -17,7 +21,7 @@ describe("Contact", () => {
     it("should render the contact heading", () => {
       render(<Contact />);
 
-      expect(screen.getByRole("heading", { name: /open to new work/i })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: CONTACT_SECTION_HEADING })).toBeInTheDocument();
     });
 
     it("should hold the direct links beside the form, so the page needs one contact block", () => {
@@ -42,7 +46,7 @@ describe("Contact", () => {
       expect(screen.getByRole("heading", { name: /get in touch/i })).toBeInTheDocument();
     });
 
-    it("should render the updated hiring paragraph", () => {
+    it("should say what to write about", () => {
       render(<Contact />);
       expect(screen.getByText(CONTACT_SECTION_BODY)).toBeInTheDocument();
     });

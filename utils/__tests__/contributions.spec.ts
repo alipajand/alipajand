@@ -495,6 +495,8 @@ describe("committed contribution data", () => {
     expect(featured.map((project) => project.repository)).toEqual([
       "storybookjs/storybook",
       "tt-a1i/archify",
+      "amannn/next-intl",
+      "career-ops-hq/career-ops",
     ]);
     for (const project of featured) {
       for (const { highlight, pull } of featuredPulls(project, views)) {

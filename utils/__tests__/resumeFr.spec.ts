@@ -4,7 +4,6 @@ import {
   RESUME_FR_EDUCATION,
   RESUME_FR_HEADLINE,
   RESUME_FR_INDEPENDENT,
-  RESUME_FR_LOOKING_FOR,
   RESUME_FR_META_DESCRIPTION,
   RESUME_FR_NOTE,
   RESUME_FR_PAGE_LINKS,
@@ -21,7 +20,6 @@ import { buildResumeFr, formatFrenchDate, resumeLanguageAlternates } from "utils
 
 const prose = [
   ...RESUME_FR_SUMMARY,
-  RESUME_FR_LOOKING_FOR,
   RESUME_FR_INDEPENDENT,
   ...RESUME_FR_UPSTREAM.map((entry) => entry.text),
   RESUME_FR_HEADLINE,
@@ -99,7 +97,7 @@ describe("French resume", () => {
 
   it("should list only merged upstream work, with releases from the snapshot", () => {
     const { upstream } = buildResumeFr();
-    expect(upstream.map((entry) => entry.project)).toEqual(["Storybook", "Archify"]);
+    expect(upstream.map((entry) => entry.project)).toEqual(["Storybook", "Archify", "next-intl"]);
     for (const pull of upstream.flatMap((entry) => entry.pulls)) {
       const item = CONTRIBUTION_SNAPSHOT.contributions.find((entry) => entry.url === pull.href);
       expect(item?.status).toBe("merged");

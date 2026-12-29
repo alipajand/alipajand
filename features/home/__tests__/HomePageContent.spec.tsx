@@ -4,14 +4,18 @@ import type { WritingPost } from "components/Writing/WritingPost";
 import { HomeOpenSource } from "features/home/HomeOpenSource";
 import { HomePageContent } from "features/home/HomePageContent";
 import { HomeSelectedWork } from "features/home/HomeSelectedWork";
+import { CONTACT_SECTION_HEADING } from "data/contact";
 import {
   HOME_OPEN_SOURCE_HEADING,
+  HOME_OPEN_SOURCE_IN_REVIEW_LABEL,
   HOME_SECTION_INDEX_LABEL,
   HOME_SECTIONS,
   HOMEPAGE_CASE_STUDIES_HEADING,
 } from "data/homepage";
 import { MAINTAINED_REPOSITORIES } from "data/contributionSources";
+import { OPEN_SOURCE_UPSTREAM_PROJECTS } from "data/openSourcePage";
 import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
+import { upstreamSummary, upstreamViews } from "utils/homepage";
 import { installMatchMedia, installObservers } from "utils/motion/testEnvironment";
 
 jest.mock("next/link", () => {
@@ -81,7 +85,7 @@ describe("HomePageContent", () => {
 
     expect(container.querySelectorAll("#contact")).toHaveLength(1);
     expect(container.querySelector("#lets-talk")).toBeNull();
-    expect(screen.getAllByRole("heading", { name: /open to new work/i })).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { name: CONTACT_SECTION_HEADING })).toHaveLength(1);
   });
 
   it("drops the writing section and its index entry when nothing is published", () => {
@@ -104,21 +108,21 @@ describe("HomeSelectedWork", () => {
       .getAllByRole("heading", { level: 3 })
       .map((heading) => within(heading).getByRole("link").getAttribute("href"));
     expect(links).toEqual([
-      "/portfolio/ledgerguard",
       "/portfolio/alwaysgeeky",
       "/portfolio/emplifi",
-      "/portfolio/ci-kit",
+      "/portfolio/ledgerguard",
       "/portfolio/tallyfolio",
+      "/portfolio/ci-kit",
     ]);
     const kinds = screen
       .getAllByRole("listitem")
       .map((row) => within(row).getByText(/^(Independent product|Employment|Open source)$/));
     expect(kinds.map((kind) => kind.textContent)).toEqual([
+      "Employment",
+      "Employment",
       "Independent product",
-      "Employment",
-      "Employment",
+      "Independent product",
       "Open source",
-      "Independent product",
     ]);
   });
 
@@ -157,6 +161,51 @@ describe("HomeOpenSource", () => {
       const number = Number(link.textContent!.match(/#(\d+)/)![1]);
       const view = views.find((candidate) => candidate.number === number)!;
       expect(link.closest("li")).toHaveTextContent(new RegExp(view.statusLabel, "i"));
+    }
+  });
+
+  it("gives an entry only to projects that merged my work, and still links the open ones", () => {
+    render(<HomeOpenSource />);
+
+    const views = buildContributionViews(CONTRIBUTION_SNAPSHOT);
+    const mergedIn = (repository: string) =>
+      views.some((view) => view.repository === repository && view.status === "merged");
+    const upstream = screen.getByRole("list", { name: /^upstream/i });
+    const titles = within(upstream)
+      .getAllByRole("heading", { level: 4 })
+      .map((heading) => heading.textContent);
+    for (const project of OPEN_SOURCE_UPSTREAM_PROJECTS) {
+      if (mergedIn(project.repository)) expect(titles).toContain(project.title);
+      else expect(titles).not.toContain(project.title);
+    }
+
+    const { inReview } = upstreamSummary(views);
+    expect(titles).not.toContain(HOME_OPEN_SOURCE_IN_REVIEW_LABEL);
+    if (inReview.length > 0) {
+      expect(
+        screen.getByRole("heading", { level: 4, name: HOME_OPEN_SOURCE_IN_REVIEW_LABEL })
+      ).toBeInTheDocument();
+    }
+    for (const pull of inReview) {
+      const name = `${pull.repositoryLabel} #${pull.number}`;
+      expect(within(upstream).queryByRole("link", { name })).toBeNull();
+      expect(screen.getByRole("link", { name })).toHaveAttribute(
+        "href",
+        `/open-source#${pull.anchor}`
+      );
+    }
+  });
+
+  it("names the release that shipped each featured pull request", () => {
+    render(<HomeOpenSource />);
+
+    const views = buildContributionViews(CONTRIBUTION_SNAPSHOT);
+    for (const { pull } of upstreamViews(views).flatMap((project) => project.featured)) {
+      const entry = screen
+        .getByRole("link", { name: new RegExp(`^#${pull.number} `) })
+        .closest("li");
+      if (pull.release) expect(entry).toHaveTextContent(`Released in ${pull.release.tag}`);
+      else expect(entry).not.toHaveTextContent("Released in");
     }
   });
 

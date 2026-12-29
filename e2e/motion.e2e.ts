@@ -142,11 +142,16 @@ const setTabHidden = (page: Page, hidden: boolean) =>
     document.dispatchEvent(new Event("visibilitychange"));
   }, hidden);
 
-const dotAnimation = (page: Page) =>
-  page.evaluate(() => {
-    const dot = document.querySelector("header [aria-hidden='true'][class*='dot']");
-    return dot ? getComputedStyle(dot).animationName : "missing";
-  });
+/** A page whose title moves by itself while it is on screen, so a pause has something to stop. */
+const MOVING_PAGE = "/open-source";
+
+const expectMoving = (page: Page) =>
+  expect.poll(async () => (await framesDuring(page, 500)).requested).toBeGreaterThan(5);
+
+const expectStill = async (page: Page) => {
+  await page.waitForTimeout(100);
+  expect((await framesDuring(page, 800)).requested).toBe(0);
+};
 
 const clickNav = async (page: Page, href: string) => {
   await page.locator(`header nav a[href="${href}"]`).first().click();
@@ -167,7 +172,6 @@ test.describe("motion control", () => {
     await expect(button).not.toHaveAttribute("aria-pressed");
     expect((await button.innerText()).toLowerCase()).toBe(PAUSE.toLowerCase());
     const runningWidth = (await button.boundingBox())?.width;
-    expect(await dotAnimation(page)).not.toBe("none");
 
     await button.click();
     const resume = page.getByRole("button", { name: RESUME, exact: true });
@@ -177,7 +181,6 @@ test.describe("motion control", () => {
     await expect(resume).toBeFocused();
     expect((await resume.boundingBox())?.width).toBe(runningWidth);
     await expect(page.locator("html")).toHaveAttribute("data-motion-paused", "");
-    expect(await dotAnimation(page)).toBe("none");
 
     await page.keyboard.press("Enter");
     await expect(page.getByRole("button", { name: PAUSE, exact: true })).toBeFocused();
@@ -185,16 +188,19 @@ test.describe("motion control", () => {
   });
 
   test("remembers the pause across reloads", async ({ page }) => {
-    await page.goto("/");
+    await installProbe(page);
+    await page.goto(MOVING_PAGE);
     await settle(page);
-    await page.getByRole("button", { name: PAUSE, exact: true }).click();
+    await expectMoving(page);
+    await toggleInPlace(page);
+    await expect(footerControl(page)).toHaveAccessibleName(RESUME);
     expect(await page.evaluate(() => localStorage.getItem("motion-paused"))).toBe("1");
 
     await reloadWithoutStaleCache(page);
     await settle(page);
     await expect(page.getByRole("button", { name: RESUME, exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-motion-paused", "");
-    expect(await dotAnimation(page)).toBe("none");
+    await expectStill(page);
   });
 
   test("keeps working without errors when storage is blocked", async ({ page }) => {
@@ -227,17 +233,18 @@ test.describe("motion control", () => {
       viewport: { width: 1440, height: 900 },
     });
     const page = await context.newPage();
-    await page.goto("/");
+    await installProbe(page);
+    await page.goto(MOVING_PAGE);
     await settle(page);
     const footer = page.locator("footer");
     await expect(footer.getByRole("button")).toHaveCount(0);
     await expect(footer.getByText(REDUCED, { exact: true })).toBeVisible();
-    expect(await dotAnimation(page)).toBe("none");
+    await expectStill(page);
 
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const pause = footer.getByRole("button", { name: PAUSE, exact: true });
     await expect(pause).toBeVisible();
-    expect(await dotAnimation(page)).not.toBe("none");
+    await expectMoving(page);
     await pause.click();
     await expect(footer.getByRole("button", { name: RESUME, exact: true })).toBeVisible();
 
@@ -337,7 +344,6 @@ test.describe("automatic motion loop", () => {
     await toggleInPlace(page);
     await expect(footerControl(other)).toHaveAccessibleName(RESUME);
     await expect(other.locator("html")).toHaveAttribute("data-motion-paused", "");
-    expect(await dotAnimation(other)).toBe("none");
     await other.waitForTimeout(100);
     expect((await framesDuring(other, 800)).requested).toBe(0);
 

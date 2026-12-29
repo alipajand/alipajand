@@ -6,9 +6,15 @@ import {
   HOMEPAGE_HERO_FOCUS,
   HOMEPAGE_HERO_INTRO,
 } from "data/homepage";
-import { CONTRIBUTION_SNAPSHOT } from "utils/contributions";
+import { buildContributionViews, CONTRIBUTION_SNAPSHOT } from "utils/contributions";
 import type { ContributionSnapshot } from "utils/contributionSnapshot";
-import { homeStrataLayers, homeWorkViews, maintainedToolViews } from "utils/homepage";
+import {
+  homeStrataLayers,
+  homeWorkViews,
+  maintainedToolViews,
+  upstreamSummary,
+  upstreamViews,
+} from "utils/homepage";
 import { getDedicatedCaseStudyProjects, statesFigure } from "utils/projects";
 
 describe("homepage data", () => {
@@ -47,6 +53,33 @@ describe("homepage data", () => {
     const empty: ContributionSnapshot = { ...CONTRIBUTION_SNAPSHOT, repositories: [] };
     expect(() => homeWorkViews(empty)).toThrow(/no release of alipajand\/ci-kit/);
     expect(maintainedToolViews(empty).every((tool) => tool.release === null)).toBe(true);
+  });
+
+  it("counts merged pull requests from the snapshot and names every project that merged one", () => {
+    const pulls = CONTRIBUTION_SNAPSHOT.contributions.filter((item) => item.kind === "pr");
+    const merged = pulls.filter((pull) => pull.status === "merged");
+    const views = buildContributionViews(CONTRIBUTION_SNAPSHOT);
+    const summary = upstreamSummary(views);
+
+    expect(summary.merged).toBe(merged.length);
+    expect(summary.open).toBe(pulls.filter((pull) => pull.status === "open").length);
+    const named = [
+      ...upstreamViews(views).map((project) => project.repository),
+      ...summary.alsoMerged.map((pull) => pull.repository),
+    ];
+    expect(new Set(named)).toEqual(new Set(merged.map((pull) => pull.repository)));
+    expect(summary.mergedProjects).toBe(new Set(named).size);
+  });
+
+  it("never counts an issue, or leads a project with work that has not merged", () => {
+    const views = buildContributionViews(CONTRIBUTION_SNAPSHOT);
+    const { alsoMerged, inReview } = upstreamSummary(views);
+    for (const pull of [...alsoMerged, ...inReview]) expect(pull.kind).toBe("pr");
+    for (const project of upstreamViews(views)) {
+      const leading = [...project.featured.map(({ pull }) => pull), ...project.shown];
+      expect(leading.length).toBeGreaterThan(0);
+      for (const pull of leading) expect([pull.kind, pull.status]).toEqual(["pr", "merged"]);
+    }
   });
 
   it("keeps the section ids unique", () => {

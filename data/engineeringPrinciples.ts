@@ -182,7 +182,7 @@ export const engineeringPrinciplesCountLabel = (count: number): string => `${cou
 
 export const ENGINEERING_PRINCIPLES_CTAS = [
   { label: "Principles on this page", href: "#principles" },
-  { label: "Discuss a role", href: "/#contact" },
+  { label: "Get in touch", href: "/#contact" },
 ] as const;
 
 export const engineeringPrinciplesSettledLabel = (settled: number, total: number): string =>

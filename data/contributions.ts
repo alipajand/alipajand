@@ -292,6 +292,22 @@ export const CURATED_CONTRIBUTIONS: readonly CuratedContribution[] = [
   },
   {
     repository: "career-ops-hq/career-ops",
+    number: 9100,
+    kind: "pr",
+    type: "security-remediation",
+    category: "Web workers",
+    domain: "Least privilege · AI command-line tools",
+    problem:
+      "The web app limited what Claude, Codex and Pi workers could do, but not Gemini CLI workers.",
+    summary:
+      "Runs each Gemini worker under a policy file generated from its capability record, and refuses to start one where it can see the policy would not hold. It restricts the tools a model is given; it is not an operating-system sandbox.",
+    evidence: [
+      "Fourteen runtime tests pass on macOS against Gemini CLI 0.73.0 and 0.35.0 with a hostile configuration. Without the policy, the same setup writes files and starts the MCP server.",
+      "The pull request says Linux and Windows were not tested against a real Gemini CLI.",
+    ],
+  },
+  {
+    repository: "career-ops-hq/career-ops",
     number: 8574,
     kind: "pr",
     type: "production-fix",

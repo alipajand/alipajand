@@ -11,12 +11,12 @@ export const HOMEPAGE_HERO_ROLE = PERSON_SCHEMA_JOB_TITLE;
 export const HOMEPAGE_HERO_FOCUS = [
   "Frontend architecture",
   "Design systems",
-  "Developer experience",
+  "Full-stack product development",
 ] as const;
 export const HOMEPAGE_HERO_STACK = "React · TypeScript · Next.js · Node.js · PostgreSQL";
 export const HOMEPAGE_HERO_LOCATION = LOCATION;
 export const HOMEPAGE_HERO_INTRO =
-  "I maintained the React library behind four product surfaces at AlwaysGeeky Games. At Emplifi, I profiled slow charts in mobile apps and mentored engineers on dashboard work. My independent products include LedgerGuard, built with Next.js, Node.js and PostgreSQL, and TallyFolio, where I built the import review and account access rules.";
+  "I maintained the React library behind four product surfaces at AlwaysGeeky Games. At Emplifi, I traced slow charts in mobile apps and mentored engineers on dashboard work. On my own, I built LedgerGuard with Next.js, Node.js and PostgreSQL, plus a worker that reads scanned contracts with AWS Textract. In TallyFolio, I wrote and tested the database rules that keep each person’s finances private.";
 export const HOMEPAGE_HERO_PRIMARY_CTA_LABEL = "View engineering work";
 export const HOMEPAGE_HERO_PRIMARY_CTA_HREF = "/portfolio";
 export const HOMEPAGE_HERO_RESUME_CTA_LABEL = "Resume and PDF";
@@ -29,6 +29,7 @@ export const HOMEPAGE_PROOF_ARIA_LABEL = "At a glance";
 export const HOMEPAGE_CAPABILITY_TICKER = [
   "Frontend engineering",
   "Full-stack product development",
+  "Developer experience",
   "Engineering quality",
   "Technical leadership",
 ] as const;
@@ -58,7 +59,7 @@ export const HOME_STRATA_LAYERS: readonly {
     stack: "PostgreSQL · auth · tenant isolation",
     work: ["ledgerguard", "tallyfolio"],
   },
-  { name: "Workers", stack: "Redis/BullMQ · background jobs", work: ["ledgerguard"] },
+  { name: "Workers", stack: "Redis/BullMQ · AWS Textract", work: ["ledgerguard"] },
   { name: "Tooling", stack: "CI · GitHub Actions · MCP", work: ["ci-kit", "agent-tooling"] },
 ];
 
@@ -107,16 +108,6 @@ export const HOMEPAGE_CASE_STUDIES_LEDE =
 
 export const HOME_WORK: readonly HomeWorkEntry[] = [
   {
-    slug: "ledgerguard",
-    problem: "A renewal date can look final on screen before anyone has checked the contract.",
-    contribution:
-      "I built the Next.js review screen, Fastify API and PostgreSQL schema, and connected them to a document worker.",
-    complexity:
-      "A document can arrive in pieces or need a retry. Until a reviewer confirms a date, it stays out of the renewal record.",
-    evidence: { kind: "live" },
-    preview: "/portfolio-media/ledgerguard-landing.png",
-  },
-  {
     slug: "alwaysgeeky",
     problem:
       "Marketplace, sign-in and account screens needed the same components, even as the teams shipped features on different schedules.",
@@ -145,6 +136,26 @@ export const HOME_WORK: readonly HomeWorkEntry[] = [
     preview: "/portfolio-media/emplifi-content-performance.png",
   },
   {
+    slug: "ledgerguard",
+    problem: "A renewal date can look final on screen before anyone has checked the contract.",
+    contribution:
+      "I built the Next.js review screen, Fastify API and PostgreSQL schema, and connected them to a document worker.",
+    complexity:
+      "A document can arrive in pieces or need a retry. Until a reviewer confirms a date, it stays out of the renewal record.",
+    evidence: { kind: "live" },
+    preview: "/portfolio-media/ledgerguard-landing.png",
+  },
+  {
+    slug: "tallyfolio",
+    problem: "I wanted to track finances without giving an app access to my bank accounts.",
+    contribution:
+      "I built the Next.js import review and the PostgreSQL policies behind it. I wrote database tests to check that another user cannot read a draft or confirm it.",
+    complexity:
+      "A CSV import can contain rows the user has already entered, so nothing counts until the user confirms it. Amounts are stored as integers, so totals don’t pick up floating-point rounding errors.",
+    evidence: { kind: "live" },
+    preview: "/portfolio-media/tallyfolio-dashboard.png",
+  },
+  {
     slug: "ci-kit",
     problem:
       "GitHub counts a skipped required job as passing, so CI that skips work can pass a change it never verified.",
@@ -153,16 +164,6 @@ export const HOME_WORK: readonly HomeWorkEntry[] = [
     complexity:
       "The pull request controls the checkout, so anything read from the change is untrusted, and a plan that can't decide must run more jobs, never fewer.",
     evidence: { kind: "release", repository: "alipajand/ci-kit" },
-  },
-  {
-    slug: "tallyfolio",
-    problem: "I wanted to track finances without giving an app access to my bank accounts.",
-    contribution:
-      "I built the Next.js import review and the PostgreSQL policies behind it. I wrote database tests to check that another user cannot read a draft or confirm it.",
-    complexity:
-      "A CSV import can contain rows the user has already entered. Imported transactions stay in review until the user confirms them.",
-    evidence: { kind: "live" },
-    preview: "/portfolio-media/tallyfolio-dashboard.png",
   },
 ];
 
@@ -182,7 +183,7 @@ export const homepageCaseCount = (shown: number, total: number): string =>
 
 export const HOME_OPEN_SOURCE_HEADING = "Open-source engineering";
 export const HOME_OPEN_SOURCE_LEDE =
-  "I maintain tools for decisions that come up in code review: which tests to run, which instructions are out of date and which changes need a closer look. In other projects, I fixed how Storybook’s Vite builder loads shared configuration, restored missing package links in Archify’s graphs and made its diagram errors clearer.";
+  "I maintain tools for decisions that come up in code review: which tests to run, which instructions are out of date and which changes need a closer look. In other projects, I fixed how Storybook’s Vite builder loads shared configuration, restored missing package links in Archify’s graphs and fixed next-intl’s typed links for large sets of routes that share the same parameters.";
 export const HOME_OPEN_SOURCE_MAINTAINED_LABEL = "Maintained";
 export const HOME_OPEN_SOURCE_UPSTREAM_LABEL = "Upstream";
 export const HOME_OPEN_SOURCE_CTA = {
@@ -191,10 +192,19 @@ export const HOME_OPEN_SOURCE_CTA = {
 } as const;
 export const HOME_OPEN_SOURCE_UPSTREAM_SHOWN = 3;
 
-export const homeOpenSourceCount = (maintained: number, upstream: number): string =>
-  `${maintained} maintained · ${upstream} upstream`;
+export const HOME_OPEN_SOURCE_ALSO_MERGED_LABEL = "Also merged";
+export const HOME_OPEN_SOURCE_IN_REVIEW_LABEL = "In review elsewhere";
+
+/** Pull requests only: issues are listed on /open-source, never counted as contributions here. */
+export const homeOpenSourceMergedListLabel = (project: string): string =>
+  `My merged ${project} pull requests`;
+export const homeOpenSourceMerged = (pulls: number, projects: number): string =>
+  `${pulls} merged ${pulls === 1 ? "pull request" : "pull requests"} in ${projects} ${projects === 1 ? "project" : "projects"}`;
+export const homeOpenSourceCount = (maintained: number, merged: number, open: number): string =>
+  `${maintained} maintained · ${merged} merged upstream · ${open} in review`;
 export const homeOpenSourceMore = (count: number, project: string): string =>
   `${count} more ${project} ${count === 1 ? "item" : "items"}`;
+export const homeOpenSourceReleasedIn = (tag: string): string => `Released in ${tag}`;
 export const homeOpenSourceReleaseLabel = (tag: string, date: string): string => `${tag} · ${date}`;
 
 export const HOME_PRINCIPLES_EYEBROW = "[ Principles ]";

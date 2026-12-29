@@ -12,7 +12,6 @@ import {
   RESUME_FR_INDEPENDENT,
   RESUME_FR_LANG,
   RESUME_FR_LOCATION,
-  RESUME_FR_LOOKING_FOR,
   RESUME_FR_NOTE,
   RESUME_FR_PAGE_LABEL,
   RESUME_FR_PAGE_LINKS,
@@ -83,10 +82,6 @@ export const ResumeFrPageContent = ({ resume }: { resume: ResumeFr }) => (
           {paragraph}
         </p>
       ))}
-    </Section>
-
-    <Section id="recherche" title={RESUME_FR_HEADINGS.lookingFor}>
-      <p className={styles.entryText}>{RESUME_FR_LOOKING_FOR}</p>
     </Section>
 
     <Section id="experience" title={RESUME_FR_HEADINGS.experience}>
