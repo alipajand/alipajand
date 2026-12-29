@@ -12,7 +12,6 @@ export interface SliderProps extends Omit<
   min?: number;
   max?: number;
   step?: number;
-  /** Controlled value. Pass `onChange` with it. */
   value?: number;
   defaultValue?: number;
   onChange?: (value: number) => void;
@@ -21,10 +20,6 @@ export interface SliderProps extends Omit<
   hint?: string;
 }
 
-/**
- * A native range input with its value always shown beside the label. Arrow keys step, Page Up
- * and Page Down jump, Home and End go to the ends; aria-valuetext reads the unit.
- */
 export const Slider = ({
   label,
   min = 0,

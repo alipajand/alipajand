@@ -194,12 +194,7 @@ export interface AgentRun {
 
 export const PHASE_MS = { select: 500, validate: 300, authorize: 300, execute: 700 } as const;
 
-/**
- * Plays a scripted model's tool calls through the same gates a real agent runtime needs: the
- * arguments are validated, the call is authorized against the agent's role, protected writes
- * wait for a person, and only then does the tool run. The script stands in for the model, so
- * every run takes the same path for the same choices.
- */
+/** Every call is validated, authorized and, for protected writes, approved before its tool runs. */
 export const createAgentRun = ({
   scheduler,
   script,

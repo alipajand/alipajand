@@ -13,11 +13,7 @@ interface LabSectionNavProps {
 const flatten = (items: readonly LabNavItem[]): string[] =>
   items.flatMap((item) => [item.id, ...flatten(item.children ?? [])]);
 
-/**
- * In-page navigation for a lab. The links work without JavaScript; with it, the link for the
- * section in the upper part of the viewport is marked aria-current="true" and kept in view
- * inside the sidebar.
- */
+/** The links work without JavaScript; with it, the current section is marked and kept in view. */
 export const LabSectionNav = ({ label, items }: LabSectionNavProps) => {
   const [current, setCurrent] = useState<string | null>(null);
   const listRef = useRef<HTMLOListElement>(null);

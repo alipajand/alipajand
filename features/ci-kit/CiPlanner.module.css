@@ -209,7 +209,6 @@
   text-transform: uppercase;
 }
 
-/* One shape per state, shared by the graph, the job lists and the legend. */
 .mark {
   flex: none;
   display: inline-block;

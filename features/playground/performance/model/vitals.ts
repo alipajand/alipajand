@@ -141,7 +141,6 @@ export const resourceTotals = (samples: readonly ResourceSample[]): ResourceTota
     };
   });
 
-/** A short browser name from the user-agent string, for labelling results. */
 export const browserFromUserAgent = (userAgent: string): string => {
   const match = (pattern: RegExp) => userAgent.match(pattern)?.[1];
   const edge = match(/Edg\/(\d+)/);

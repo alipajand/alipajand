@@ -154,7 +154,6 @@ export const interpolatePositions =
       })
     );
 
-/** Rebuilds a graph sent as ids, groups and index pairs. */
 export const expandGraph = <G extends string>(compact: CompactGraph<G>): Graph => ({
   nodes: compact.ids.map((id, index) => ({ id, label: id, group: compact.groups[index] })),
   edges: compact.edges.map(([source, target]) => ({
@@ -170,7 +169,6 @@ export interface CompactGraph<G extends string = string> {
   edges: [number, number][];
 }
 
-/** A layering rule checked against the graph, with the modules that break it. */
 export interface LayerCheck {
   rule: "d3" | "react" | "source";
   offenders: string[];

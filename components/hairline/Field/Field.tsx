@@ -9,9 +9,7 @@ export interface FieldOwnProps {
   label: string;
   /** Keeps the label for screen readers only. Use when a heading or legend already names it. */
   hideLabel?: boolean;
-  /** Help text under the control, linked with aria-describedby. */
   hint?: string;
-  /** Error text. Marks the control aria-invalid and links the message after the hint. */
   error?: string;
   /** Spells out "(optional)" after the label; required fields say "(required)". */
   showOptional?: boolean;

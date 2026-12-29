@@ -13,7 +13,6 @@ export interface TabItem<V extends string> {
 export interface TabsProps<V extends string> {
   label: string;
   items: readonly TabItem<V>[];
-  /** Controlled selection. Pass `onChange` with it. */
   value?: V;
   defaultValue?: V;
   onChange?: (value: V) => void;
@@ -26,11 +25,7 @@ export interface TabsProps<V extends string> {
   className?: string;
 }
 
-/**
- * Tabs with a roving tabindex: Tab reaches only the selected tab, arrow keys move between tabs
- * (wrapping, and mirrored in right-to-left text), Home and End jump to the ends, and the next
- * Tab moves into the panel.
- */
+/** Roving tabindex: one Tab stop, with arrow keys mirrored in right-to-left text. */
 export const Tabs = <V extends string>({
   label,
   items,

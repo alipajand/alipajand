@@ -126,7 +126,6 @@ export interface ProjectAdvisory {
   href: string;
 }
 
-/** A release-engineering claim and the public record that shows it. */
 export interface ProjectReleaseEvidence {
   label: string;
   detail: string;
@@ -141,7 +140,6 @@ export interface ProjectRoadmap {
   source: ProjectLink;
 }
 
-/** An interactive, clearly labelled simulation rendered with the case study. */
 export type ProjectSimulation = "ci-planner";
 
 export interface ProjectContributionRef {

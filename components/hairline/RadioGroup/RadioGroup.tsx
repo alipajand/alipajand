@@ -10,15 +10,12 @@ export interface RadioOption<V extends string> {
 }
 
 export interface RadioGroupProps<V extends string> {
-  /** Names the group; screen readers read it on entering the group. */
   legend: string;
   hideLegend?: boolean;
   /** Shared radio name; unique within the form. */
   name: string;
   options: readonly RadioOption<V>[];
-  /** Controlled value. Pass `onChange` with it. */
   value?: V;
-  /** Uncontrolled starting value; works without JavaScript. */
   defaultValue?: V;
   onChange?: (value: V) => void;
   /** vertical: one option per row, for options with descriptions. horizontal: short labels. */
@@ -30,10 +27,7 @@ export interface RadioGroupProps<V extends string> {
   className?: string;
 }
 
-/**
- * Native radios in a fieldset: Tab enters the group once, arrow keys move and select, and the
- * legend names the group. Hint and error are linked to the fieldset.
- */
+/** Native radios give the group one Tab stop and arrow-key selection. */
 export const RadioGroup = <V extends string>({
   legend,
   hideLegend = false,

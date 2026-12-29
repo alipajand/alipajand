@@ -110,7 +110,6 @@ export const sankeyLayout = (
   return { nodes: [...placed.values()], links };
 };
 
-/** Flows into and out of a node, for the explorer's description. */
 export const nodeFlows = (layout: SankeyLayout, id: string) => ({
   incoming: layout.links.filter((link) => link.target === id),
   outgoing: layout.links.filter((link) => link.source === id),

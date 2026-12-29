@@ -5,12 +5,8 @@ import { type ComponentType, useEffect, useState } from "react";
 import { startAnalyticsQueue, trackLinkClick } from "utils/analytics";
 
 /**
- * Vercel Web Analytics: page views, plus the clicks that count as a conversion wherever the
- * link is rendered. It sets no cookie and stores nothing in the browser.
- *
- * Vercel's component is fetched once the page is interactive, so counting a visit never delays
- * reading the page and stays out of every route's JavaScript budget. Events sent before it
- * arrives wait in a queue.
+ * Sets no cookie. Vercel's component loads once the page is interactive, which keeps it out of
+ * every route's JavaScript budget; events sent before it arrives wait in a queue.
  */
 export const Analytics = () => {
   const [VercelAnalytics, setVercelAnalytics] = useState<ComponentType | null>(null);

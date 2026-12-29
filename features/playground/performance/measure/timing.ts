@@ -22,7 +22,6 @@ export const afterNextFrame = (): Promise<number> =>
 export const breathe = (ms = 32): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Frame callbacks for at most this many frames, whatever the refresh rate. */
 const MAX_FRAMES = 1200;
 
 /**

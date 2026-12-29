@@ -71,7 +71,6 @@ export const staggerDelay = (index: number, step: number = STAGGER_STEP): number
   Math.min(Math.max(0, Math.floor(index)), STAGGER_LIMIT) * step;
 
 /**
- * Spring presets are deliberately absent. Every transition on the site has a fixed endpoint
- * and no velocity to carry over (no drag or fling), so a duration and a curve say the same
- * thing in fewer moving parts. Add one only for a gesture that hands over velocity.
+ * No spring presets: every transition has a fixed endpoint and no velocity to carry over. Add one
+ * only for a gesture that hands over velocity.
  */

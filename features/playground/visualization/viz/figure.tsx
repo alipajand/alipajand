@@ -74,7 +74,6 @@ interface PlotProps {
   width: number;
   height: number;
   children: ReactNode;
-  /** HTML layered over the drawing: the keyboard explorer and the tooltip. */
   overlay?: ReactNode;
   className?: string;
 }
@@ -221,7 +220,6 @@ export const Marker = ({
   }
 };
 
-/** CSS class for series `index`: its colour token from the chart palette. */
 export const seriesClass = (index: number): string =>
   styles[`series${((index % 4) + 4) % 4}` as "series0"];
 
@@ -333,7 +331,7 @@ export interface TableColumn {
   numeric?: boolean;
 }
 
-/** The data behind a chart. The first column names each row. */
+/** The first column names each row. */
 export const ChartTable = ({
   id,
   caption,

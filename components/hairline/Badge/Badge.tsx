@@ -30,7 +30,6 @@ export interface EvidenceBadgeProps extends Omit<BadgeProps, "children" | "varia
   source?: string;
 }
 
-/** Each evidence kind has a distinct shape and a screen reader description. */
 export const EvidenceBadge = ({ kind, source, ...props }: EvidenceBadgeProps) => (
   <Badge {...props} data-evidence={kind}>
     <span className={styles.mark} data-kind={kind} aria-hidden="true" />
