@@ -18,6 +18,7 @@ export const KEYWORDS = [
   "Node.js",
   "Fastify",
   "PostgreSQL",
+  "AWS",
   "Full-stack product development",
   "Data visualization",
   "Developer experience",
@@ -26,7 +27,7 @@ export const KEYWORDS = [
 export const CANONICAL_URL = "https://alipajand.com";
 
 export const SITE_META_DESCRIPTION =
-  "I’m a Senior Software Engineer in Montreal with 9+ years building web applications. I design React component APIs and work on the rendering cost of data-heavy screens.";
+  "I’m a Senior Software Engineer in Montreal with 9+ years building web applications. I work on React frontend architecture and build the Node.js APIs and PostgreSQL schemas behind it.";
 
 export const HOME_OPEN_GRAPH_DESCRIPTION = SITE_META_DESCRIPTION;
 
@@ -36,7 +37,7 @@ export const PERSON_SCHEMA_ID = `${CANONICAL_URL}/#person`;
 
 export const WEBSITE_SCHEMA_ID = `${CANONICAL_URL}/#website`;
 
-export const CONTACT_FORM_LEDE = "What’s the team working on?";
+export const CONTACT_FORM_LEDE = "What are you working on?";
 
 export const HERO_PROOF_ROW = [
   { value: "9+ years", label: "production web engineering" },
@@ -44,7 +45,7 @@ export const HERO_PROOF_ROW = [
   {
     value: "Open-source maintainer",
     label:
-      "GitHub Actions and TypeScript review tools; merged pull requests in Storybook, Archify and career-ops",
+      "GitHub Actions and TypeScript review tools; merged pull requests in Storybook, Archify, next-intl and career-ops",
   },
   {
     value: "End-to-end ownership",

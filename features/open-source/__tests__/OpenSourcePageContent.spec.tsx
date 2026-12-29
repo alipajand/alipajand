@@ -519,9 +519,9 @@ describe("OpenSourcePageContent", () => {
   it("limits upstream cards to items opened since 2026 and keeps the full timeline", () => {
     const item = CONTRIBUTION_SNAPSHOT.contributions[0];
     const contributions = [
-      { repository: "career-ops-hq/career-ops", createdAt: "2025-12-31T23:59:59Z" },
-      { repository: "career-ops-hq/career-ops", createdAt: "2026-01-01T00:00:00Z" },
-      { repository: "career-ops-hq/career-ops", createdAt: "2027-01-01T00:00:00Z" },
+      { repository: "meshery/meshery", createdAt: "2025-12-31T23:59:59Z" },
+      { repository: "meshery/meshery", createdAt: "2026-01-01T00:00:00Z" },
+      { repository: "meshery/meshery", createdAt: "2027-01-01T00:00:00Z" },
       { repository: "vercel/next.js", createdAt: "2025-12-31T23:59:59Z" },
     ].map(({ repository, createdAt }, number) => ({
       ...item,
@@ -533,8 +533,8 @@ describe("OpenSourcePageContent", () => {
     }));
     renderPage(ALL_ARTICLE_HREFS, { ...CONTRIBUTION_SNAPSHOT, contributions });
 
-    const list = within(article("career-ops")).getByRole("list", {
-      name: openSourceUpstreamListLabel("career-ops"),
+    const list = within(article("Meshery")).getByRole("list", {
+      name: openSourceUpstreamListLabel("Meshery"),
     });
     expect(
       within(list)
@@ -574,8 +574,8 @@ describe("OpenSourcePageContent", () => {
       "agent-readiness-action",
       "Storybook",
       "Archify",
-      "career-ops",
       "next-intl",
+      "career-ops",
       "Meshery",
       "Next.js",
       "Supabase",

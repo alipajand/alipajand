@@ -1,4 +1,10 @@
-export const PROFILE_IMAGE_STACK = ["React", "Next.js", "TypeScript", "Node.js"] as const;
+export const PROFILE_IMAGE_STACK = [
+  "React",
+  "TypeScript",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+] as const;
 
 export const PROFILE_IMAGE_FOCUS = "Frontend architecture · Design systems · Full-stack product";
 

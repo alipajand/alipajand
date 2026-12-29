@@ -14,12 +14,12 @@ const SECTIONS = [
   "Independent projects",
   "Open source",
   "Education",
-  "Interview walkthroughs",
+  "Project walkthroughs",
   "Contact",
 ];
 
 const PRINTED_SECTIONS = SECTIONS.filter(
-  (title) => !["At a glance", "Interview walkthroughs", "Contact"].includes(title)
+  (title) => !["At a glance", "Project walkthroughs", "Contact"].includes(title)
 );
 
 const colourOf = (page: Page, selector: string, property: "color" | "backgroundColor") =>
@@ -97,7 +97,7 @@ test("prints black on white without the site chrome, whatever the theme", async 
   expect(await colourOf(page, "body", "backgroundColor")).toBe("rgb(255, 255, 255)");
   expect(await colourOf(page, "h1", "color")).toBe("rgb(0, 0, 0)");
   await expect(page.locator("[data-resume-pdf]")).toBeHidden();
-  await expect(page.getByRole("region", { name: "Interview walkthroughs" })).toBeHidden();
+  await expect(page.getByRole("region", { name: "Project walkthroughs" })).toBeHidden();
   for (const title of PRINTED_SECTIONS) {
     await expect(page.getByRole("region", { name: title })).toBeVisible();
   }

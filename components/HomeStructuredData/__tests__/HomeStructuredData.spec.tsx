@@ -45,6 +45,7 @@ describe("HomeStructuredData", () => {
       "Node.js",
       "Fastify",
       "PostgreSQL",
+      "AWS",
       "Full-stack product development",
       "Data visualization",
       "Developer experience",

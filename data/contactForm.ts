@@ -18,14 +18,14 @@ export const CONTACT_VALIDATION_EMAIL_REQUIRED = "Enter your email";
 export const CONTACT_VALIDATION_EMAIL_PATTERN = "Use a valid email address";
 
 export const CONTACT_FIELD_COMPANY_LABEL = "Company";
-export const CONTACT_FIELD_COMPANY_HINT = "Company or team you’re hiring for.";
+export const CONTACT_FIELD_COMPANY_HINT = "Where you work, if it’s relevant.";
 export const CONTACT_FIELD_COMPANY_PLACEHOLDER = "Company or team";
 
 export const CONTACT_FIELD_MESSAGE_LABEL = "Message";
 export const CONTACT_FIELD_MESSAGE_HINT =
-  "Role, team, location, working model, timeline, stack, or the problem you’re solving—short is fine.";
+  "The project, the question or the problem you’re solving. Short is fine.";
 export const CONTACT_FIELD_MESSAGE_PLACEHOLDER =
-  "e.g. Full-stack product role, remote within Canada, React and Node.js…";
+  "e.g. How does LedgerGuard handle a partly processed document?";
 export const CONTACT_VALIDATION_MESSAGE_REQUIRED = "Add a short message";
 export const CONTACT_VALIDATION_MESSAGE_TOO_LONG = `Keep your message to ${formatCount(CONTACT_MESSAGE_MAX_LENGTH)} characters or fewer`;
 export const CONTACT_VALIDATION_MESSAGE_WITH_COMPANY_TOO_LONG = `Keep your message and company to ${formatCount(CONTACT_MESSAGE_MAX_LENGTH)} characters combined`;

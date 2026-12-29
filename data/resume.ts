@@ -25,7 +25,6 @@ export const RESUME_UPDATED_PREFIX = "Updated";
 
 export const RESUME_GLANCE_HEADING = "At a glance";
 export const RESUME_GLANCE_LABELS = {
-  availability: "Looking for",
   work: "Strongest work",
 } as const;
 
@@ -35,7 +34,7 @@ export const resumePdfDetails = (sizeLabel: string | null): string =>
 export const RESUME_CONTACT_LINK_LABEL = "Contact";
 export const RESUME_CONTACT_LINK_HREF = "/#contact";
 
-/** Case studies a recruiter should open first, in this order. */
+/** Case studies to open first, in this order. */
 export const RESUME_STRONGEST_WORK = [
   "alwaysgeeky",
   "emplifi",
@@ -55,7 +54,7 @@ export const RESUME_HEADINGS = {
   maintained: "Maintained",
   upstream: "Upstream pull requests",
   education: "Education",
-  walkthroughs: "Interview walkthroughs",
+  walkthroughs: "Project walkthroughs",
   contact: "Contact",
 } as const;
 

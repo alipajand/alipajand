@@ -22,7 +22,6 @@ describe("French resume page", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Ali Pajand");
     for (const name of [
       "En bref",
-      "Ce que je recherche",
       "Expérience récente",
       "Projets indépendants et logiciels libres",
       "Formation",

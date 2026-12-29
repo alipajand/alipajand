@@ -27,7 +27,7 @@ describe("utils/metadata", () => {
   it("should keep the homepage positioning metadata exact", () => {
     expect(HOME_TITLE).toBe("Ali Pajand | Senior Software Engineer");
     expect(SITE_META_DESCRIPTION).toBe(
-      "I’m a Senior Software Engineer in Montreal with 9+ years building web applications. I design React component APIs and work on the rendering cost of data-heavy screens."
+      "I’m a Senior Software Engineer in Montreal with 9+ years building web applications. I work on React frontend architecture and build the Node.js APIs and PostgreSQL schemas behind it."
     );
     expect(HOME_OPEN_GRAPH_TITLE).toBe(HOME_TITLE);
     expect(HOME_OPEN_GRAPH_DESCRIPTION).toBe(SITE_META_DESCRIPTION);

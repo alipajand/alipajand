@@ -13,8 +13,6 @@ export const NAV_PRIMARY_LINKS = [
   { href: "/#contact", label: "Contact" },
 ] as const;
 
-export const NAV_STATUS_LABEL = "Open to roles";
-
 export const NAV_BOOK_CALL_LABEL = "Book a call";
 
 export const NAV_SEARCH_LABEL = "Search";

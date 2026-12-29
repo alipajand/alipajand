@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { ABOUT_PARAGRAPHS } from "data/about";
-import { CONTACT_AVAILABILITY } from "data/contact";
 import { OPEN_SOURCE_LOGIN } from "data/contributionSources";
 import { EDUCATION, EXPERIENCE } from "data/experience";
 import { HIRING_FIT_CARDS } from "data/hiringFit";
@@ -141,7 +140,6 @@ describe("buildResume", () => {
 
   it("should take its text from the modules that publish it", () => {
     expect(resume.headline).toBe(TAGLINE);
-    expect(resume.availability).toBe(CONTACT_AVAILABILITY);
     expect(resume.summary[0]).toBe(SITE_META_DESCRIPTION);
     expect(ABOUT_PARAGRAPHS).toContain(resume.summary[1]);
     expect(resume.competencies.map((group) => group.items.join(", "))).toEqual(
@@ -157,7 +155,6 @@ describe("buildResume", () => {
     const framing = readFileSync(join(process.cwd(), "data", "resume.ts"), "utf8");
     const published = [
       SITE_META_DESCRIPTION,
-      CONTACT_AVAILABILITY,
       ...ABOUT_PARAGRAPHS,
       ...EXPERIENCE.map((entry) => entry.summary),
       ...HIRING_FIT_CARDS.flatMap((card) => [card.body, card.depth]),
@@ -190,7 +187,7 @@ describe("buildResume", () => {
     });
   });
 
-  it("should group the walkthroughs by the topics an interview covers", () => {
+  it("should group the walkthroughs by engineering topic", () => {
     expect(resume.walkthroughs.map((theme) => theme.id)).toEqual([
       "frontend-architecture",
       "design-systems",

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LinkRows } from "components/hairline/LinkRows/LinkRows";
 import styles from "features/portfolio/PortfolioContact.module.css";
 import {
-  CONTACT_AVAILABILITY,
+  CONTACT_LOCATION,
   CONTACT_NOW_HREF,
   CONTACT_NOW_LEAD,
   CONTACT_NOW_LINK_LABEL,
@@ -33,7 +33,7 @@ export const PortfolioContact = ({
         {PORTFOLIO_CONTACT_HEADING}
       </h2>
       <p className={styles.body}>
-        {CONTACT_AVAILABILITY} {CONTACT_NOW_LEAD}{" "}
+        {CONTACT_LOCATION} {CONTACT_NOW_LEAD}{" "}
         <Link href={CONTACT_NOW_HREF}>{CONTACT_NOW_LINK_LABEL}</Link>.
       </p>
     </div>

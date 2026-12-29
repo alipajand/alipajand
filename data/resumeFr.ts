@@ -38,7 +38,6 @@ export const RESUME_FR_NOTE =
 
 export const RESUME_FR_HEADINGS = {
   summary: "En bref",
-  lookingFor: "Ce que je recherche",
   experience: "Expérience récente",
   independent: "Projets indépendants et logiciels libres",
   education: "Formation",
@@ -49,9 +48,6 @@ export const RESUME_FR_SUMMARY = [
   "Développeur de logiciels senior établi à Montréal, avec plus de neuf ans d’expérience dans la conception et le développement d’applications web mises en production. Je me spécialise dans l’architecture front-end, les systèmes de design, l’accessibilité et l’optimisation des performances avec React, TypeScript et Next.js.",
   "Mon expérience couvre également le développement full-stack\u00a0: conception d’API avec Node.js et Fastify, modélisation de données PostgreSQL et orchestration de traitements en arrière-plan.",
 ] as const;
-
-export const RESUME_FR_LOOKING_FOR =
-  "Postes de développeur de logiciels senior, de développeur full-stack orienté front-end, de développeur front-end senior ou de «\u00a0product engineer\u00a0» au Canada, à Montréal ou en télétravail\u00a0: emplois à temps plein ou mandats contractuels.";
 
 /** "2026–Present" in data/experience.ts reads "2026–aujourd’hui" here. */
 export const RESUME_FR_PRESENT = { en: "Present", fr: "aujourd’hui" } as const;
@@ -114,11 +110,16 @@ export const RESUME_FR_UPSTREAM: readonly ResumeFrUpstream[] = [
     repository: "tt-a1i/archify",
     text: "Rétablissement de dépendances manquantes entre les paquets d’un même dépôt TypeScript dans les graphes d’architecture, et messages d’erreur plus précis pour corriger les diagrammes de flux de travail.",
   },
+  {
+    repository: "amannn/next-intl",
+    text: "Correction des types de navigation, qui refusaient des liens valides lorsqu’ils pouvaient mener à plus de 25 routes localisées partageant les mêmes paramètres.",
+  },
 ];
 
 export const RESUME_FR_PULL_LABEL = "Demande de tirage";
+/** Monorepo tags name the package first: next-intl@4.17.5. */
 export const resumeFrRelease = (tag: string): string =>
-  `intégrée à la version ${tag.replace(/^v/, "")}`;
+  `intégrée à la version ${tag.replace(/^(?:.*@|v)/, "")}`;
 
 export const RESUME_FR_CASE_STUDY_LABEL = "Étude de cas (en anglais)";
 

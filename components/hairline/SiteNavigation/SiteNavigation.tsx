@@ -16,7 +16,6 @@ import {
   NAV_MENU_CLOSE_LABEL,
   NAV_MENU_OPEN_LABEL,
   NAV_PRIMARY_LINKS,
-  NAV_STATUS_LABEL,
 } from "data/nav";
 import { EXTERNAL_LINK_NEW_TAB_HINT } from "data/pageChrome";
 import { SITE_NAME } from "data/site";
@@ -76,10 +75,6 @@ export const SiteNavigation = () => {
       </nav>
 
       <div className={styles.cta}>
-        <span>
-          <span className={styles.dot} aria-hidden="true" />
-          {NAV_STATUS_LABEL}
-        </span>
         {BOOK_CALL ? (
           <a
             href={BOOK_CALL.href}

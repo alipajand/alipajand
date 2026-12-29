@@ -53,10 +53,9 @@ describe("/resume", () => {
     }
   });
 
-  it("should open with role, availability and the strongest case studies", () => {
+  it("should open with the role and the strongest case studies", () => {
     render(<ResumePage />);
     const glance = screen.getByRole("region", { name: "At a glance" });
-    expect(within(glance).getByText(resume.availability)).toBeInTheDocument();
     for (const work of resume.strongestWork) {
       expect(within(glance).getByRole("link", { name: new RegExp(work.title) })).toHaveAttribute(
         "href",

@@ -523,6 +523,57 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     ],
   },
   {
+    title: "next-intl",
+    repository: "amannn/next-intl",
+    summary:
+      "next-intl is an internationalization library for Next.js. I fixed its navigation types, which rejected valid links once a union held more than 25 localized pathnames.",
+    role: "Pull request author",
+    format: "Internationalization for Next.js · TypeScript · MIT license",
+    contribution:
+      "The fix groups pathnames by their dynamic segments so TypeScript compares far fewer cases. Wrong or missing params are still rejected, and the runtime code does not change.",
+    resumeLine:
+      "Fixed navigation types that rejected valid links across more than 25 localized routes sharing the same parameters.",
+    highlights: [
+      {
+        number: 2620,
+        heading: "Typed links across large sets of localized routes",
+        expertise: "TypeScript type systems",
+        plainSummary:
+          "next-intl adds translations and localized URLs to Next.js apps. Its typed links rejected valid code when a link could point to any of more than 25 routes. My fix accepts those routes when they take the same parameters, and still catches wrong ones.",
+        problem:
+          "With localized pathnames, a value that could be any of more than 25 valid routes failed type-checking in Link, useRouter, getPathname and redirect. TypeScript stops comparing an object with a discriminated union beyond 25 combinations, and the href type had one member per route.",
+        implementation:
+          "Routes are grouped by their dynamic segments, so the href type has one member per group instead of one per route. The change is limited to types: the public signatures and the emitted JavaScript stay the same.",
+        outcome:
+          "Large sets of routes that share the same params type-check, and wrong or missing params are still rejected. Routes with different dynamic segments still reach TypeScript’s limit, and a link to a single route takes the compiler more type instantiations.",
+        areas: [
+          "TypeScript",
+          "Discriminated unions",
+          "Library types",
+          "Next.js routing",
+          "Compiler performance",
+          "Type tests",
+        ],
+        links: [
+          {
+            label: "Related issue #726",
+            href: "https://github.com/amannn/next-intl/issues/726",
+            ariaLabel: "Related issue #726: the next-intl report on GitHub",
+          },
+        ],
+      },
+    ],
+    externalReferences: [
+      {
+        title: "My next-intl pull requests",
+        body: "Every pull request I have opened on amannn/next-intl, with its current status on GitHub.",
+        href: "https://github.com/amannn/next-intl/pulls?q=is%3Apr+author%3Aalipajand",
+        linkLabel: "View my pull requests",
+        linkAriaLabel: "View my pull requests to next-intl on GitHub",
+      },
+    ],
+  },
+  {
     title: "career-ops",
     repository: "career-ops-hq/career-ops",
     summary:
@@ -531,6 +582,29 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     format: "AI job search agent · Next.js web app · MIT license",
     contribution:
       "I added a warning when the installed web app falls behind the target release. My CV Studio pull request puts the job description and saved report beside the editor so someone can check a draft without leaving it.",
+    highlights: [
+      {
+        number: 9100,
+        heading: "Limiting what a background worker can do",
+        expertise: "Security and least privilege",
+        plainSummary:
+          "career-ops runs AI command-line tools as background workers. Gemini workers weren’t limited to the tools their task needs. They now are, and the app won’t start one when it can see the limits wouldn’t apply.",
+        problem:
+          "The web app already limited Claude, Codex and Pi workers by capability, but not Gemini CLI. Without those limits, a worker that only needed to read could write files and start MCP servers from the user’s configuration.",
+        implementation:
+          "Each Gemini worker runs under a policy file generated from its capability record and passed so that it outranks user and workspace rules. MCP servers and extensions never start. The app refuses to launch a worker where it can see the policy would not hold, such as an older Gemini version or configured hooks.",
+        outcome:
+          "Gemini workers get the same kind of tool-level limits as the others. I tested them on macOS against two Gemini CLI versions with a deliberately hostile configuration. This restricts the tools a model is given; it is not an operating-system sandbox.",
+        areas: [
+          "Least privilege",
+          "Tool permissions",
+          "Node.js",
+          "Policy generation",
+          "Adversarial testing",
+        ],
+        links: [],
+      },
+    ],
     articles: [
       {
         title: "career-ops: an AI job search agent that leaves Submit to you",
@@ -558,25 +632,6 @@ export const OPEN_SOURCE_UPSTREAM_PROJECTS: OpenSourceUpstreamProject[] = [
     timelineOnly: true,
     contribution:
       "The tool checks a repository’s instructions against its code and presents proposed edits for review.",
-  },
-  {
-    title: "next-intl",
-    repository: "amannn/next-intl",
-    summary:
-      "next-intl is an internationalization library for Next.js. I fixed its navigation types, which rejected valid links once a union held more than 25 localized pathnames.",
-    role: "Pull request author",
-    format: "Internationalization for Next.js · TypeScript · MIT license",
-    contribution:
-      "The fix groups pathnames by their dynamic segments so TypeScript compares far fewer cases. Wrong or missing params are still rejected, and the runtime code does not change.",
-    externalReferences: [
-      {
-        title: "My next-intl pull requests",
-        body: "Every pull request I have opened on amannn/next-intl, with its current status on GitHub.",
-        href: "https://github.com/amannn/next-intl/pulls?q=is%3Apr+author%3Aalipajand",
-        linkLabel: "View my pull requests",
-        linkAriaLabel: "View my pull requests to next-intl on GitHub",
-      },
-    ],
   },
   {
     title: "Meshery",

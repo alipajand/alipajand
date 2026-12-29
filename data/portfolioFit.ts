@@ -1,6 +1,6 @@
-export const PORTFOLIO_ROLE_FIT_ARIA_LABEL = "Portfolio role fit";
+export const PORTFOLIO_FOCUS_ARIA_LABEL = "Engineering focus areas";
 
-export const PORTFOLIO_ROLE_FIT_LABELS = [
+export const PORTFOLIO_FOCUS_LABELS = [
   "Frontend architecture",
   "Technical direction",
   "React / Next.js / TypeScript",

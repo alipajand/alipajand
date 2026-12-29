@@ -415,13 +415,8 @@
     color: inherit;
   }
 
-  .glance,
   .section {
     display: block;
-  }
-
-  .glanceHeading {
-    display: none;
   }
 
   .sectionHeading {
@@ -436,7 +431,6 @@
     break-after: avoid;
   }
 
-  .glanceBody,
   .sectionBody {
     padding: 3pt 0 0;
   }

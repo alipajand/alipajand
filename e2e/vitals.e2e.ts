@@ -73,8 +73,8 @@ for (const route of FAMILY_ROUTES) {
           expect(Number(progress), "scroll progress line follows the page").toBeGreaterThan(0);
         }
 
+        // Not every page moves by itself; e2e/motion.e2e.ts covers the ones that do.
         const runningBefore = await runningAnimations(page);
-        expect(runningBefore, "the status dot blinks").toBeGreaterThan(0);
         const pause = page.getByRole("button", { name: "Pause automatic motion" });
         await pause.scrollIntoViewIfNeeded();
         await pause.click();
@@ -93,7 +93,7 @@ for (const route of FAMILY_ROUTES) {
 
         await page.getByRole("button", { name: "Resume automatic motion" }).click();
         await expect(page.locator("html")).not.toHaveAttribute("data-motion-paused", "");
-        expect(await runningAnimations(page)).toBeGreaterThan(0);
+        expect(await runningAnimations(page)).toBe(runningBefore);
 
         record(`motion__${route.name}__${size.width}`, {
           route: route.path,

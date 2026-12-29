@@ -7,11 +7,11 @@ import { getDedicatedCaseStudySlugs } from "utils/projects";
 describe("portfolio internal links", () => {
   it("should select homepage work only from dedicated case studies", () => {
     expect(HOME_WORK.map((entry) => entry.slug)).toEqual([
-      "ledgerguard",
       "alwaysgeeky",
       "emplifi",
-      "ci-kit",
+      "ledgerguard",
       "tallyfolio",
+      "ci-kit",
     ]);
     const slugs = getDedicatedCaseStudySlugs();
     expect(HOME_WORK.every((entry) => slugs.includes(entry.slug))).toBe(true);
